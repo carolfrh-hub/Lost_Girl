@@ -1,0 +1,212 @@
+<!-- ==========================================
+     PANTALLA DE INTRODUCCIÓN / SPLASH SCREEN (UNA VEZ AL DÍA)
+     ========================================== -->
+<div id="custom-splash-screen">
+  <div id="splash-content">
+    <div id="splash-message">Abre una fuente oscura</div>
+    <img id="splash-image" src="https://i.imgur.com/1PE9xgT.png" alt="Espada Oscura" />
+  </div>
+  
+  <video id="splash-video" playsinline>
+    <source src="https://files.catbox.moe/421hfn.mp4" type="video/mp4">
+  </source></video>
+</div>
+
+<style>
+#custom-splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1s ease-in-out;
+  opacity: 1;
+}
+
+#splash-content {
+  position: absolute;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#splash-content:active {
+  cursor: grabbing;
+}
+
+#splash-message {
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#splash-image {
+  max-width: 180px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+#splash-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  height: 90vh;
+  object-fit: contain;
+  display: none;
+  z-index: 10;
+  background-color: #000000;
+}
+
+/* Estado de desvanecimiento (Fade Out) */
+#custom-splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+
+<script>
+(function () {
+  const splash = document.getElementById('custom-splash-screen');
+  const content = document.getElementById('splash-content');
+  const video = document.getElementById('splash-video');
+  const message = document.getElementById('splash-message');
+
+  message.textContent = "Abre una fuente oscura";
+
+  // Comprobar si ya se vio el intro hoy
+  const STORAGE_KEY = 'lostGirlLastIntroDate';
+  const todayStr = new Date().toISOString().slice(0, 10); // Formato YYYY-MM-DD
+  const lastSeenDate = localStorage.getItem(STORAGE_KEY);
+  const alreadySeenToday = (lastSeenDate === todayStr);
+
+  let isDragging = false;
+  let startX = 0, startY = 0;
+  let gestureCompleted = false;
+
+  let maxUpReached = 0; 
+  let wentUp = false;   
+
+  function initPosition() {
+    content.style.transform = `translate(0px, 0px)`;
+  }
+
+  window.addEventListener('load', initPosition);
+  if (document.readyState === 'complete') initPosition();
+
+  function startDrag(clientX, clientY) {
+    if (gestureCompleted) return;
+    isDragging = true;
+    startX = clientX;
+    startY = clientY;
+    maxUpReached = 0;
+    wentUp = false;
+  }
+
+  function moveDrag(clientX, clientY) {
+    if (!isDragging || gestureCompleted) return;
+
+    let deltaX = clientX - startX;
+    let deltaY = clientY - startY;
+
+    content.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+
+    if (deltaY < -40) {
+      wentUp = true;
+      maxUpReached = Math.min(maxUpReached, deltaY);
+    }
+
+    if (wentUp && deltaY > 40 && (deltaY - maxUpReached) > 70) {
+      gestureCompleted = true;
+      isDragging = false;
+      
+      // Guardar la fecha de hoy para que el resto del día no muestre el video
+      try {
+        localStorage.setItem(STORAGE_KEY, todayStr);
+      } catch (e) {}
+
+      // Si ya lo vio hoy, salta directo al desvanecimiento; si es la 1ª vez del día, reproduce el video
+      if (alreadySeenToday) {
+        runFadeOutAnimation();
+      } else {
+        triggerIntro();
+      }
+    }
+  }
+
+  function endDrag() {
+    if (!gestureCompleted && isDragging) {
+      isDragging = false;
+      content.style.transition = 'transform 0.3s ease';
+      content.style.transform = `translate(0px, 0px)`;
+      setTimeout(() => {
+        content.style.transition = 'none';
+      }, 300);
+    }
+  }
+
+  // Eventos de Mouse
+  content.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+  window.addEventListener('mousemove', (e) => {
+    if (isDragging) moveDrag(e.clientX, e.clientY);
+  });
+  window.addEventListener('mouseup', endDrag);
+
+  // Eventos Táctiles
+  content.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX, e.touches[0].clientY));
+  window.addEventListener('touchmove', (e) => {
+    if (isDragging) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+  });
+  window.addEventListener('touchend', endDrag);
+
+  function triggerIntro() {
+    content.style.display = 'none';
+    video.style.display = 'block';
+
+    let playPromise = video.play();
+
+    if (playPromise !== undefined) {
+      playPromise.then(_ => {
+        // Reproducción de audio y video iniciada con éxito
+      }).catch(error => {
+        runFadeOutAnimation();
+      });
+    }
+
+    video.onended = function() {
+      runFadeOutAnimation();
+    };
+  }
+
+  function runFadeOutAnimation() {
+    video.style.display = 'none';
+    content.style.display = 'none';
+    splash.classList.add('fade-out');
+
+    setTimeout(() => {
+      splash.remove();
+    }, 1000);
+  }
+})();
+</script>
