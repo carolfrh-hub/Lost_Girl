@@ -37,8 +37,8 @@
   --panel: #050505;
   --text: #ffffff;
   --muted: #cacaca;
-  --wine: #555555; /* [TEST BLANCO]: antes #83242a */
-  --red: #ffffff;  /* [TEST BLANCO]: antes #ff001e */
+  --wine: #83242a;
+  --red: #ff001e;
   --hand: 'Pixel Operator', 'basiic', 'VT323', 'Courier New', monospace;
   --mono: 'Pixel Operator Mono', 'Pixel Operator', 'basiic', 'VT323', 'Courier New', monospace;
 }
@@ -48,7 +48,7 @@ body {
   background-color: var(--bg);
   /* fondo original + textura grunge + patrón diagonal tipo "sdaw" */
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.14), transparent 65%),
+    radial-gradient(ellipse at 50% 0%, rgba(131,36,42,.42), transparent 65%),
     repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
     url("https://blogger.googleusercontent.com/img/a/AVvXsEgcvnELNwk-FLz6GovfAQrfWg89kp7z7w-UFfGAkPeMYfW7rTkE3_qAsMT4cZNaJ5vepfjoKHxeIeX3ASld4XTMobJc8uqLz1lU_pcrtk8QuLfmY_y9Hxqzcm07s8uatk42HCuwxO3yfZ8Yfor6QKIpQO3gmZYXoxw5xEk7lxUppyrCoHeDaqO5hxThw8s=s1600");
   background-attachment: fixed;
@@ -61,8 +61,8 @@ body, button, input, select, textarea,
 [style*="Courier New"] {
   font-family: 'Pixel Operator', 'basiic', 'VT323', 'Courier New', monospace !important;
 }
-a { color: #d0d0d0; text-decoration: none; }
-a:hover { color: #ffffff; text-decoration: underline wavy; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+a { color: var(--wine); text-decoration: none; }
+a:hover { color: var(--red); text-decoration: underline wavy; }
 ::selection { background: var(--wine); color: #fff; }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #000; border-left: 1px dashed var(--wine); }
@@ -499,37 +499,14 @@ ul.drip li.done { text-decoration: line-through; color: var(--muted); }
   color: #888888;
   text-align: right;
 }
-.warn {
-  display: flex;
-  gap: 7px 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 440px;
-  margin: 12px auto 6px;
-  padding: 4px;
-}
+.warn { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 .warn span {
-  font: 16px/1.2 var(--hand);
-  background: #68151c;
-  color: #ffffff;
-  padding: 3px 11px;
-  border: 1px solid #ffffff;
-  box-shadow: 2px 2px 0 #000000;
-  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-  display: inline-block;
-  cursor: pointer;
-  user-select: none;
+  font: 16px var(--hand); background: var(--wine); color: #fff; padding: 2px 9px;
+  border: 1px solid #fff; transform: rotate(-2deg); box-shadow: 2px 2px 0 #000;
+  transition: transform 0.2s, background 0.2s;
 }
-.warn span:nth-child(1) { transform: rotate(-3deg); }
-.warn span:nth-child(2) { transform: rotate(1.5deg); }
-.warn span:nth-child(3) { transform: rotate(-2deg); }
-.warn span:nth-child(4) { transform: rotate(2.5deg); }
-.warn span:nth-child(5) { transform: rotate(-1.5deg); }
-.warn span:hover {
-  background: #ff001e;
-  transform: scale(1.08) rotate(0deg);
-  box-shadow: 3px 3px 0 #000000, 0 0 10px rgba(255, 0, 30, 0.7);
-}
+.warn span:nth-child(2n) { transform: rotate(2deg); }
+.warn span:hover { background: var(--red); transform: scale(1.08) rotate(0deg); }
 
 /* Tarjetas de estado (estilo "lazerbunny 22 hours ago") */
 .status-bubble {
@@ -605,7 +582,7 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
         <!-- SEPARADOR -->
         <div class="sep">──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──</div>
 
-        <!-- LOST GIRL — VISITOR ID CARD (ESTÁNDAR CONTENEDOR) -->
+        <!-- LOST GIRL — VISITOR ID CARD (MEJORADO) -->
         <div class="vp-outer-container">
           <div class="vp-sidebar-widget">
             <div class="vp-sys-header">
@@ -618,31 +595,27 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
           </div>
         </div>
 
-        <!-- SEGUIDORES DE GASTER (MEJORADO: CULTO AL VACÍO) -->
+        <!-- SEPARADOR -->
+        <div class="sep">──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──</div>
+
+        <!-- SEGUIDORES DE GASTER (FUNCIONAL E INTERACTIVO) -->
         <div class="widget Followers" id="Followers1">
           <h2 class="title">𓆩꒰ა ⚪ ໒꒱𓆪  Seguidores de gaster</h2>
           <div class="roo-followers-widget">
             <div class="roo-followers-header">
-              <span>[ CULT_OF_GASTER.DAT ]</span>
+              <span>[ FOLLOWERS.SYS ]</span>
               <span class="roo-followers-dot">●</span>
             </div>
             <div class="roo-followers-screen">
-              <div class="roo-followers-count" id="rooFollowersCountText">66 ALMAS VINCULADAS</div>
-              <div class="roo-followers-grid" id="rooFollowersPreviewGrid">
-                <span class="roo-follower-avatar" title="Goner Kid">⚪</span>
-                <span class="roo-follower-avatar" title="Clam Girl">👁</span>
-                <span class="roo-follower-avatar" title="Follower 1">💀</span>
-                <span class="roo-follower-avatar" title="Follower 2">🖤</span>
-                <span class="roo-follower-avatar" title="Follower 3">✦</span>
-                <span class="roo-follower-avatar" title="Redacted">🩸</span>
-                <span class="roo-follower-avatar" title="Memoryhead">🕯</span>
-                <span class="roo-follower-avatar" title="Mystery Man">?</span>
+              <div class="roo-followers-count" id="rooFollowersCountText">66 Almas Fragmentadas</div>
+              <div class="roo-followers-grid" id="rooFollowersGrid">
+                <!-- Se llena dinámicamente con avatares interactivos -->
               </div>
-              <div class="roo-followers-actions">
-                <button type="button" class="roo-followers-btn" id="rooJoinCultBtn">✦ VINCULARSE AL VACÍO</button>
-                <button type="button" class="roo-followers-btn ghost" id="rooViewFollowersBtn">[ VER SEGUIDORES ]</button>
-                <a href="https://www.blogger.com/follow.g?view=FOLLOW&blogID=6034208120033326559" target="_blank" rel="noopener" class="roo-followers-sublink">🔗 Seguir vía Blogger</a>
+              <div class="roo-followers-ctrls">
+                <button type="button" id="rooJoinFollowersBtn" class="roo-followers-btn">[ + INSCRIBIR ALMA ]</button>
+                <button type="button" id="rooViewArchiveBtn" class="roo-followers-btn ghost">[ EXPEDIENTES ]</button>
               </div>
+              <a href="https://www.blogger.com/follow.g?view=FOLLOW&blogID=6034208120033326559" target="_blank" rel="noopener" class="roo-followers-blogger-link">✦ Seguir en Blogger ✦</a>
             </div>
           </div>
         </div>
@@ -1512,7 +1485,7 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
 
         <!-- 1. WIDGET 13: IMAGEN ALEATORIA (PURO) -->
         <div class="roo-random-widget-13">
-          <img id="rooRandomImg13" src="https://i.imgur.com/boiaHaP.gif" onerror="this.onerror=null;this.src='https://i.imgur.com/boiaHaP.gif';" alt="Random System Asset 13" />
+          <img id="rooRandomImg13" src="" alt="Random System Asset 13" />
         </div>
 
         <!-- 2. SEPARADOR -->
@@ -1528,7 +1501,7 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
                 <span class="roo-about-sys-dot" id="secretCrystalTrigger1" title="● System Online (¿Qué pasa si haces clic 3 veces?)">●</span>
               </div>
               <div class="roo-about-banner">
-                <img src="Recursos/Principal/Banner.gif" onerror="this.onerror=null;this.src='https://blogger.googleusercontent.com/img/a/AVvXsEgcvnELNwk-FLz6GovfAQrfWg89kp7z7w-UFfGAkPeMYfW7rTkE3_qAsMT4cZNaJ5vepfjoKHxeIeX3ASld4XTMobJc8uqLz1lU_pcrtk8QuLfmY_y9Hxqzcm07s8uatk42HCuwxO3yfZ8Yfor6QKIpQO3gmZYXoxw5xEk7lxUppyrCoHeDaqO5hxThw8s=s1600';" alt="Banner" />
+                <img src="https://i.pinimg.com/originals/30/41/23/30412361a7ab7560d8cd43330aa9be88.gif" alt="Banner" />
               </div>
               <div class="roo-about-pfp-wrapper">
                 <img class="roo-about-pfp" id="rooAboutAvatarImg" src="Recursos/Pfp.jpg" alt="Wasd" />
@@ -2526,7 +2499,7 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
 
 <!-- CÁMARA DE VIGILANCIA INTERACTIVA (SOLO EFECTO DE BRILLO) -->
 <a href="#" id="rooSurveillanceCam" class="roo-cam-link" target="_blank" rel="noopener">
-  <img src="Recursos/Principal/Eventos especiales/Camara.gif" onerror="this.onerror=null;this.src='https://i.imgur.com/IUzZhG3.gif';" alt="Cámara de vigilancia" />
+  <img src="Recursos/Principal/Eventos especiales/Camara.gif" onerror="if(this.src.indexOf('Camara.gif')===-1)this.src='https://i.imgur.com/IUzZhG3.gif';" alt="Cámara de vigilancia" />
 </a>
 
 <!-- ============================================================ -->
@@ -2552,20 +2525,23 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
     <!-- Personaje (recortado en el borde del contenedor para verse detrás del marco) -->
     <div class="roo-trigger-clip">
       <div class="roo-main-trigger" id="rooMainTrigger" role="button" tabindex="0" aria-label="Menú del sistema" aria-expanded="true">
-        <img src="Recursos/Principal/Jack.png" onerror="this.onerror=null;this.src='https://i.imgur.com/7sFxv2L.gif';" alt="" />
+        <img src="Recursos/Principal/Jack.png" onerror="if(this.src.indexOf('Recursos/Jack.png')===-1){this.src='Recursos/Jack.png';}else if(this.src.indexOf('Jack.png')===-1){this.src='Jack.png';}" alt="" />
       </div>
     </div>
   </div>
 
-  <!-- Navegación: botones estilo etiquetas debajo del personaje (Buscadores con los 5 títulos de la imagen + Tag FUN) -->
+  <!-- Navegación: botones estilo etiquetas debajo del personaje -->
   <nav class="roo-nav-container" aria-label="Navegación principal">
     <ul class="roo-navbar" id="rooNavbar">
-      <li style="--i:0"><a href="https://lostgirl-wasd.blogspot.com/search/label/contenido%20raro"><span class="roo-nav-label">contenido raro</span></a></li>
-      <li style="--i:1"><a href="https://lostgirl-wasd.blogspot.com/search/label/maldiciones"><span class="roo-nav-label">maldiciones</span></a></li>
-      <li style="--i:2"><a href="https://lostgirl-wasd.blogspot.com/search/label/en%20progreso"><span class="roo-nav-label">en progreso</span></a></li>
-      <li style="--i:3"><a href="https://lostgirl-wasd.blogspot.com/search/label/alerta%20de%20screamers"><span class="roo-nav-label">alerta de screamers</span></a></li>
-      <li style="--i:4"><a href="https://lostgirl-wasd.blogspot.com/search/label/l%C3%ADnea%20temporal%20inestable"><span class="roo-nav-label">línea temporal inestable</span></a></li>
-      <li style="--i:5" id="rooFunTagItem"><span class="roo-nav-tag-fun" id="rooNavFunDisplay">fun: ?</span></li>
+      <li style="--i:0"><a href="https://lostgirl-wasd.blogspot.com/"><span class="roo-nav-label">Home</span></a></li>
+      <li style="--i:1"><a href="https://lostgirl-wasd.blogspot.com/search/label/Carograf%C3%ADa"><span class="roo-nav-label">Carografías</span></a></li>
+      <li style="--i:2"><a href="https://lostgirl-wasd.blogspot.com/search/label/CaroInvocaci%C3%B3n"><span class="roo-nav-label">CaroInvocaciones</span></a></li>
+      <li style="--i:3"><a href="https://lostgirl-wasd.blogspot.com/search/label/CaroTeor%C3%ADa"><span class="roo-nav-label">CaroTeorías</span></a></li>
+      <li style="--i:4"><a href="https://lostgirl-wasd.blogspot.com/search/label/Michgajero"><span class="roo-nav-label">Michgajero</span></a></li>
+      <li style="--i:5"><a href="https://lostgirl-wasd.blogspot.com/search/label/Copy"><span class="roo-nav-label">No soy creativa</span></a></li>
+      <li style="--i:6"><a href="https://lostgirl-wasd.blogspot.com/search/label/Fanfic"><span class="roo-nav-label">Fanfic</span></a></li>
+      <li style="--i:7"><a href="https://lostgirl-wasd.blogspot.com/search/label/Yo%20merengues"><span class="roo-nav-label">Yo merengues</span></a></li>
+      <li style="--i:8" class="roo-nav-fun-item"><a href="javascript:void(0)" id="rooFunBadge" title="Valor Fun actual de tu sesión"><span class="roo-nav-label">FUN: <span id="rooFunBadgeVal">--</span></span></a></li>
     </ul>
   </nav>
 </div>
@@ -2581,101 +2557,140 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
   </div>
 </div>
 
-<!-- VENTANA MODAL: ENCUESTA VISITOR ID (PRIMERA VEZ) -->
-<div id="rooVisitorSurveyModal" class="roo-survey-modal" style="display: none;">
-  <div class="roo-survey-window">
-    <div class="roo-survey-bar">
-      <span>[ REGISTRO DE VISITANTE // LOST GIRL ]</span>
-      <button type="button" id="rooCloseSurveyBtn" class="roo-survey-close">✕</button>
+<!-- ======================================================== -->
+<!-- MODAL: ENCUESTA DE BIENVENIDA / REGISTRO VISITOR ID CARD -->
+<!-- ======================================================== -->
+<div id="vpSurveyModal" class="vp-survey-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="vpSurveyHeading">
+  <div class="vp-survey-window">
+    <div class="vp-survey-titlebar">
+      <span id="vpSurveyHeading" class="vp-survey-title-text">[ PROTOCOLO DE REGISTRO // VISITOR ID ]</span>
+      <span class="vp-survey-status-dot">●</span>
+      <button type="button" id="vpSurveyCloseX" class="vp-survey-close-btn" aria-label="Cerrar">✕</button>
     </div>
-    <div class="roo-survey-content">
-      <p class="roo-survey-intro">
-        ✧ Bienvenido al abismo digital. Antes de explorar los archivos de Lost Girl, dinos quién eres para generar tu credencial de visitante:
+    <div class="vp-survey-crt">
+      <div class="vp-survey-alert">
+        ⚠️ REGISTRO NO ENCONTRADO: Es tu primera visita o tu tarjeta está en blanco.
+      </div>
+      <p class="vp-survey-desc">
+        Personaliza tu credencial de acceso para sintonizar tu frecuencia en este blog. Puedes completarla ahora o saltar este paso.
       </p>
-      <form id="rooVisitorSurveyForm" class="roo-survey-form">
-        <div class="roo-survey-field">
-          <label for="svName">Nombre / Alias:</label>
-          <input type="text" id="svName" maxlength="24" placeholder="¿Cómo te llamas en este plano?" required />
+
+      <form id="vpSurveyForm" class="vp-survey-form" onsubmit="return false;">
+        <div class="vp-survey-row">
+          <label for="vpSurveyInputName">TU NOMBRE / ALIAS:</label>
+          <input type="text" id="vpSurveyInputName" class="vp-survey-input" maxlength="24" placeholder="ej. Frisk, Kris, Sujeto_66..." required />
         </div>
-        <div class="roo-survey-row-2">
-          <div class="roo-survey-field">
-            <label for="svMood">Estado de ánimo:</label>
-            <select id="svMood">
-              <option value="good">feeling good</option>
-              <option value="okay" selected>just okay</option>
-              <option value="tired">tired</option>
-              <option value="down">not great</option>
-              <option value="mixed">it's complicated</option>
-            </select>
-          </div>
-          <div class="roo-survey-field">
-            <label for="svColor">Color favorito:</label>
-            <input type="color" id="svColor" value="#ffffff" />
-          </div>
+
+        <div class="vp-survey-row">
+          <label for="vpSurveySelectMood">ESTADO ANÍMICO ACTUAL:</label>
+          <select id="vpSurveySelectMood" class="vp-survey-input">
+            <option value="good">feeling good (lleno de determinación)</option>
+            <option value="okay">just okay (neutral / flotando)</option>
+            <option value="tired" selected>tired (desvelo de medianoche)</option>
+            <option value="down">not great (perdido en el vacío)</option>
+            <option value="mixed">it's complicated (resonancia extraña)</option>
+          </select>
         </div>
-        <div class="roo-survey-field">
-          <label for="svBlog">Blog / Enlace (Blogspot, Neocities...):</label>
-          <input type="text" id="svBlog" maxlength="200" placeholder="https://tu-blog.neocities.org" />
+
+        <div class="vp-survey-row">
+          <label for="vpSurveyInputSong">CANCIÓN EN BUCLE (ON REPEAT):</label>
+          <input type="text" id="vpSurveyInputSong" class="vp-survey-input" maxlength="40" placeholder="ej. Lost Girl, Fallen Down, Don't Forget..." />
         </div>
-        <div class="roo-survey-field">
-          <label for="svSong">En bucle (canción favorita):</label>
-          <input type="text" id="svSong" maxlength="40" placeholder="Lost Girl — Toby Fox" />
-        </div>
-        <div class="roo-survey-row-2">
-          <div class="roo-survey-field">
-            <label for="svDay">Día perfecto:</label>
-            <input type="text" id="svDay" maxlength="40" placeholder="Lluvia, café y música" />
-          </div>
-          <div class="roo-survey-field">
-            <label for="svPlace">Tarde en...:</label>
-            <input type="text" id="svPlace" maxlength="40" placeholder="Un cuarto oscuro" />
+
+        <div class="vp-survey-row">
+          <label for="vpSurveyInputColor">COLOR DEL ALMA / DISTINTIVO:</label>
+          <div class="vp-survey-color-group">
+            <input type="color" id="vpSurveyInputColor" class="vp-survey-color-box" value="#ffffff" />
+            <span class="vp-survey-color-note">Toca para calibrar tu matiz espectral</span>
           </div>
         </div>
-        <div class="roo-survey-row-2">
-          <div class="roo-survey-field">
-            <label for="svKeeps">Lo que guardas:</label>
-            <input type="text" id="svKeeps" maxlength="40" placeholder="Cartas viejas y secretos" />
-          </div>
-          <div class="roo-survey-field">
-            <label for="svStories">Gusto de historias:</label>
-            <input type="text" id="svStories" maxlength="40" placeholder="Horror psicológico y RPGs" />
-          </div>
-        </div>
-        <div class="roo-survey-field">
-          <label for="svSmile">Pequeña alegría:</label>
-          <input type="text" id="svSmile" maxlength="100" placeholder="Ver un conejo o escuchar un glitch" />
-        </div>
-        <div class="roo-survey-field">
-          <label for="svPhoto">Foto de perfil (opcional):</label>
-          <input type="file" id="svPhoto" accept="image/*" />
-        </div>
-        <div class="roo-survey-buttons">
-          <button type="submit" class="roo-survey-btn-submit">★ GUARDAR EN TARJETA</button>
-          <button type="button" id="rooSkipSurveyBtn" class="roo-survey-btn-skip">SALTAR REGISTRO ✕</button>
+
+        <div class="vp-survey-buttons">
+          <button type="button" id="vpSurveyBtnSave" class="vp-survey-btn-submit">
+            ✔ CREAR CREDENCIAL
+          </button>
+          <button type="button" id="vpSurveyBtnSkip" class="vp-survey-btn-skip">
+            ✕ SALTAR (CONTINUAR EN EL ANONIMATO)
+          </button>
         </div>
       </form>
     </div>
   </div>
 </div>
 
-<!-- VENTANA MODAL: SEGUIDORES DE GASTER (ROSTER DEL CULTO) -->
-<div id="rooFollowersListModal" class="roo-followers-modal" style="display: none;">
-  <div class="roo-followers-window">
-    <div class="roo-followers-bar">
-      <span>[ ARCHIVO DE ALMAS VINCULADAS // GASTER ]</span>
-      <button type="button" id="rooCloseFollowersBtn" class="roo-followers-close">✕</button>
+<!-- ======================================================== -->
+<!-- MODALES: SEGUIDORES DE GASTER (REGISTRO & EXPEDIENTES) -->
+<!-- ======================================================== -->
+<!-- Modal 1: Inscribir Alma -->
+<div id="rooFollowerEnrollModal" class="vp-survey-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="vp-survey-window">
+    <div class="vp-survey-titlebar">
+      <span class="vp-survey-title-text">[ SEGUIDORES DE GASTER // INSCRIPCIÓN ]</span>
+      <span class="vp-survey-status-dot">●</span>
+      <button type="button" id="rooFollowerEnrollClose" class="vp-survey-close-btn">✕</button>
     </div>
-    <div class="roo-followers-modal-body">
-      <div class="roo-cult-banner">
-        <span class="roo-cult-tag">STATUS: 66/∞ ALMAS</span>
-        <h3 class="roo-cult-title">LOS QUE HABLAN CON LAS MANOS</h3>
-        <p class="roo-cult-quote">"Beware of the man who speaks in hands. Unirse al vacío es aceptar que parte de ti siempre observará desde la estática."</p>
+    <div class="vp-survey-crt">
+      <div class="vp-survey-alert">
+        ENTRY NUMBER 17 // ¿HAS CONSIDERADO DEJAR TU MARCA EN EL ABISMO?
       </div>
-      <div class="roo-cult-roster" id="rooCultRoster">
-        <!-- Generado dinámicamente -->
+      <p class="vp-survey-desc">
+        Inscribe tu firma entre los seguidores que escuchan la frecuencia. Tu nombre quedará grabado en este terminal.
+      </p>
+
+      <form id="rooFollowerEnrollForm" class="vp-survey-form" onsubmit="return false;">
+        <div class="vp-survey-row">
+          <label for="rooFollowerNameInput">TU NOMBRE O ALIAS:</label>
+          <input type="text" id="rooFollowerNameInput" class="vp-survey-input" maxlength="20" placeholder="ej. Viajero del Vacío" required />
+        </div>
+
+        <div class="vp-survey-row">
+          <label>SELECCIONA EL SÍMBOLO DE TU VASIJA:</label>
+          <div class="roo-vessel-picker" id="rooVesselPicker">
+            <button type="button" class="roo-vessel-btn selected" data-icon="⚪">⚪</button>
+            <button type="button" class="roo-vessel-btn" data-icon="👁">👁</button>
+            <button type="button" class="roo-vessel-btn" data-icon="💀">💀</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🖤">🖤</button>
+            <button type="button" class="roo-vessel-btn" data-icon="✦">✦</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🩸">🩸</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🕯">🕯</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🕆">🕆</button>
+          </div>
+        </div>
+
+        <div class="vp-survey-row">
+          <label for="rooFollowerMsgInput">TRANSMISIÓN O MENSAJE CORTO:</label>
+          <input type="text" id="rooFollowerMsgInput" class="vp-survey-input" maxlength="50" placeholder="ej. 'No confíes en las sombras.'" />
+        </div>
+
+        <div class="vp-survey-buttons">
+          <button type="button" id="rooFollowerSubmitBtn" class="vp-survey-btn-submit">
+            ✦ GRABAR ALMA EN EL ABISMO ✦
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Expediente Completo de Seguidores -->
+<div id="rooFollowersArchiveModal" class="vp-survey-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="vp-survey-window wide">
+    <div class="vp-survey-titlebar">
+      <span class="vp-survey-title-text">[ ARCHIVO CLASIFICADO: EXPEDIENTES DE GASTER ]</span>
+      <span class="vp-survey-status-dot">●</span>
+      <button type="button" id="rooFollowersArchiveClose" class="vp-survey-close-btn">✕</button>
+    </div>
+    <div class="vp-survey-crt">
+      <div class="vp-survey-alert">
+        REGISTRO DE SUJETOS Y ANOMALÍAS ENCONTRADAS A TRAVÉS DEL TIEMPO Y ESPACIO:
       </div>
-      <div class="roo-cult-footer">
-        <button type="button" class="roo-followers-btn" id="rooModalJoinCultBtn">✦ VINCULAR TU NOMBRE AL CULTO</button>
+      <div id="rooFollowersArchiveList" class="roo-followers-archive-list">
+        <!-- Renderizado dinámico -->
+      </div>
+      <div class="vp-survey-buttons" style="margin-top:12px;">
+        <a href="https://www.blogger.com/follow.g?view=FOLLOW&blogID=6034208120033326559" target="_blank" rel="noopener" class="vp-survey-btn-submit" style="text-align:center;text-decoration:none;">
+          SEGUIR ESTE BLOG EN BLOGGER OFICIAL
+        </a>
       </div>
     </div>
   </div>
@@ -3406,11 +3421,11 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
   pointer-events: auto;
 }
 #rooHud .roo-navbar {
-  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; max-width: 260px; justify-content: flex-end; gap: 6px 8px;
+  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
   opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.3s; pointer-events: none;
 }
 #rooHud.active .roo-navbar, #rooHud.roo-nav-pinned .roo-navbar { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
-#rooHud .roo-navbar li { list-style: none; margin: 0; padding: 0; background: transparent; pointer-events: auto; display: inline-block; }
+#rooHud .roo-navbar li { list-style: none; margin: 0; padding: 0; background: transparent; pointer-events: auto; }
 #rooHud.active .roo-navbar li, #rooHud.roo-nav-pinned .roo-navbar li {
   animation: rooDropIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; animation-delay: calc(var(--i) * 50ms);
 }
@@ -3422,28 +3437,44 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
   width: auto;
   height: auto;
   margin: 0;
-  padding: 3px 11px;
+  padding: 2px 11px;
   font: 15px/1.15 var(--hand);
-  background: #68151c;
+  background: #83242a;
   color: #ffffff;
   border: 1px solid #ffffff;
   box-shadow: 2px 2px 0 #000000;
   text-decoration: none;
   white-space: nowrap;
   pointer-events: auto;
+  transform: rotate(-2deg);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-#rooHud .roo-navbar li:nth-child(1) a { transform: rotate(-3deg); }
-#rooHud .roo-navbar li:nth-child(2) a { transform: rotate(1.5deg); }
-#rooHud .roo-navbar li:nth-child(3) a { transform: rotate(-2deg); }
-#rooHud .roo-navbar li:nth-child(4) a { transform: rotate(2.5deg); }
-#rooHud .roo-navbar li:nth-child(5) a { transform: rotate(-1.5deg); }
-
+#rooHud.active .roo-navbar a {
+  animation: rooNavPeriodicGlitch 6.5s ease-in-out infinite;
+}
+@keyframes rooNavPeriodicGlitch {
+  0%, 88%, 100% { transform: rotate(-2deg); }
+  90% { transform: rotate(-5deg) translate(-1px, 1px); }
+  93% { transform: rotate(1deg) translate(1px, -1px); }
+  96% { transform: rotate(-2deg) translate(0, 0); }
+}
+#rooHud .roo-navbar li:nth-child(2n) a {
+  transform: rotate(2deg);
+}
+#rooHud.active .roo-navbar li:nth-child(2n) a {
+  animation: rooNavPeriodicGlitchEven 6.5s ease-in-out infinite;
+}
+@keyframes rooNavPeriodicGlitchEven {
+  0%, 88%, 100% { transform: rotate(2deg); }
+  90% { transform: rotate(5deg) translate(1px, -1px); }
+  93% { transform: rotate(-1deg) translate(-1px, 1px); }
+  96% { transform: rotate(2deg) translate(0, 0); }
+}
 #rooHud .roo-navbar a:hover, #rooHud .roo-navbar a:focus-visible {
   background: #ff001e;
   color: #ffffff;
   text-decoration: none;
-  transform: scale(1.08) rotate(0deg) !important;
+  transform: scale(1.08) rotate(0deg);
   box-shadow: 3px 3px 0 #000000, 0 0 10px rgba(255, 0, 30, 0.6);
 }
 #rooHud .roo-navbar a.roo-active {
@@ -3462,109 +3493,6 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
   opacity: 1;
   pointer-events: none;
 }
-
-/* Tag de valor FUN bajo el menú de Jack */
-.roo-nav-tag-fun {
-  display: inline-block;
-  padding: 3px 10px;
-  font: 13px/1.1 var(--mono);
-  background: #09090b;
-  color: #00ff66;
-  border: 1px dashed #ffffff;
-  box-shadow: 2px 2px 0 #000000;
-  transform: rotate(3deg);
-  text-shadow: 0 0 6px rgba(0, 255, 102, 0.7);
-  letter-spacing: 0.5px;
-  user-select: none;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.roo-nav-tag-fun:hover {
-  background: #000000;
-  border-color: #00ff66;
-  transform: scale(1.1) rotate(0deg);
-  box-shadow: 0 0 12px rgba(0, 255, 102, 0.8), 3px 3px 0 #000;
-}
-
-/* Modales: Encuesta Visitor ID y Roster del Culto */
-.roo-survey-modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-  z-index: 9999999; display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(3px);
-}
-.roo-survey-window {
-  width: 95%; max-width: 440px; background: #08080a; border: 2px solid #ffffff;
-  outline: 1px solid var(--wine); outline-offset: 2px;
-  box-shadow: 0 0 25px rgba(255, 0, 30, 0.5), 0 0 60px rgba(0,0,0,0.9);
-  font-family: var(--mono); color: #fff; overflow: hidden;
-}
-.roo-survey-bar {
-  background: repeating-linear-gradient(0deg, #000 0 2px, #190507 2px 4px);
-  padding: 6px 10px; border-bottom: 2px solid #fff; font: 14px var(--hand);
-  color: #fff; display: flex; justify-content: space-between; align-items: center;
-}
-.roo-survey-close {
-  background: #000; border: 1px solid #fff; color: #fff; cursor: pointer;
-  width: 20px; height: 20px; line-height: 18px; text-align: center;
-}
-.roo-survey-close:hover { background: var(--red); }
-.roo-survey-content { padding: 12px 14px; max-height: 75vh; overflow-y: auto; }
-.roo-survey-intro { font-size: 13px; line-height: 1.4; color: #d0d0d0; margin-bottom: 12px; }
-.roo-survey-field { margin-bottom: 10px; }
-.roo-survey-field label { display: block; font-size: 12px; margin-bottom: 3px; color: #ff8899; }
-.roo-survey-field input, .roo-survey-field select {
-  width: 100%; background: #000; border: 1px solid #fff; color: #fff;
-  padding: 5px 8px; font: 13px var(--mono); box-sizing: border-box;
-}
-.roo-survey-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.roo-survey-buttons { display: flex; gap: 8px; margin-top: 14px; }
-.roo-survey-btn-submit {
-  flex: 2; background: #83242a; border: 1px solid #fff; color: #fff;
-  padding: 8px; font: 14px var(--hand); cursor: pointer;
-  transition: background 0.2s;
-}
-.roo-survey-btn-submit:hover { background: #ff001e; }
-.roo-survey-btn-skip {
-  flex: 1; background: #111; border: 1px dashed #777; color: #aaa;
-  padding: 8px; font: 12px var(--mono); cursor: pointer;
-}
-.roo-survey-btn-skip:hover { background: #222; color: #fff; border-color: #fff; }
-
-.roo-followers-modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-  z-index: 9999998; display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(4px);
-}
-.roo-followers-window {
-  width: 95%; max-width: 480px; background: #050505; border: 2px solid #ffffff;
-  outline: 1px solid #555; outline-offset: 2px;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px #000;
-  font-family: var(--mono); color: #fff; overflow: hidden;
-}
-.roo-followers-bar {
-  background: #000; padding: 6px 10px; border-bottom: 2px solid #fff;
-  font: 14px var(--hand); color: #fff; display: flex; justify-content: space-between; align-items: center;
-}
-.roo-followers-close {
-  background: #000; border: 1px solid #fff; color: #fff; cursor: pointer;
-  width: 20px; height: 20px; text-align: center;
-}
-.roo-followers-close:hover { background: #fff; color: #000; }
-.roo-followers-modal-body { padding: 12px 14px; max-height: 70vh; overflow-y: auto; }
-.roo-cult-banner {
-  border: 1px dashed #777; padding: 8px; margin-bottom: 12px;
-  background: #0a0a0a; text-align: center;
-}
-.roo-cult-tag { font-size: 13px; color: #00ffcc; letter-spacing: 1px; }
-.roo-cult-quote { font-size: 11px; color: #888; font-style: italic; margin-top: 4px; }
-.roo-cult-roster { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.roo-cult-member {
-  background: #0d0d0f; border: 1px solid #333; padding: 6px 10px;
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px;
-}
-.roo-cult-member:hover { border-color: #fff; background: #151518; }
-.roo-cult-member-name { color: #fff; font-weight: bold; }
-.roo-cult-member-status { color: #888; font-size: 10px; font-family: var(--mono); }
 
 @media (prefers-reduced-motion: reduce) {
   #rooHud *, #rooHud *::before, #rooHud *::after { animation: none !important; transition: none !important; }
@@ -4303,24 +4231,23 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
       funValue = rand(1, 100);
       try { sessionStorage.setItem("lostGirlFunValue", funValue); } catch (e) {}
     }
-    window.lostGirlFun = funValue;
-    function updateFunTag() {
-      const navFunDisplay = document.getElementById("rooNavFunDisplay");
-      if (navFunDisplay) navFunDisplay.textContent = "fun: " + funValue;
+    function syncFunBadge(val) {
+      const el = document.getElementById("rooFunBadgeVal");
+      if (el) el.textContent = val;
     }
-    updateFunTag();
+    window.lostGirlFun = funValue;
+    syncFunBadge(funValue);
     window.setFunValue = function (val) {
       funValue = parseInt(val, 10) || 1;
       window.lostGirlFun = funValue;
+      syncFunBadge(funValue);
       try { sessionStorage.setItem("lostGirlFunValue", funValue); } catch (e) {}
-      updateFunTag();
       triggerFunEvent();
       return "Fun establecido a: " + funValue;
     };
     console.log("%c[ LOST GIRL ] FUN VALUE ASIGNADO: " + funValue, "color: #ff001e; font-weight: bold; font-family: monospace;");
 
     function triggerFunEvent() {
-      updateFunTag();
       hideAllEvents();
 
       // Mapeo temático de eventos según el Valor de FUN:
@@ -4689,9 +4616,16 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
     const current = labelOf(location.pathname);
     const isHome = location.pathname.replace(/\/+$/, "") === "";
     document.querySelectorAll("#rooNavbar a").forEach(function (a, i) {
+      if (a.id === "rooFunBadge") return;
       const on = current ? labelOf(a.getAttribute("href")) === current : (isHome && i === 0);
       if (on) { a.classList.add("roo-active"); a.setAttribute("aria-current", "page"); }
     });
+
+    const funBadgeValEl = document.getElementById("rooFunBadgeVal");
+    if (funBadgeValEl) {
+      const fv = window.lostGirlFun || sessionStorage.getItem("lostGirlFunValue") || "66";
+      funBadgeValEl.textContent = String(fv).padStart(2, "0");
+    }
 
     const track_name = document.querySelector(".songtitle");
     const playpause_btn = document.querySelector(".playpause-track");
@@ -4772,7 +4706,7 @@ const Blog = {
   }
 };
 
-/* ===================== ENTRADAS (1 POR PÁGINA) ===================== */
+/* ===================== ENTRADAS (1 ENTRADA EN EL CENTRO) ===================== */
 const PER_PAGE = 1; let start = 1;
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 const STAMP_TAGS = ["[ RECUPERADO ]", "[ CLASIFICADO ]", "[ DARK_FOUNTAIN ]", "[ ANOMALÍA_ACTIVA ]", "[ 💧︎☜︎👍︎☼︎☜︎❄︎ ]"];
@@ -5238,7 +5172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   font-size: 8.5px !important;
 }
 
-/* ---------- SEGUIDORES DE GASTER (PROVISIONAL) ---------- */
+/* ---------- SEGUIDORES DE GASTER (MEJORADO & INTERACTIVO) ---------- */
 .roo-followers-widget {
   width: 190px;
   margin: 20px auto;
@@ -5288,15 +5222,17 @@ document.addEventListener("DOMContentLoaded", () => {
   position: relative;
 }
 .roo-followers-count {
-  font-size: 9px;
-  color: #888888;
+  font-size: 9.5px;
+  color: #aaaaaa;
   margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  font-weight: bold;
 }
 .roo-followers-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .roo-follower-avatar {
   height: 34px;
@@ -5308,28 +5244,432 @@ document.addEventListener("DOMContentLoaded", () => {
   justify-content: center;
   font-size: 14px;
   color: #ffffff;
-  transition: transform 0.2s, border-color 0.2s;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 .roo-follower-avatar:hover {
-  transform: scale(1.08);
+  transform: scale(1.12);
   border-color: #ff001e;
+  background: #180003;
+  box-shadow: 0 0 6px #ff001e;
+}
+.roo-followers-ctrls {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
 }
 .roo-followers-btn {
-  display: block;
-  width: 100%;
-  padding: 6px;
+  display: inline-block;
+  flex: 1;
+  padding: 5px 3px;
   background: #83242a;
   color: #ffffff !important;
   text-decoration: none !important;
-  border-radius: 5px;
-  font-size: 9.5px;
+  border: 1px solid #83242a;
+  border-radius: 4px;
+  font-size: 8.5px;
   font-weight: bold;
   letter-spacing: 0.5px;
-  transition: background 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
 }
 .roo-followers-btn:hover {
   background: #ff001e;
+  border-color: #ff001e;
   box-shadow: 0 0 8px #ff001e;
+}
+.roo-followers-btn.ghost {
+  background: #000000;
+  border-color: rgba(131, 36, 42, 0.6);
+  color: #aaaaaa !important;
+}
+.roo-followers-btn.ghost:hover {
+  background: #83242a;
+  color: #ffffff !important;
+  border-color: #ff001e;
+}
+.roo-followers-blogger-link {
+  display: block;
+  font-size: 8px;
+  color: #777777 !important;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  transition: color 0.2s;
+}
+.roo-followers-blogger-link:hover {
+  color: #ff001e !important;
+}
+
+/* ---------- MODALES ESTILO CRT: ENCUESTA & SEGUIDORES ---------- */
+.vp-survey-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.vp-survey-window {
+  width: 100%;
+  max-width: 440px;
+  background: #0d0d10;
+  border: 2px solid #83242a;
+  border-radius: 8px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.5), inset 0 0 12px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffffff;
+  animation: vpSurveyPop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.vp-survey-window.wide {
+  max-width: 520px;
+}
+@keyframes vpSurveyPop {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.vp-survey-titlebar {
+  background: #000000;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.6);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.vp-survey-title-text {
+  flex: 1;
+  color: #dddddd;
+}
+.vp-survey-status-dot {
+  color: #ff001e;
+  font-size: 10px;
+  animation: vpBlink 1.2s infinite alternate;
+}
+.vp-survey-close-btn {
+  background: transparent;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  color: #aaaaaa;
+  padding: 1px 7px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.vp-survey-close-btn:hover {
+  background: #ff001e;
+  color: #ffffff;
+  border-color: #ff001e;
+}
+.vp-survey-crt {
+  position: relative;
+  background: #000000;
+  padding: 16px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.vp-survey-crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.vp-survey-alert {
+  background: rgba(131, 36, 42, 0.25);
+  border: 1px dashed #83242a;
+  padding: 8px 10px;
+  font-size: 10px;
+  color: #ff8888;
+  margin-bottom: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+}
+.vp-survey-desc {
+  font-size: 10.5px;
+  color: #cccccc;
+  line-height: 1.4;
+  margin: 0 0 14px 0;
+}
+.vp-survey-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vp-survey-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+.vp-survey-row label {
+  font-size: 9.5px;
+  color: #aaaaaa;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.vp-survey-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #080808;
+  border: 1px solid rgba(131, 36, 42, 0.7);
+  border-radius: 4px;
+  color: #ffffff;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.vp-survey-input:focus {
+  border-color: #ff001e;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.5);
+}
+.vp-survey-color-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vp-survey-color-box {
+  width: 38px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #83242a;
+  background: #000;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.vp-survey-color-note {
+  font-size: 9.5px;
+  color: #888888;
+}
+.vp-survey-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.vp-survey-btn-submit {
+  flex: 1;
+  background: #83242a;
+  border: 1px solid #ff001e;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.vp-survey-btn-submit:hover {
+  background: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+}
+.vp-survey-btn-skip {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  color: #888888;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.vp-survey-btn-skip:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Selector de Vasija (Vessel Picker) */
+.roo-vessel-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.roo-vessel-btn {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 15px;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.roo-vessel-btn:hover, .roo-vessel-btn.selected {
+  border-color: #ff001e;
+  background: #250206;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+/* Lista de Expedientes de Seguidores */
+.roo-followers-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.roo-archive-item {
+  background: #08080c;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  transition: border-color 0.2s, background 0.2s;
+}
+.roo-archive-item:hover {
+  border-color: #ff001e;
+  background: #120306;
+}
+.roo-archive-avatar {
+  font-size: 20px;
+  flex: 0 0 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  border-radius: 4px;
+}
+.roo-archive-info {
+  flex: 1;
+}
+.roo-archive-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.roo-archive-status {
+  font-size: 8.5px;
+  color: #ff6666;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.roo-archive-quote {
+  font-size: 9.5px;
+  color: #aaaaaa;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Garantizar 1 sola entrada visible en el centro */
+#posts .win.post:not(:first-of-type) {
+  display: none !important;
+}
+
+/* ========================================================
+   MODO BLANCO / WHITE MONOCHROME THEME (PRUEBA SOLICITADA)
+   ======================================================== */
+:root {
+  --wine: #333333;
+  --red: #ffffff;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.12), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+    url("https://blogger.googleusercontent.com/img/a/AVvXsEgcvnELNwk-FLz6GovfAQrfWg89kp7z7w-UFfGAkPeMYfW7rTkE3_qAsMT4cZNaJ5vepfjoKHxeIeX3ASld4XTMobJc8uqLz1lU_pcrtk8QuLfmY_y9Hxqzcm07s8uatk42HCuwxO3yfZ8Yfor6QKIpQO3gmZYXoxw5xEk7lxUppyrCoHeDaqO5hxThw8s=s1600") !important;
+}
+
+/* Bordes y resplandores en blanco espectral */
+.win, .win-bar, .vp-sidebar-widget, .roo-followers-widget, .roo-about-card, .roo-search-form,
+.roo-recent-post-item, .roo-random-post-widget button, #petit-retro-tv .prt-window,
+.vp-survey-window {
+  border-color: #555555 !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25) !important;
+}
+
+.win:hover, .vp-sidebar-widget:hover, .roo-followers-widget:hover, .roo-about-card:hover,
+.vp-survey-window:hover {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Puntos de estado / LEDs en blanco puro brillante */
+.vp-sys-status-dot, .roo-followers-dot, .prt-sys-status-dot, .roo-about-sys-dot,
+.roo-status-dot, .cam-rec-dot, .vp-survey-status-dot {
+  color: #ffffff !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 8px #ffffff !important;
+  text-shadow: 0 0 8px #ffffff !important;
+}
+
+/* Jack HUD navegación: blanco sobre negro y negro sobre blanco al posar */
+#rooHud .roo-navbar a, #rooHud .roo-navbar a:link, #rooHud .roo-navbar a:visited {
+  background: #181818 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+}
+#rooHud .roo-navbar a:hover, #rooHud .roo-navbar a:focus-visible,
+#rooHud .roo-navbar a.roo-active {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  box-shadow: 3px 3px 0 #000000, 0 0 12px rgba(255, 255, 255, 0.8) !important;
+}
+#rooHud .roo-navbar a:hover .roo-nav-label,
+#rooHud .roo-navbar a.roo-active .roo-nav-label {
+  color: #000000 !important;
+}
+
+/* Botones principales en blanco y negro */
+.roo-followers-btn, .btnx, .vp-btn, #rooSurpriseBtn, .roo-search-btn,
+.vp-survey-btn-submit {
+  background: #1f1f1f !important;
+  color: #ffffff !important;
+  border: 1px solid #777777 !important;
+}
+.roo-followers-btn:hover, .btnx:hover, .vp-btn:hover, #rooSurpriseBtn:hover,
+.roo-search-btn:hover, .vp-survey-btn-submit:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Títulos, avisos y sellos */
+h2.title, .post-file-stamp .stamp-tag, .roo-followers-widget:hover .roo-followers-header,
+.vp-sidebar-widget:hover .vp-sys-header {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+.vp-survey-alert {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+.roo-archive-status {
+  color: #dddddd !important;
+}
+
+/* Selección de texto y hover de links en blanco brillante */
+::selection {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+a:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8) !important;
 }
 
 /* ---------- WIDGET MEJORADO: SEARCH ---------- */
@@ -7601,12 +7941,20 @@ img.roo-recent-thumb:hover {
         render();
       };
 
+      var surveyButton = el("button", "vp-btn ghost", "encuesta");
+      surveyButton.type = "button";
+      surveyButton.title = "Reabrir la encuesta de identificación";
+      surveyButton.onclick = function () {
+        openVisitorSurveyModal();
+      };
+
       var resetButton = el("button", "vp-btn ghost", "reset");
       resetButton.type = "button";
       resetButton.onclick = function () {
         if (!confirm("clear your visitor profile?")) return;
         resetComplete();
         try { localStorage.removeItem(KEY); } catch (e) {}
+        try { localStorage.removeItem("vp_survey_dismissed"); } catch (e) {}
         removePhoto();
         write({});
         editing = false;
@@ -7615,11 +7963,92 @@ img.roo-recent-thumb:hover {
       };
 
       footer.appendChild(editButton);
+      footer.appendChild(surveyButton);
       footer.appendChild(resetButton);
     }
 
     card.appendChild(footer);
     root.appendChild(card);
+  }
+
+  /* Encuesta Interactiva de Bienvenida / Onboarding */
+  function openVisitorSurveyModal() {
+    var modal = document.getElementById("vpSurveyModal");
+    if (!modal) return;
+    var answers = read();
+    var nameInp = document.getElementById("vpSurveyInputName");
+    var moodSel = document.getElementById("vpSurveySelectMood");
+    var songInp = document.getElementById("vpSurveyInputSong");
+    var colorInp = document.getElementById("vpSurveyInputColor");
+
+    if (nameInp) nameInp.value = answers.name || "";
+    if (moodSel && answers.mood) moodSel.value = answers.mood;
+    if (songInp) songInp.value = answers.song || "";
+    if (colorInp) colorInp.value = HEX.test(answers.color || "") ? answers.color : "#ffffff";
+
+    modal.style.display = "flex";
+  }
+
+  function closeVisitorSurveyModal() {
+    var modal = document.getElementById("vpSurveyModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function checkSurveyOnArrival() {
+    try {
+      var answers = read();
+      var dismissed = localStorage.getItem("vp_survey_dismissed");
+      var hasName = answers && answers.name && clean(answers.name).length > 0;
+      if (!hasName && !dismissed) {
+        setTimeout(function () {
+          openVisitorSurveyModal();
+        }, 1300);
+      }
+    } catch (e) {}
+  }
+
+  // Enlazar botones del modal de encuesta
+  var surveySaveBtn = document.getElementById("vpSurveyBtnSave");
+  if (surveySaveBtn) {
+    surveySaveBtn.addEventListener("click", function () {
+      var nameInp = document.getElementById("vpSurveyInputName");
+      var moodSel = document.getElementById("vpSurveySelectMood");
+      var songInp = document.getElementById("vpSurveyInputSong");
+      var colorInp = document.getElementById("vpSurveyInputColor");
+
+      var nameVal = clean(nameInp ? nameInp.value : "") || "Viajero_Anónimo";
+      var moodVal = moodSel ? moodSel.value : "tired";
+      var songVal = clean(songInp ? songInp.value : "");
+      var colorVal = colorInp ? colorInp.value : "#ffffff";
+
+      var data = read();
+      data.name = nameVal;
+      data.mood = moodVal;
+      if (songVal) data.song = songVal;
+      if (HEX.test(colorVal)) data.color = colorVal;
+
+      write(data);
+      markComplete();
+      closeVisitorSurveyModal();
+      editing = false;
+      colorTouched = false;
+      render();
+    });
+  }
+
+  var surveySkipBtn = document.getElementById("vpSurveyBtnSkip");
+  if (surveySkipBtn) {
+    surveySkipBtn.addEventListener("click", function () {
+      try { localStorage.setItem("vp_survey_dismissed", "true"); } catch (e) {}
+      closeVisitorSurveyModal();
+    });
+  }
+
+  var surveyCloseX = document.getElementById("vpSurveyCloseX");
+  if (surveyCloseX) {
+    surveyCloseX.addEventListener("click", function () {
+      closeVisitorSurveyModal();
+    });
   }
 
   function openIDCard() {
@@ -7636,6 +8065,7 @@ img.roo-recent-thumb:hover {
 
   window.kiranalogyOpenIDCard = openIDCard;
   window.openKiranalogyIDCard = openIDCard;
+  window.openVisitorSurveyModal = openVisitorSurveyModal;
 
   try {
     window.dispatchEvent(new CustomEvent("kiranalogy:idcard:ready"));
@@ -7656,160 +8086,204 @@ img.roo-recent-thumb:hover {
   });
 
   render();
+  checkSurveyOnArrival();
 })();
 
-/* ---------- SISTEMA DE REGISTRO VISITOR POP-UP & CULTO DE GASTER ---------- */
+/* ========================================================
+   SISTEMA INTERACTIVO: SEGUIDORES DE GASTER (FOLLOWERS.SYS)
+   ======================================================== */
 (function() {
-  document.addEventListener("DOMContentLoaded", function() {
-    // 1. Popup Encuesta de Visitante
-    const surveyModal = document.getElementById("rooVisitorSurveyModal");
-    const surveyForm = document.getElementById("rooVisitorSurveyForm");
-    const skipBtn = document.getElementById("rooSkipSurveyBtn");
-    const closeSurveyBtn = document.getElementById("rooCloseSurveyBtn");
+  "use strict";
 
-    if (surveyModal) {
-      let answers = {};
-      try { answers = JSON.parse(localStorage.getItem("envelopeAnswers") || "{}"); } catch(e){}
-      const skipped = sessionStorage.getItem("lostGirlSurveySkipped") === "true";
+  var FOLLOWER_STORAGE_KEY = "lostGirlGasterFollowers";
+  var gridEl = document.getElementById("rooFollowersGrid");
+  var countEl = document.getElementById("rooFollowersCountText");
+  var joinBtn = document.getElementById("rooJoinFollowersBtn");
+  var archiveBtn = document.getElementById("rooViewArchiveBtn");
+  var enrollModal = document.getElementById("rooFollowerEnrollModal");
+  var enrollCloseBtn = document.getElementById("rooFollowerEnrollClose");
+  var enrollSubmitBtn = document.getElementById("rooFollowerSubmitBtn");
+  var archiveModal = document.getElementById("rooFollowersArchiveModal");
+  var archiveCloseBtn = document.getElementById("rooFollowersArchiveClose");
+  var archiveListEl = document.getElementById("rooFollowersArchiveList");
+  var vesselPickerEl = document.getElementById("rooVesselPicker");
 
-      if (!answers.name && !skipped) {
-        setTimeout(function() {
-          surveyModal.style.display = "flex";
-        }, 1500);
+  var CANON_FOLLOWERS = [
+    { name: "Goner Kid", icon: "⚪", status: "EXPEDIENTE #066 // SIN VOZ", quote: "Have you ever thought about a world where everything is exactly the same... Except you don't exist? Everything functions perfectly without you... Ha, ha... The thought terrifies me." },
+    { name: "Follower 1", icon: "👁", status: "EXPEDIENTE #067 // ESCUCHANDO", quote: "Alphys might work faster, but Dr. Gaster, our previous Royal Scientist... One day, he fell into his creation and vanished. Will Alphys suffer the same fate?" },
+    { name: "Follower 2", icon: "💀", status: "EXPEDIENTE #068 // FRAGMENTO", quote: "He was holding a piece of him in his hands. It makes sense why Asgore took so long to hire a new scientist. After all, it's rude to talk about someone who's listening." },
+    { name: "Follower 3", icon: "🖤", status: "EXPEDIENTE #069 // ECO EN EL TIEMPO", quote: "I understand why Asgore waited so long. Dr. Gaster's brilliance was irreplaceable. Yet, they say he shattered across time and space. How can I say so without fear? I'm holding a piece of him right now." },
+    { name: "Clam Girl", icon: "✦", status: "EXPEDIENTE #070 // SINCRO-TIEMPO", quote: "Have you met my neighbor's daughter? Her name is Suzy. In life, your chance to defeat him will come... 'Don't worry. The time is fast approaching.'" },
+    { name: "Mystery Man", icon: "🕆", status: "EXPEDIENTE #066 // ANOMALÍA GRIS", quote: "..." },
+    { name: "Echo Vessel", icon: "🕯", status: "EXPEDIENTE #071 // RECEPTÁCULO", quote: "ENTRY NUMBER 17: DARK, DARKER, YET DARKER. THE SHADOWS CUTTING DEEPER. PHOTON READINGS NEGATIVE. THIS NEXT EXPERIMENT SEEMS VERY, VERY INTERESTING." },
+    { name: "Memoryhead", icon: "🩸", status: "EXPEDIENTE #072 // RUIDO BLANCO", quote: "Lorem ipsum dolor sit amet... Un aroma a batería de 9 voltios llena el aire. Susurros indescifrables se repiten en el canal." }
+  ];
+
+  var selectedVesselIcon = "⚪";
+
+  function getCustomFollowers() {
+    try {
+      var raw = localStorage.getItem(FOLLOWER_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch(e) {}
+    return [];
+  }
+
+  function saveCustomFollowers(list) {
+    try {
+      localStorage.setItem(FOLLOWER_STORAGE_KEY, JSON.stringify(list));
+    } catch(e) {}
+  }
+
+  function getAllFollowers() {
+    return getCustomFollowers().concat(CANON_FOLLOWERS);
+  }
+
+  function renderGrid() {
+    if (!gridEl) return;
+    gridEl.innerHTML = "";
+    var custom = getCustomFollowers();
+    var all = getAllFollowers();
+
+    if (countEl) {
+      countEl.textContent = (66 + custom.length) + " Almas Sintonizadas";
+    }
+
+    // Mostrar los primeros 8 avatares
+    var displayList = all.slice(0, 8);
+    displayList.forEach(function(item, idx) {
+      var av = document.createElement("button");
+      av.type = "button";
+      av.className = "roo-follower-avatar";
+      av.textContent = item.icon || "⚪";
+      av.title = item.name + " (" + (item.status || "Seguidor") + ")";
+      av.onclick = function() {
+        openArchiveModal(idx);
+      };
+      gridEl.appendChild(av);
+    });
+  }
+
+  function renderArchive(targetIdx) {
+    if (!archiveListEl) return;
+    archiveListEl.innerHTML = "";
+    var all = getAllFollowers();
+
+    all.forEach(function(f, idx) {
+      var itemEl = document.createElement("div");
+      itemEl.className = "roo-archive-item" + (idx === targetIdx ? " target-item" : "");
+      if (idx === targetIdx) {
+        itemEl.style.borderColor = "#ffffff";
+        itemEl.style.boxShadow = "0 0 10px rgba(255, 255, 255, 0.5)";
       }
 
-      function closeSurvey() {
-        surveyModal.style.display = "none";
-        sessionStorage.setItem("lostGirlSurveySkipped", "true");
+      var av = document.createElement("div");
+      av.className = "roo-archive-avatar";
+      av.textContent = f.icon || "⚪";
+
+      var info = document.createElement("div");
+      info.className = "roo-archive-info";
+
+      var nameEl = document.createElement("div");
+      nameEl.className = "roo-archive-name";
+      nameEl.textContent = f.name;
+
+      var stEl = document.createElement("div");
+      stEl.className = "roo-archive-status";
+      stEl.textContent = f.status || "EXPEDIENTE // SEGUIDOR SINTONIZADO";
+
+      var qtEl = document.createElement("div");
+      qtEl.className = "roo-archive-quote";
+      qtEl.textContent = "«" + (f.quote || "Permaneciendo en sintonía con la grieta.") + "»";
+
+      info.appendChild(nameEl);
+      info.appendChild(stEl);
+      info.appendChild(qtEl);
+
+      itemEl.appendChild(av);
+      itemEl.appendChild(info);
+      archiveListEl.appendChild(itemEl);
+    });
+  }
+
+  function openArchiveModal(idx) {
+    if (!archiveModal) return;
+    renderArchive(idx);
+    archiveModal.style.display = "flex";
+  }
+
+  function closeArchiveModal() {
+    if (archiveModal) archiveModal.style.display = "none";
+  }
+
+  function openEnrollModal() {
+    if (!enrollModal) return;
+    var nameInput = document.getElementById("rooFollowerNameInput");
+    if (nameInput) {
+      // Si el visitante ya tiene nombre en el Visitor ID Card, precargarlo
+      try {
+        var cardData = JSON.parse(localStorage.getItem("envelopeAnswers") || "{}");
+        if (cardData && cardData.name) nameInput.value = cardData.name;
+      } catch(e) {}
+    }
+    enrollModal.style.display = "flex";
+  }
+
+  function closeEnrollModal() {
+    if (enrollModal) enrollModal.style.display = "none";
+  }
+
+  // Vessel picker logic
+  if (vesselPickerEl) {
+    vesselPickerEl.querySelectorAll(".roo-vessel-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        vesselPickerEl.querySelectorAll(".roo-vessel-btn").forEach(function(b) { b.classList.remove("selected"); });
+        btn.classList.add("selected");
+        selectedVesselIcon = btn.getAttribute("data-icon") || "⚪";
+      });
+    });
+  }
+
+  // Submit enrollment
+  if (enrollSubmitBtn) {
+    enrollSubmitBtn.addEventListener("click", function() {
+      var nameInput = document.getElementById("rooFollowerNameInput");
+      var msgInput = document.getElementById("rooFollowerMsgInput");
+      var nameVal = (nameInput ? nameInput.value : "").trim();
+      var msgVal = (msgInput ? msgInput.value : "").trim();
+
+      if (!nameVal) {
+        alert("Por favor, ingresa un nombre para grabar en el registro.");
+        return;
       }
 
-      if (skipBtn) skipBtn.addEventListener("click", closeSurvey);
-      if (closeSurveyBtn) closeSurveyBtn.addEventListener("click", closeSurvey);
+      var custom = getCustomFollowers();
+      var newFollower = {
+        name: nameVal,
+        icon: selectedVesselIcon,
+        status: "EXPEDIENTE #" + (660 + custom.length) + " // ALMA REGISTRADA",
+        quote: msgVal || "He sintonizado mi alma con el Vacío a través de este terminal."
+      };
 
-      if (surveyForm) {
-        surveyForm.addEventListener("submit", function(e) {
-          e.preventDefault();
-          const name = document.getElementById("svName").value.trim();
-          const mood = document.getElementById("svMood").value;
-          const color = document.getElementById("svColor").value;
-          const blogspot = document.getElementById("svBlog").value.trim();
-          const song = document.getElementById("svSong").value.trim();
-          const perfectDay = document.getElementById("svDay").value.trim();
-          const place = document.getElementById("svPlace").value.trim();
-          const keeps = document.getElementById("svKeeps").value.trim();
-          const stories = document.getElementById("svStories").value.trim();
-          const smile = document.getElementById("svSmile").value.trim();
+      // Agregar al inicio para que aparezca primero
+      custom.unshift(newFollower);
+      saveCustomFollowers(custom);
 
-          const data = {
-            name: name,
-            mood: mood,
-            color: color,
-            blogspot: blogspot,
-            song: song,
-            perfectDay: perfectDay,
-            place: place,
-            keeps: keeps,
-            stories: stories,
-            smile: smile
-          };
+      renderGrid();
+      closeEnrollModal();
+      alert("✦ ALMA REGISTRADA CON ÉXITO EN EL ABISMO ✦\nTu vasija '" + nameVal + "' " + selectedVesselIcon + " ahora forma parte de los Seguidores.");
+    });
+  }
 
-          const fileInput = document.getElementById("svPhoto");
-          if (fileInput && fileInput.files && fileInput.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-              try { localStorage.setItem("visitorPhoto", evt.target.result); } catch(err){}
-              try {
-                const current = JSON.parse(localStorage.getItem("envelopeAnswers") || "{}");
-                localStorage.setItem("envelopeAnswers", JSON.stringify(Object.assign({}, current, data)));
-                window.dispatchEvent(new CustomEvent("envelope:update"));
-              } catch(err){}
-              closeSurvey();
-            };
-            reader.readAsDataURL(fileInput.files[0]);
-          } else {
-            try {
-              const current = JSON.parse(localStorage.getItem("envelopeAnswers") || "{}");
-              localStorage.setItem("envelopeAnswers", JSON.stringify(Object.assign({}, current, data)));
-              window.dispatchEvent(new CustomEvent("envelope:update"));
-            } catch(err){}
-            closeSurvey();
-          }
-        });
-      }
-    }
+  if (joinBtn) joinBtn.addEventListener("click", openEnrollModal);
+  if (archiveBtn) archiveBtn.addEventListener("click", function() { openArchiveModal(0); });
+  if (enrollCloseBtn) enrollCloseBtn.addEventListener("click", closeEnrollModal);
+  if (archiveCloseBtn) archiveCloseBtn.addEventListener("click", closeArchiveModal);
 
-    // 2. Culto de Gaster (Almas vinculadas)
-    const joinBtn = document.getElementById("rooJoinCultBtn");
-    const viewBtn = document.getElementById("rooViewFollowersBtn");
-    const followersModal = document.getElementById("rooFollowersListModal");
-    const closeFollowersBtn = document.getElementById("rooCloseFollowersBtn");
-    const rosterList = document.getElementById("rooCultRosterList");
-
-    const defaultSouls = [
-      { name: "Goner Kid", realm: "Waterfall // Room 272", quote: "An umbrella...? But it's not raining." },
-      { name: "Follower 1", realm: "Hotland // Floor 3", quote: "He was the royal scientist... Dr. W.D. Gaster." },
-      { name: "Follower 2", realm: "Core // Elevator", quote: "He shattered across time and space." },
-      { name: "Follower 3", realm: "Hotland // Floor 2", quote: "I hold a piece of him right here." },
-      { name: "Clam Girl", realm: "Waterfall // Sync", quote: "Have you met my neighbor's daughter... Suzy?" },
-      { name: "Redacted", realm: "Room 264 // [DATA VOID]", quote: "* [ENTRY NUMBER SEVENTEEN]" }
-    ];
-
-    function getCultSouls() {
-      let stored = [];
-      try { stored = JSON.parse(localStorage.getItem("lostGirlCultSouls") || "[]"); } catch(e){}
-      return defaultSouls.concat(stored);
-    }
-
-    function renderCultRoster() {
-      if (!rosterList) return;
-      const souls = getCultSouls();
-      rosterList.innerHTML = souls.map(function(s) {
-        return '<li class="roo-cult-member">' +
-          '<div><span class="roo-cult-member-name">✦ ' + (s.name || "Desconocido") + '</span>' +
-          '<div class="roo-cult-quote">"' + (s.quote || "Atado al vacío para siempre.") + '"</div></div>' +
-          '<span class="roo-cult-member-status">' + (s.realm || "VOID") + '</span>' +
-        '</li>';
-      }).join('');
-    }
-
-    if (viewBtn && followersModal) {
-      viewBtn.addEventListener("click", function() {
-        renderCultRoster();
-        followersModal.style.display = "flex";
-      });
-    }
-
-    if (closeFollowersBtn && followersModal) {
-      closeFollowersBtn.addEventListener("click", function() {
-        followersModal.style.display = "none";
-      });
-    }
-
-    if (joinBtn) {
-      joinBtn.addEventListener("click", function() {
-        let visitorName = "";
-        try {
-          const ans = JSON.parse(localStorage.getItem("envelopeAnswers") || "{}");
-          visitorName = ans.name || "";
-        } catch(e){}
-
-        const name = prompt("Introduce tu nombre o alias para vincular tu alma al vacío de W.D. Gaster:", visitorName || "Viajero");
-        if (!name) return;
-
-        let souls = [];
-        try { souls = JSON.parse(localStorage.getItem("lostGirlCultSouls") || "[]"); } catch(e){}
-        souls.push({
-          name: name,
-          realm: "Lost Girl // Timeline Sync",
-          quote: "Determinación sellada en los registros del blog."
-        });
-        try { localStorage.setItem("lostGirlCultSouls", JSON.stringify(souls)); } catch(e){}
-
-        alert("* (Has ofrecido tu esencia al vacío. Tu alma ahora es inseparable de los registros.)");
-        renderCultRoster();
-      });
-    }
-  });
+  renderGrid();
 })();
 
 /* ---------- ENTRADA FIJADA (FeaturedPost1) + POSTS RECIENTES ---------- */
@@ -14189,6 +14663,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function applyFunValue(val, notify) {
     funValue = val;
     if (funNumEl) funNumEl.textContent = String(val).padStart(2, "0");
+    const badgeVal = document.getElementById("rooFunBadgeVal");
+    if (badgeVal) badgeVal.textContent = String(val).padStart(2, "0");
 
     // Reset estados previos
     if (secretGasterTab) secretGasterTab.classList.remove("fun-active");
