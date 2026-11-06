@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%23000000%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M3%202h3v1H3zM9%202h3v1H9zM2%203h5v1H2zM9%203h5v1H9zM1%204h14v1H1zM1%205h14v1H1zM1%206h14v1H1zM1%207h14v1H1zM2%208h12v1H2zM3%209h10v1H3zM4%2010h8v1H4zM5%2011h6v1H5zM6%2012h4v1H6zM7%2013h2v1H7z%27/%3E%3C/svg%3E" />
+<link rel="manifest" href="manifest.json" />
 <title>☹︎⚐︎💧︎❄︎ ☝︎✋︎☼︎☹︎</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +16,9 @@
 
 </head>
 <body>
+
+  <!-- CRT POWER ON ANIMATION -->
+  <div class="crt-power-overlay" id="rooCrtPowerOverlay" aria-hidden="true"></div>
 
   <!-- SVG FILTRO DE TRAZO TORPE / HAND-DRAWN BORDER EFFECT -->
   <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
@@ -77,8 +82,14 @@
     </div>
 
     <footer class="foot-main">
-      <div class="big">“Llegar al final del blog te llena de determinación”</div>
       <div>☹︎⚐︎💧︎❄︎ ☝︎✋︎☼︎☹︎ · wasd © <span id="yr"></span> · hecho con sangre, sudor y CSS · <span id="rooFooterFunStatus">FUN: --</span></div>
+          <!-- CONTROLES RETRO DEL SISTEMA: PALETA, AUDIO Y ACCESIBILIDAD -->
+      <div class="roo-footer-controls">
+        <button type="button" class="roo-foot-pill" id="rooFootPaletteBtn" title="Cambiar fósforo de monitor">[ PALETA: B&amp;W ]</button>
+        <button type="button" class="roo-foot-pill" id="rooFootSfxBtn" title="Efectos de sonido 8-bits">[ SFX: ON ]</button>
+        <button type="button" class="roo-foot-pill" id="rooFootMotionBtn" title="Reducir movimiento">[ MOVIMIENTO: ON ]</button>
+        <button type="button" class="roo-foot-pill" id="rooFootTermBtn" title="Abrir terminal CLI">[ &gt;_ TERMINAL ]</button>
+      </div>
     </footer>
   </div>
 </div>
@@ -240,6 +251,9 @@
       <button type="button" class="roo-hud-btn" id="rooMusicToggleBtn" style="--i:2; --tx:-38px; --ty:14px; --rot:-14deg;" title="Control de audio" aria-label="Control de audio">
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></path></svg>
       </button>
+          <button type="button" class="roo-hud-btn" id="rooTerminalBtn" style="--i:3; --tx:-16px; --ty:32px; --rot:10deg;" title="Consola de comandos [CLI]" aria-label="Abrir terminal CLI">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.4-1.4 3.6-3.6-3.6-3.6L7.5 7l5 5-5 5z"/></svg>
+      </button>
     </div>
 
     <!-- Personaje (recortado en el borde del contenedor para verse detrás del marco) -->
@@ -262,6 +276,7 @@
       <li style="--i:6"><a href="https://lostgirl-wasd.blogspot.com/search/label/Fanfic"><span class="roo-nav-label">Fanfic</span></a></li>
       <li style="--i:7"><a href="https://lostgirl-wasd.blogspot.com/search/label/Yo%20merengues"><span class="roo-nav-label">Yo merengues</span></a></li>
       <li style="--i:8" class="roo-nav-fun-item"><a href="javascript:void(0)" id="rooFunBadge" title="Valor Fun actual de tu sesión"><span class="roo-nav-label">FUN: <span id="rooFunBadgeVal">--</span></span></a></li>
+      <li style="--i:9"><a href="javascript:void(0)" id="rooTerminalNavLink" title="Terminal CLI"><span class="roo-nav-label">&gt;_ Terminal</span></a></li>
     </ul>
   </nav>
 </div>
@@ -386,6 +401,28 @@
      ESTILOS UNIFICADOS DE TODOS LOS WIDGETS NUEVOS Y HUD
      ============================================================ -->
 
+
+
+<!-- ============================================================ -->
+<!-- TERMINAL INTERACTIVA DE COMANDOS (CLI // terminal.exe)       -->
+<!-- ============================================================ -->
+<div id="rooTerminalModal" class="roo-terminal-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="rooTerminalTitle">
+  <div class="roo-terminal-window">
+    <div class="roo-terminal-bar">
+      <span class="roo-terminal-title" id="rooTerminalTitle">[ TERMINAL.EXE // LOST GIRL ROOT CLI ]</span>
+      <span class="roo-terminal-status-dot">●</span>
+      <button type="button" id="rooTerminalClose" class="roo-terminal-close" aria-label="Cerrar terminal">✕</button>
+    </div>
+    <div class="roo-terminal-output" id="rooTerminalOutput" role="log" aria-live="polite">
+      <div class="roo-term-line">LOST GIRL SYSTEM v3.33 [ESTADO: ONLINE]</div>
+      <div class="roo-term-line">Escribe <strong style="color:var(--text,#fff)">help</strong> para consultar los comandos disponibles. (Pulsa ESC o escribe "exit" para salir).</div>
+    </div>
+    <div class="roo-terminal-input-row">
+      <span class="roo-term-prompt">&gt;</span>
+      <input type="text" id="rooTerminalInput" class="roo-terminal-input" autocomplete="off" spellcheck="false" placeholder="escribe un comando..." aria-label="Línea de comando" />
+    </div>
+  </div>
+</div>
 
 <script defer src="src/script.js"></script>
 

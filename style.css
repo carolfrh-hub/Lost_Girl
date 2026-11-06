@@ -2135,3 +2135,224 @@ a:hover {
   0% { background-position: 0 0; }
   100% { background-position: 0 100%; }
 }
+
+
+/* ============================================================
+   CRT POWER-ON HAZ DE LUZ ANIMATION
+   ============================================================ */
+.crt-power-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  animation: crtPowerAnim 0.45s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes crtPowerAnim {
+  0% {
+    transform: scaleY(0.006) scaleX(0);
+    opacity: 1;
+    background: #ffffff;
+  }
+  35% {
+    transform: scaleY(0.006) scaleX(1);
+    opacity: 1;
+    background: #ffffff;
+  }
+  70% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.9;
+    background: #ffffff;
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ============================================================
+   PALETAS DE MONITOR CRT / FÓSFORO MONOCROMÁTICO
+   ============================================================ */
+[data-palette="green"] {
+  --bg: #030e05 !important;
+  --panel: #061709 !important;
+  --text: #33ff66 !important;
+  --muted: #1f943e !important;
+  --wine: #124d20 !important;
+  --red: #33ff66 !important;
+}
+
+[data-palette="amber"] {
+  --bg: #110801 !important;
+  --panel: #1a0d02 !important;
+  --text: #ffb000 !important;
+  --muted: #a67200 !important;
+  --wine: #593d00 !important;
+  --red: #ffb000 !important;
+}
+
+[data-palette="paper"] {
+  --bg: #e6e2d8 !important;
+  --panel: #dad5c9 !important;
+  --text: #111111 !important;
+  --muted: #4a4a4a !important;
+  --wine: #777777 !important;
+  --red: #111111 !important;
+}
+
+/* ============================================================
+   TERMINAL CLI OVERLAY
+   ============================================================ */
+.roo-terminal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.roo-terminal-window {
+  width: 100%;
+  max-width: 680px;
+  height: 440px;
+  max-height: 85vh;
+  background: var(--bg, #000);
+  border: 2px solid var(--text, #fff);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mono, monospace);
+  color: var(--text, #fff);
+  box-sizing: border-box;
+}
+.roo-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--text, #fff);
+  color: var(--bg, #000);
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.roo-terminal-bar .roo-terminal-status-dot {
+  animation: rooBlink 1s infinite steps(1);
+}
+@keyframes rooBlink { 50% { opacity: 0; } }
+.roo-terminal-close {
+  background: transparent;
+  border: none;
+  color: var(--bg, #000);
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.roo-terminal-close:hover {
+  background: var(--bg, #000);
+  color: var(--text, #fff);
+}
+.roo-terminal-output {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.roo-term-line {
+  margin-bottom: 4px;
+}
+.roo-term-line.cmd-echo {
+  color: var(--muted, #aaa);
+}
+.roo-term-line.system {
+  color: var(--text, #fff);
+}
+.roo-term-line.highlight {
+  color: var(--text, #fff);
+  font-weight: bold;
+}
+.roo-terminal-input-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--wine, #555);
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.roo-term-prompt {
+  font-weight: bold;
+  margin-right: 8px;
+  user-select: none;
+  font-size: 16px;
+}
+.roo-terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text, #fff);
+  font-family: inherit;
+  font-size: 15px;
+  caret-color: var(--text, #fff);
+}
+
+/* ============================================================
+   CONTROLES RETRO DEL SISTEMA (FOOTER)
+   ============================================================ */
+.roo-footer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--wine, #555);
+}
+.roo-foot-pill {
+  background: transparent;
+  border: 1px solid var(--text, #fff);
+  color: var(--text, #fff);
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.5px;
+}
+.roo-foot-pill:hover,
+.roo-foot-pill:focus-visible {
+  background: var(--text, #fff);
+  color: var(--bg, #000);
+}
+
+/* ============================================================
+   MODO REDUCCIÓN DE MOVIMIENTO
+   ============================================================ */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+body.reduce-motion #rooStaticCanvas,
+body.reduce-motion .roo-static-bands,
+body.reduce-motion .crt-power-overlay {
+  display: none !important;
+}
+body.reduce-motion #rooHandDrawnBorder feTurbulence animate {
+  display: none !important;
+}

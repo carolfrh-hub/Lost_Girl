@@ -745,3 +745,705 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 });
+
+
+/* ==========================================================================
+   LOST GIRL BLOG - SISTEMA DE MEJORAS RETRO & MOTOR INTERACTIVO
+   1. Audio sintetizado Web Audio API (0 KB descargas externas)
+   2. Consola de terminal interactiva (CLI // terminal.exe)
+   3. Punto de guardado RPG con persistencia real (localStorage)
+   4. Selector de paletas de fósforo CRT (B&W, Verde, Ámbar, Papel)
+   5. Modo accesibilidad / reducción de movimiento
+   6. Teletipo retro interactivo
+   ========================================================================== */
+
+(function() {
+  // -------------------------------------------------------------------------
+  // 1. WEB AUDIO API SYNTHESIZER (8-BIT SFX NATIVO)
+  // -------------------------------------------------------------------------
+  const Sfx = (function() {
+    let ctx = null;
+    let enabled = true;
+
+    function initCtx() {
+      if (!ctx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) {
+          ctx = new AudioClass();
+        }
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(function() {});
+      }
+    }
+
+    // Desbloquear AudioContext en la primera interacción del usuario
+    const unlockAudio = function() {
+      initCtx();
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+
+    return {
+      init() {
+        const p = localStorage.getItem('lostGirlSfx');
+        if (p !== null) enabled = (p === '1');
+        return enabled;
+      },
+      isEnabled() {
+        return enabled;
+      },
+      toggle(state) {
+        enabled = (typeof state === 'boolean') ? state : !enabled;
+        localStorage.setItem('lostGirlSfx', enabled ? '1' : '0');
+        return enabled;
+      },
+      click() {
+        if (!enabled) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(360, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.025);
+          gain.gain.setValueAtTime(0.03, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.025);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.025);
+        } catch (e) {}
+      },
+      beep(freq, duration) {
+        if (!enabled) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          freq = freq || 540;
+          duration = duration || 0.05;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {}
+      },
+      saveFanfare() {
+        if (!enabled) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          // Arpegio victorioso 8-bits (C5, E5, G5, C6)
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          const step = 0.065;
+          notes.forEach(function(freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
+            const t = ctx.currentTime + (idx * step);
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.05, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.11);
+          });
+        } catch (e) {}
+      },
+      error() {
+        if (!enabled) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.setValueAtTime(100, ctx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }
+    };
+  })();
+
+  // -------------------------------------------------------------------------
+  // 2. PALETAS DE FÓSFORO (B&W, VERDE, ÁMBAR, PAPEL)
+  // -------------------------------------------------------------------------
+  const Palettes = (function() {
+    const list = [
+      { id: 'bw', label: 'B&W' },
+      { id: 'green', label: 'FÓSFORO VERDE' },
+      { id: 'amber', label: 'FÓSFORO ÁMBAR' },
+      { id: 'paper', label: 'PAPEL 1-BIT' }
+    ];
+    let currentIndex = 0;
+
+    function apply(id) {
+      if (!id || id === 'bw') {
+        document.documentElement.removeAttribute('data-palette');
+      } else {
+        document.documentElement.setAttribute('data-palette', id);
+      }
+      localStorage.setItem('lostGirlPalette', id);
+      const btn = document.getElementById('rooFootPaletteBtn');
+      if (btn) {
+        const item = list.find(function(x) { return x.id === id; }) || list[0];
+        btn.textContent = '[ PALETA: ' + item.label + ' ]';
+      }
+    }
+
+    return {
+      init() {
+        const saved = localStorage.getItem('lostGirlPalette') || 'bw';
+        const found = list.findIndex(function(x) { return x.id === saved; });
+        currentIndex = (found >= 0) ? found : 0;
+        apply(list[currentIndex].id);
+      },
+      cycle() {
+        currentIndex = (currentIndex + 1) % list.length;
+        const current = list[currentIndex];
+        apply(current.id);
+        return current;
+      },
+      set(id) {
+        const found = list.findIndex(function(x) { return x.id === id.toLowerCase(); });
+        if (found >= 0) {
+          currentIndex = found;
+          apply(list[currentIndex].id);
+          return list[currentIndex];
+        }
+        return null;
+      },
+      get() {
+        return list[currentIndex];
+      }
+    };
+  })();
+
+  // -------------------------------------------------------------------------
+  // 3. MODO REDUCCIÓN DE MOVIMIENTO / ACCESIBILIDAD
+  // -------------------------------------------------------------------------
+  const Motion = (function() {
+    let reduced = false;
+
+    function apply(state) {
+      reduced = state;
+      if (reduced) {
+        document.body.classList.add('reduce-motion');
+      } else {
+        document.body.classList.remove('reduce-motion');
+      }
+      localStorage.setItem('lostGirlReduceMotion', reduced ? '1' : '0');
+      const btn = document.getElementById('rooFootMotionBtn');
+      if (btn) {
+        btn.textContent = reduced ? '[ MOVIMIENTO: REDUCIDO ]' : '[ MOVIMIENTO: ON ]';
+      }
+    }
+
+    return {
+      init() {
+        const saved = localStorage.getItem('lostGirlReduceMotion');
+        if (saved !== null) {
+          apply(saved === '1');
+        } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          apply(true);
+        } else {
+          apply(false);
+        }
+      },
+      toggle() {
+        apply(!reduced);
+        return reduced;
+      },
+      set(state) {
+        apply(Boolean(state));
+        return reduced;
+      },
+      isReduced() {
+        return reduced;
+      }
+    };
+  })();
+
+  // -------------------------------------------------------------------------
+  // 4. PUNTO DE GUARDADO RPG PERSISTENTE (DETERMINACIÓN)
+  // -------------------------------------------------------------------------
+  const SaveEngine = (function() {
+    const KEY = 'lostGirlSaveData';
+
+    function getSave() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        saveCount: 0,
+        lv: 1,
+        timestamp: null,
+        location: 'Habitación Silenciosa'
+      };
+    }
+
+    return {
+      getSave: getSave,
+      save() {
+        const data = getSave();
+        data.saveCount += 1;
+        const now = new Date();
+        data.timestamp = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        // LV crece sutilmente con las visitas y guardados
+        data.lv = Math.min(99, 1 + Math.floor(data.saveCount / 2));
+        data.location = 'Lost Girl // Archivo Inalterado';
+
+        try {
+          localStorage.setItem(KEY, JSON.stringify(data));
+        } catch (e) {}
+
+        Sfx.saveFanfare();
+
+        // Efecto visual de destello en la estrella de guardado
+        const star = document.querySelector('.hero-rpg-star');
+        if (star) {
+          star.style.transform = 'scale(1.5) rotate(180deg)';
+          star.style.filter = 'drop-shadow(0 0 10px #fff)';
+          star.style.transition = 'transform 0.4s ease, filter 0.4s ease';
+          setTimeout(function() {
+            star.style.transform = '';
+            star.style.filter = '';
+          }, 450);
+        }
+
+        // Actualizar mensaje de Determinación
+        const flavor = document.getElementById('rooHeroFlavorText');
+        if (flavor) {
+          flavor.textContent = '* [ARCHIVO GUARDADO] Guardado #' + data.saveCount + ' [LV ' + data.lv + ']. ' + data.timestamp + '. Tu Determinación mantiene intacto el sistema.';
+        }
+
+        return data;
+      }
+    };
+  })();
+
+  // -------------------------------------------------------------------------
+  // 5. TERMINAL INTERACTIVA DE COMANDOS (CLI // terminal.exe)
+  // -------------------------------------------------------------------------
+  const TerminalCLI = (function() {
+    let modal = null;
+    let input = null;
+    let output = null;
+    let closeBtn = null;
+    const history = [];
+    let historyIdx = -1;
+
+    function print(text, type) {
+      if (!output) return;
+      const line = document.createElement('div');
+      line.className = 'roo-term-line' + (type ? ' ' + type : '');
+      line.textContent = text;
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function printHtml(html, type) {
+      if (!output) return;
+      const line = document.createElement('div');
+      line.className = 'roo-term-line' + (type ? ' ' + type : '');
+      line.innerHTML = html;
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function execute(rawCmd) {
+      const trimmed = (rawCmd || '').trim();
+      if (!trimmed) return;
+
+      history.push(trimmed);
+      historyIdx = history.length;
+
+      print('> ' + trimmed, 'cmd-echo');
+      Sfx.click();
+
+      const parts = trimmed.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ').trim();
+
+      switch(cmd) {
+        case 'help':
+        case '?':
+          print('--- COMANDOS DISPONIBLES EN LOST GIRL SYSTEM ---', 'highlight');
+          print('  help                 - Muestra esta lista de comandos.');
+          print('  clear / cls          - Limpia la pantalla de la terminal.');
+          print('  save                 - Guarda tu Determinación en este punto.');
+          print('  palette [tipo]       - Cambia el monitor: bw, green, amber, paper.');
+          print('  sfx [on|off]         - Activa o silencia el sintetizador de 8-bits.');
+          print('  motion [on|off]      - Activa o reduce animaciones y movimiento.');
+          print('  posts                - Consulta las últimas entradas del blog.');
+          print('  read [id]            - Lee un extracto de entrada o abre el lector.');
+          print('  fun                  - Consulta el valor FUN de tu sesión actual.');
+          print('  whoami               - Ficha técnica de tu terminal y visitante.');
+          print('  secret               - Ejecuta un escaneo en frecuencias no autorizadas.');
+          print('  date / time          - Muestra la fecha y hora del sistema.');
+          print('  exit                 - Cierra la consola de terminal.');
+          break;
+
+        case 'clear':
+        case 'cls':
+          if (output) {
+            output.innerHTML = '';
+            print('Terminal limpia. Escribe "help" para ver los comandos.', 'system');
+          }
+          break;
+
+        case 'save':
+          const sv = SaveEngine.save();
+          print('✦ Determinación registrada con éxito.', 'highlight');
+          print('  Slot: #' + sv.saveCount + ' | LV: ' + sv.lv + ' | Hora: ' + sv.timestamp);
+          break;
+
+        case 'palette':
+          if (!arg) {
+            print('Paleta activa: ' + Palettes.get().label);
+            print('Opciones: palette bw | palette green | palette amber | palette paper');
+          } else {
+            const res = Palettes.set(arg);
+            if (res) {
+              print('Paleta cambiada a: ' + res.label, 'highlight');
+              Sfx.beep(480, 0.08);
+            } else {
+              print('Paleta desconocida "' + arg + '". Usa: bw, green, amber, paper.', 'system');
+              Sfx.error();
+            }
+          }
+          break;
+
+        case 'sfx':
+          if (!arg) {
+            print('SFX actual: ' + (Sfx.isEnabled() ? 'ACTIVADO [ON]' : 'SILENCIADO [OFF]'));
+            print('Uso: sfx on | sfx off');
+          } else if (arg === 'on') {
+            Sfx.toggle(true);
+            const btn = document.getElementById('rooFootSfxBtn');
+            if (btn) btn.textContent = '[ SFX: ON ]';
+            print('Audio sintetizado 8-bits: ACTIVADO', 'highlight');
+            Sfx.beep(600, 0.1);
+          } else if (arg === 'off') {
+            Sfx.toggle(false);
+            const btn = document.getElementById('rooFootSfxBtn');
+            if (btn) btn.textContent = '[ SFX: OFF ]';
+            print('Audio sintetizado: SILENCIADO', 'system');
+          } else {
+            print('Parámetro inválido. Usa "sfx on" o "sfx off".');
+            Sfx.error();
+          }
+          break;
+
+        case 'motion':
+          if (!arg) {
+            print('Movimiento actual: ' + (Motion.isReduced() ? 'REDUCIDO' : 'NORMAL'));
+            print('Uso: motion on | motion off');
+          } else if (arg === 'off' || arg === 'reduce') {
+            Motion.set(true);
+            print('Modo de reducción de movimiento: ACTIVADO', 'highlight');
+          } else if (arg === 'on' || arg === 'normal') {
+            Motion.set(false);
+            print('Modo de animación normal: RESTAURADO', 'highlight');
+          } else {
+            print('Uso: motion on | motion off');
+            Sfx.error();
+          }
+          break;
+
+        case 'posts':
+        case 'dir':
+        case 'ls':
+          print('Consultando feed de Blogger (lostgirl-wasd)...', 'system');
+          fetch("https://lostgirl-wasd.blogspot.com/feeds/posts/default?alt=json&max-results=5")
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              const entries = data && data.feed && data.feed.entry;
+              if (entries && entries.length) {
+                print('Archivos encontrados (' + entries.length + '):', 'highlight');
+                entries.forEach(function(e, i) {
+                  let url = '#';
+                  if (e.link) {
+                    for (let j = 0; j < e.link.length; j++) {
+                      if (e.link[j].rel === 'alternate') { url = e.link[j].href; break; }
+                    }
+                  }
+                  print('  [' + (i + 1) + '] ' + e.title.$t);
+                });
+                print('Escribe "read 1" para abrir la primera entrada en el lector.', 'system');
+              } else {
+                print('No se pudieron recuperar las entradas en este sector.');
+              }
+            })
+            .catch(function() {
+              print('Servidor de Blogger no accesible por red directa. Consulta index.html.', 'system');
+            });
+          break;
+
+        case 'read':
+          const targetIndex = parseInt(arg, 10) || 1;
+          print('Cargando entrada #' + targetIndex + ' en el visor modal...', 'system');
+          const latestBtn = document.getElementById('rooLatestBtn');
+          if (latestBtn) {
+            latestBtn.click();
+            TerminalCLI.close();
+          } else {
+            print('Visor modal no disponible en esta vista.');
+          }
+          break;
+
+        case 'fun':
+          const funEl = document.getElementById('rooFunBadgeVal');
+          const funVal = funEl ? funEl.textContent : '66';
+          print('VALOR FUN REGISTRADO: ' + funVal, 'highlight');
+          if (funVal === '66' || funVal === '666') {
+            print('ANOMALÍA DETECTADA: La barrera entre dimensiones es delgada hoy.');
+          } else {
+            print('Línea temporal estable dentro de los parámetros esperados.');
+          }
+          break;
+
+        case 'whoami':
+          const saveInfo = SaveEngine.getSave();
+          print('PERFIL DE USUARIO // LOST GIRL SYSTEM:', 'highlight');
+          print('  Sujeto: Visitante Determinado');
+          print('  Nivel (LV): ' + saveInfo.lv);
+          print('  Guardados realizados: ' + saveInfo.saveCount);
+          print('  Dispositivo: ' + navigator.userAgent.substring(0, 48) + '...');
+          print('  Audio WebAudio: Soportado y enlazado');
+          break;
+
+        case 'secret':
+        case 'gaster':
+        case 'void':
+          Sfx.beep(220, 0.3);
+          print('💧︎☜︎☠︎❄︎☼︎✌︎👎︎✌︎ ☠︎🕆︎💣︎☜︎☼︎⚐︎ 📂︎🖰︎', 'highlight');
+          print('"OSCURO, MÁS OSCURO, AÚN MÁS OSCURO..."');
+          print('* El hombre que habla con las manos observa tus acciones.');
+          break;
+
+        case 'date':
+        case 'time':
+          print('SISTEMA LOCAL: ' + (new Date()).toLocaleString());
+          break;
+
+        case 'exit':
+        case 'quit':
+        case 'close':
+          TerminalCLI.close();
+          break;
+
+        default:
+          Sfx.error();
+          print('Comando no reconocido: "' + cmd + '". Escribe "help" para ver opciones.', 'system');
+          break;
+      }
+    }
+
+    return {
+      init() {
+        modal = document.getElementById('rooTerminalModal');
+        input = document.getElementById('rooTerminalInput');
+        output = document.getElementById('rooTerminalOutput');
+        closeBtn = document.getElementById('rooTerminalClose');
+
+        if (!modal || !input) return;
+
+        // Cerrar modal
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            TerminalCLI.close();
+          });
+        }
+
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            TerminalCLI.close();
+          }
+        });
+
+        // Input de comandos
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = input.value;
+            input.value = '';
+            execute(val);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (historyIdx > 0) {
+              historyIdx--;
+              input.value = history[historyIdx] || '';
+            }
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (historyIdx < history.length - 1) {
+              historyIdx++;
+              input.value = history[historyIdx] || '';
+            } else {
+              historyIdx = history.length;
+              input.value = '';
+            }
+          } else if (e.key === 'Escape') {
+            TerminalCLI.close();
+          }
+        });
+
+        // Atajos globales para abrir la terminal (~ o / o Ctrl+`)
+        window.addEventListener('keydown', function(e) {
+          const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+          const isInput = (activeTag === 'input' || activeTag === 'textarea');
+
+          if (e.key === 'Escape' && modal.style.display !== 'none') {
+            TerminalCLI.close();
+            return;
+          }
+
+          if (!isInput && (e.key === '`' || e.key === '~' || e.key === '/')) {
+            e.preventDefault();
+            TerminalCLI.toggle();
+          }
+        });
+
+        // Botón en el HUD de Jack
+        const hudTermBtn = document.getElementById('rooTerminalBtn');
+        if (hudTermBtn) {
+          hudTermBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            TerminalCLI.open();
+          });
+        }
+
+        // Link en el Navbar de Jack
+        const navTermLink = document.getElementById('rooTerminalNavLink');
+        if (navTermLink) {
+          navTermLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            TerminalCLI.open();
+          });
+        }
+
+        // Botón en el Footer
+        const footTermBtn = document.getElementById('rooFootTermBtn');
+        if (footTermBtn) {
+          footTermBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            TerminalCLI.open();
+          });
+        }
+      },
+      open() {
+        if (!modal) return;
+        modal.style.display = 'flex';
+        Sfx.beep(750, 0.05);
+        setTimeout(function() {
+          if (input) input.focus();
+        }, 50);
+      },
+      close() {
+        if (!modal) return;
+        modal.style.display = 'none';
+        Sfx.click();
+      },
+      toggle() {
+        if (!modal) return;
+        if (modal.style.display === 'none' || !modal.style.display) {
+          TerminalCLI.open();
+        } else {
+          TerminalCLI.close();
+        }
+      }
+    };
+  })();
+
+  // -------------------------------------------------------------------------
+  // 6. INICIALIZACIÓN GENERAL EN DOMContentLoaded
+  // -------------------------------------------------------------------------
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Inicializar preferencias
+    Sfx.init();
+    Palettes.init();
+    Motion.init();
+    TerminalCLI.init();
+
+    // 2. Control de Footer: Paleta
+    const palBtn = document.getElementById('rooFootPaletteBtn');
+    if (palBtn) {
+      palBtn.addEventListener('click', function() {
+        Sfx.click();
+        Palettes.cycle();
+      });
+    }
+
+    // 3. Control de Footer: SFX
+    const sfxBtn = document.getElementById('rooFootSfxBtn');
+    if (sfxBtn) {
+      sfxBtn.textContent = Sfx.isEnabled() ? '[ SFX: ON ]' : '[ SFX: OFF ]';
+      sfxBtn.addEventListener('click', function() {
+        const next = Sfx.toggle();
+        sfxBtn.textContent = next ? '[ SFX: ON ]' : '[ SFX: OFF ]';
+        if (next) Sfx.beep(600, 0.06);
+      });
+    }
+
+    // 4. Control de Footer: Movimiento
+    const motionBtn = document.getElementById('rooFootMotionBtn');
+    if (motionBtn) {
+      motionBtn.addEventListener('click', function() {
+        Sfx.click();
+        Motion.toggle();
+      });
+    }
+
+    // 5. Save Point en la Bienvenida
+    const saveBox = document.getElementById('rooHeroSavePoint');
+    if (saveBox) {
+      saveBox.addEventListener('click', function() {
+        SaveEngine.save();
+      });
+      saveBox.style.cursor = 'pointer';
+    }
+
+    // 6. Efecto de teletipo opcional suave al primer ingreso
+    const flavorText = document.getElementById('rooHeroFlavorText');
+    if (flavorText && !sessionStorage.getItem('lostGirlIntroTyped')) {
+      const full = flavorText.textContent;
+      flavorText.textContent = '';
+      sessionStorage.setItem('lostGirlIntroTyped', '1');
+      let idx = 0;
+      const typeInterval = setInterval(function() {
+        if (idx < full.length) {
+          flavorText.textContent += full[idx];
+          idx++;
+          if (idx % 4 === 0) Sfx.click();
+        } else {
+          clearInterval(typeInterval);
+        }
+      }, 25);
+
+      // Si el usuario hace clic, mostrar todo de inmediato
+      flavorText.parentElement.addEventListener('click', function() {
+        clearInterval(typeInterval);
+        flavorText.textContent = full;
+      }, { once: true });
+    }
+  });
+})();
