@@ -1,0 +1,299 @@
+<!-- WIDGET MEJORADO: PERFIL ADMINISTRADOR (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-admin-system">
+
+  <!-- Barra de título superior centrada con línea punteada -->
+  <div class="roo-admin-header-bar">
+    <span class="roo-admin-title-text">[ ADMINISTRADOR ]</span>
+    <span class="roo-admin-status-dot">●</span>
+  </div>
+
+  <!-- Pantalla del terminal con efecto CRT -->
+  <div class="roo-admin-screen">
+    <div class="roo-admin-status-text">● activo</div>
+    
+    <div class="roo-admin-info-box">
+      <p class="roo-admin-item"><span class="roo-bullet">▸</span> stalking</p>
+      <p class="roo-admin-item">(2006) she/her</p>
+      <p class="roo-admin-item">spa/eng</p>
+      <p class="roo-admin-item">cannibal blogger & theorist</p>
+    </div>
+  </div>
+
+  <!-- Pie de página con Badge de Status Cafe -->
+  <div class="roo-admin-footer">
+    <a href="https://status.cafe/users/roo0100" target="_blank" rel="noopener"><img src="https://status.cafe/users/roo0100/badge.png" alt="Status Cafe Profile"/></a>
+  </div>
+
+  <!-- Personaje interactivo Chibi integrado con globo de diálogo lateral -->
+  <div class="roo-chibi-container" id="rooChibiWidget">
+    <div class="roo-chibi-bubble" id="rooChibiBubble">...</div>
+    <div class="roo-chibi-sprite-box">
+      <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Lost Girl Chibi" class="roo-chibi-img" />
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-admin-system {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover unificado */
+.roo-admin-system:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-admin-system:hover .roo-admin-header-bar {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior */
+.roo-admin-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-admin-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: adminBlink 1.5s infinite alternate;
+}
+
+@keyframes adminBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT (líneas de escaneo) */
+.roo-admin-screen {
+  background: #000000;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-admin-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-admin-status-text {
+  font-size: 10px;
+  color: #ff001e;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-admin-info-box {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #cccccc;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-admin-item {
+  margin: 3px 0;
+}
+
+.roo-bullet {
+  color: #ff001e;
+  font-weight: bold;
+}
+
+/* Pie de página con el badge de status.cafe */
+.roo-admin-footer {
+  margin: 0;
+  padding: 8px;
+  background: #050505;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.roo-admin-footer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Contenedor del Chibi */
+.roo-chibi-container {
+  display: flex;
+  flex-direction: row; /* Coloca al personaje y al globo lado a lado */
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 10px 6px;
+  background: #000000;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  position: relative;
+  gap: 8px;
+}
+
+/* Globo de diálogo lateral estilo cómic con "piquito" apuntando al personaje */
+.roo-chibi-bubble {
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #83242a;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.4);
+  text-align: left;
+  max-width: 105px;
+  word-wrap: break-word;
+  position: relative;
+  animation: rooChibiPulse 1.8s infinite ease-in-out;
+  transition: opacity 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* El piquito del globo apuntando hacia la derecha (hacia el chibi) */
+.roo-chibi-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 4px 0 4px 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent #83242a;
+  display: block;
+  width: 0;
+}
+
+.roo-chibi-container:hover .roo-chibi-bubble {
+  border-color: #ff001e;
+  box-shadow: 0 0 12px rgba(255, 0, 30, 0.8);
+}
+
+.roo-chibi-container:hover .roo-chibi-bubble::after {
+  border-color: transparent transparent transparent #ff001e;
+}
+
+.roo-chibi-sprite-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.roo-chibi-img {
+  display: block;
+  max-width: 75px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.roo-chibi-container:hover .roo-chibi-img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.7));
+}
+
+@keyframes rooChibiPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(131, 36, 42, 0.4); border-color: #83242a; }
+  50% { box-shadow: 0 0 12px #ff001e; border-color: #ff001e; }
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const container = document.getElementById("rooChibiWidget");
+    const bubble = document.getElementById("rooChibiBubble");
+    if (!container || !bubble) return;
+
+    bubble.textContent = "...";
+
+    const chibiQuotes = [
+      "Otra vez buscando teorías en este rincón oscuro del internet?",
+      "Revisando cartografías ... Todo sigue igual. Soy floja, q te digo?",
+      "No soy creativa, solo estoy atrapada aquí escribiendo Fanfics.",
+      "Escuchaste ese ruido? Ah, solo soy yo publicando un nuevo 'Yo merengues'.",
+      "Kris dónde chingados estamos?",
+      "Desconectada de la realidad. Bienvenido a Lost Girl.",
+      "Sigo buscando la salida de este blog, yo tmb me quiero ir.",
+      "Una invocación fallida más y ya van...",
+      "Gracias por leer mis pensamientos.",
+      "Ten cuidado con el hombre detrás del árbol",
+      "Revisa bien todo lo clickeable",
+      "Ten cuidado con el hombre que habla con las manos",
+      "Asriel no es el caballero",
+      "Toby fox me quiere tanto que hizo un juego sobre mi",
+      "Jax vuelve T-T",
+      "Por eso nadie te quiere",
+      "Pq estas aquí?, no te quiero aquí"
+    ];
+
+    let lastIndex = -1;
+
+    container.addEventListener("click", function() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * chibiQuotes.length);
+      } while (randomIndex === lastIndex && chibiQuotes.length > 1);
+      
+      lastIndex = randomIndex;
+      
+      bubble.style.opacity = "0";
+      setTimeout(() => {
+        bubble.textContent = chibiQuotes[randomIndex];
+        bubble.style.opacity = "1";
+      }, 150);
+    });
+  });
+})();
+</script>

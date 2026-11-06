@@ -1,0 +1,207 @@
+<!-- WIDGET MEJORADO: SUBSCRIBE (ESTÉTICA DE TERMINAL RETRO Y SUSCRIPCIÓN) -->
+<div class="roo-subscribe-wrapper">
+
+  <!-- Barra de título superior estilo terminal -->
+  <div class="roo-sub-header">
+    <span class="roo-sub-title-text">[ SUBSCRIBE ]</span>
+    <span class="roo-sub-status-dot">●</span>
+  </div>
+
+  <div class="followit--follow-form-container" attr-a attr-b attr-c attr-d attr-e attr-f>
+    <form data-v-c497cbba="" action="https://api.follow.it/subscription-form/SDhEVDl5UlRtQmlaclFleHU2ZURYTmtEbDltbVZmQ1hYTTZ1RGdJcDRBVENhN25kWExkc2dpQldpTXM0R1BIWDZqbllid2hoc0kxQXFRdHQyellQSEsveEVLZDJ1LzA1KzJMNlE0aWdaNXZPOWdBT1UzWTBvOEdWRmdGRkdHMkV8RW5keXZRMHFtTlJpR01MWXBwUlBmK1dCQVBOT043MStPTFhiOUpRdEkvWT0=/8" method="post">
+      
+      <div data-v-c497cbba="" class="form-preview roo-sub-box">
+        
+        <div data-v-c497cbba="" class="preview-heading">
+          <h5 class="roo-sub-title">¿QUIERES SABER CUÁNDO ACTUALIZO?</h5>
+        </div>
+        
+        <div data-v-c497cbba="" class="preview-input-field">
+          <input data-v-c497cbba="" type="email" name="email" required="" placeholder="Tu email aquí..." spellcheck="false" class="roo-sub-input" />
+        </div>
+        
+        <div data-v-c497cbba="" class="preview-submit-button">
+          <button data-v-c497cbba="" type="submit" class="roo-sub-btn">SUBSCRIBIR</button>
+        </div>
+        
+      </div>
+      
+    </form>
+    <a href="https://follow.it" class="roo-powered-by">Powered by follow.it</a>
+  </div>
+</div>
+
+<style type='text/css'>
+/* Contenedor principal para forzar simetría */
+.roo-subscribe-wrapper {
+  width: 190px;
+  margin: 20px auto;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* Cabecera superior de terminal */
+.roo-sub-header {
+  background: #0a0a0d;
+  border: 2px solid #83242a;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.5);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #83242a;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-sub-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  animation: subBlink 1.5s infinite alternate;
+}
+
+@keyframes subBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Caja principal unificada con la cabecera */
+.roo-subscribe-wrapper .form-preview.roo-sub-box {
+  background-color: #000000 !important;
+  border: 2px solid #83242a !important;
+  border-top: none !important;
+  border-radius: 0 0 10px 10px !important;
+  padding: 12px 10px !important;
+  box-shadow: 0 4px 12px rgba(131, 36, 42, 0.4) !important;
+  margin-top: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-subscribe-wrapper .form-preview.roo-sub-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.roo-subscribe-wrapper:hover .roo-sub-header {
+  border-color: #ff001e !important;
+  border-bottom-color: rgba(255, 0, 30, 0.6) !important;
+  color: #ff001e !important;
+}
+
+.roo-subscribe-wrapper:hover .form-preview.roo-sub-box {
+  border-color: #ff001e !important;
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.7) !important;
+}
+
+/* Título estilo sistema/consola */
+.roo-sub-title {
+  color: #d5d5d5 !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 10px !important;
+  font-weight: bold !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.roo-subscribe-wrapper:hover .roo-sub-title {
+  color: #ffffff !important;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+/* Campo de entrada de Email con destello neón al escribir */
+.roo-sub-input {
+  width: 100% !important;
+  height: 30px !important;
+  background-color: #050505 !important;
+  border: 1px solid rgba(131, 36, 42, 0.6) !important;
+  border-radius: 6px !important;
+  color: #ffffff !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 10px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease !important;
+}
+
+.roo-sub-input:focus {
+  border-color: #ff001e !important;
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.7) !important;
+}
+
+.roo-sub-input::placeholder {
+  color: #555555 !important;
+  font-style: italic !important;
+}
+
+/* Botón de envío */
+.roo-sub-btn {
+  width: 100% !important;
+  height: 30px !important;
+  background-color: #83242a !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 10.5px !important;
+  font-weight: bold !important;
+  letter-spacing: 1px !important;
+  cursor: pointer !important;
+  position: relative;
+  z-index: 2;
+  transition: all 0.2s ease !important;
+  line-height: 30px !important;
+}
+
+.roo-sub-btn:hover {
+  background-color: #ff001e !important;
+  box-shadow: 0 0 10px #ff001e !important;
+}
+
+/* Crédito inferior minimalista y estético */
+.roo-subscribe-wrapper .roo-powered-by {
+  display: block !important;
+  text-align: center !important;
+  font-size: 8.5px !important;
+  color: #555555 !important;
+  text-decoration: none !important;
+  margin-top: 6px !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  transition: color 0.2s ease;
+}
+
+.roo-subscribe-wrapper .roo-powered-by:hover {
+  color: #83242a !important;
+}
+
+.roo-subscribe-wrapper .powered-by-line {
+  display: none !important;
+}
+</style>

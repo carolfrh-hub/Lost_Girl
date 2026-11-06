@@ -1,0 +1,70 @@
+<!-- WIDGET 5: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-5">
+  <img id="rooRandomImg5" src="" alt="Random System Asset V5" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-5 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-5 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-5 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom5() {
+    const imgElement = document.getElementById("rooRandomImg5");
+    if (!imgElement) return;
+
+    const widgetImages5 = [
+      "https://i.imgur.com/yIdmXpk.jpeg",
+      "https://i.imgur.com/AXvicUq.jpeg",
+      "https://i.imgur.com/U7zhQN6.jpeg",
+      "https://i.imgur.com/myLFsLi.jpeg",
+      "https://i.imgur.com/M6EOF53.jpeg","https://i.pinimg.com/originals/d0/b3/7c/d0b37cf8ae21b6df17b81c36a6aebce5.gif","https://i.pinimg.com/originals/03/7a/2c/037a2c354230ba24df6761b16761f089.gif","https://i.pinimg.com/originals/26/aa/3f/26aa3f76a37c924e107c24c7d170fa1b.gif"
+    ];
+
+    const selectedUrl = widgetImages5[Math.floor(Math.random() * widgetImages5.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom5();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom5);
+  }
+})();
+</script>

@@ -1,0 +1,134 @@
+<div class="notita-postit-wrapper">
+  <div class="notita-postit">
+    
+    <!-- Cinta adhesiva superior -->
+    <div class="notita-cinta"></div>
+
+    <div class="notita-title">
+      [ ARCHIVO 67 ]
+    </div>
+
+    <div class="notita-text">
+      <b>Ya vamonos pls!!!!!</b> 
+      <br /><br />
+      Att:<br />૮ ˙Ⱉ˙ ა rawr!
+    </div>
+
+  </div>
+</div>
+
+<style type="text/css">
+/* Contenedor principal que controla el flujo en la barra lateral */
+.notita-postit-wrapper {
+  width: 190px;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* El Post-it con transición optimizada para el hover neón */
+.notita-postit {
+  width: 100%;
+  background: #ffe66d;
+  padding: 18px 12px;
+  position: relative;
+  border: 1px solid #d9b100;
+  box-sizing: border-box;
+  
+  /* Sombreado dual inicial */
+  box-shadow: 
+    0 0 6px rgba(255, 230, 109, 0.4),
+    4px 4px 10px rgba(0, 0, 0, 0.35);
+  
+  transform-origin: top center;
+  animation: roo-notita-sway 6s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecto hover: se endereza y el brillo cambia a rojo neón */
+.notita-postit-wrapper:hover .notita-postit {
+  transform: rotate(0deg) scale(1.02);
+  animation-play-state: paused; /* Pausa el balanceo para una lectura limpia */
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.6),
+    4px 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Esquina doblada realista */
+.notita-postit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(225deg, transparent 50%, #d9b100 50%);
+  box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-postit::after {
+  background: linear-gradient(225deg, transparent 50%, #ff001e 50%);
+}
+
+/* Cinta adhesiva superior con destello en hover */
+.notita-cinta {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 65px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 10;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-cinta {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 0, 30, 0.4);
+}
+
+/* Título de archivo de sistema */
+.notita-title {
+  color: #83242a;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 2px rgba(131, 36, 42, 0.2);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-title {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+/* Mensaje manuscrito con transición de claridad */
+.notita-text {
+  color: #242424;
+  text-align: center;
+  font-family: 'Gruppo', 'Courier New', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: text-shadow 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-text {
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Animación orgánica de balanceo */
+@keyframes roo-notita-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(1deg); }
+}
+</style>

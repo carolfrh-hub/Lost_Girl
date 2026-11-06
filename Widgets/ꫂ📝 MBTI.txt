@@ -1,0 +1,601 @@
+<!-- WIDGET MEJORADO: MBTI_CORE.EXE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div id="roo-mbti-quiz-app">
+  
+  <!-- Pantalla de Inicio -->
+  <div id="roo-screen-welcome" class="roo-mbti-card">
+    <div class="roo-mbti-bar-title">
+      <span class="roo-mbti-title-text">[ MBTI_CORE.EXE ]</span>
+      <span class="roo-mbti-status-dot">●</span>
+    </div>
+    <div class="roo-mbti-content">
+      <span class="roo-mbti-tag">ANALIZADOR</span>
+      <h1>Test Psicológico MBTI</h1>
+      <p>Responde con honestidad a estas 20 transmisiones para descubrir tu patrón cognitivo.</p>
+      <button type="button" id="roo-mbti-start-btn" class="roo-mbti-btn">INICIAR TEST</button>
+    </div>
+  </div>
+
+  <!-- Pantalla del Test -->
+  <div id="roo-screen-quiz" class="roo-mbti-card" style="display: none;">
+    <div class="roo-mbti-bar-title">
+      <span class="roo-mbti-title-text">[ QUIZ_MATRIX.LOG ]</span>
+      <span class="roo-mbti-status-dot">●</span>
+    </div>
+    <div class="roo-mbti-content">
+      <div class="roo-mbti-progress-container">
+        <div class="roo-mbti-progress-text">
+          <span id="roo-mbti-back-btn" style="visibility: hidden;">« BACK</span>
+          <span id="roo-mbti-progress-text">01 / 20</span>
+        </div>
+        <div class="roo-mbti-progress-bar">
+          <div id="roo-mbti-progress-fill" class="roo-mbti-progress-fill" style="width: 5%;"></div>
+        </div>
+      </div>
+      
+      <div class="roo-mbti-question-box">
+        <p id="roo-mbti-question-text">Cargando...</p>
+      </div>
+
+      <div class="roo-mbti-options">
+        <button type="button" class="roo-mbti-opt-btn" data-val="2">De acuerdo ++</button>
+        <button type="button" class="roo-mbti-opt-btn" data-val="1">De acuerdo +</button>
+        <button type="button" class="roo-mbti-opt-btn" data-val="0">Neutral</button>
+        <button type="button" class="roo-mbti-opt-btn" data-val="-1">En desacuerdo -</button>
+        <button type="button" class="roo-mbti-opt-btn" data-val="-2">En desacuerdo --</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de Carga -->
+  <div id="roo-screen-loader" class="roo-mbti-card" style="display: none;">
+    <div class="roo-mbti-bar-title">
+      <span class="roo-mbti-title-text">[ COMPUTING.SYS ]</span>
+      <span class="roo-mbti-status-dot">●</span>
+    </div>
+    <div class="roo-mbti-content" style="padding: 24px 10px;">
+      <div class="roo-mbti-spinner"></div>
+      <h2 id="roo-mbti-loader-text">Analizando logs...</h2>
+      <p style="color: #666666; font-size: 8.5px; margin-top: 6px;">Calculando correspondencia con los 16 tipos.</p>
+    </div>
+  </div>
+
+  <!-- Pantalla de Resultados -->
+  <div id="roo-screen-result" class="roo-mbti-card" style="display: none;">
+    <div class="roo-mbti-bar-title">
+      <span class="roo-mbti-title-text">[ RESULT_SCAN.LOG ]</span>
+      <span class="roo-mbti-status-dot">●</span>
+    </div>
+    <div class="roo-mbti-content">
+      <div class="roo-mbti-result-header">
+        <span class="roo-mbti-tag" id="roo-mbti-result-type-code">INTJ</span>
+        <h1 id="roo-mbti-result-type-title">El Arquitecto</h1>
+        <p id="roo-mbti-result-type-desc"></p>
+      </div>
+
+      <div class="roo-mbti-charts">
+        <h3>MÉTRICAS DEL LOG:</h3>
+            
+        <!-- E vs I -->
+        <div class="roo-chart-row">
+          <div class="roo-chart-labels"><span id="roo-mbti-val-ei">50%</span></div>
+          <div class="roo-chart-bar-bg"><div id="roo-mbti-bar-ei" class="roo-chart-bar-fill"></div></div>
+        </div>
+
+        <!-- S vs N -->
+        <div class="roo-chart-row">
+          <div class="roo-chart-labels"><span id="roo-mbti-val-sn">50%</span></div>
+          <div class="roo-chart-bar-bg"><div id="roo-mbti-bar-sn" class="roo-chart-bar-fill"></div></div>
+        </div>
+
+        <!-- T vs F -->
+        <div class="roo-chart-row">
+          <div class="roo-chart-labels"><span id="roo-mbti-val-tf">50%</span></div>
+          <div class="roo-chart-bar-bg"><div id="roo-mbti-bar-tf" class="roo-chart-bar-fill"></div></div>
+        </div>
+
+        <!-- J vs P -->
+        <div class="roo-chart-row">
+          <div class="roo-chart-labels"><span id="roo-mbti-val-jp">50%</span></div>
+          <div class="roo-chart-bar-bg"><div id="roo-mbti-bar-jp" class="roo-chart-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <button type="button" id="roo-mbti-restart-btn" class="roo-mbti-btn" style="margin-top: 12px;">REPETIR TEST</button>
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+/* ===== DISEÑO DE CONTENEDOR DE 190PX ===== */
+#roo-mbti-quiz-app, #roo-mbti-quiz-app * {
+  box-sizing: border-box !important;
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+#roo-mbti-quiz-app {
+  width: 190px;
+  margin: 20px auto;
+  user-select: none;
+}
+
+.roo-mbti-card {
+  background: #111111;
+  border-radius: 10px; /* Esquinas a 10px */
+  border: 2px solid #83242a;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+#roo-mbti-quiz-app:hover .roo-mbti-card {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+#roo-mbti-quiz-app:hover .roo-mbti-bar-title {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.roo-mbti-bar-title {
+  background: #0a0a0d;
+  padding: 8px 10px;
+  color: #888888; /* Título en gris leve por defecto */
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.roo-mbti-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: mbtiBlink 1.5s infinite alternate;
+}
+
+@keyframes mbtiBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-mbti-content {
+  background: #000000;
+  padding: 12px 10px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-mbti-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-mbti-content > * {
+  position: relative;
+  z-index: 2;
+}
+
+.roo-mbti-tag {
+  background: #1a0505;
+  color: #ff001e;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 8px;
+  border: 1px solid #83242a;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.3);
+  transition: border-color 0.3s ease;
+}
+
+#roo-mbti-quiz-app:hover .roo-mbti-tag {
+  border-color: #ff001e;
+}
+
+.roo-mbti-content h1 {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.roo-mbti-content p {
+  color: #aaaaaa;
+  font-size: 9.5px;
+  line-height: 1.35;
+  margin: 0 0 10px 0;
+}
+
+.roo-mbti-btn {
+  background: #83242a;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.roo-mbti-btn:hover {
+  background: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+}
+
+/* Progreso */
+.roo-mbti-progress-container {
+  margin-bottom: 10px;
+}
+
+.roo-mbti-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: bold;
+  color: #83242a;
+  margin-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+#roo-mbti-quiz-app:hover .roo-mbti-progress-text {
+  color: #ff001e;
+}
+
+#roo-mbti-back-btn {
+  cursor: pointer;
+  color: #ff001e;
+}
+
+.roo-mbti-progress-bar {
+  background: #050505;
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+}
+
+.roo-mbti-progress-fill {
+  background: #ff001e;
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+/* Caja de Consultas */
+.roo-mbti-question-box {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#roo-mbti-question-text {
+  font-size: 10px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.35;
+  margin: 0;
+  text-align: left;
+}
+
+/* Opciones de la Consola */
+.roo-mbti-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.roo-mbti-opt-btn {
+  padding: 5px 4px;
+  font-size: 9.5px;
+  font-weight: bold;
+  border-radius: 5px;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  background: #050505;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+  color: #aaaaaa;
+}
+
+.roo-mbti-opt-btn:hover {
+  border-color: #ff001e;
+  background: #1a0505;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.5);
+}
+
+/* Animador del Cargador */
+.roo-mbti-spinner {
+  border: 3px solid #050505;
+  border-top: 3px solid #ff001e;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  animation: rooMbtiSpin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes rooMbtiSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#roo-mbti-loader-text {
+  font-size: 10px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+/* Pantalla de Resultados Gráficos */
+.roo-mbti-result-header h1 {
+  font-size: 12px;
+  color: #ffffff;
+  margin: 4px 0 6px 0;
+}
+
+#roo-mbti-result-type-desc {
+  font-size: 9.5px;
+  text-align: left;
+  color: #aaaaaa;
+}
+
+.roo-mbti-charts {
+  margin-top: 10px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  padding-top: 8px;
+  text-align: left;
+}
+
+.roo-mbti-charts h3 {
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #83242a;
+  margin: 0 0 6px 0;
+  transition: color 0.3s ease;
+}
+
+#roo-mbti-quiz-app:hover .roo-mbti-charts h3 {
+  color: #ff001e;
+}
+
+.roo-chart-row {
+  margin-bottom: 6px;
+}
+
+.roo-chart-labels {
+  font-size: 9px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.roo-chart-bar-bg {
+  background: #050505;
+  height: 9px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(131, 36, 42, 0.3);
+}
+
+.roo-chart-bar-fill {
+  background: #83242a;
+  height: 100%;
+  width: 50%;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const questions = [
+      { id: 1, category: 'EI', polarity: 1, text: "Te sientes lleno de energía tras convivir con grupos grandes." },
+      { id: 2, category: 'EI', polarity: -1, text: "Prefieres un círculo cerrado de amigos que muchos conocidos." },
+      { id: 3, category: 'EI', polarity: 1, text: "Sueles ser tú quien inicia las conversaciones en reuniones." },
+      { id: 4, category: 'EI', polarity: -1, text: "Te gusta pasar tiempo a solas en tu espacio para recargar." },
+      { id: 5, category: 'EI', polarity: 1, text: "En dinámicas grupales te sientes cómodo en el centro." },
+      { id: 6, category: 'SN', polarity: 1, text: "Te enfocas en los hechos reales presentes más que en teorías." },
+      { id: 7, category: 'SN', polarity: -1, text: "Sueles confiar más en corazonadas que en datos concretos." },
+      { id: 8, category: 'SN', polarity: -1, text: "Te apasiona teorizar e imaginar el diseño del futuro." },
+      { id: 9, category: 'SN', polarity: 1, text: "Prefieres instrucciones detalladas antes que improvisar." },
+      { id: 10, category: 'SN', polarity: 1, text: "Te consideras alguien pragmático antes que soñador." },
+      { id: 11, category: 'TF', polarity: 1, text: "Al decidir cosas críticas, priorizas la lógica a los afectos." },
+      { id: 12, category: 'TF', polarity: -1, text: "Te resulta muy fácil empatizar con las emociones ajenas." },
+      { id: 13, category: 'TF', polarity: 1, text: "En un debate prefieres tener la razón a ceder por armonía." },
+      { id: 14, category: 'TF', polarity: -1, text: "Te dejas guiar con más frecuencia por el corazón." },
+      { id: 15, category: 'TF', polarity: 1, text: "Valoras la honestidad directa por sobre la diplomacia." },
+      { id: 16, category: 'JP', polarity: 1, text: "Prefieres tener un plan estructurado antes de que inicie el día." },
+      { id: 17, category: 'JP', polarity: -1, text: "Te adaptas fácil a los cambios de última hora espontáneos." },
+      { id: 18, category: 'JP', polarity: 1, text: "Terminas tus tareas mucho antes de la fecha para evitar estrés." },
+      { id: 19, category: 'JP', polarity: 1, text: "Mantienes tus entornos de vida organizados y ordenados." },
+      { id: 20, category: 'JP', polarity: -1, text: "Prefieres mantener opciones abiertas antes de comprometerte." }
+    ];
+
+    const personalities = {
+      "INTJ": { title: "El Arquitecto", desc: "Mentes estratégicas y lógicas en extremo. Independiente, analítico y orientado a metas duras." },
+      "INTP": { title: "El Lógico", desc: "Pensadores analíticos, curiosos y abstractos. Te fascina descifrar el funcionamiento de las cosas." },
+      "ENTJ": { title: "El Comandante", desc: "Líderes decididos y audaces. Tienes facilidad para estructurar recursos y personas con eficiencia." },
+      "ENTP": { title: "El Innovador", desc: "Mentes ágiles y entusiastas del debate. Disfrutas desafiando las normas e ideas establecidas." },
+      "INFJ": { title: "El Abogado", desc: "Idealistas profundos y empáticos. Posees una fuerte brújula moral orientada a impactar de forma positiva." },
+      "INFP": { title: "El Mediador", desc: "Almas poéticas, amables y altruistas. Buscas el significado profundo y auténtico en tus relaciones." },
+      "ENFJ": { title: "El Protagonista", desc: "Líderes carismáticos e inspiradores. Te preocupas con sinceridad por el crecimiento de quienes te rodean." },
+      "ENFP": { title: "El Activista", desc: "Espíritus libres llenos de energía y creatividad. Sociables y de mente sumamente abierta." },
+      "ISTJ": { title: "El Logista", desc: "Personas responsables, realistas y metódicas. Valoras la lealtad, la integridad y el orden formal." },
+      "ISFJ": { title: "El Defensor", desc: "Protectores dedicados y de gran corazón. Cuidas con esmero el bienestar de tu círculo cercano." },
+      "ESTJ": { title: "El Ejecutivo", desc: "Administradores prácticos y organizados. Confías en hechos concretos y en el cumplimiento de reglas." },
+      "ESFJ": { title: "El Cónsul", desc: "Personas atentas y sociables. Disfrutas apoyando de forma activa y manteniendo un ambiente armónico." },
+      "ISTP": { title: "El Virtuoso", desc: "Creadores prácticos y observadores. Te encanta entender sistemas mecánicos mediante la experiencia." },
+      "ISFP": { title: "El Aventurero", desc: "Artistas flexibles y espontáneos. Vives el presente y te gusta expresarte de forma estética." },
+      "ESTP": { title: "El Emprendedor", desc: "Personas de acción enérgica. Disfrutas resolviendo problemas al momento asumiendo riesgos." },
+      "ESFP": { title: "El Animador", desc: "Espíritus vibrantes llenos de alegría. Posees la habilidad de amenizar cualquier entorno." }
+    };
+
+    let currentQuestion = 0;
+    let answers = [];
+
+    const startBtn = document.getElementById('roo-mbti-start-btn');
+    const backBtn = document.getElementById('roo-mbti-back-btn');
+    const restartBtn = document.getElementById('roo-mbti-restart-btn');
+    const questionText = document.getElementById('roo-mbti-question-text');
+    const progressText = document.getElementById('roo-mbti-progress-text');
+    const progressFill = document.getElementById('roo-mbti-progress-fill');
+    const loaderText = document.getElementById('roo-mbti-loader-text');
+
+    if (startBtn) startBtn.addEventListener('click', startQuiz);
+    if (backBtn) backBtn.addEventListener('click', prevQuestion);
+    if (restartBtn) restartBtn.addEventListener('click', startQuiz);
+
+    document.querySelectorAll('#roo-screen-quiz .roo-mbti-opt-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const val = parseInt(this.getAttribute('data-val'));
+        selectOption(val);
+      });
+    });
+
+    function showScreen(screenId) {
+      document.getElementById('roo-screen-welcome').style.display = 'none';
+      document.getElementById('roo-screen-quiz').style.display = 'none';
+      document.getElementById('roo-screen-loader').style.display = 'none';
+      document.getElementById('roo-screen-result').style.display = 'none';
+      document.getElementById(screenId).style.display = 'block';
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = [];
+      showScreen('roo-screen-quiz');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (!questionText || !progressText || !progressFill || !backBtn) return;
+      const q = questions[currentQuestion];
+      questionText.innerText = q.text;
+      progressText.innerText = `${String(currentQuestion + 1).padStart(2, '0')} / 20`;
+      progressFill.style.width = `${((currentQuestion + 1) / 20) * 100}%`;
+      backBtn.style.visibility = currentQuestion > 0 ? 'visible' : 'hidden';
+    }
+
+    function selectOption(value) {
+      answers[currentQuestion] = value;
+      if (currentQuestion < 19) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        processResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function processResults() {
+      showScreen('roo-screen-loader');
+      const phrases = [
+        "Midiendo EI.LOG...",
+        "Calculando SN.LOG...",
+        "Procesando TF.LOG...",
+        "Compilando matriz..."
+      ];
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < phrases.length && loaderText) {
+          loaderText.innerText = phrases[i];
+          i++;
+        }
+      }, 500);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        displayResults();
+      }, 2000);
+    }
+
+    function displayResults() {
+      let scores = { EI: 0, SN: 0, TF: 0, JP: 0 };
+      questions.forEach((q, index) => {
+        const val = answers[index];
+        scores[q.category] += (val * q.polarity);
+      });
+
+      const codeEI = scores.EI >= 0 ? "E" : "I";
+      const codeSN = scores.SN >= 0 ? "S" : "N";
+      const codeTF = scores.TF >= 0 ? "T" : "F";
+      const codeJP = scores.JP >= 0 ? "J" : "P";
+
+      const resultType = `${codeEI}${codeSN}${codeTF}${codeJP}`;
+      const profile = personalities[resultType];
+
+      const pctEI = Math.round(((scores.EI + 10) / 20) * 100);
+      const pctSN = Math.round(((scores.SN + 10) / 20) * 100);
+      const pctTF = Math.round(((scores.TF + 10) / 20) * 100);
+      const pctJP = Math.round(((scores.JP + 10) / 20) * 100);
+
+      document.getElementById('roo-mbti-result-type-code').innerText = resultType;
+      document.getElementById('roo-mbti-result-type-title').innerText = profile.title;
+      document.getElementById('roo-mbti-result-type-desc').innerText = profile.desc;
+
+      updateChart('ei', pctEI, "E", "I");
+      updateChart('sn', pctSN, "S", "N");
+      updateChart('tf', pctTF, "T", "F");
+      updateChart('jp', pctJP, "J", "P");
+
+      showScreen('roo-screen-result');
+    }
+
+    function updateChart(id, percent, leftLabel, rightLabel) {
+      const fillBar = document.getElementById(`roo-mbti-bar-${id}`);
+      const labelText = document.getElementById(`roo-mbti-val-${id}`);
+      if (!fillBar || !labelText) return;
+
+      if (percent >= 50) {
+        labelText.innerText = `${leftLabel} - ${percent}%`;
+        fillBar.style.width = `${percent}%`;
+        fillBar.style.background = "#83242a";
+      } else {
+        const invPercent = 100 - percent;
+        labelText.innerText = `${rightLabel} - ${invPercent}%`;
+        fillBar.style.width = `${invPercent}%`;
+        fillBar.style.background = "#ff001e";
+      }
+    }
+  });
+})();
+</script>

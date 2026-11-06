@@ -1,0 +1,486 @@
+<!-- WIDGET INTERACTIVO: EL HOMBRE DETRÁS DEL ÁRBOL (CON APAGÓN TOTAL) -->
+<div class="man-tree-wrapper">
+  <img src="https://deltarune.wiki/images/Man_overworld_tree.gif?cb=15l8og&h=thumb.php&f=Man_overworld_tree.gif" alt="Man Behind Tree" id="manTreeTrigger" class="man-tree-avatar" title="...?" />
+</div>
+
+<!-- CAPA DE APAGÓN TOTAL ( OSCURECE TODA LA PÁGINA ) -->
+<div id="manTotalBlackout" class="man-blackout-layer"></div>
+
+<!-- CAJA DE DIÁLOGO FLOTANTE SUPERIOR -->
+<div id="treeBox">
+  <div id="manPromptText"></div>
+  <div id="manChoiceContainer" class="man-options-box" style="display: none;">
+    <button type="button" id="manBtnYes" class="man-action-btn">YES</button>
+    <button type="button" id="manBtnNo" class="man-action-btn">NO</button>
+  </div>
+</div>
+
+<img id="manPeekCreature" src="https://i.imgur.com/k9Ka56h.gif" alt="anomalia" />
+
+<!-- VENTANA MODAL FLOTANTE (LOGS DEL SISTEMA) -->
+<div id="manArchivePopup" class="man-popup-overlay">
+  <div class="man-modal-window">
+    <div class="man-modal-bar">
+      <span>SYSTEM.LOG</span>
+      <button type="button" id="manCloseArchiveBtn" class="man-modal-close">✕</button>
+    </div>
+    <div class="man-modal-scroll">
+      <div class="man-modal-img-dock">
+        <img src="https://i.imgur.com/WmydslE.png" alt="Registro Visual" />
+      </div>
+      <h2 class="man-modal-title" data-text="[ ARCHIVO RECUPERADO ]">[ ARCHIVO RECUPERADO ]</h2>
+      <div id="manDynamicMsgArea" class="man-msg-content"></div>
+      <div class="man-modal-footer">— Fin del archivo —</div>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA COMPLETA DE SUSTO (SCREENER OVERLAY) -->
+<div id="manScreamerOverlay" class="man-screamer-layer">
+  <div class="man-screamer-inner">
+    <img id="manScreamerImg" src="" alt="Screamer Asset" />
+  </div>
+</div>
+
+<style type="text/css">
+/* Contenedor del avatar del árbol */
+.man-tree-wrapper {
+  width: 160px;
+  margin: 20px auto;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.man-tree-avatar {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 10px rgba(131, 36, 42, 0.6));
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.man-tree-avatar:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 16px rgba(255, 0, 30, 0.9));
+}
+
+/* Capa de apagón total para toda la página */
+.man-blackout-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 999990; /* Por debajo de la caja de texto y la criatura */
+  pointer-events: none; /* Permite que los clics sigan fluyendo hacia los elementos interactivos */
+}
+
+.man-blackout-layer.man-visible {
+  display: block;
+}
+
+/* Contenedor flotante superior */
+#treeBox {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: 280px;
+  min-height: 55px;
+  background: rgba(17, 17, 17, 0.96);
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  padding: 14px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 999999;
+  box-sizing: border-box;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#treeBox.man-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+  border-color: #ff001e;
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.75);
+}
+
+#manPromptText {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Botones de decisión (Yes / No) */
+.man-options-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.5);
+  padding-top: 8px;
+}
+
+.man-action-btn {
+  background: #000000;
+  color: #ff001e;
+  border: 1px dashed #83242a;
+  padding: 5px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.man-action-btn:hover {
+  background: #ff001e;
+  color: #000000;
+  box-shadow: 0 0 8px #ff001e;
+}
+
+/* Criatura misteriosa lateral con resplandor neón */
+#manPeekCreature {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: auto;
+  z-index: 999995; /* Por encima del apagón negro */
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(131, 36, 42, 0.5));
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s ease, filter 0.3s ease;
+}
+
+#manPeekCreature.man-visible {
+  opacity: 1;
+  transform: translateX(0);
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.7));
+}
+
+/* Estilos de la ventana modal y screamer */
+.man-popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 999999;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  backdrop-filter: blur(3px);
+}
+
+.man-modal-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+  background: #000000;
+  border: 2px solid #ff001e;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.6);
+  animation: manPopInAni 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes manPopInAni {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.man-modal-bar {
+  background: #000000;
+  border-bottom: 1px dashed rgba(255, 0, 30, 0.4);
+  color: #ff001e;
+  padding: 8px 12px;
+  margin: -16px -16px 14px -16px;
+  text-align: left;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.man-modal-close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #ff001e;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.man-modal-close:hover {
+  transform: translateY(-50%) scale(1.2);
+  text-shadow: 0 0 6px #ff001e;
+}
+
+.man-modal-scroll {
+  height: 380px;
+  overflow-y: auto;
+  color: #d5d5d5;
+  line-height: 1.6;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.man-modal-img-dock {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-bottom: 14px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.man-modal-img-dock img {
+  max-height: 100px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.5));
+}
+
+.man-modal-title {
+  color: #ff001e;
+  text-align: center;
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+.man-msg-content {
+  font-size: 11px;
+}
+
+.man-msg-content p {
+  margin: 10px 0;
+}
+
+.man-msg-content a {
+  color: #ff001e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.man-msg-content a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+.man-modal-footer {
+  color: #83242a;
+  text-align: right;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+}
+
+.man-modal-scroll::-webkit-scrollbar { width: 4px; }
+.man-modal-scroll::-webkit-scrollbar-track { background: #000000; }
+.man-modal-scroll::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+
+.man-screamer-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.man-screamer-inner {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.man-screamer-inner img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: manZoomInAni 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes manZoomInAni {
+  0% { transform: scale(0.01); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+html, body {
+  overflow-x: hidden;
+}
+</style>
+
+<script>
+(function() {
+  const manArchivePool = [
+    `<p style="font-size:14px; text-align:center; font-weight:bold; color:#ff001e; text-shadow:0 0 6px rgba(255,0,30,0.6);">⚠ ALUCINACIONES DIGITALES</p><p style="text-align:center;">No confíes en ellas.</p>`,
+    `<p>Archivo parcialmente dañado.</p><p>Algunos recuerdos fueron recuperados.</p><p>El resto permanece inaccesible.</p>`,
+    `<p>Carta de suicidio.</p><p>Not found.</p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; margin-bottom:4px; text-shadow:0 0 6px rgba(255,0,30,0.6);">🎁 BDAY.LOG</p><p style="font-size:12px; color:#ff001e; text-align:center; font-weight:bold; margin-bottom:10px;">Mis regalos de cumpleaños</p><p>Se ha detectado un paquete de datos conmemorativo encriptado en el servidor externo. Acceso directo concedido:</p><div style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0;"><p>💾 <a href="https://caroo-bday.netlify.app/" target="_blank">𐙚˙⋆. Placa Interactiva / Bday Site</a></p><p>💾 <a href="https://drive.google.com/file/d/1iZLnYhAACx9U_WDv8m2ZuASfjYejWrzB/view?usp=drivesdk" target="_blank">ᥫ᭡. Archivo de Datos / Drive File</a></p></div><p>Los registros del sistema indican que estos módulos contienen recuerdos espaciales altamente valorados.</p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">INFP</p><p style="font-size:12px; color:#ff001e; text-align:center; font-weight:bold; margin-bottom:10px;">Mediador</p><p>Los Mediadores son personas poéticas, bondadosas y altruistas, siempre listas para ayudar a una buena causa.</p><p>Aunque puedan parecer tranquilas o discretas, las personas con el tipo de personalidad INFP (Mediadores) tienen una vida interior vibrante y apasionada. Creativas e imaginativas, se pierden alegremente en sueños, inventando todo tipo de historias y conversaciones en su mente.</p><p>Los INFP son conocidos por su sensibilidad; estas personalidades pueden tener profundas respuestas emocionales ante la música, el arte, la naturaleza y las personas que les rodean. Son conocidos por ser extremadamente sentimentales y nostálgicos, y a menudo guardan recuerdos especiales que alegran sus días y llenan su corazón de alegría.</p><p>Idealistas y empáticos, los INFP anhelan relaciones profundas y sinceras, y se sienten llamados a ayudar a los demás. Debido al ritmo acelerado y competitivo de nuestra society, a veces pueden sentirse solos o invisibles, como si flotaran en un mundo que no valora los rasgos que los hacen especiales. Sin embargo, su profunda sensibilidad y extraordinaria creatividad les otorgan un enorme potencial para forjar vínculos profundos e impulsar cambios positivos.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">No es oro todo lo que reluce; ni toda la gente errante anda perdida; el viejo vigoroso no se marchita; a las raíces profundas no llega la escarcha.<br><br>— J. R. R. Tolkien</p><p><a href="https://www.16personalities.com/es/personalidad-infp" target="_blank">𐙚˙⋆.˚ ᡣ𐭩 Sobre mi personalidad</a></p><p><a href="https://www.personality-database.com/es/profile?personality=11" target="_blank">ᥫ᭡.ִֶָ𓂃 Personajes que se parecen a mi</a></p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">Esquizofrenia</p><p>La esquizofrenia es una enfermedad mental grave que afecta el modo de pensar, sentir y comportarse de las personas.</p><p>Puede dar lugar a una mezcla de alucinaciones, ideas delirantes y pensamientos y comportamientos desorganizados.</p><p>Las alucinaciones consisten en ver cosas o escuchar voces que los demás no ven ni escuchan.</p><p>Las ideas delirantes son creencias firmes sobre cosas que no son ciertas.</p><p>Puede parecer que las personas con esquizofrenia han perdido contacto con la realidad, lo que puede dificultar mucho su vida cotidiana.</p><p>Las personas con esquizofrenia necesitan recibir tratamiento de por vida. Esto incluye medicamentos, terapia de conversación y ayuda para aprender a ocuparse de las actividades de la vida diaria.</p><p>Dado que muchas personas con esquizofrenia no saben que padecen una enfermedad mental y pueden creer que no necesitan tratamiento, en muchos estudios se han analizado los resultados de la psicosis no tratada.</p><p>Las personas con psicosis no tratada suelen tener síntomas más graves, más hospitalizaciones, peores habilidades de razonamiento y procesamiento, además de peores resultados sociales.</p><p>La falta de tratamiento también puede aumentar el riesgo de lesiones y otras complicaciones graves.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">El tratamiento temprano suele ayudar a controlar los síntomas antes de que surjan complicaciones graves, lo que mejora el pronóstico a largo plazo.</p><p><a href="https://www.mayoclinic.org/es/diseases-conditions/schizophrenia/symptoms-causes/syc-20354443" target="_blank">۫ ꣑ৎ Leelo completo aquí</a></p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">Colibríes</p><p>En la cultura popular y el mundo espiritual, los colibríes son considerados grandes mensajeros y predictores de buena fortuna.</p><p>Se cree que su presencia puede anunciar buenas noticias y la llegada de energía positiva a tu hogar.</p><p>También simbolizan el amor y la paz, especialmente cuando se observan dos colibríes rondando juntos un jardín.</p><p>Para muchas personas, la visita de un colibrí representa la presencia de un ser querido que ha fallecido, como un recordatorio de que sigue acompañándirlos de alguna manera.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">Buenas noticias.<br>Energía positiva.<br>Amor.<br>Paz.<br>Recuerdos que nunca desaparecen.</p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">Huitzilopochtli y los Colibríes</p><p>El brujo estaba a punto de matar al pequeño colibrí que luchaba para salvarse. Iba a quitarle la vida para crear un amuleto y atraer el amor. Yo traté de salvar al colibrí, golpeé al brujo, pero en ese momento se escuchó un estruendo en el cielo y todo se oscureció.</p><p>Al volver la luz, apareció un ser increíble. Un colibrí, sus plumas brillaban como el jade, y aunque estaba tuerto era majestuoso. Lo más sorprendente es que podía hablar.</p><p>Luego tomó forma humana y dijo: Mi nombre es Huitzilopochtli y soy el dios mexica de la guerra. He venido porque estoy furioso con la humanidad.</p><p>Cuando llegaron los españoles luché con fiereza, pero me dispararon en el rostro, de momento quedé ciego y perdí un ojo. Luego acabaron con mi pueblo.</p><p>Ometecuhtli, el creador de todo, me ayudó a llegar al Omeyocan, donde habitan los dioses. Me ayudó a recuperarme, y al volver a la Tierra me encontré con que se están acabando los recursos naturales, los hábitats de mis colibríes.</p><p>Los colibríes son los guerreros que fallecieron en batalla —dijo Huitzilopochtli—; también son mensajeros de los buenos deseos, atraen el amor y la buena suerte, pero vivos, no muertos.</p><p>Son de los principales polinizadores. En un día consumen su propio peso en néctar. Su vuelo es único: tienen hasta 200 batidos de ala por segundo y pueden volar hacia atrás o mantenerse suspendidos en un sitio.</p><p>Cuando los españoles los vieron los llamaron pájaros mosca. Pero son muy superiores, pueden volar a velocidades de hasta 70 kilómetros por hora y algunos alcanzan hasta 130 kilómetros por hora en picada.</p><p>Sus flores favoritas son las tubulares de color rojo o amarillo. Les coloqué un corazón enorme para que pudieran bombear con mayor rapidez y obtener todo el oxígeno que necesitan para aletear a velocidades tan altas.</p><p>Les otorgué un cerebro muy grande comparado con otras especies de su tamaño para que pudieran recordar dónde están las flores, cuándo producen néctar y la ruta de migración que hacen desde Alaska hasta México.</p><p>El colibrí Coqueta de Atoyac llegó hasta el Omeyocan para pedirme ayuda. Me dijo desesperado que sus hermanos están en peligro porque su hábitat, el bosque tropical de montaña en Guerrero, se ha reducido enormemente.</p><p>También me habló del colibrí Cola Hendida, cuyo hogar en las dunas costeras de la Península de Yucatán ha perdido gran parte de su extensión original debido al crecimiento urbano.</p><p>De las 350 especies, el 10 por ciento está amenazado; en México, el 20 por ciento está en peligro de extinción. Es una vergüenza que en la tierra de los Mexicas no respeten los recursos naturales ni a todos los seres vivos.</p><p>Ahora he vuelto para acabar con la maldad hacia los colibríes.</p><p>Huitzilopochtli golpeó al brujo, quien se defendió bravamente, lanzó hechizos y trató de acabar con el dios de la guerra. Pero fue inútil; el titán lo asesinó.</p><p>Luego me miró y me dijo: Todas las almas de los colibríes que han asesinado me las llevaré al Omeyocan. Y si acaban con todos, la humanidad nunca volverá a verlos. Ese será su castigo.</p><p>Luego regresó a su forma de ave. De pronto vi las almas de los colibríes que volaron tras él, escuché otro estruendo y llegó la oscuridad. Al volver la luz no había nadie.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">Proyecto realizado para la maestría en Comunicación 2019-2021<br><br>FCPyS - UNAM</p><p><a href="https://unamglobal.unam.mx/global_revista/el-mito-de-huitzilopochtli-y-el-colibri/" target="_blank">۫ ꣑ৎ Leelo completo aquí</a></p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">I Want Someone To Stay</p><p>I want to know what it is like not to be alone.</p><p>I want to be someone's someone.</p><p>I want to feel wanted, but in a romantic way — like I'm standing in the rain at a train station and someone is shouting:</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">"Harriet!! Don't get on that train!! It's going to London and I cannot be without you!!"</p><p>The point is, I just want someone to care whether I stay or go.</p><p>I want someone to want me, to want to see me, to hold me.</p><p>To look at me and think:</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">"You're the only one I want. I want to hold you, talk to you, and never let you feel alone."</p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">Conejos</p><p>Los conejos son por naturaleza animales de presa.</p><p>Su instinto de supervivencia los mantiene en un estado de alerta constante, y sus reacciones ante una amenaza siguen una jerarquía de comportamientos específicos.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">1. Inmovilidad y camuflaje<br><br>Antes de huir, su primer recurso es quedarse completamente quietos, pegados al suelo, confiando en el camuflaje de su pelaje para pasar desapercibidos.<br><br>2. La huida<br><br>Si el peligro se acerca demasiado o son descubiertos, su principal mecanismo de defensa es la huida explosiva.<br><br>3. Respuestas alternativas<br><br>Si no tienen espacio para correr o se ven acorralados, pueden recurrir a la inmovilidad tónica (hacerse los muertos) o a la confrontación directa, pateando con las patas traseras y mordiendo.</p><p style="text-align:center; color:#ff001e;">[ ARCHIVO DE COMPORTAMIENTO RECUPERADO ]</p>`,
+    `<p style="font-size:14px; color:#ff001e; text-align:center; font-weight:bold; text-shadow:0 0 6px rgba(255,0,30,0.6);">Conejos y Violencia Simbólica</p><p>Los conejos simbolizan la violencia por su naturaleza dual.</p><p>En el folclore y la cultura popular representan el terror subvertido: una criatura tierna e inofensiva que oculta un instinto salvaje, monstruoso o incluso demoníaco.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">La subversión de la inocencia<br><br>Obras como <i>Monty Python and the Holy Grail</i>, donde un conejo aparentemente indefenso masacra a un grupo de caballeros, o el conejo de <i>Donnie Darko</i>, utilizan la imagen tradicional del conejo adorable para generar humor negro o inquietud.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">El mal, la lujuria y la plaga<br><br>Durante la Edad Media, debido a su extraordinaria capacidad reproductiva, el conejo fue asociado con la rápida propagación del pecado, la lujuria y el descontrol.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">En obras contemporáneas, esta idea se transforma en símbolos de plaga, experimentación y caos social.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">El miedo y lo surreal<br><br>En la psicología, el arte y el horror surrealista, los conejos suelen representar ansiedad, pérdida del control y la sensación de que algo oculto acecha bajo una apariencia inofensiva.</p><p style="border-left:2px solid #ff001e; padding-left:8px; margin:12px 0; font-style:italic; color:#cfcfcf;">La violencia institucional<br><br>En campañas de concientización y activismo animal, el conejo se ha convertido en el símbolo de la violencia sistemática ejercida por los humanos mediante pruebas de laboratorio y experimentación.</p><p style="text-align:center; color:#ff001e; font-weight:bold;">[ ARCHIVO INTERPRETATIVO RECUPERADO ]</p>`
+  ];
+
+  const manScreamerList = ["https://i.imgur.com/0VVcHhP.jpeg"];
+  const manScreamerAudioLink = "https://files.catbox.moe/eoaw42.mp3";
+  const manBgmAudioLink = "https://files.catbox.moe/fjjnjq.mp3";
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const treeAvatar = document.getElementById("manTreeTrigger");
+    const dialogBox = document.getElementById("treeBox");
+    const dialogText = document.getElementById("manPromptText");
+    const choiceBox = document.getElementById("manChoiceContainer");
+    const btnYesAction = document.getElementById("manBtnYes");
+    const btnNoAction = document.getElementById("manBtnNo");
+    const sideCreature = document.getElementById("manPeekCreature");
+    const blackoutLayer = document.getElementById("manTotalBlackout");
+
+    const modalPopup = document.getElementById("manArchivePopup");
+    const closePopupBtn = document.getElementById("manCloseArchiveBtn");
+    const dynamicArea = document.getElementById("manDynamicMsgArea");
+    const scrollContainer = document.querySelector(".man-modal-scroll");
+    
+    const screamerLayer = document.getElementById("manScreamerOverlay");
+    const screamerPicture = document.getElementById("manScreamerImg");
+
+    let manBgmTrack = new Audio(manBgmAudioLink);
+    manBgmTrack.loop = true;
+    manBgmTrack.preload = "auto";
+
+    let screamerSound = new Audio(manScreamerAudioLink);
+    screamerSound.preload = "auto";
+
+    let autoCloseTimer = null;
+
+    if (!treeAvatar || !dialogBox) return;
+
+    function dismissManPrompt() {
+      dialogBox.classList.remove("man-visible");
+      if (sideCreature) sideCreature.classList.remove("man-visible");
+      if (blackoutLayer) blackoutLayer.classList.remove("man-visible");
+      if (autoCloseTimer) clearTimeout(autoCloseTimer);
+    }
+
+    treeAvatar.addEventListener("click", (evt) => {
+      evt.stopPropagation();
+      if (autoCloseTimer) clearTimeout(autoCloseTimer);
+
+      manBgmTrack.currentTime = 0;
+      manBgmTrack.play().catch(err => console.log("BGM bloqueado:", err));
+      if (blackoutLayer) blackoutLayer.classList.add("man-visible");
+
+      dialogText.textContent = "Well, there is a man here.\nHe offered you something.";
+      choiceBox.style.display = "flex";
+      dialogBox.classList.add("man-visible");
+      if (sideCreature) sideCreature.classList.add("man-visible");
+
+      autoCloseTimer = setTimeout(() => {
+        dismissManPrompt();
+        manBgmTrack.pause();
+        manBgmTrack.currentTime = 0;
+      }, 15000);
+    });
+
+    btnNoAction.addEventListener("click", () => {
+      if (autoCloseTimer) clearTimeout(autoCloseTimer);
+      choiceBox.style.display = "none";
+      dialogText.textContent = "She was never found.";
+      
+      manBgmTrack.pause();
+      manBgmTrack.currentTime = 0;
+      
+      autoCloseTimer = setTimeout(() => {
+        dismissManPrompt();
+      }, 2500);
+    });
+
+    btnYesAction.addEventListener("click", () => {
+      dialogBox.classList.remove("man-visible");
+      if (sideCreature) sideCreature.classList.remove("man-visible");
+      choiceBox.style.display = "none";
+
+      const randomChance = Math.random();
+      if (randomChance < 0.30) {
+        manBgmTrack.pause();
+        manBgmTrack.currentTime = 0;
+
+        const chosenScreamer = manScreamerList[Math.floor(Math.random() * manScreamerList.length)];
+        screamerPicture.src = chosenScreamer;
+        screamerLayer.style.display = "flex";
+        screamerSound.currentTime = 0;
+        screamerSound.play().catch(err => console.log("Screamer audio bloqueado:", err));
+        
+        screamerSound.onended = function() {
+          screamerLayer.style.display = "none";
+          if (blackoutLayer) blackoutLayer.classList.remove("man-visible");
+        };
+      } else {
+        const chosenMsg = manArchivePool[Math.floor(Math.random() * manArchivePool.length)];
+        if (dynamicArea) dynamicArea.innerHTML = chosenMsg;
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+        if (modalPopup) modalPopup.style.display = "block";
+      }
+    });
+
+    function closeManModal() {
+      if (modalPopup) modalPopup.style.display = "none";
+      if (blackoutLayer) blackoutLayer.classList.remove("man-visible");
+      manBgmTrack.pause();
+      manBgmTrack.currentTime = 0;
+    }
+
+    if (closePopupBtn) closePopupBtn.addEventListener("click", closeManModal);
+    if (modalPopup) {
+      modalPopup.addEventListener("click", (e) => {
+        if (e.target === modalPopup) closeManModal();
+      });
+    }
+  });
+})();
+</script>

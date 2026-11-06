@@ -1,0 +1,491 @@
+<div class="roo-recent-posts-widget">
+
+  <div id="roo-recent-posts-container">
+
+    <div class="roo-recent-loading">[ CARGANDO ARCHIVOS... ]</div>
+
+  </div>
+
+</div>
+
+
+
+<style type="text/css">
+
+.roo-recent-posts-widget {
+
+  width: 190px;
+
+  margin: 20px auto;
+
+  font-family: 'Courier New', Courier, monospace;
+
+  user-select: none;
+
+}
+
+
+
+.roo-recent-loading {
+
+  color: #83242a;
+
+  text-align: center;
+
+  font-size: 11px;
+
+  animation: roo-post-blink 1.5s infinite;
+
+}
+
+
+
+ul.roo-recent-list {
+
+  list-style-type: none;
+
+  padding: 0;
+
+  margin: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+}
+
+
+
+/* Motor estructural en zigzag flexbox con transición general para el hover */
+
+ul.roo-recent-list li {
+
+  display: flex !important;
+
+  flex-direction: row;
+
+  align-items: flex-start;
+
+  gap: 8px;
+
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+
+  padding-bottom: 14px;
+
+  box-sizing: border-box;
+
+  transition: all 0.3s ease;
+
+}
+
+
+
+/* Efecto hover global sutil en cada fila de la lista */
+
+ul.roo-recent-list li:hover {
+
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+
+}
+
+
+
+/* Fila par: Invierte dinámicamente el orden */
+
+ul.roo-recent-list li:nth-child(even) {
+
+  flex-direction: row-reverse;
+
+}
+
+
+
+ul.roo-recent-list li:last-child {
+
+  border-bottom: none;
+
+  padding-bottom: 0;
+
+}
+
+
+
+.roo-recent-info-block {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+}
+
+
+
+/* Miniaturas estilo expediente con borde rojo vino por defecto */
+
+img.roo-recent-thumb {
+
+  width: 64px;
+
+  height: 64px;
+
+  object-fit: cover;
+
+  border: 1px solid #83242a;
+
+  border-radius: 6px; /* Bordes ligeramente más suaves a juego con tus widgets nuevos */
+
+  background-color: #111111;
+
+  display: block;
+
+  flex-shrink: 0;
+
+  box-shadow: 0 0 6px rgba(131, 36, 42, 0.2);
+
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+}
+
+
+
+/* Efecto hover rojo neón en la miniatura */
+
+img.roo-recent-thumb:hover {
+
+  border-color: #ff001e;
+
+  box-shadow: 0 0 12px rgba(255, 0, 30, 0.7);
+
+  transform: scale(1.04);
+
+}
+
+
+
+.roo-recent-info-block h4 {
+
+  margin: 0 0 4px 0;
+
+  font-size: 11.5px;
+
+  line-height: 1.3;
+
+  text-transform: uppercase;
+
+  font-weight: bold;
+
+}
+
+
+
+.roo-recent-info-block h4 a {
+
+  color: #ffffff !important;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+}
+
+
+
+/* Efecto hover rojo neón en el título del post */
+
+.roo-recent-info-block h4 a:hover {
+
+  color: #ff001e !important;
+
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+
+}
+
+
+
+.roo-recent-summary {
+
+  display: block;
+
+  font-size: 10px;
+
+  color: #a5a5a5;
+
+  line-height: 1.3;
+
+  margin-bottom: 4px;
+
+  word-wrap: break-word;
+
+}
+
+
+
+.roo-recent-meta {
+
+  font-size: 8.5px;
+
+  color: #83242a;
+
+  display: block;
+
+  font-weight: bold;
+
+  transition: color 0.3s ease;
+
+}
+
+
+
+.roo-recent-meta a {
+
+  color: #83242a !important;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+
+}
+
+
+
+/* Efecto hover rojo neón en los metadatos (fecha, comentarios, flecha) */
+
+.roo-recent-meta a:hover {
+
+  color: #ff001e !important;
+
+  text-shadow: 0 0 5px rgba(255, 0, 30, 0.6);
+
+  text-decoration: underline;
+
+}
+
+
+
+@keyframes roo-post-blink {
+
+  0%, 100% { opacity: 0.4; }
+
+  50% { opacity: 1; }
+
+}
+
+</style>
+
+
+
+<script type='text/javascript'>
+
+var numposts = 5;
+
+var showpostthumbnails = true;
+
+var showpostsummary = true;
+
+var numchars = 40;
+
+var showpostdate = true;
+
+var showcommentnum = true;
+
+var displaymore = true;
+
+
+
+function showrecentpostswiththumbs(json) {
+
+  var container = document.getElementById('roo-recent-posts-container');
+
+  if (!container) return;
+
+  
+
+  var htmlOutput = '<ul class="roo-recent-list">';
+
+  var entries = json.feed.entry || [];
+
+  
+
+  for (var i = 0; i < Math.min(numposts, entries.length); i++) {
+
+    var entry = entries[i];
+
+    var posttitle = entry.title.$t;
+
+    var posturl = '';
+
+    var commenturl = '';
+
+    var commenttext = '0C';
+
+    
+
+    for (var k = 0; k < entry.link.length; k++) {
+
+      if (entry.link[k].rel == 'replies' && entry.link[k].type == 'text/html') {
+
+        commenttext = entry.link[k].title;
+
+        commenturl = entry.link[k].href;
+
+      }
+
+      if (entry.link[k].rel == 'alternate') {
+
+        posturl = entry.link[k].href;
+
+        break;
+
+      }
+
+    }
+
+    
+
+    if (commenttext.indexOf('0 Comments') > -1) commenttext = '0C';
+
+    else if (commenttext.indexOf('1 Comment') > -1) commenttext = '1C';
+
+    else if (commenttext.indexOf('Comments') > -1) commenttext = commenttext.replace('Comments', 'C').replace(' ', '');
+
+
+
+    var thumburl = '';
+
+    try {
+
+      thumburl = entry.media$thumbnail.url.replace('s72-c', 'w70-h70-c');
+
+    } catch (error) {
+
+      var contentStr = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+
+      var imgMatch = contentStr.match(/<img[^>]+src="([^">]+)"/);
+
+      if (imgMatch && imgMatch[1]) {
+
+        thumburl = imgMatch[1];
+
+      } else {
+
+        thumburl = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=70&auto=format&fit=crop';
+
+      }
+
+    }
+
+
+
+    htmlOutput += '<li>';
+
+    
+
+    if (showpostthumbnails && thumburl) {
+
+      htmlOutput += '<a href="' + posturl + '"><img class="roo-recent-thumb" src="' + thumburl + '" alt="' + posttitle + '"/></a>';
+
+    }
+
+    
+
+    htmlOutput += '<div class="roo-recent-info-block">';
+
+    htmlOutput += '<h4><a href="' + posturl + '">' + posttitle + '</a></h4>';
+
+    
+
+    if (showpostsummary) {
+
+      var postcontent = entry.summary ? entry.summary.$t : (entry.content ? entry.content.$t : '');
+
+      postcontent = postcontent.replace(/<\S[^>]*>/g, ""); 
+
+      if (postcontent.length > numchars) {
+
+        postcontent = postcontent.substring(0, numchars);
+
+        var quoteEnd = postcontent.lastIndexOf(" ");
+
+        postcontent = (quoteEnd > 0 ? postcontent.substring(0, quoteEnd) : postcontent) + '...';
+
+      }
+
+      htmlOutput += '<span class="roo-recent-summary">' + postcontent + '</span>';
+
+    }
+
+    
+
+    var metaItems = [];
+
+    if (showpostdate) {
+
+      var postdate = entry.published.$t;
+
+      var cdyear = postdate.substring(2, 4);
+
+      var cdmonth = postdate.substring(5, 7);
+
+      var cdday = postdate.substring(8, 10);
+
+      metaItems.push(cdday + '/' + cdmonth + '/' + cdyear);
+
+    }
+
+    
+
+    if (showcommentnum && commenturl) {
+
+      metaItems.push('<a href="' + commenturl + '">' + commenttext + '</a>');
+
+    }
+
+    
+
+    if (displaymore) {
+
+      metaItems.push('<a href="' + posturl + '">»</a>');
+
+    }
+
+    
+
+    if (metaItems.length > 0) {
+
+      htmlOutput += '<span class="roo-recent-meta">' + metaItems.join('|') + '</span>';
+
+    }
+
+    
+
+    htmlOutput += '</div>';
+
+    htmlOutput += '</li>';
+
+  }
+
+  
+
+  htmlOutput += '</ul>';
+
+  container.innerHTML = htmlOutput;
+
+}
+
+</script>
+
+<script src='https://lostgirl-wasd.blogspot.com/feeds/posts/default?orderby=published&alt=json-in-script&callback=showrecentpostswiththumbs'></script>

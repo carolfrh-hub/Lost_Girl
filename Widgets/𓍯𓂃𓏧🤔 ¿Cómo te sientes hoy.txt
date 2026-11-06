@@ -1,0 +1,257 @@
+<!-- WIDGET MEJORADO: MOOD.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-mood-widget">
+  
+  <!-- Barra de título superior centrada con línea punteada muy leve -->
+  <div class="roo-mood-header">
+    <span class="roo-mood-title-text">[ MOOD.SYS ]</span>
+    <span class="roo-mood-status-dot">●</span>
+  </div>
+
+  <div class="roo-mood-screen">
+    <div class="roo-mood-box">
+      <h3 class="roo-mood-title">¿CÓMO TE SIENTES HOY?</h3>
+
+      <div class="roo-mood-grid" id="rooMoodGrid">
+        <div class="roo-mood-item" data-mood="smile">
+          <img src="https://cdn3.emoji.gg/emojis/8874-pixel-emoji-long-smile.png" alt="smile" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="expressionless">
+          <img src="https://cdn3.emoji.gg/emojis/6786-pixel-emoji-expressionless.png" alt="expressionless" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="woozy">
+          <img src="https://cdn3.emoji.gg/emojis/7169-pixel-emoji-woozy-face.png" alt="woozy" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="sad">
+          <img src="https://cdn3.emoji.gg/emojis/4318-pixel-emoji-sad.png" alt="sad" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="nerd">
+          <img src="https://cdn3.emoji.gg/emojis/3176-pixel-emoji-nerd.png" alt="nerd" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="unamused">
+          <img src="https://cdn3.emoji.gg/emojis/4954-pixel-emoji-unamused.png" alt="unamused" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="kissing">
+          <img src="https://cdn3.emoji.gg/emojis/3493-pixel-emoji-kissing.png" alt="kissing" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="mask">
+          <img src="https://cdn3.emoji.gg/emojis/4609-pixel-emoji-mask.png" alt="mask" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="confounded">
+          <img src="https://cdn3.emoji.gg/emojis/8742-pixel-emoji-confounded.png" alt="confounded" />
+        </div>
+
+        <div class="roo-mood-item" data-mood="anonymous">
+          <img src="https://cdn3.emoji.gg/emojis/2014-pixel-emoji-anonymous.png" alt="anonymous" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+.roo-mood-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cabecera superior con título en gris leve y línea punteada muy leve */
+.roo-mood-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-mood-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: moodBlink 1.5s infinite alternate;
+}
+
+@keyframes moodBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal */
+.roo-mood-screen {
+  background: #000000;
+  border: none;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-mood-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.roo-mood-box {
+  width: 100%;
+  background: transparent;
+  padding: 12px 10px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-mood-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-mood-widget:hover .roo-mood-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.roo-mood-title {
+  font-size: 10.5px;
+  color: #d5d5d5;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-mood-widget:hover .roo-mood-title {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+.roo-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.roo-mood-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.roo-mood-item img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.roo-mood-item:hover {
+  background: rgba(255, 0, 30, 0.15);
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.4);
+}
+
+.roo-mood-item:hover img {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+/* Estado Seleccionado */
+.roo-mood-item.selected {
+  background: #ff001e !important;
+  border-color: #ff001e !important;
+  box-shadow: 0 0 10px #ff001e;
+}
+
+.roo-mood-item.selected img {
+  transform: scale(1.08);
+}
+
+/* Efecto de apagado para los no seleccionados */
+.roo-mood-grid.has-selection .roo-mood-item:not(.selected) {
+  opacity: 0.35;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const grid = document.getElementById("rooMoodGrid");
+  if (!grid) return;
+  const items = grid.querySelectorAll(".roo-mood-item");
+
+  const savedMood = localStorage.getItem("roo_user_mood");
+  if (savedMood) {
+    const activeItem = grid.querySelector(`[data-mood="${savedMood}"]`);
+    if (activeItem) {
+      activeItem.classList.add("selected");
+      grid.classList.add("has-selection");
+    }
+  }
+
+  items.forEach(item => {
+    item.addEventListener("click", function() {
+      const moodValue = item.getAttribute("data-mood");
+
+      if (item.classList.contains("selected")) {
+        item.classList.remove("selected");
+        grid.classList.remove("has-selection");
+        localStorage.removeItem("roo_user_mood");
+        return;
+      }
+
+      items.forEach(i => i.classList.remove("selected"));
+
+      item.classList.add("selected");
+      grid.classList.add("has-selection");
+      localStorage.setItem("roo_user_mood", moodValue);
+    });
+  });
+});
+</script>

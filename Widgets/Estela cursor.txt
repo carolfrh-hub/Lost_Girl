@@ -1,0 +1,154 @@
+<style type="text/css">
+#rooCursorCanvas{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+</style>
+
+<canvas id="rooCursorCanvas"></canvas>
+
+<script type="text/javascript">
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const canvas = document.getElementById("rooCursorCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    let particles = [];
+    let clickVisuals = [];
+
+    // --- CLASE: ESTRELLA BRILLANTE Y COPO DE NIEVE EN LA ESTELA ---
+    class Sparkle {
+      constructor(x, y) {
+        this.x = x + (Math.random() - 0.5) * 12;
+        this.y = y + (Math.random() - 0.5) * 12;
+        this.size = Math.random() * 7 + 3; // Tamaño de la partícula
+        this.vx = (Math.random() - 0.5) * 1.0;
+        this.vy = (Math.random() - 0.5) * 1.0 - 0.2; // Ligero flote hacia arriba
+        this.alpha = 1;
+        this.decay = Math.random() * 0.025 + 0.015;
+        this.rotation = Math.random() * Math.PI;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.1;
+        
+        // 50% probabilidad de ser estrella brillante o copo de nieve sutil
+        this.isSnowFlake = Math.random() < 0.5;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        this.rotation += this.rotationSpeed;
+        this.size *= 0.95;
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        
+        // Brillo luminoso general para toda la estela
+        ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+        ctx.shadowBlur = 12;
+
+        if (this.isSnowFlake) {
+          // Dibujar como un copo de nieve tenue / círculo suave
+          ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Dibujar estrella brillante de 4 puntas blanca
+          ctx.fillStyle = "rgba(255, 255, 255, 1)";
+          ctx.beginPath();
+          let s = this.size;
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(0, 0, s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, s);
+          ctx.quadraticCurveTo(0, 0, -s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -s);
+          ctx.fill();
+        }
+        
+        ctx.restore();
+      }
+    }
+
+    // --- CLASE: HUELLA FLOTANTE AL HACER CLIC ---
+    class PopEmoji {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.alpha = 1;
+        this.size = 24;
+        this.vy = -1.8;
+        this.scale = 0.5; 
+      }
+      update() { 
+        this.y += this.vy; 
+        this.alpha -= 0.025; 
+        if (this.scale < 1) this.scale += 0.1; 
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.font = `${this.size * this.scale}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🐾", this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    // --- EVENTOS ---
+    window.addEventListener("mousemove", (e) => {
+      // Genera partículas de forma fluida al mover el cursor
+      if (Math.random() < 0.65) {
+        particles.push(new Sparkle(e.clientX, e.clientY));
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      clickVisuals.push(new PopEmoji(e.clientX, e.clientY));
+      // Estallido adicional de estrellas y copos blancos al hacer clic
+      for (let i = 0; i < 14; i++) {
+        particles.push(new Sparkle(e.clientX, e.clientY));
+      }
+    });
+
+    // --- BUCLE DE RENDER ---
+    function loop() {
+      ctx.clearRect(0, 0, width, height);
+      
+      particles.forEach((p, i) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0 || p.size <= 0.5) particles.splice(i, 1);
+      });
+
+      clickVisuals.forEach((p, i) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) clickVisuals.splice(i, 1);
+      });
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Ajustar tamaño si se redimensiona la ventana
+    window.addEventListener("resize", () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    });
+  });
+})();
+</script>

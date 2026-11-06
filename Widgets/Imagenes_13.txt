@@ -1,0 +1,66 @@
+<!-- WIDGET 13: IMAGEN ALEATORIA (PURO) -->
+<div class="roo-random-widget-13">
+  <img id="rooRandomImg13" src="" alt="Random System Asset 13" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-13 {
+  width: 100%;
+  max-width: 100%;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  user-select: none;
+}
+
+.roo-random-widget-13 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.roo-random-widget-13 img:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.6));
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const imgElement13 = document.getElementById("rooRandomImg13");
+    if (!imgElement13) return;
+
+    // Lista exclusiva para el Widget 13 actualizada con todas las imágenes
+    const widgetImages13 = [
+      "https://i.pinimg.com/1200x/7a/a0/8c/7aa08cacd906ee8bd509aec8f132bbac.jpg",
+      "https://i.pinimg.com/1200x/7c/00/88/7c0088cbbfa5636c0528812940317bbe.jpg",
+      "https://imgur.com/boiaHaP.gif",
+      "https://i.pinimg.com/736x/42/73/76/427376d46b09740204d43b46a1c9860c.jpg",
+      "https://i.pinimg.com/736x/46/62/db/4662db28cbbf23a9bd20c66612728cf0.jpg",
+      "https://i.pinimg.com/1200x/0e/98/27/0e982747c6cd76370f40d1bf2dc81928.jpg"
+    ];
+
+    // Selección aleatoria exclusiva para este widget
+    const selectedUrl13 = widgetImages13[Math.floor(Math.random() * widgetImages13.length)];
+    imgElement13.src = selectedUrl13;
+
+    // Manejo de error independiente por si falla alguna carga
+    imgElement13.onerror = function() {
+      this.style.display = "none";
+    };
+  });
+})();
+</script>

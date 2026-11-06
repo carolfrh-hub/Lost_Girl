@@ -1,0 +1,790 @@
+<!-- ============================================================
+     LOST GIRL — SISTEMA COMPLETO: SPLASH, TOUR & ASISTENTE
+     ============================================================ -->
+
+<!-- 1. PANTALLA DE CARGA (SPLASH SCREEN CON ESPADA Y VIDEO) -->
+<div id="custom-splash-screen">
+  <div id="splash-content">
+    <div id="splash-message">Abre una fuente oscura</div>
+    <img id="splash-image" src="https://i.imgur.com/1PE9xgT.png" alt="Espada Oscura" />
+  </div>
+  
+  <video id="splash-video" playsinline>
+    <source src="https://files.catbox.moe/421hfn.mp4" type="video/mp4">
+  </source></video>
+</div>
+
+<!-- 2. WIDGET DEL ASISTENTE FLOTANTE (DERECHA) -->
+<div id="rooAssistantContainer" class="roo-assistant-minimized">
+  <div id="rooAssistantTab" class="roo-assistant-tab">
+    <span class="roo-tab-text">¿necesitas ayuda?</span>
+    <span class="roo-tab-icon">💬</span>
+  </div>
+
+  <div id="rooAssistantExpanded" class="roo-assistant-expanded" style="display: none;">
+    <div class="roo-comic-wrapper">
+      <div class="roo-speech-box">
+        <div class="roo-speech-header">
+          <span class="roo-speech-title-text">[ SYSTEM.LOG ]</span>
+          <span class="roo-speech-status-dot">●</span>
+          <button type="button" id="rooCloseAssistantBtn" class="roo-speech-close" aria-label="Cerrar">✕</button>
+        </div>
+        
+        <div class="roo-speech-scroll">
+          <div class="roo-speech-body">
+            <p class="roo-txt-welcome">¡Bienvenid@ a <strong>Lost girl</strong>!</p>
+            
+            <div class="roo-txt-section">
+              <span class="roo-txt-title">📍 Distribución del sitio:</span>
+              <ul>
+                <li><strong>Centro:</strong> Posts recientes y zona de lectura principal.</li>
+                <li><strong>Izquierda:</strong> Actividades interactivas y widgets.</li>
+                <li><strong>Derecha:</strong> Más sobre mí y redes.</li>
+              </ul>
+            </div>
+
+            <div class="roo-txt-section">
+              <span class="roo-txt-title">🗺️ Guía rápida de exploración:</span>
+              <ul>
+                <li>📌 <strong>Entrada fijada:</strong> Mi obra maestra. Si eres nuev@, es un buen punto de partida.</li>
+                <li>🕒 <strong>Últimas 5 entradas:</strong> Acceso rápido a los archivos más recientes.</li>
+                <li>🎲 <strong>Botón "No sé qué leer":</strong> Te enviará a una entrada aleatoria.</li>
+              </ul>
+            </div>
+
+            <div class="roo-txt-section">
+              <span class="roo-txt-title">🦌 No te pierdas:</span>
+              <ul>
+                <li>🧩 <strong>Widgets aleatorios:</strong> Algunos widgets cambian al actualizar.</li>
+                <li>📚 <strong>¿Llegaste al final?:</strong> Pulsa <strong>"Entradas antiguas"</strong> para más archivos.</li>
+                <li>🏠 <strong>¿Te has perdido?:</strong> Haz clic en el banner principal para volver al inicio.</li>
+                <li>🎵 <strong>Consejo importante:</strong> Cuidado con reproducir todos los reproductores a la vez &gt;.&lt;</li>
+                <li>👻 <strong>Si aparece un screamer:</strong> Mantén la calma, te devolverá automáticamente.</li>
+              </ul>
+            </div>
+
+            <div class="roo-txt-section">
+              <span class="roo-txt-title">🔎 Sugerencias:</span>
+              <ul>
+                <li>Explora más allá de los posts principales.</li>
+                <li>No todo el contenido está pensado para encontrarse a la primera.</li>
+              </ul>
+            </div>
+
+            <p class="roo-txt-footer">
+              <em>Este blog existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar. Gracias por visitar Lost Girl. ✨ Pásatela bien :b.</em>
+            </p>
+
+            <!-- Botón integrado para repetir el tour -->
+            <div style="text-align: center; margin-top: 10px;">
+              <button type="button" id="rooRepeatTourBtn" style="background: #0a0a0d; color: #fff; border: 1px solid #83242a; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: bold; box-shadow: 0 2px 0 rgba(131,36,42,.6); transition: all 0.2s;">
+                🔁 Repetir tour
+              </button>
+            </div>
+
+          </div>
+        </div>
+        <div class="roo-comic-tail"></div>
+      </div>
+
+      <div id="rooAssistantAvatar">
+        <img src="https://i.pinimg.com/736x/e9/f4/fb/e9f4fb6099effd9931bc3965d7b5d6dc.jpg" alt="system assistant" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ESTILOS CSS UNIFICADOS (TOUR Y ASISTENTE) -->
+<style type='text/css'>
+/*<![CDATA[*/
+#kg-tour{
+  --kg-s:140px;
+  --kg-font:"Courier New",Courier,monospace;
+  --kg-pink:#ff001e; --kg-pink-d:#83242a; --kg-cream:#050505; --kg-ink:#d5d5d5;
+  position:fixed; left:0; top:0; right:0; bottom:0; z-index:2147483000;
+  display:none; opacity:0; transition:opacity .3s ease;
+  pointer-events:none; font-family:var(--kg-font); text-align:left;
+}
+#kg-tour.kg-on{display:block}
+#kg-tour.kg-show{opacity:1}
+#kg-tour.kg-boot .kg-character,#kg-tour.kg-boot .kg-dialogue{visibility:hidden}
+#kg-tour *{box-sizing:border-box}
+#kg-tour img{max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important}
+#kg-tour button{margin:0;text-transform:none;letter-spacing:normal}
+
+.kg-tour-catch{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:auto}
+
+.kg-tour-spot{
+  position:fixed; left:50%; top:50%; width:0; height:0; border-radius:10px;
+  box-shadow:0 0 0 150vmax rgba(0,0,0,.88); pointer-events:none;
+  transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease;
+}
+.kg-tour-spot::after{
+  content:""; position:absolute; left:-6px; top:-6px; right:-6px; bottom:-6px;
+  border:3px dashed #ff001e; border-radius:13px;
+  box-shadow:0 0 0 3px #83242a,0 0 30px 10px rgba(255,0,30,.7);
+  transition:opacity .3s;
+}
+.kg-tour-spot.kg-spot-off::after{opacity:0}
+
+/* ESTILOS PARA DESTACAR LOS BOTONES DE SALTAR / NO VOLVER A MOSTRAR */
+.kg-tour-never.kg-highlight-btn,
+.kg-tour-skip.kg-highlight-btn {
+  border-color: #ff001e !important;
+  background-color: #83242a !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(255, 0, 30, 0.9) !important;
+  animation: kg-btn-pulse 1s infinite alternate;
+}
+@keyframes kg-btn-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px rgba(255,0,30,0.6); }
+  100% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,0,30,1); }
+}
+
+.kg-character{
+  position:fixed; left:0; top:0; width:var(--kg-s); height:var(--kg-s); z-index:2; pointer-events:none;
+  transition:left .8s cubic-bezier(.34,1.5,.55,1),top .8s cubic-bezier(.34,1.5,.55,1);
+}
+.kg-char-body{position:relative;width:100%;height:100%;transform-origin:50% 90%;animation:kg-bob 2.8s ease-in-out infinite}
+.kg-char-ring{
+  position:absolute; left:0; top:0; right:0; bottom:0; border-radius:50%; padding:6px;
+  background:linear-gradient(160deg,#111 0%,#83242a 50%,#000 100%);
+  box-shadow:3px 5px 0 rgba(131,36,42,.5),0 0 0 2px #ff001e,inset 0 0 0 2px rgba(255,0,30,.4);
+}
+.kg-char-ring img{
+  position:absolute; left:6px; top:6px; width:calc(100% - 12px); height:calc(100% - 12px);
+  border-radius:50%; object-fit:cover; object-position:50% 20%; border:2px solid #ff001e; background:#000;
+}
+
+.kg-char-frame-1{ opacity:1; animation:kg-talk-closed 1s steps(1,end) infinite; }
+.kg-char-frame-2{ opacity:0; animation:kg-talk-open 1s steps(1,end) infinite; }
+
+@keyframes kg-talk-closed{ 0%,49.9%{opacity:1} 50%,100%{opacity:0} }
+@keyframes kg-talk-open{ 0%,49.9%{opacity:0} 50%,100%{opacity:1} }
+
+.kg-char-name,.kg-dlg-name{
+  position:absolute; font:bold 10px 'Courier New',Courier,monospace; letter-spacing:2px; color:#fff; white-space:nowrap;
+  padding:1px 10px 2px; background:#0a0a0d; border:1px solid #83242a; border-radius:6px;
+  text-shadow:0 0 4px #ff001e; box-shadow:0 2px 0 rgba(131,36,42,.5);
+}
+.kg-char-name{left:50%;bottom:-14px;transform:translateX(-50%) rotate(-3deg)}
+
+.kg-dialogue{
+  position:fixed; left:0; top:0; width:300px; z-index:3; pointer-events:auto; color:var(--kg-ink);
+  padding:22px 16px 11px; border:2px solid #ff001e; border-radius:10px;
+  background-color:#111111;
+  background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 1px, transparent 2px, transparent 4px);
+  box-shadow:0 0 20px rgba(255,0,30,0.6), inset 0 0 10px rgba(255,0,30,0.2);
+  transition:left .8s cubic-bezier(.34,1.5,.55,1) .07s,top .8s cubic-bezier(.34,1.5,.55,1) .07s;
+}
+.kg-dialogue::before{
+  content:""; position:absolute; left:6px; top:6px; right:6px; bottom:6px;
+  border:1px dashed rgba(131,36,42,.6); border-radius:6px; pointer-events:none;
+}
+.kg-dlg-name{left:12px; top:-12px; font-size:11px; transform:rotate(-2deg)}
+.kg-dlg-text{position:relative;font-size:12px;line-height:1.4;min-height:3em;max-height:160px;overflow-y:auto;white-space:pre-line;word-wrap:break-word;color:#ffffff;font-family:'Courier New',Courier,monospace;}
+.kg-dlg-foot{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.kg-dlg-count{font:10px 'Courier New',Courier,monospace;letter-spacing:1px;color:#888888}
+
+.kg-tour-next{
+  font:bold 11px 'Courier New',Courier,monospace; color:#fff; cursor:pointer; padding:4px 14px 5px;
+  border:1px solid #83242a; border-radius:6px; text-shadow:0 0 4px #ff001e;
+  background:#0a0a0d; box-shadow:0 2px 0 rgba(131,36,42,.6);
+  transition:transform .08s, filter .15s, background .2s;
+}
+.kg-tour-next:hover{background:#83242a;border-color:#ff001e;transform:translateY(-1px)}
+
+.kg-tour-skip{
+  position:fixed; top:12px; right:15px; z-index:5; pointer-events:auto; cursor:pointer;
+  font:10px 'Courier New',Courier,monospace; color:#ffffff; padding:4px 10px;
+  background:#111; border:1px solid #83242a; border-radius:6px;
+  box-shadow:0 0 8px rgba(131,36,42,0.5);
+  transition:all 0.2s;
+}
+.kg-tour-skip:hover{background:#83242a; border-color:#ff001e;}
+
+.kg-tour-never{
+  position:fixed; top:12px; right:135px; z-index:5; pointer-events:auto; cursor:pointer;
+  font:10px 'Courier New',Courier,monospace; color:#aaaaaa; padding:4px 10px;
+  background:#111; border:1px solid #83242a; border-radius:6px;
+  box-shadow:0 0 8px rgba(131,36,42,0.5);
+  transition:all 0.2s;
+}
+.kg-tour-never:hover{background:#83242a; color:#fff; border-color:#ff001e;}
+
+@keyframes kg-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes kg-pop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+
+/* ESTILOS DEL ASISTENTE FLOTANTE */
+#rooAssistantContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999995;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+.roo-assistant-tab {
+  background: #111111;
+  border: 2px solid #83242a;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  transition: all 0.2s ease;
+}
+.roo-assistant-tab:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.7), inset 0 0 10px rgba(255, 0, 30, 0.3);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+.roo-tab-icon { color: #ff001e; font-size: 12px; }
+.roo-assistant-expanded { display: flex; flex-direction: column; animation: rooExpandPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.roo-comic-wrapper { position: relative; display: flex; flex-direction: column; align-items: flex-end; padding-bottom: 66px; }
+
+.roo-speech-box {
+  width: 310px; background: #111111; border: 2px solid #83242a; border-radius: 10px;
+  padding: 12px 14px; box-sizing: border-box; box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  position: relative; text-align: left; z-index: 2; overflow: visible !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.roo-speech-box:hover { border-color: #ff001e; box-shadow: 0 0 16px rgba(255, 0, 30, 0.7), inset 0 0 10px rgba(255, 0, 30, 0.3); }
+.roo-speech-box:hover .roo-speech-header { border-bottom-color: rgba(255, 0, 30, 0.6); color: #ff001e; }
+
+.roo-speech-scroll {
+  max-height: 290px; overflow-y: auto; padding-right: 4px; position: relative;
+  background: #000000; border-radius: 6px; padding: 8px; border: 1px solid rgba(131, 36, 42, 0.4);
+}
+.roo-speech-scroll::-webkit-scrollbar { width: 4px; }
+.roo-speech-scroll::-webkit-scrollbar-track { background: #050505; }
+.roo-speech-scroll::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+.roo-speech-scroll::-webkit-scrollbar-thumb:hover { background: #ff001e; }
+
+.roo-speech-header {
+  background: #0a0a0d; border-bottom: 1px dashed rgba(131, 36, 42, 0.4); padding: 8px 10px;
+  font-size: 10px; letter-spacing: 1.5px; color: #888888; display: flex; justify-content: center;
+  align-items: center; position: relative; box-sizing: border-box; font-weight: bold; margin-bottom: 8px;
+  border-radius: 6px 6px 0 0; transition: all 0.3s ease;
+}
+.roo-speech-status-dot { color: #ff001e; font-size: 8px; position: absolute; right: 24px; animation: assistantBlink 1.5s infinite alternate; }
+@keyframes assistantBlink { 0% { opacity: 0.3; } 100% { opacity: 1; text-shadow: 0 0 6px #ff001e; } }
+
+.roo-speech-close { background: transparent; border: none; color: #aaaaaa; font-size: 11px; font-weight: bold; cursor: pointer; position: absolute; right: 8px; padding: 0; transition: color 0.2s; }
+.roo-speech-close:hover { color: #ff001e; }
+
+.roo-speech-body { color: #d5d5d5; font-size: 10px; line-height: 1.45; position: relative; z-index: 11; }
+.roo-speech-body strong { color: #ffffff; }
+.roo-txt-welcome { margin: 0 0 8px 0; font-size: 10.5px; color: #ffffff; }
+.roo-txt-section { margin-bottom: 8px; background: #050505; border: 1px solid rgba(131, 36, 42, 0.4); border-left: 2px solid #83242a; padding: 5px 7px; border-radius: 0 4px 4px 0; }
+.roo-txt-title { display: block; font-weight: bold; color: #ffffff; margin-bottom: 3px; font-size: 9.5px; letter-spacing: 0.5px; }
+.roo-speech-body ul { margin: 0; padding-left: 12px; }
+.roo-speech-body li { margin-bottom: 3px; color: #b5b5b5; }
+.roo-txt-footer { margin: 6px 0 0 0; color: #999999; font-size: 9.5px; border-top: 1px dashed rgba(131, 36, 42, 0.4); padding-top: 5px; }
+
+.roo-comic-tail {
+  position: absolute; bottom: -14px; right: 20px; width: 0; height: 0;
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 14px solid #83242a; z-index: 10;
+}
+.roo-comic-tail::after {
+  content: ""; position: absolute; top: -15px; left: -10px; width: 0; height: 0;
+  border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 13px solid #111111; z-index: 11;
+}
+
+#rooAssistantAvatar { position: absolute; bottom: 0; right: 6px; width: 48px; height: 48px; cursor: pointer; z-index: 5; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.9)); transition: transform 0.2s; }
+#rooAssistantAvatar:hover { animation: rooCatWiggle 0.5s ease-in-out infinite; }
+#rooAssistantAvatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid rgba(131, 36, 42, 0.6); }
+
+@keyframes rooCatWiggle { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-5px) rotate(-6deg); } 75% { transform: translateX(5px) rotate(6deg); } }
+@keyframes rooExpandPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/*]]>*/
+</style>
+
+<!-- 4. ESTILOS DEL SPLASH SCREEN -->
+<style>
+#custom-splash-screen {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000000;
+  z-index: 999999; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: opacity 1s ease-in-out; opacity: 1;
+}
+#splash-content {
+  position: absolute; text-align: center; cursor: grab; user-select: none; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+#splash-content:active { cursor: grabbing; }
+#splash-message {
+  color: #ffffff; font-family: 'Courier New', Courier, monospace; font-size: 18px; letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6); margin-bottom: 20px; pointer-events: none; white-space: nowrap;
+}
+#splash-image { max-width: 180px; height: auto; display: block; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2)); }
+#splash-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90vw; height: 90vh; object-fit: contain; display: none; z-index: 10; background-color: #000000; }
+#custom-splash-screen.fade-out { opacity: 0; pointer-events: none; }
+</style>
+
+<!-- 5. LOGICA JAVASCRIPT UNIFICADA -->
+<script>
+//<![CDATA[
+(function () {
+  'use strict';
+
+  var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+  if (isMobile) {
+    var sp = document.getElementById('custom-splash-screen');
+    if (sp) sp.remove();
+    return;
+  }
+
+  // --- CONFIGURACIÓN DEL TOUR DE 12 PASOS ---
+  var KG = {
+    storageKey: 'lostGirlTourNeverShow',
+    imageClosed: 'https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg', 
+    imageOpen: 'https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg',    
+    name: 'Wasd',
+    typeSpeed: 16,
+    charSize: 140,
+    charSizeMobile: 72,
+    dialogueWidth: 300,
+    mobileBreakpoint: 700,
+    nextLabel: 'siguiente',
+    finishLabel: '¡vamos!',
+
+    scenes: [
+      { id: 'step1', pos: { fx: 0.5, fy: 0.4 }, dlg: 'below', anim: 'wiggle', highlightBtns: true,
+        text: "𖦹 Bienvenid@ a Lost Girl! Soy Wasd, déjame darte un breve recorrido, o si gustas puedes saltarlo." },
+      
+      { id: 'step2', target: ['.blog-posts', '#Blog1', 'main', '.main-wrap'], side: 'auto', along: 0.3, dlg: 'auto', anim: 'hop',
+        text: "𖦹 Esta es la zona principal de lectura, aquí podrás leer todas las entradas, teorías y archivos que he preparado para ti." },
+      
+      { id: 'step3', target: '#sidebar-left-1, #sidebar, .sidebar', side: 'right', along: 0.3, dlg: 'auto', anim: 'wiggle',
+        text: "𖦹 Aquí encontrarás lo destacado del blog, actividades interactivas y formas de seguir conectado para que no te pierdas nada." },
+      
+      { 
+        id: 'step4', 
+        target: '#sidebar-right-1, .right-sidebar, .widget-footer', 
+        side: 'left', 
+        along: 0.3, 
+        dlg: 'auto', 
+        anim: 'hop',
+        text: "𖦹Aquí podrás encontrar más sobre mí, poner música (mi playlist de canciones favoritas), chatear con más usuarios del blog y encontrar un par de secretos." 
+      },
+      
+      { id: 'step6', action: 'scrollToTop', target: '.header, #header, header, .header-inner', side: 'below', along: 0.5, dlg: 'below', anim: 'hop',
+        text: "𖦹 Te has perdido? Haz clic en el banner principal para volver al inicio." },
+      
+     { id: 'step7', action: 'scrollToBottom', target: '.blog-pager, .blog-pager-older-link, #blog-pager', side: 'above', along: 0.5, dlg: 'above', anim: 'wiggle',
+  text: "𖦹 Llegaste al final? Si llegaste al final da click en 'Entradas Antiguas' para poder seguir leyendo más posts." },
+      
+      { id: 'step8', action: 'scrollToCenter', pos: { fx: 0.5, fy: 0.5 }, dlg: 'above', anim: 'hop',
+        text: "𖦹 Algunos widgets cambian al actualizar, si buscas uno en específico, usa las flechas debajo de cada widget para encontrar lo que buscas." },
+      
+      { id: 'step9', pos: { fx: 0.5, fy: 0.5 }, dlg: 'above', anim: 'wiggle',
+        text: "𖦹 Consejos importantes:\n- Cuidado con reproducir muchos sonidos a la vez.\n- Si aparece un screamer: Mantén la calma, cuando termine te devolverá automáticamente a donde estabas." },
+      
+      { id: 'step10', pos: { fx: 0.5, fy: 0.5 }, dlg: 'above', anim: 'hop',
+        text: "𖦹 Explora más allá de los posts principales. No todo el contenido está pensado para encontrarse a la primera." },
+      
+      { id: 'step11', action: 'scrollToBottom', target: '#rooAssistantContainer, #rooAssistantTab', side: 'above', along: 0.5, dlg: 'above', anim: 'wiggle',
+        text: "𖦹 Si gustas retomar el tour puedes buscar ayuda." },
+      
+      { id: 'step12', pos: { fx: 0.5, fy: 0.5 }, dlg: 'above', anim: 'hop',
+        text: "𖦹 Este blog existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar.\nGracias por visitar Lost Girl. \nPásatela bien :b." },
+      
+      { id: 'step13', action: 'scrollToTop', pos: { fx: 0.5, fy: 0.5 }, dlg: 'below', anim: 'wiggle',
+        text: "𖦹  Eso es todo por ahora!\nexplora con total libertad y diviértete descubriendo los secretos del blog." }
+    ]
+  };
+
+  function checkNeverShow() {
+    try {
+      var val = localStorage.getItem(KG.storageKey);
+      var today = new Date().toISOString().slice(0, 10);
+      return val === today;
+    } catch(e) { return false; }
+  }
+
+  var root, ui = {}, scenes = [], cur = null, idx = -1;
+  var running = false, typing = false, first = true, mobile = false;
+  var typeT = null, arriveT = null, hideT = null;
+  var token = 0;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(v, Math.max(a, b))); }
+
+  function findTarget(sc) {
+    var list = sc.target;
+    if (!list) return null;
+    if (typeof list === 'string') list = [list];
+    for (var i = 0; i < list.length; i++) {
+      var el = null;
+      try { el = document.querySelector(list[i]); } catch (e) {}
+      if (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return el;
+      }
+    }
+    return null;
+  }
+
+  function build() {
+    if (root) return;
+    root = document.createElement('div');
+    root.id = 'kg-tour';
+    root.setAttribute('role', 'dialog');
+    root.innerHTML =
+      '<div class="kg-tour-catch"></div>' +
+      '<div class="kg-tour-spot kg-spot-off"></div>' +
+      '<button type="button" class="kg-tour-never">no volver a mostrar</button>' +
+      '<button type="button" class="kg-tour-skip">saltar tour ×</button>' +
+      '<div class="kg-character"><div class="kg-char-body">' +
+        '<div class="kg-char-ring">' +
+          '<img class="kg-char-frame kg-char-frame-1" alt="' + KG.name + '" />' +
+          '<img class="kg-char-frame kg-char-frame-2" alt="' + KG.name + '" />' +
+        '</div>' +
+        '<div class="kg-char-name">' + KG.name + '</div>' +
+      '</div></div>' +
+      '<div class="kg-dialogue">' +
+        '<div class="kg-dlg-name">' + KG.name + '</div>' +
+        '<div class="kg-dlg-text" aria-live="polite"><span class="kg-typed"></span><span class="kg-ghost"></span></div>' +
+        '<div class="kg-dlg-foot"><span class="kg-dlg-count"></span>' +
+        '<button type="button" class="kg-tour-next"></button></div>' +
+      '</div>';
+    document.body.appendChild(root);
+
+    ui.spot = root.querySelector('.kg-tour-spot');
+    ui.char = root.querySelector('.kg-character');
+    ui.dlg = root.querySelector('.kg-dialogue');
+    ui.typed = root.querySelector('.kg-typed');
+    ui.ghost = root.querySelector('.kg-ghost');
+    ui.count = root.querySelector('.kg-dlg-count');
+    ui.next = root.querySelector('.kg-tour-next');
+    ui.skip = root.querySelector('.kg-tour-skip');
+    ui.never = root.querySelector('.kg-tour-never');
+
+    ui.ring = root.querySelector('.kg-char-ring');
+    ui.ring.querySelector('.kg-char-frame-1').src = KG.imageClosed;
+    ui.ring.querySelector('.kg-char-frame-2').src = KG.imageOpen;
+
+    ui.next.addEventListener('click', advance);
+    ui.skip.addEventListener('click', function () { finish(); });
+    ui.never.addEventListener('click', function () {
+      try {
+        var today = new Date().toISOString().slice(0, 10);
+        localStorage.setItem(KG.storageKey, today);
+      } catch(e) {}
+      finish();
+    });
+  }
+
+  function setSpot(l, t, w, h) {
+    var s = ui.spot.style;
+    s.left = l + 'px'; s.top = t + 'px'; s.width = w + 'px'; s.height = h + 'px';
+    ui.spot.classList.remove('kg-spot-off');
+  }
+
+  function collapseSpot() {
+    var s = ui.spot.style;
+    s.left = (window.innerWidth / 2) + 'px'; s.top = (window.innerHeight / 2) + 'px';
+    s.width = '0px'; s.height = '0px';
+    ui.spot.classList.add('kg-spot-off');
+  }
+
+  function setText(full, n) { ui.typed.textContent = full.slice(0, n); ui.ghost.textContent = full.slice(n); }
+  function type() {
+    var full = cur.text, n = 0;
+    typing = true;
+    typeT = setInterval(function () {
+      n++; setText(full, n);
+      if (n >= full.length) done();
+    }, KG.typeSpeed);
+  }
+  function finishTyping() { clearInterval(typeT); setText(cur.text, cur.text.length); done(); }
+  function done() {
+    clearInterval(typeT); typing = false;
+    root.classList.add('kg-dlg-done');
+    try { ui.next.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function dlgXY(side, cx, cy, S, dw, dh, gap) {
+    switch (side) {
+      case 'left': return [cx - gap - dw, cy + S / 2 - dh / 2];
+      case 'below': return [cx + S / 2 - dw / 2, cy + S + gap + 10];
+      case 'above': return [cx + S / 2 - dw / 2, cy - gap - dh];
+      default: return [cx + S + gap, cy + S / 2 - dh / 2];
+    }
+  }
+
+  function pickDialogue(pref, cx, cy, S, dw, dh, vw, vh, M) {
+    var order = (pref && pref !== 'auto') ? [pref] : ['right', 'left', 'below', 'above'];
+    var best = null;
+    for (var i = 0; i < order.length; i++) {
+      var p = dlgXY(order[i], cx, cy, S, dw, dh, 12), x = p[0], y = p[1];
+      var ov = Math.max(0, M - x) + Math.max(0, x + dw + M - vw) + Math.max(0, M - y) + Math.max(0, y + dh + M - vh);
+      var score = ov * 10;
+      if (!best || score < best.score) best = { x: x, y: y, score: score };
+    }
+    return best;
+  }
+
+  function layout(sc, instant) {
+    var vw = window.innerWidth, vh = window.innerHeight, M = 10;
+    var S = mobile ? KG.charSizeMobile : KG.charSize;
+    root.style.setProperty('--kg-s', S + 'px');
+
+    var dw = mobile ? vw - 2 * M : Math.min(KG.dialogueWidth, vw - 2 * M);
+    ui.dlg.style.width = dw + 'px';
+    var dh = ui.dlg.offsetHeight;
+
+    var el = findTarget(sc), r = el ? el.getBoundingClientRect() : null, vis = null;
+    if (r) {
+      vis = { l: Math.max(r.left, 0), t: Math.max(r.top, 0), r: Math.min(r.right, vw), b: Math.min(r.bottom, vh) };
+      if (vis.r <= vis.l || vis.b <= vis.t) vis = null;
+    }
+
+    if (vis && sc.highlight !== false) {
+      var pad = 8;
+      setSpot(Math.max(vis.l - pad, 2), Math.max(vis.t - pad, 2), Math.min(vis.r + pad, vw - 2) - Math.max(vis.l - pad, 2), Math.min(vis.b + pad, vh - 2) - Math.max(vis.t - pad, 2));
+    } else { collapseSpot(); }
+
+    var cx, cy, dx, dy;
+    if (vis) {
+      cx = vis.l + (vis.r - vis.l) / 2 - S / 2;
+      cy = vis.t - S - 15;
+      if (cy < M) cy = vis.b + 15;
+    } else if (sc.pos) {
+      cx = sc.pos.fx * vw - S / 2;
+      cy = sc.pos.fy * vh - S / 2;
+    } else { 
+      cx = vw / 2 - S / 2; 
+      cy = vh / 2 - S / 2; 
+    }
+    cx = clamp(cx, M, vw - S - M);
+    cy = clamp(cy, M, vh - S - M - 14);
+
+    var best = pickDialogue(sc.dlg, cx, cy, S, dw, dh, vw, vh, M);
+    dx = clamp(best.x, M, vw - dw - M);
+    dy = clamp(best.y, M, vh - dh - M);
+
+    if (instant) root.classList.add('kg-nomove');
+    ui.char.style.left = cx + 'px'; ui.char.style.top = cy + 'px';
+    ui.dlg.style.left = dx + 'px'; ui.dlg.style.top = dy + 'px';
+    if (instant) { void root.offsetWidth; root.classList.remove('kg-nomove'); }
+  }
+
+  function go(i) {
+    var sc = scenes[i];
+
+    if (sc.action === 'scrollToBottom') {
+      window.scrollTo({ top: document.body.scrollHeight - window.innerHeight - 50, behavior: 'smooth' });
+    } else if (sc.action === 'scrollToTop') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (sc.action === 'scrollToCenter') {
+      window.scrollTo({ top: (document.body.scrollHeight - window.innerHeight) / 2, behavior: 'smooth' });
+    } else if (!sc.target && i === 0) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (sc.highlightBtns) {
+      ui.skip.classList.add('kg-highlight-btn');
+      ui.never.classList.add('kg-highlight-btn');
+    } else {
+      ui.skip.classList.remove('kg-highlight-btn');
+      ui.never.classList.remove('kg-highlight-btn');
+    }
+
+    idx = i; cur = sc; token++;
+    var my = token;
+    clearInterval(typeT); clearTimeout(arriveT); typing = false;
+
+    mobile = window.matchMedia('(max-width:' + KG.mobileBreakpoint + 'px)').matches;
+    root.classList.toggle('kg-mobile', mobile);
+    root.classList.remove('kg-dlg-done');
+
+    setText(sc.text, 0);
+    ui.next.innerHTML = ((i === scenes.length - 1) ? KG.finishLabel : KG.nextLabel) + ' <span class="kg-arrow">→</span>';
+    ui.count.textContent = (i + 1) + ' / ' + scenes.length;
+
+    setTimeout(function() { arrive(my); }, 500); 
+  }
+
+  function arrive(my) {
+    if (my !== token) return;
+    var firstRun = first;
+    layout(cur, firstRun);
+    if (firstRun) {
+      first = false;
+      root.classList.remove('kg-boot');
+      root.classList.add('kg-enter');
+      setTimeout(function () { root.classList.remove('kg-enter'); }, 900);
+    }
+    arriveT = setTimeout(function () { if (my === token) type(); }, firstRun ? 700 : 750);
+  }
+
+  function advance() {
+    if (!running) return;
+    if (typing) { finishTyping(); return; }
+    if (idx >= scenes.length - 1) {
+      finish();
+    } else {
+      go(idx + 1);
+    }
+  }
+
+  function start() {
+    if (running) return;
+    build();
+    clearTimeout(hideT);
+    scenes = KG.scenes;
+    running = true; first = true; idx = -1; token++;
+    root.classList.add('kg-on', 'kg-boot');
+    root.classList.remove('kg-show', 'kg-enter');
+    collapseSpot();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { root.classList.add('kg-show'); go(0); });
+    });
+  }
+
+  function finish() {
+    if (!running) return;
+    running = false; token++;
+    clearInterval(typeT); clearTimeout(arriveT);
+    ui.skip.classList.remove('kg-highlight-btn');
+    ui.never.classList.remove('kg-highlight-btn');
+    root.classList.remove('kg-show');
+    hideT = setTimeout(function () { root.classList.remove('kg-on'); }, 350);
+  }
+
+  window.kiranaTour = { start: start, skip: finish };
+
+  // --- LÓGICA DE LA PANTALLA DE CARGA (SPLASH SCREEN) ---
+  const splash = document.getElementById('custom-splash-screen');
+  const content = document.getElementById('splash-content');
+  const video = document.getElementById('splash-video');
+  const message = document.getElementById('splash-message');
+
+  if (message) message.textContent = "Abre una fuente oscura";
+
+  const INTRO_STORAGE_KEY = 'lostGirlLastIntroDate';
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const alreadySeenToday = (localStorage.getItem(INTRO_STORAGE_KEY) === todayStr);
+
+  let isDragging = false;
+  let startX = 0, startY = 0;
+  let currentX = 0, currentY = 0;
+  let gestureCompleted = false;
+
+  function startDrag(clientX, clientY) {
+    if (gestureCompleted || !content) return;
+    isDragging = true;
+    startX = clientX - currentX;
+    startY = clientY - currentY;
+  }
+
+  function moveDrag(clientX, clientY) {
+    if (!isDragging || gestureCompleted || !content) return;
+    currentX = clientX - startX;
+    currentY = clientY - startY;
+    content.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+    if (currentY > 60) {
+      gestureCompleted = true;
+      isDragging = false;
+      
+      try { localStorage.setItem(INTRO_STORAGE_KEY, todayStr); } catch (e) {}
+
+      if (alreadySeenToday) {
+        runFadeOutAnimation();
+      } else {
+        triggerIntro();
+      }
+    }
+  }
+
+  function endDrag() {
+    if (!gestureCompleted && isDragging && content) {
+      isDragging = false;
+      currentX = 0;
+      currentY = 0;
+      content.style.transition = 'transform 0.3s ease';
+      content.style.transform = `translate(0px, 0px)`;
+      setTimeout(() => { content.style.transition = 'none'; }, 300);
+    }
+  }
+
+  if (content) {
+    content.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+    content.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX, e.touches[0].clientY));
+  }
+  window.addEventListener('mousemove', (e) => { if (isDragging) moveDrag(e.clientX, e.clientY); });
+  window.addEventListener('touchmove', (e) => { if (isDragging) moveDrag(e.touches[0].clientX, e.touches[0].clientY); });
+  window.addEventListener('mouseup', endDrag);
+  window.addEventListener('touchend', endDrag);
+
+  function triggerIntro() {
+    if (content) content.style.display = 'none';
+    if (video) {
+      video.style.display = 'block';
+      let playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(_ => { runFadeOutAnimation(); });
+      }
+      video.onended = function() { runFadeOutAnimation(); };
+    } else {
+      runFadeOutAnimation();
+    }
+  }
+
+  function runFadeOutAnimation() {
+    if (video) video.style.display = 'none';
+    if (splash) splash.classList.add('fade-out');
+
+    setTimeout(() => {
+      if (splash) splash.remove();
+      
+      setTimeout(() => {
+        if (!checkNeverShow() && window.kiranaTour && typeof window.kiranaTour.start === 'function') {
+          window.kiranaTour.start();
+        }
+      }, 300);
+
+    }, 1000);
+  }
+
+  // --- LÓGICA DEL ASISTENTE Y BOTÓN REPETIR TOUR CORREGIDO ---
+  document.addEventListener("DOMContentLoaded", function() {
+    const assistantTab = document.getElementById("rooAssistantTab");
+    const assistantExpanded = document.getElementById("rooAssistantExpanded");
+    const closeAssistantBtn = document.getElementById("rooCloseAssistantBtn");
+    const repeatTourBtn = document.getElementById("rooRepeatTourBtn");
+
+    if (assistantTab && assistantExpanded) {
+      assistantTab.addEventListener("click", () => {
+        assistantTab.style.display = "none";
+        assistantExpanded.style.display = "flex";
+      });
+    }
+
+    if (closeAssistantBtn && assistantTab && assistantExpanded) {
+      closeAssistantBtn.addEventListener("click", () => {
+        assistantExpanded.style.display = "none";
+        assistantTab.style.display = "flex";
+      });
+    }
+
+    if (repeatTourBtn) {
+      repeatTourBtn.addEventListener("click", () => {
+        if (assistantExpanded) assistantExpanded.style.display = "none";
+        if (assistantTab) assistantTab.style.display = "flex";
+        if (window.kiranaTour && typeof window.kiranaTour.start === 'function') {
+          window.kiranaTour.start();
+        }
+      });
+    }
+  });
+})();
+//]]>
+</script>

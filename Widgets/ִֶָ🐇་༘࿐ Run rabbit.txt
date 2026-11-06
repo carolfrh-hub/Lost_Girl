@@ -1,0 +1,185 @@
+<!-- WIDGET MEJORADO: RABBIT.DAT (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-rabbit-dat-widget">
+
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="rabbit-sys-header">
+    <span class="rabbit-sys-title-text">[ RABBIT.DAT ]</span>
+    <span class="rabbit-sys-status-dot">●</span>
+  </div>
+
+  <div class="roo-rabbit-screen">
+    <div id="roo-rabbit-fact" class="roo-rabbit-content">
+      Cargando archivo...
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-rabbit-dat-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-rabbit-dat-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-rabbit-dat-widget:hover .rabbit-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.rabbit-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.rabbit-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: rabbitBlink 1.5s infinite alternate;
+}
+
+@keyframes rabbitBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-rabbit-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-rabbit-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-rabbit-content {
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  color: #d5d5d5;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease;
+}
+
+.roo-rabbit-dat-widget:hover .roo-rabbit-content {
+  color: #ffffff;
+}
+
+/* ===== EFECTO GLITCH AL ACTUALIZAR DATOS ===== */
+.roo-data-glitch {
+  animation: rooGlitchText 0.35s steps(2);
+}
+
+@keyframes rooGlitchText {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.98);
+    color: #83242a;
+    filter: blur(0.5px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+    color: #ffffff;
+    text-shadow: 1px 0 #ff0000, -1px 0 #00ffff;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    color: #d5d5d5;
+    text-shadow: none;
+    filter: blur(0);
+  }
+}
+</style>
+
+<script>
+(function() {
+  const rabbitFacts = [
+    "Los conejos pueden dormir con los ojos abiertos.",
+    "Mecanismo de defensa principal: hacerse bolita.",
+    "Si el peligro aumenta, huyen.",
+    "Los conejos son animales de presa.",
+    "El corazón de un conejo late más rápido que el de un humano.",
+    "Los conejos recuerdan rutas de escape.",
+    "En alerta constante."
+  ];
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const factDisplay = document.getElementById("roo-rabbit-fact");
+    if (!factDisplay) return;
+
+    let ultimoIndice = -1;
+
+    function rotarDatoTerminal() {
+      let nuevoIndice;
+      
+      do {
+        nuevoIndice = Math.floor(Math.random() * rabbitFacts.length);
+      } while (nuevoIndice === ultimoIndice && rabbitFacts.length > 1);
+      
+      ultimoIndice = nuevoIndice;
+
+      factDisplay.classList.remove("roo-data-glitch");
+      void factDisplay.offsetWidth;
+      
+      factDisplay.textContent = rabbitFacts[nuevoIndice];
+      factDisplay.classList.add("roo-data-glitch");
+    }
+
+    rotarDatoTerminal();
+    setInterval(rotarDatoTerminal, 8000);
+  });
+})();
+</script>

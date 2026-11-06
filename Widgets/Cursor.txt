@@ -1,0 +1,3 @@
+<!-- comienzo del código de cursor para el blog o página web -->
+<style type="text/css">* {cursor: url(https://cur.cursors-4u.net/anime/ani-11/ani1090.cur), auto !important;}</style><script type="text/JavaScript" src=></script>
+<!-- final del código de cursor para el blog o página web -->

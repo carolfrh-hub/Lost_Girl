@@ -1,0 +1,138 @@
+<!-- WIDGET MEJORADO: CHAT.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-chat-widget">
+
+  <div class="roo-chat-container">
+    <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+    <div class="chat-sys-header">
+      <span class="chat-sys-title-text">[ CHAT.SYS ]</span>
+      <span class="roo-online-indicator">ONLINE <span class="chat-sys-status-dot">●</span></span>
+    </div>
+
+    <div class="roo-chat-screen">
+      <iframe
+        src="https://www3.cbox.ws/box/?boxid=3556584&amp;boxtag=j6rP1Z"
+        width="100%"
+        height="320"
+        frameborder="0"
+        allow="autoplay">
+      
+    </iframe
+></div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-chat-widget {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  user-select: none;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-chat-container {
+  position: relative;
+  width: 100%;
+}
+
+.roo-chat-widget:hover {
+  border-color: #ff001e;
+}
+
+.roo-chat-widget:hover .chat-sys-header {
+  border-color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior de terminal */
+.chat-sys-header {
+  background: #0a0a0d;
+  border: 2px solid #83242a;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #888888; /* Título en gris leve por defecto */
+  border-radius: 10px 10px 0 0; /* Esquinas a 10px */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Indicador Online Parpadeante */
+.roo-online-indicator {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #d5d5d5;
+}
+
+.chat-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  animation: chatBlink 1.5s infinite alternate;
+}
+
+/* Animación de parpadeo */
+@keyframes chatBlink {
+  0% { opacity: 0.2; text-shadow: none; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Contenedor estilo terminal de comunicaciones */
+.roo-chat-screen {
+  width: 100%;
+  background: #000000;
+  border: 2px solid #83242a;
+  border-top: none;
+  padding: 6px;
+  border-radius: 0 0 10px 10px; /* Esquinas inferiores a 10px */
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  
+  box-shadow:
+    0 0 12px rgba(131, 36, 42, 0.4);
+  
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-chat-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Ajuste del iframe para que encaje suavemente en los bordes curvos */
+.roo-chat-screen iframe {
+  display: block;
+  width: 100% !important;
+  height: 320px !important;
+  border-radius: 6px;
+  background: #000000;
+  position: relative;
+  z-index: 6;
+}
+
+/* Efecto de encendido cuando pasas el cursor sobre el widget completo */
+.roo-chat-widget:hover .roo-chat-screen {
+  border-color: #ff001e;
+  box-shadow:
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+</style>

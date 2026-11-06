@@ -1,0 +1,123 @@
+<!-- WIDGET 1: IMAGEN ALEATORIA (PURO) -->
+
+<div class="roo-random-widget-1">
+
+  <img id="rooRandomImg1" src="" alt="Random System Asset" />
+
+</div>
+
+
+
+<style type="text/css">
+
+.roo-random-widget-1 {
+
+  width: 100%;
+
+  max-width: 100%;
+
+  margin: 15px auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+  padding: 0 !important;
+
+  user-select: none;
+
+}
+
+
+
+.roo-random-widget-1 img {
+
+  display: block;
+
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+  image-rendering: pixelated;
+
+  image-rendering: crisp-edges;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+}
+
+
+
+.roo-random-widget-1 img:hover {
+
+  transform: scale(1.02);
+
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.6));
+
+}
+
+</style>
+
+
+
+<script>
+
+(function() {
+
+  document.addEventListener("DOMContentLoaded", function() {
+
+    const imgElement = document.getElementById("rooRandomImg1");
+
+    if (!imgElement) return;
+
+
+
+    // Lista de imágenes asignadas a este widget (convertidas a enlaces directos de Imgur)
+
+    const widgetImages1 = ["https://i.pinimg.com/originals/82/2a/ba/822aba46a059fddb0f1b42d99f77cfd8.gif",
+
+      "https://i.imgur.com/HWltjsj.jpeg",  "https://i.pinimg.com/originals/fe/7d/35/fe7d35b0dd20e8b6c0ac31d8ea32d9b6.gif",
+
+"https://i.pinimg.com/originals/8e/0b/8a/8e0b8a0b089c42398c8fd4b92ec92d67.gif","https://i.pinimg.com/originals/93/f3/82/93f382b08a60c67b84ae4cdfb0a80530.gif","https://i.pinimg.com/originals/ba/e3/0e/bae30e0c7acfec296e5a30d0a75af0f1.gif","https://img1.picmix.com/output/stamp/normal/6/7/6/3/2363676_b8259.gif"
+
+    ];
+
+
+
+    // Selección aleatoria al ingresar al blog
+
+    const selectedUrl = widgetImages1[Math.floor(Math.random() * widgetImages1.length)];
+
+    imgElement.src = selectedUrl;
+
+
+
+    // Manejo de error por si falla alguna carga
+
+    imgElement.onerror = function() {
+
+      this.style.display = "none";
+
+    };
+
+  });
+
+})();
+
+</script>

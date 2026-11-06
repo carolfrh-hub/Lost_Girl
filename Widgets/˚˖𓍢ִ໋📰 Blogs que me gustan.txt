@@ -1,0 +1,290 @@
+<!-- WIDGET MEJORADO: LINK.STATION (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-blogroll-widget">
+
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="link-sys-header">
+    <span class="link-sys-title-text">[ LINK.STATION ]</span>
+    <span class="link-sys-status-dot">&#9679;</span>
+  </div>
+
+  <div class="roo-link-screen">
+    <div class="roo-links-directory">
+      
+      <!-- Blogs activos -->
+      <a href="https://yuriprincess13.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>yuriprincess13</span>
+      </a>
+
+      <a href="https://kuuangelo.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>kuuangelo</span>
+      </a>
+
+      <a href="https://aquarium-site.blogspot.com/p/proyectos.html" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>aquarium-site</span>
+      </a>
+
+      <a href="https://madeleinesmusingsxx.blogspot.com/2026/09/journal-entry-3.html#more" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>madeleines musings</span>
+      </a>
+
+      <a href="https://dearnovemberangel.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>dearnovemberangel</span>
+      </a>
+
+      <a href="https://sugarkissedletters.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>sugarkissedletters</span>
+      </a>
+
+      <a href="https://justfortalkand.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>justfortalkand</span>
+      </a>
+
+      <a href="https://writtenbythegirlnextdoor.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>girl next door</span>
+      </a>
+
+      <a href="https://miwakofeelings.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>miwakofeelings</span>
+      </a>
+
+      <a href="https://kiranalogy.blogspot.com/2026/10/something-new-on-kiranalogy.html" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>kiranalogy</span>
+      </a>
+
+      <a href="https://el-rincon-de-los-craneos-negros.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>craneos negros</span>
+      </a>
+
+      <a href="https://cliff-shop.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>cliff-shop</span>
+      </a>
+
+      <a href="https://skaibloomspace.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>skaibloomspace</span>
+      </a>
+
+      <a href="https://tutozzpatt.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>tutozzpatt</span>
+      </a>
+
+      <a href="https://spectrummomi.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>spectrummomi</span>
+      </a>
+
+      <a href="https://venusb0y.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>venusb0y</span>
+      </a>
+
+      <a href="https://susurrosdeunbichoraro.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>bichoraro</span>
+      </a>
+
+      <a href="https://michael-murder.neocities.org/home/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>michael murder</span>
+      </a>
+
+      <a href="https://chiaravslaadultez.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>chiaravslaadultez</span>
+      </a>
+
+      <a href="https://onlyvamps.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>onlyvamps</span>
+      </a>
+
+      <a href="https://pensarenvozaltaconali.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>pensarenvozalta</span>
+      </a>
+
+      <a href="https://cosmic-dreaming.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>cosmic-dreaming</span>
+      </a>
+
+      <a href="https://kkyoukaconnected.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>kkyoukaconnected</span>
+      </a>
+
+      <a href="https://bloggweird.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>bloggweird</span>
+      </a>
+
+      <a href="https://ne0nbandit.art/cable" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>ne0nbandit</span>
+      </a>
+
+      <a href="https://thegreenroom.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>the green room</span>
+      </a>
+
+      <a href="https://desmocromo.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>desmocromo</span>
+      </a>
+
+    </div>
+
+    <div class="roo-blogroll-footer">
+      frecuencias enlazadas
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-blogroll-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-blogroll-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-blogroll-widget:hover .link-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.link-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.link-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: linkBlink 1.5s infinite alternate;
+}
+
+@keyframes linkBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-link-screen {
+  background: #000000;
+  padding: 14px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-link-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-links-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 10px 8px;
+  max-height: 520px;
+  overflow-y: auto;
+  position: relative;
+  z-index: 6;
+  box-sizing: border-box;
+}
+
+.roo-blog-link {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  background: rgba(17, 17, 17, 0.9);
+  color: #d5d5d5;
+  font-size: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: left;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(131, 36, 42, 0.3);
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.roo-blog-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roo-blog-link:hover {
+  color: #ffffff;
+  background: rgba(131, 36, 42, 0.3);
+  border-color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+  padding-left: 14px;
+}
+
+.roo-blogroll-footer {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 8.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.3);
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease;
+}
+
+.roo-blogroll-widget:hover .roo-blogroll-footer {
+  color: #83242a;
+}
+
+.roo-links-directory::-webkit-scrollbar {
+  width: 4px;
+}
+.roo-links-directory::-webkit-scrollbar-track {
+  background: #050505;
+}
+.roo-links-directory::-webkit-scrollbar-thumb {
+  background: #83242a;
+  border-radius: 4px;
+}
+.roo-links-directory::-webkit-scrollbar-thumb:hover {
+  background: #ff001e;
+}
+</style>

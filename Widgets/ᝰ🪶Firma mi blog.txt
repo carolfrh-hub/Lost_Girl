@@ -1,0 +1,184 @@
+<!-- WIDGET MEJORADO: GUESTBOOK.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-guestbook-widget">
+
+  <!-- Cabecera superior con título en gris leve y línea punteada muy leve -->
+  <div class="guestbook-sys-header">
+    <span class="guestbook-sys-title-text">[ GUESTBOOK.SYS ]</span>
+    <span class="guestbook-sys-status-dot">●</span>
+  </div>
+
+  <!-- Contenedor de la pantalla interactiva con enlace externo -->
+  <a href="https://roo.atabook.org/" target="_blank" rel="noopener" class="roo-guestbook-screen">
+    <div class="roo-terminal-prompt">$ run guestbook_sign</div>
+    
+    <div class="roo-terminal-status">
+      [ STATUS: ONLINE ]<br />
+      Haz clic aquí para dejar tu firma en los registros del sistema.
+    </div>
+    
+    <div class="roo-terminal-action">
+      EXECUTE_LINK >
+    </div>
+  </a>
+
+  <div class="roo-guestbook-footer">
+    registro de firmas abierto
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-guestbook-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  user-select: none;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-guestbook-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-guestbook-widget:hover .guestbook-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior de terminal centrada con título en gris leve */
+.guestbook-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.guestbook-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: guestBlink 1.5s infinite alternate;
+}
+
+@keyframes guestBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal oscura que actúa como un botón interactivo */
+.roo-guestbook-screen {
+  display: block;
+  text-decoration: none !important;
+  width: 100%;
+  background: #000000;
+  border: none;
+  padding: 12px 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: left;
+  position: relative;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-guestbook-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-terminal-prompt,
+.roo-terminal-status,
+.roo-terminal-action {
+  position: relative;
+  z-index: 6;
+}
+
+.roo-terminal-prompt {
+  color: #83242a;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.roo-guestbook-widget:hover .roo-terminal-prompt {
+  color: #ff001e;
+}
+
+.roo-terminal-status {
+  color: #d5d5d5;
+  font-size: 9.5px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.roo-terminal-action {
+  color: #777777;
+  font-size: 8.5px;
+  font-weight: bold;
+  text-align: right;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+/* ===== EFECTOS DE ENCENDIDO E INTERACCIÓN ===== */
+.roo-guestbook-widget:hover .roo-guestbook-screen {
+  background: rgba(255, 0, 30, 0.06);
+}
+
+.roo-guestbook-widget:hover .roo-terminal-action {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+  animation: rooLinkBlink 0.6s infinite;
+}
+
+.roo-guestbook-footer {
+  margin: 0;
+  padding: 8px 8px;
+  background: #050505;
+  color: #777777;
+  font-size: 8.5px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.roo-guestbook-widget:hover .roo-guestbook-footer {
+  color: #aaaaaa;
+}
+
+@keyframes rooLinkBlink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+</style>

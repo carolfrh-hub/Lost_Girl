@@ -1,0 +1,138 @@
+<!-- WIDGET DE LA SIDEBAR (RANDOM POST SELECTOR V2 - ESTÉTICA BOTÓN LOST GIRL) -->
+<div class="roo-random-post-widget">
+    <button type="button" id="rooSurpriseBtn" disabled>[ CARGANDO ÍNDICES... ]</button>
+</div>
+
+<style type="text/css">
+.roo-random-post-widget {
+    width: 190px;
+    margin: 20px auto;
+    text-align: center;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+#rooSurpriseBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+    background: #000000;
+    border: 1px solid #83242a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve dentro del botón */
+#rooSurpriseBtn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02),
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+#rooSurpriseBtn span, #rooSurpriseBtn {
+    position: relative;
+    z-index: 2;
+}
+
+/* Estado cuando está cargando (deshabilitado) */
+#rooSurpriseBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    border-color: #441417;
+}
+
+/* Efecto hover en rojo neón completo para botones individuales */
+#rooSurpriseBtn:not(:disabled):hover {
+    background-color: rgba(255, 0, 30, 0.1);
+    border-color: #ff001e;
+    color: #ffffff;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+#rooSurpriseBtn:active {
+    transform: scale(0.97);
+}
+
+/* Animación de procesamiento al hacer clic */
+.roo-processing-glitch {
+    animation: rooSurpriseGlitch 0.3s steps(2) infinite;
+}
+
+@keyframes rooSurpriseGlitch {
+    0% { opacity: 0.3; transform: scale(0.98); color: #ff001e; }
+    50% { opacity: 1; transform: scale(1.02); text-shadow: 1px 0 #ff0000, -1px 0 #00ffff; }
+    100% { opacity: 0.5; transform: scale(1); }
+}
+</style>
+
+<script>
+(function(){
+    const blogURL = "https://lostgirl-wasd.blogspot.com/";
+    let posts = [];
+    const surpriseBtn = document.getElementById("rooSurpriseBtn");
+
+    window.rooRandomPosts = function(json) {
+        if (!json.feed || !json.feed.entry) return;
+        posts = [];
+        
+        json.feed.entry.forEach(function(entry) {
+            for (let i = 0; i < entry.link.length; i++) {
+                if (entry.link[i].rel === "alternate") {
+                    posts.push(entry.link[i].href);
+                    break;
+                }
+            }
+        });
+
+        // Una vez cargados los datos, habilitamos el botón y cambiamos el texto
+        if (surpriseBtn && posts.length > 0) {
+            surpriseBtn.removeAttribute("disabled");
+            surpriseBtn.textContent = "[ SURPRISE.EXE ]";
+        }
+    };
+
+    const script = document.createElement("script");
+    script.src = blogURL + "/feeds/posts/default?alt=json-in-script&max-results=500&callback=rooRandomPosts";
+    document.body.appendChild(script);
+
+    if (surpriseBtn) {
+        surpriseBtn.addEventListener("click", function() {
+            if (posts.length === 0) return;
+            
+            // Activar efecto visual de procesamiento antes de saltar
+            surpriseBtn.classList.add("roo-processing-glitch");
+            surpriseBtn.textContent = "[ CARGANDO... ]";
+
+            const random = Math.floor(Math.random() * posts.length);
+            
+            // Breve retardo estético para que luzca como una terminal procesando el comando
+            setTimeout(function() {
+                window.location.href = posts[random];
+            }, 350);
+        });
+    }
+})();
+</script>

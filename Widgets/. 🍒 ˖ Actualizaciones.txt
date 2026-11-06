@@ -1,0 +1,177 @@
+<!-- WIDGET MEJORADO: UPDATES.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-update-widget">
+
+  <!-- Barra de título superior centrada con línea punteada muy leve -->
+  <div class="roo-update-header">
+    <span class="roo-update-title-text">[ UPDATES ]</span>
+    <span class="roo-update-status-dot">●</span>
+  </div>
+
+  <div class="roo-update-screen">
+    <div class="roo-update-date">
+      17 OCT 2026
+    </div>
+
+    <div class="roo-update-log">
+      <div class="roo-update-entry">+ Se actualizaron muchos widgets y se cambiaron de lugar muchas cosas</div>
+      <div class="roo-update-entry">+ Hay un nuevo árbol</div>
+      <div class="roo-update-entry">+ Se modificó el botón de ayuda</div>
+      <div class="roo-update-entry font-italic">+ Demasiadas actualizaciones, descúbrelo tú mismo</div>
+    </div>
+
+    <div class="roo-update-footer">
+      — FIN DEL REGISTRO —
+    </div>
+  </div>
+
+</div>
+
+<style>
+.roo-update-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  margin: 20px auto;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cabecera superior con título en gris leve y línea punteada muy leve */
+.roo-update-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+  font-weight: bold;
+}
+
+.roo-update-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: updateBlink 1.5s infinite alternate;
+}
+
+@keyframes updateBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT */
+.roo-update-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT (líneas de escaneo) */
+.roo-update-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-update-screen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover general del widget: se enciende en rojo neón */
+.roo-update-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-update-widget:hover .roo-update-header {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+.roo-update-date {
+  color: #83242a;
+  font-weight: bold;
+  font-size: 10.5px;
+  margin-bottom: 8px;
+  border-bottom: none;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.roo-update-widget:hover .roo-update-date {
+  color: #ff001e;
+}
+
+.roo-update-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roo-update-entry {
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: left;
+  word-wrap: break-word;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #d5d5d5;
+  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Efecto interactivo tipo consola al pasar el cursor sobre cada línea */
+.roo-update-entry:hover {
+  color: #ffffff;
+  background-color: rgba(255, 0, 30, 0.15);
+  transform: translateX(4px);
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.6);
+}
+
+.roo-update-entry.font-italic {
+  font-style: italic;
+  color: #888888;
+}
+
+.roo-update-entry.font-italic:hover {
+  color: #d5d5d5;
+}
+
+.roo-update-footer {
+  text-align: center;
+  margin-top: 10px;
+  color: #777777;
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.roo-update-widget:hover .roo-update-footer {
+  color: #aaaaaa;
+}
+</style>

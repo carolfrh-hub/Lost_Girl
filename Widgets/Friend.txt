@@ -1,0 +1,95 @@
+<div class="system-cat">
+
+  <div class="cat-title">
+    [ GATO.EXE ]
+  </div>
+
+  <div class="cat-screen">
+    <img
+      id="systemCat"
+      src="https://media.tenor.com/uW07Tnwgx20AAAAj/friend-deltarune.gif"
+      alt="Gato interactivo"
+    />
+  </img
+></div>
+
+</div>
+
+<style>
+.system-cat {
+  width: 190px;
+  margin: 20px auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: none;
+  user-select: none;
+}
+
+.system-cat:hover {
+  border: none;
+  box-shadow: none;
+}
+
+.cat-title {
+  color: #83242a;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  font-size: 11.5px;
+  text-shadow: 0 0 5px rgba(131, 36, 42, 0.5);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.system-cat:hover .cat-title {
+  color: #ff001e;
+  text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+}
+
+.cat-screen {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.system-cat img {
+  width: 150px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.12s ease-out;
+  transform-origin: center bottom;
+  display: block;
+  margin: auto;
+  image-rendering: pixelated;
+}
+</style>
+
+<script>
+(function () {
+  const cat = document.getElementById("systemCat");
+  if (!cat) return;
+
+  cat.addEventListener("mousemove", (e) => {
+    const rect = cat.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    const center = rect.height / 2;
+    const dist = Math.abs(y - center) / center;
+
+    const scaleX = 1 + (dist * 0.15);
+    const scaleY = 1 - (dist * 0.15);
+
+    cat.style.transform = `scale(${scaleX}, ${scaleY})`;
+  });
+
+  cat.addEventListener("mouseleave", () => {
+    cat.style.transform = "scale(1, 1)";
+  });
+})();
+</script>

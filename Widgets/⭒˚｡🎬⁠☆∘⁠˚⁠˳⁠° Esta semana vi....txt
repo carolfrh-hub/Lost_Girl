@@ -1,0 +1,469 @@
+<!-- WIDGET MEJORADO: MULTIMEDIA_LOG.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div id="roo-multimedia-widget">
+  
+  <!-- Barra superior de comandos y pestañas de categoría -->
+  <div class="roo-multi-header">
+    <div class="multi-sys-header-top">
+      <span class="multi-sys-title-text">[ MULTIMEDIA.SYS ]</span>
+      <span class="multi-sys-status-dot">●</span>
+    </div>
+    <div class="roo-multi-tabs">
+      <button type="button" class="roo-m-tab active" data-target="panel-movies" title="Cine">🎥</button>
+      <button type="button" class="roo-m-tab" data-target="panel-anime" title="Anime">🌸</button>
+      <button type="button" class="roo-m-tab" data-target="panel-series" title="Series">📺</button>
+      <button type="button" class="roo-m-tab" data-target="panel-books" title="Libros">📖</button>
+    </div>
+  </div>
+  
+  <!-- Contenedor principal de paneles con pantalla CRT -->
+  <div class="roo-multi-body">
+
+    <!-- ========================================== -->
+    <!-- PANEL 1: CINEMA_LOG.SYS -->
+    <!-- ========================================== -->
+    <div id="panel-movies" class="roo-multi-panel active">
+      <div class="roo-multi-category-title">CINEMA_LOG</div>
+      <div class="roo-multi-carousel">
+        
+        <!-- Registro 1: Película seleccionada -->
+        <div class="roo-multi-slide movie-slide">
+          <div class="roo-multi-poster">
+            <img src="https://m.media-amazon.com/images/I/71Jn4Bw0PtL._AC_UF894,1000_QL80_.jpg" alt="Vista esta semana" />
+          </div>
+          <h3>Registro Cinematográfico</h3>
+          <div class="roo-multi-tag">[ VISTA ESTA SEMANA ]</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL 2: ANIME_LOG.SYS -->
+    <!-- ========================================== -->
+    <div id="panel-anime" class="roo-multi-panel">
+      <div class="roo-multi-category-title">ANIME_LOG</div>
+      <div class="roo-multi-carousel">
+        
+        <!-- Anime 1: Jujutsu Kaisen -->
+        <div class="roo-multi-slide anime-slide">
+          <div class="roo-multi-poster">
+            <img src="https://imgur.com/0Wk5Yyi.jpeg" alt="Jujutsu Kaisen" />
+          </div>
+          <h3>Jujutsu Kaisen</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+        <!-- Anime 2: Kamisama Hajimashita -->
+        <div class="roo-multi-slide anime-slide">
+          <div class="roo-multi-poster">
+            <img src="https://m.media-amazon.com/images/M/MV5BYjQ2NWQ0Y2UtYzU5Yi00ZjI2LWE2MDEtMjRhZDNlZWJhOWQ3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Kamisama Hajimashita" />
+          </div>
+          <h3>Kamisama Hajimashita</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL 3: STREAM_WATCH.LOG -->
+    <!-- ========================================== -->
+    <div id="panel-series" class="roo-multi-panel">
+      <div class="roo-multi-category-title">STREAM_WATCH</div>
+      <div class="roo-multi-carousel">
+        
+        <!-- Slide 1: Serie 1 -->
+        <div class="roo-multi-slide series-slide">
+          <div class="roo-multi-poster">
+            <img src="https://m.media-amazon.com/images/I/61eTUJut8uS._AC_UF894,1000_QL80_.jpg" alt="Streaming Log" />
+          </div>
+          <h3>Streaming Log</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+        <!-- Slide 2: Helluva Boss -->
+        <div class="roo-multi-slide series-slide">
+          <div class="roo-multi-poster">
+            <img src="https://static.wikia.nocookie.net/doblaje/images/3/35/Helluva_Boss_-_P%C3%B3ster_%28T3%29.png/revision/latest?cb=20260915192143&path-prefix=es.jpg" alt="Helluva Boss" />
+          </div>
+          <h3>Helluva Boss</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+        <!-- Slide 3: Scream queens -->
+        <div class="roo-multi-slide series-slide">
+          <div class="roo-multi-poster">
+            <img src="https://juliomagazine.com.mx/wp-content/uploads/2025/09/IMG_0605.jpeg" alt="Scream queens" />
+          </div>
+          <h3>Scream queens</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+        <!-- Slide 4: Gravity Falls -->
+        <div class="roo-multi-slide series-slide">
+          <div class="roo-multi-poster">
+            <img src="https://m.media-amazon.com/images/M/MV5BMTEzNDc3MDQ2NzNeQTJeQWpwZ15BbWU4MDYzMzUwMDIx._V1_.jpg" alt="Gravity Falls" />
+          </div>
+          <h3>Gravity Falls</h3>
+          <div class="roo-multi-tag">[ VIENDO ]</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL 4: BOOK_TRACK.LOG -->
+    <!-- ========================================== -->
+    <div id="panel-books" class="roo-multi-panel">
+      <div class="roo-multi-category-title">BOOK_TRACK</div>
+      
+      <div class="roo-multi-carousel">
+        <div class="roo-multi-slide book-slide">
+          <div class="roo-multi-poster">
+            <img src="https://imgur.com/iiAVvUo.jpeg" alt="Los hombres de mi harén" />
+          </div>
+          <h3>Los hombres de mi harén</h3>
+          <p class="roo-book-author">Adaptado por HereLee. Escrito por Alphatart</p>
+          
+          <div class="roo-book-progress-container">
+            <div class="roo-book-progress-wrapper">
+              <div class="roo-book-progress-fill" id="rooBookProgressBar" data-current="10" data-total="100"></div>
+            </div>
+            <span class="roo-book-progress-text" id="rooBookProgressText">[ STATUS : 10% ]</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style type="text/css">
+/* ===== CONTENEDOR GENERAL EN LA SIDEBAR (190PX) ===== */
+#roo-multimedia-widget, #roo-multimedia-widget * {
+  box-sizing: border-box !important;
+}
+
+#roo-multimedia-widget {
+  width: 190px;
+  margin: 20px auto;
+  background-color: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#roo-multimedia-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+#roo-multimedia-widget:hover .multi-sys-header-top {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.roo-multi-header {
+  background-color: #0a0a0d;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.multi-sys-header-top {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.multi-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: multiSysBlink 1.5s infinite alternate;
+}
+
+@keyframes multiSysBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-multi-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 6px 8px;
+  background: #050505;
+}
+
+.roo-m-tab {
+  background: #111111;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  color: #888888;
+  font-size: 11px;
+  padding: 3px 0;
+  flex: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roo-m-tab:hover {
+  border-color: #ff001e;
+  color: #ffffff;
+}
+
+.roo-m-tab.active {
+  background: #83242a;
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+.roo-multi-body {
+  padding: 12px 10px;
+  background-color: #000000;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-multi-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-multi-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-multi-panel.active {
+  display: block;
+}
+
+.roo-multi-category-title {
+  font-size: 8.5px;
+  font-weight: bold;
+  color: #777777;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.roo-multi-carousel {
+  display: grid;
+}
+
+.roo-multi-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  z-index: 1;
+}
+
+.roo-multi-slide.active-slide {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.roo-multi-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  background-color: #050505;
+  margin-bottom: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#roo-multimedia-widget:hover .roo-multi-poster {
+  border-color: rgba(255, 0, 30, 0.7);
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.4);
+}
+
+.roo-multi-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.roo-multi-poster:hover img {
+  transform: scale(1.03);
+}
+
+.roo-multi-slide h3 {
+  margin: 0 0 6px 0;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: bold;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+.roo-multi-tag {
+  background-color: #050505;
+  color: #ff001e;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 8px;
+  font-weight: bold;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.4);
+}
+
+#roo-multimedia-widget:hover .roo-multi-tag {
+  border-color: #ff001e;
+  background: rgba(255, 0, 30, 0.1);
+}
+
+.roo-book-author {
+  margin: 0 0 6px 0;
+  font-size: 9px;
+  font-weight: bold;
+  color: #888888;
+  transition: color 0.3s ease;
+}
+
+#roo-multimedia-widget:hover .roo-book-author {
+  color: #aaaaaa;
+}
+
+.roo-book-progress-container {
+  width: 100%;
+}
+
+.roo-book-progress-wrapper {
+  background-color: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.roo-book-progress-fill {
+  background-color: #ff001e;
+  height: 100%;
+  width: 0%; 
+  box-shadow: 0 0 6px #ff001e;
+  transition: width 0.6s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.roo-book-progress-text {
+  font-size: 8px;
+  font-weight: bold;
+  color: #ff001e;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.4);
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // 1. Control de Pestañas Superiores
+    const tabs = document.querySelectorAll('#roo-multimedia-widget .roo-m-tab');
+    const panels = document.querySelectorAll('#roo-multimedia-widget .roo-multi-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", function() {
+        const targetId = this.getAttribute("data-target");
+
+        tabs.forEach(t => t.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        this.classList.add("active");
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) activePanel.classList.add("active");
+      });
+    });
+
+    // 2. Carruseles independientes por categoría (Cine, Anime, Series)
+    const categoryPanels = ['panel-movies', 'panel-anime', 'panel-series'];
+
+    categoryPanels.forEach(panelId => {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      const slides = panel.querySelectorAll('.roo-multi-slide');
+      if (slides.length <= 1) {
+        if (slides.length === 1) slides[0].classList.add('active-slide');
+        return;
+      }
+
+      let currentIndex = 0;
+      slides[0].classList.add('active-slide');
+
+      setInterval(() => {
+        slides[currentIndex].classList.remove('active-slide');
+        currentIndex = (currentIndex + 1) % slides.length;
+        slides[currentIndex].classList.add('active-slide');
+      }, 4000);
+    });
+
+    // 3. Mostrar slide inicial de libros y calcular barra de progreso
+    const bookSlide = document.querySelector('#panel-books .roo-multi-slide');
+    if (bookSlide) bookSlide.classList.add('active-slide');
+
+    const progressBar = document.getElementById('rooBookProgressBar');
+    if (progressBar) {
+      const current = parseInt(progressBar.getAttribute('data-current'), 10);
+      const total = parseInt(progressBar.getAttribute('data-total'), 10);
+      
+      if (total > 0) {
+        const percentage = (current / total) * 100;
+        progressBar.style.width = percentage + '%';
+      }
+    }
+
+  });
+})();
+</script>

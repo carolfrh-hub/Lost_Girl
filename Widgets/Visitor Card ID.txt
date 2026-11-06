@@ -1,0 +1,737 @@
+<!-- ===================================================== -->
+<!-- LOST GIRL — VISITOR ID CARD (ESTÁNDAR CONTENEDOR) -->
+<!-- ===================================================== -->
+<div class="vp-outer-container">
+  <div class="vp-sidebar-widget">
+    
+    <!-- Barra de título superior centrada con línea punteada -->
+    <div class="vp-sys-header">
+      <span class="vp-sys-title-text" id="vpHeadTitle">VISITOR ID</span>
+      <span class="vp-sys-status-dot">●</span>
+    </div>
+
+    <!-- Pantalla CRT interior -->
+    <div class="vp-crt-screen">
+      <div id="vp-root"></div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* Contenedor general de 190px unificado */
+.vp-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.vp-sidebar-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.vp-sidebar-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.vp-sidebar-widget:hover .vp-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior idéntica al estándar */
+.vp-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+#vpHeadTitle {
+  margin-right: 0px;
+}
+
+.vp-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: vpBlink 1.5s infinite alternate;
+}
+
+@keyframes vpBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior con efecto de líneas de escaneo */
+.vp-crt-screen {
+  background: #000000;
+  padding: 10px 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vp-crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ===== ADAPTACIÓN DE LA TARJETA AL ESTILO TERMINAL ===== */
+#vp-root {
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 6;
+}
+
+.vp-card {
+  background: #050505 !important;
+  border: 1px dashed rgba(131, 36, 42, 0.5) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  font-size: 9.5px !important;
+  line-height: 1.35;
+  color: #d5d5d5 !important;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.vp-head {
+  display: none !important;
+}
+
+.vp-body {
+  display: flex;
+  gap: 8px;
+  padding: 8px 6px 4px !important;
+  align-items: center;
+}
+
+.vp-photo {
+  position: relative;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  height: 46px !important;
+  box-sizing: border-box;
+  border: 1px solid #83242a !important;
+  border-radius: 6px !important;
+  background: #000000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px !important;
+  color: #ff001e !important;
+  overflow: hidden;
+}
+
+.vp-photo.has-photo {
+  border-style: solid;
+}
+
+.vp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vp-name {
+  font-size: 11px !important;
+  word-break: break-word;
+  color: #ffffff !important;
+  font-weight: bold;
+  text-align: left;
+}
+
+.vp-mood {
+  font-size: 8.5px !important;
+  color: #888888 !important;
+  text-align: left;
+  margin-top: 2px;
+}
+
+.vp-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  border-radius: 2px;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+
+.vp-color-input {
+  padding: 0;
+  height: 24px !important;
+  cursor: pointer;
+  background: #000000 !important;
+  border-color: #83242a !important;
+}
+
+.vp-rows {
+  padding: 2px 6px 6px !important;
+}
+
+.vp-row {
+  display: flex;
+  gap: 4px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.3) !important;
+  font-size: 9px !important;
+  text-align: left;
+}
+
+.vp-row:last-child {
+  border-bottom: 0 !important;
+}
+
+.vp-label {
+  flex: 0 0 65px !important;
+  color: #888888 !important;
+  font-weight: bold;
+}
+
+.vp-val {
+  flex: 1;
+  word-break: break-word;
+  color: #ffffff !important;
+}
+
+.vp-val.empty {
+  color: #555555 !important;
+}
+
+.vp-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 6px 6px !important;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+}
+
+.vp-hint {
+  padding: 0 6px 4px !important;
+  font-size: 8.5px !important;
+  color: #888888 !important;
+  text-align: center;
+}
+
+.vp-btn {
+  font: inherit;
+  font-size: 9px !important;
+  cursor: pointer;
+  background: #050505 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(131, 36, 42, 0.6) !important;
+  border-radius: 4px !important;
+  padding: 3px 8px !important;
+  transition: all .2s;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+}
+
+.vp-btn:hover {
+  background: #83242a !important;
+  border-color: #ff001e !important;
+  color: #fff !important;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.vp-btn.ghost {
+  border-color: rgba(131, 36, 42, 0.3) !important;
+  color: #888888 !important;
+  background: #000000 !important;
+}
+
+.vp-btn.ghost:hover {
+  background: #83242a !important;
+  border-color: #ff001e !important;
+  color: #fff !important;
+}
+
+.vp-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 9.5px !important;
+  border: 1px solid rgba(131, 36, 42, 0.6) !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.vp-input:focus {
+  border-color: #ff001e !important;
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+}
+
+.vp-edit .vp-row {
+  flex-direction: column;
+  gap: 1px;
+}
+
+.vp-edit .vp-label {
+  flex: none;
+}
+
+.vp-photo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vp-remove-photo {
+  align-self: flex-start;
+  font-size: 8.5px !important;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "envelopeAnswers";
+  var PHOTO_KEY = "visitorPhoto";
+  var META = "visitorMeta";
+
+  var root = document.getElementById("vp-root");
+  if (!root) return;
+
+  var MOODS = {
+    good: "feeling good",
+    okay: "just okay",
+    tired: "tired",
+    down: "not great",
+    mixed: "it's complicated"
+  };
+
+  var HEX = /^#[0-9a-fA-F]{6}$/;
+
+  var FIELDS = [
+    { k: "blogspot", label: "blogspot", max: 200, ph: "your blogspot link" },
+    { k: "song", label: "on repeat", max: 40, ph: "a song or artist" },
+    { k: "perfectDay", label: "perfect day", max: 40, ph: "your perfect day" },
+    { k: "place", label: "afternoon at", max: 40, ph: "where you'd go" },
+    { k: "keeps", label: "holds onto", max: 40, ph: "what you keep" },
+    { k: "stories", label: "story taste", max: 40, ph: "stories you love" },
+    { k: "smile", label: "little joy", max: 100, ph: "what made you smile" }
+  ];
+
+  var editing = false;
+  var colorTouched = false;
+
+  function read() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (data && typeof data === "object") return data;
+    } catch (e) {}
+    return {};
+  }
+
+  function write(data) {
+    var merged = {};
+    try {
+      merged = Object.assign({}, read(), data);
+      delete merged.photo;
+      localStorage.setItem(KEY, JSON.stringify(merged));
+    } catch (e) {
+      return false;
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("envelope:update"));
+    } catch (e) {}
+    return true;
+  }
+
+  function readPhoto() {
+    try {
+      return localStorage.getItem(PHOTO_KEY) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function savePhoto(photoData) {
+    try {
+      localStorage.setItem(PHOTO_KEY, photoData);
+    } catch (e) {
+      alert("the photo could not be saved. please try a smaller image.");
+      return false;
+    }
+    return true;
+  }
+
+  function removePhoto() {
+    try {
+      localStorage.removeItem(PHOTO_KEY);
+    } catch (e) {}
+    try {
+      window.dispatchEvent(new CustomEvent("envelope:update"));
+    } catch (e) {}
+  }
+
+  function meta() {
+    var m = {};
+    try {
+      m = JSON.parse(localStorage.getItem(META) || "{}") || {};
+    } catch (e) {
+      m = {};
+    }
+    if (!m.id) {
+      m.id = "VIS-" + Math.floor(Math.random() * 65536).toString(16).toUpperCase().padStart(4, "0");
+      m.since = new Date().toISOString().slice(0, 10);
+      try {
+        localStorage.setItem(META, JSON.stringify(m));
+      } catch (e) {}
+    }
+    return m;
+  }
+
+  function markComplete() {
+    try {
+      var visitorMeta = meta();
+      visitorMeta.profileComplete = true;
+      localStorage.setItem(META, JSON.stringify(visitorMeta));
+      window.dispatchEvent(new CustomEvent("visitor:idcard:update"));
+    } catch (e) {}
+  }
+
+  function resetComplete() {
+    try {
+      var visitorMeta = meta();
+      delete visitorMeta.profileComplete;
+      localStorage.setItem(META, JSON.stringify(visitorMeta));
+      window.dispatchEvent(new CustomEvent("visitor:idcard:update"));
+    } catch (e) {}
+  }
+
+  function clean(value) {
+    return String(value || "").replace(/\s+/g, " ").trim();
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    var answers = read();
+    var visitorMeta = meta();
+    var photoData = readPhoto();
+
+    var name = answers.name || "";
+    var mood = MOODS[answers.mood] || "";
+    var color = HEX.test(answers.color || "") ? answers.color : "";
+
+    root.innerHTML = "";
+
+    var headTitleEl = document.getElementById("vpHeadTitle");
+    if (headTitleEl) {
+      headTitleEl.textContent = "ID: " + visitorMeta.id;
+    }
+
+    var card = el("div", "vp-card" + (editing ? " vp-edit" : ""));
+
+    if (color) {
+      card.style.setProperty("--vp-color", color);
+    }
+
+    var body = el("div", "vp-body");
+    var photo = el("div", "vp-photo");
+
+    if (photoData) {
+      photo.classList.add("has-photo");
+      var img = document.createElement("img");
+      img.src = photoData;
+      img.alt = name ? name + "'s photo" : "visitor photo";
+      photo.appendChild(img);
+    } else {
+      photo.textContent = name ? name.charAt(0).toUpperCase() : "?";
+    }
+
+    body.appendChild(photo);
+
+    var who = el("div", "");
+    who.appendChild(el("div", "vp-name", name || "stranger"));
+    who.appendChild(el("div", "vp-mood", mood || "mood: unknown"));
+    body.appendChild(who);
+
+    card.appendChild(body);
+
+    var rows = el("div", "vp-rows");
+    var inputs = {};
+
+    if (editing) {
+      var nameRow = el("div", "vp-row");
+      nameRow.appendChild(el("span", "vp-label", "name"));
+      var nameInput = el("input", "vp-input");
+      nameInput.type = "text";
+      nameInput.maxLength = 24;
+      nameInput.value = name;
+      nameInput.placeholder = "your name";
+      inputs.name = nameInput;
+      nameRow.appendChild(nameInput);
+      rows.appendChild(nameRow);
+
+      var moodRow = el("div", "vp-row");
+      moodRow.appendChild(el("span", "vp-label", "mood"));
+      var select = el("select", "vp-input");
+      var defaultOption = el("option", "", "- pick one -");
+      defaultOption.value = "";
+      select.appendChild(defaultOption);
+
+      Object.keys(MOODS).forEach(function (key) {
+        var option = el("option", "", MOODS[key]);
+        option.value = key;
+        select.appendChild(option);
+      });
+
+      select.value = answers.mood || "";
+      inputs.mood = select;
+      moodRow.appendChild(select);
+      rows.appendChild(moodRow);
+
+      var photoRow = el("div", "vp-row");
+      photoRow.appendChild(el("span", "vp-label", "photo"));
+      var photoContainer = el("div", "vp-photo-row");
+      var photoInput = el("input", "vp-input");
+      photoInput.type = "file";
+      photoInput.accept = "image/*";
+      inputs.photo = photoInput;
+      photoContainer.appendChild(photoInput);
+
+      if (photoData) {
+        var removeButton = el("button", "vp-btn ghost vp-remove-photo", "remove photo");
+        removeButton.type = "button";
+        removeButton.onclick = function () {
+          removePhoto();
+          render();
+        };
+        photoContainer.appendChild(removeButton);
+      }
+
+      photoRow.appendChild(photoContainer);
+      rows.appendChild(photoRow);
+    }
+
+    FIELDS.forEach(function (field) {
+      var row = el("div", "vp-row");
+      row.appendChild(el("span", "vp-label", field.label));
+
+      if (editing) {
+        var input = el("input", "vp-input");
+        input.type = "text";
+        input.maxLength = field.max;
+        input.value = answers[field.k] || "";
+        input.placeholder = field.ph;
+        inputs[field.k] = input;
+        row.appendChild(input);
+      } else {
+        var value = answers[field.k];
+        row.appendChild(el("span", "vp-val" + (value ? "" : " empty"), value || "-"));
+      }
+
+      rows.appendChild(row);
+    });
+
+    var colorRow = el("div", "vp-row");
+    colorRow.appendChild(el("span", "vp-label", "fav color"));
+
+    if (editing) {
+      var colorInput = el("input", "vp-input vp-color-input");
+      colorInput.type = "color";
+      colorInput.value = color || "#333333";
+      colorInput.addEventListener("input", function () {
+        colorTouched = true;
+      });
+      inputs.color = colorInput;
+      colorRow.appendChild(colorInput);
+    } else {
+      var colorValue = el("span", "vp-val" + (color ? "" : " empty"));
+      if (color) {
+        var swatch = el("span", "vp-swatch");
+        swatch.style.background = color;
+        colorValue.appendChild(swatch);
+        colorValue.appendChild(document.createTextNode(color));
+      } else {
+        colorValue.textContent = "-";
+      }
+      colorRow.appendChild(colorValue);
+    }
+
+    rows.appendChild(colorRow);
+    card.appendChild(rows);
+
+    if (!editing && !name) {
+      card.appendChild(el("div", "vp-hint", "psst, open the envelope to fill this in <3"));
+    }
+
+    var footer = el("div", "vp-foot");
+
+    if (editing) {
+      var saveButton = el("button", "vp-btn", "save");
+      saveButton.type = "button";
+      saveButton.onclick = function () {
+        var data = read();
+        var keys = ["name", "mood"].concat(FIELDS.map(function (field) { return field.k; }));
+
+        keys.forEach(function (key) {
+          var input = inputs[key];
+          if (!input) return;
+          var value = clean(input.value);
+          if (value) {
+            data[key] = value;
+          } else {
+            delete data[key];
+          }
+        });
+
+        if (colorTouched && inputs.color && HEX.test(inputs.color.value)) {
+          data.color = inputs.color.value;
+        }
+
+        var file = inputs.photo && inputs.photo.files ? inputs.photo.files[0] : null;
+
+        if (file) {
+          if (file.size > 2 * 1024 * 1024) {
+            alert("please choose a photo smaller than 2 MB.");
+            return;
+          }
+
+          var reader = new FileReader();
+          reader.onload = function (event) {
+            var photo = event.target.result;
+            if (!savePhoto(photo)) return;
+            if (!write(data)) return;
+            markComplete();
+            editing = false;
+            colorTouched = false;
+            render();
+          };
+          reader.onerror = function () {
+            alert("the photo could not be read. please try another image.");
+          };
+          reader.readAsDataURL(file);
+        } else {
+          if (!write(data)) return;
+          markComplete();
+          editing = false;
+          colorTouched = false;
+          render();
+        }
+      };
+
+      var cancelButton = el("button", "vp-btn ghost", "cancel");
+      cancelButton.type = "button";
+      cancelButton.onclick = function () {
+        editing = false;
+        colorTouched = false;
+        render();
+      };
+
+      footer.appendChild(saveButton);
+      footer.appendChild(cancelButton);
+    } else {
+      var editButton = el("button", "vp-btn", "edit");
+      editButton.type = "button";
+      editButton.onclick = function () {
+        editing = true;
+        colorTouched = false;
+        render();
+      };
+
+      var resetButton = el("button", "vp-btn ghost", "reset");
+      resetButton.type = "button";
+      resetButton.onclick = function () {
+        if (!confirm("clear your visitor profile?")) return;
+        resetComplete();
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        removePhoto();
+        write({});
+        editing = false;
+        colorTouched = false;
+        render();
+      };
+
+      footer.appendChild(editButton);
+      footer.appendChild(resetButton);
+    }
+
+    card.appendChild(footer);
+    root.appendChild(card);
+  }
+
+  function openIDCard() {
+    editing = true;
+    colorTouched = false;
+    render();
+    setTimeout(function () {
+      var currentRoot = document.getElementById("vp-root");
+      if (currentRoot) {
+        currentRoot.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 120);
+  }
+
+  window.kiranalogyOpenIDCard = openIDCard;
+  window.openKiranalogyIDCard = openIDCard;
+
+  try {
+    window.dispatchEvent(new CustomEvent("kiranalogy:idcard:ready"));
+  } catch (e) {}
+
+  window.addEventListener("envelope:update", function () {
+    if (!editing) render();
+  });
+
+  window.addEventListener("visitor:idcard:update", function () {
+    if (!editing) render();
+  });
+
+  window.addEventListener("storage", function (event) {
+    if ((event.key === KEY || event.key === PHOTO_KEY || event.key === META) && !editing) {
+      render();
+    }
+  });
+
+  render();
+})();
+</script>

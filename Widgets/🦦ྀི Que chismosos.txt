@@ -1,0 +1,156 @@
+<!-- WIDGET MEJORADO: SYSTEM.LOG (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-log-widget">
+
+  <!-- Barra de título superior centrada con línea punteada muy leve -->
+  <div class="roo-log-header">
+    <span class="roo-log-title-text">[ SYSTEM.LOG ]</span>
+    <span class="roo-log-status-dot">●</span>
+  </div>
+
+  <div class="roo-log-screen">
+    <div class="roo-log-subtitle">
+      Archivo de tráfico recuperado
+    </div>
+
+    <div class="roo-log-counter">
+      <!-- Script nativo del contador -->
+      <script type="text/javascript" src="https://contador.websiteout.com/js/33/5/908/0"></script>
+    </div>
+
+    <div class="roo-log-footer">
+      — FIN DEL REGISTRO —
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-log-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  margin: 20px auto;
+  color: #d5d5d5;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cabecera superior con título en gris leve y línea punteada muy leve */
+.roo-log-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-log-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: logBlink 1.5s infinite alternate;
+}
+
+@keyframes logBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal */
+.roo-log-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT (líneas de escaneo) */
+.roo-log-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-log-screen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover general del widget en neón */
+.roo-log-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-log-widget:hover .roo-log-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.roo-log-subtitle {
+  color: #666666;
+  font-size: 9px;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+/* Contenedor del contador para asegurar que se centre sin romper el script */
+.roo-log-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30px;
+  margin: 5px 0;
+}
+
+/* Estilo para los elementos del script externo si inyecta texto */
+.roo-log-counter * {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+.roo-log-footer {
+  color: #83242a;
+  font-size: 9.5px;
+  margin-top: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Efecto de respuesta del sistema cuando pasas el cursor */
+.roo-log-widget:hover .roo-log-subtitle {
+  color: #a5a5a5;
+}
+
+.roo-log-widget:hover .roo-log-footer {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+</style>

@@ -1,0 +1,745 @@
+<!-- WIDGET UNIFICADO: PERFIL + FREEDOM.MOTIF (ESTILO BOTÓN LOST GIRL) -->
+<div class="poll-pure-container">
+  
+  <!-- Título superior centrado -->
+  <div class="poll-pure-header">
+    <span class="poll-pure-title" id="pollPureTitle">[ PERFIL ]</span>
+  </div>
+
+  <!-- Contenido de los botones -->
+  <div class="poll-pure-body">
+    
+    <!-- Vista 1: Perfil (Vibes) -->
+    <div id="pure-slide-vibe" class="poll-pure-panel active">
+      <div class="poll-pure-instruction">¿Con qué vibra me asocias?</div>
+      <button type="button" class="poll-pure-btn" id="pollPureOpenVibe">[ SYSTEM.EXE ]</button>
+    </div>
+
+    <!-- Vista 2: Freedom Motif -->
+    <div id="pure-slide-freedom" class="poll-pure-panel">
+      <div class="poll-pure-instruction">¿Qué freedom motif me representa?</div>
+      <button type="button" class="poll-pure-btn" id="pollPureOpenFreedom">[ MOTIF_LIVE.EXE ]</button>
+    </div>
+
+  </div>
+
+  <!-- Botones de navegación inferiores (Fuera, abajo y centrados) -->
+  <div class="poll-pure-nav">
+    <button id="pollPurePrevBtn" aria-label="Anterior">◀</button>
+    <button id="pollPureNextBtn" aria-label="Siguiente">▶</button>
+  </div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- VENTANAS POPUP EMERGENTES (MODALES GLOBALES) -->
+<!-- ========================================== -->
+
+<!-- POPUP 1: ENCUESTA DE VIBRA -->
+<div id="pollPure-vibe-popup" class="poll-sys-popup">
+  <div class="poll-sys-window">
+    <div class="poll-sys-bar">
+      <span>SYSTEM.EXE</span>
+      <button type="button" id="pollPureCloseVibe" class="poll-sys-close-btn">✕</button>
+    </div>
+    <div class="poll-sys-content">
+      <h3>¿Con qué vibra me asocias?</h3>
+      <div class="poll-sys-vote-note">Registro anónimo · Votos múltiples permitidos</div>
+      <form method="post" action="https://poll.pollcode.com/69596536">
+        <div class="poll-sys-options-grid">
+          <label><input type="radio" name="answer" value="1" /> Esquizofrénica</label>
+          <label><input type="radio" name="answer" value="2" /> Kawaii</label>
+          <label><input type="radio" name="answer" value="3" /> Alpha</label>
+          <label><input type="radio" name="answer" value="4" /> Omeguita</label>
+          <label><input type="radio" name="answer" value="5" /> Loba solitaria</label>
+          <label><input type="radio" name="answer" value="6" /> Estéril</label>
+          <label><input type="radio" name="answer" value="7" /> Quokka</label>
+          <label><input type="radio" name="answer" value="8" /> Conejo</label>
+          <label><input type="radio" name="answer" value="9" /> Yandere</label>
+          <label><input type="radio" name="answer" value="10" /> Tsundere</label>
+        </div>
+        <div class="poll-sys-buttons-container">
+          <input type="submit" value="Enviar Voto" class="poll-sys-action-btn poll-sys-send" />
+          <button type="button" id="pollPureVibeResults" class="poll-sys-action-btn poll-sys-results">Ver resultados</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP 2: FREEDOM MOTIF -->
+<div id="pollPure-freedom-popup" class="poll-sys-popup">
+  <div class="poll-sys-window">
+    <div class="poll-sys-bar">
+      <span>MOTIF_LIVE.EXE</span>
+      <button type="button" id="pollPureCloseFreedom" class="poll-sys-close-btn">✕</button>
+    </div>
+    <div class="poll-sys-content">
+      <h3>¿Qué freedom motif me representa?</h3>
+      <div class="poll-sys-vote-note">Votos reales procesados por Google Database</div>
+      <form id="pollPureFreedomForm">
+        <div class="poll-sys-options-vertical">
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/ymmtio.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="The World Revolving" /> The World Revolving</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/bz0pg6.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Big Shot" /> Big Shot</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/0kdb7r.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Air Waves" /> Air Waves</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yk6yr0.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Hammer Of Justice" /> Hammer Of Justice</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yr2lbc.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Inappropriate Recycling" /> Inappropriate Recycling</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/anudgv.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Friend Inside Me" /> Friend Inside Me</label>
+          </div>
+          <div class="poll-sys-option-row">
+            <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/wv5of4.mp3" title="Reproducir pista">
+              <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
+            </button>
+            <label><input type="radio" name="freedom_motif_radio" value="Cutie Mew Mew Magic" /> Cutie Mew Mew Magic</label>
+          </div>
+        </div>
+        <div class="poll-sys-buttons-container">
+          <button type="submit" class="poll-sys-action-btn poll-sys-send">Enviar Voto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+/* Contenedor principal de 190px SIN MARCO (fondo transparente y sin bordes) */
+.poll-pure-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  user-select: none;
+}
+
+/* Título superior limpio con cambio de color al pasar el cursor */
+.poll-pure-header {
+  padding: 4px 0 6px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poll-pure-title {
+  color: #83242a;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  font-size: 11px;
+  text-shadow: 0 0 5px rgba(131, 36, 42, 0.4);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.poll-pure-container:hover .poll-pure-title {
+  color: #ff001e;
+  text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+}
+
+/* Cuerpo transparente sin recuadro */
+.poll-pure-body {
+  background: transparent;
+  padding: 4px 0;
+  min-height: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.poll-pure-panel {
+  display: none;
+}
+
+.poll-pure-panel.active {
+  display: block;
+}
+
+/* Texto de instrucción */
+.poll-pure-instruction {
+  font-size: 9px;
+  color: #aaaaaa;
+  margin-bottom: 6px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* Botones adaptados con el estilo exacto de #rooSurpriseBtn */
+.poll-pure-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 12px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve dentro del botón */
+.poll-pure-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poll-pure-btn span, .poll-pure-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo para los botones principales */
+.poll-pure-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.poll-pure-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== ESTILOS GLOBALES DE LOS POPUPS (MODALES) ===== */
+.poll-sys-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999999;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  backdrop-filter: blur(3px);
+}
+
+.poll-sys-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 420px;
+  background: #111111;
+  border: 2px solid #ff001e;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.8), 0 0 50px rgba(0,0,0,0.5);
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: pollSysPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes pollSysPopIn {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.poll-sys-bar {
+  background: #ff001e;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+.poll-sys-close-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.9;
+  transition: all 0.2s ease;
+}
+
+.poll-sys-close-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.poll-sys-content {
+  padding: 24px 20px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.poll-sys-content h3 {
+  text-align: center;
+  color: #ff001e;
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 0, 30, 0.6);
+}
+
+.poll-sys-vote-note {
+  text-align: center;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.poll-sys-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.poll-sys-content label {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #e0e0e0;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.poll-sys-content label:hover {
+  background: rgba(255, 0, 30, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 0, 30, 0.3);
+}
+
+.poll-sys-options-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.poll-sys-option-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.poll-sys-option-row:hover {
+  border-color: rgba(255, 0, 30, 0.6);
+  background: rgba(255, 0, 30, 0.05);
+}
+
+.poll-sys-option-row label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: #d5d5d5;
+  width: 100%;
+  padding: 0;
+}
+
+.poll-sys-option-row label:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.poll-sys-content input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #83242a;
+  border-radius: 50%;
+  margin-right: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  background: #050505;
+  flex-shrink: 0;
+}
+
+.poll-sys-content input[type="radio"]:checked {
+  background: #ff001e;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.poll-sys-content input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.poll-sys-audio-btn {
+  background: #050505;
+  color: #ff001e;
+  border: 1px solid #83242a;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.poll-sys-audio-btn:hover {
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+  transform: scale(1.05);
+}
+
+.poll-sys-play-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.poll-sys-audio-btn.poll-playing {
+  background: #ff001e;
+  color: #ffffff;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+}
+
+.poll-sys-buttons-container {
+  display: flex;
+  gap: 12px;
+  border-top: 1px dashed rgba(255, 0, 30, 0.3);
+  padding-top: 16px;
+}
+
+.poll-sys-action-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.poll-sys-send {
+  background: #ff001e;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.4);
+}
+
+.poll-sys-send:hover {
+  box-shadow: 0 0 14px rgba(255, 0, 30, 0.8);
+  transform: translateY(-1px);
+}
+
+.poll-sys-results {
+  background: #050505;
+  color: #cccccc;
+  border: 1px solid #83242a;
+}
+
+.poll-sys-results:hover {
+  border-color: #ff001e;
+  color: #ffffff;
+  background: rgba(255, 0, 30, 0.05);
+}
+
+.poll-sys-options-vertical::-webkit-scrollbar { width: 4px; }
+.poll-sys-options-vertical::-webkit-scrollbar-track { background: #050505; }
+.poll-sys-options-vertical::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) CON EL ESTILO UNIFICADO ===== */
+.poll-pure-nav {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.poll-pure-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 28px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.poll-pure-nav button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poll-pure-nav button span, .poll-pure-nav button {
+  position: relative;
+  z-index: 2;
+}
+
+.poll-pure-nav button:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.poll-pure-nav button:active {
+  transform: scale(0.97);
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- NAVEGACIÓN POR PESTAÑAS (SLIDER) ---
+    const pollPanels = [
+      { id: "pure-slide-vibe", title: "[ PERFIL ]" },
+      { id: "pure-slide-freedom", title: "[ FREEDOM.MOTIF ]" }
+    ];
+    let pollIndex = 0;
+
+    const titleIndicator = document.getElementById("pollPureTitle");
+    const prevBtn = document.getElementById("pollPurePrevBtn");
+    const nextBtn = document.getElementById("pollPureNextBtn");
+
+    function updatePollSlider() {
+      pollPanels.forEach((p, idx) => {
+        const el = document.getElementById(p.id);
+        if (el) {
+          if (idx === pollIndex) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      });
+      if (titleIndicator) {
+        titleIndicator.innerText = pollPanels[pollIndex].title;
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        pollIndex = (pollIndex + 1) % pollPanels.length;
+        updatePollSlider();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        pollIndex = (pollIndex - 1 + pollPanels.length) % pollPanels.length;
+        updatePollSlider();
+      });
+    }
+
+    // --- LÓGICA POPUP 1 (VIBE) ---
+    const vibePopup = document.getElementById("pollPure-vibe-popup");
+    const vibeOpenBtn = document.getElementById("pollPureOpenVibe");
+    const vibeCloseBtn = document.getElementById("pollPureCloseVibe");
+    const vibeResultsBtn = document.getElementById("pollPureVibeResults");
+
+    if (vibeOpenBtn && vibePopup) {
+      vibeOpenBtn.addEventListener("click", () => { vibePopup.style.display = "block"; });
+    }
+    function cerrarVibePopup() {
+      if (vibePopup) vibePopup.style.display = "none";
+    }
+    if (vibeCloseBtn) vibeCloseBtn.addEventListener("click", cerrarVibePopup);
+    if (vibePopup) {
+      vibePopup.addEventListener("click", (e) => { if (e.target === vibePopup) cerrarVibePopup(); });
+    }
+    if (vibeResultsBtn) {
+      vibeResultsBtn.addEventListener("click", () => {
+        window.open('https://poll.pollcode.com/69596536_result?v', '_blank');
+      });
+    }
+
+    // --- LÓGICA POPUP 2 (FREEDOM MOTIF & AUDIO) ---
+    const freedomPopup = document.getElementById("pollPure-freedom-popup");
+    const freedomOpenBtn = document.getElementById("pollPureOpenFreedom");
+    const freedomCloseBtn = document.getElementById("pollPureCloseFreedom");
+    const freedomForm = document.getElementById("pollPureFreedomForm");
+
+    let currentAudio = null;
+    let currentAudioBtn = null;
+    const svgPlay = '<svg class="poll-sys-play-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>';
+    const svgStop = '<svg class="poll-sys-play-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+    if (freedomOpenBtn && freedomPopup) {
+      freedomOpenBtn.addEventListener("click", () => { freedomPopup.style.display = "block"; });
+    }
+    function cerrarFreedomPopup() {
+      if (freedomPopup) {
+        freedomPopup.style.display = "none";
+        if (currentAudio) { currentAudio.pause(); resetAudioState(); }
+      }
+    }
+    if (freedomCloseBtn) freedomCloseBtn.addEventListener("click", cerrarFreedomPopup);
+    if (freedomPopup) {
+      freedomPopup.addEventListener("click", (e) => { if (e.target === freedomPopup) cerrarFreedomPopup(); });
+    }
+
+    if (freedomForm) {
+      freedomForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const selected = freedomPopup.querySelector('input[name="freedom_motif_radio"]:checked');
+        if (!selected) {
+          alert("Selecciona una opción del sistema antes de enviar.");
+          return;
+        }
+
+        const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe87bbN7IPvvA9Ly0IdzYEe2wHGaTR9MrMkm1XPyuIpHmer2w/formResponse";
+        const formData = new FormData();
+        formData.append("entry.1038083172", selected.value);
+
+        fetch(formUrl, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        })
+        .then(() => {
+          alert("¡Voto enviado y registrado en el servidor!");
+          freedomPopup.style.display = "none";
+          if (currentAudio) { currentAudio.pause(); resetAudioState(); }
+          freedomForm.reset();
+        })
+        .catch((err) => {
+          console.error("Error al procesar voto: ", err);
+          alert("Transmisión interrumpida. Reintentando...");
+        });
+      });
+    }
+
+    freedomPopup.querySelectorAll(".poll-sys-audio-btn").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const src = this.getAttribute("data-src");
+        
+        if (currentAudio && currentAudioBtn === this) {
+          currentAudio.pause();
+          resetAudioState();
+        } else {
+          if (currentAudio) {
+            currentAudio.pause();
+            if (currentAudioBtn) { 
+              currentAudioBtn.classList.remove("poll-playing"); 
+              currentAudioBtn.innerHTML = svgPlay; 
+            }
+          }
+          currentAudioBtn = this;
+          currentAudio = new Audio(src);
+          currentAudio.volume = 0.6;
+          this.classList.add("poll-playing");
+          this.innerHTML = svgStop;
+          currentAudio.play();
+          currentAudio.addEventListener("ended", resetAudioState);
+        }
+      });
+    });
+
+    function resetAudioState() {
+      if (currentAudioBtn) { 
+        currentAudioBtn.classList.remove("poll-playing"); 
+        currentAudioBtn.innerHTML = svgPlay;
+      }
+      currentAudio = null; 
+      currentAudioBtn = null;
+    }
+
+  });
+})();
+</script>

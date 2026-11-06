@@ -1,0 +1,523 @@
+<!-- WIDGET MEJORADO: GACHA.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-outer-container">
+  
+  <div class="roo-slider-widget">
+    
+    <!-- Cabecera superior centrada con línea punteada muy leve -->
+    <div class="gacha-sys-header">
+      <span class="gacha-sys-title-text" id="gachaSliderTitle">[ GACHA.SYS ]</span>
+      <span class="gacha-sys-status-dot">●</span>
+    </div>
+
+    <div class="roo-slider-body">
+      
+      <div id="slide-gacha" class="roo-slide-panel active">
+        <div id="roo-gacha-widget" class="roo-gacha-container">
+          <div class="roo-gacha-screen" id="gachaTrigger">
+            <img id="dailyImage" src="https://imgur.com/A0OyeIv.jpeg" alt="Gacha"/>
+          </div>
+          <div id="collectMessage" class="roo-gacha-msg">CLICK PARA INICIAR</div>
+          <div class="roo-gacha-btns">
+            <button id="claimBtn" class="roo-gType-btn">RECLAMAR</button>
+            <button id="openBtn" class="roo-gType-btn secondary">ALBUM</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-mystery" class="roo-slide-panel">
+        <div class="roo-mystery-widget">
+          <div class="roo-file-screen">
+            <img id="boxImage" src="https://imgur.com/LW7mxKT.gif" alt="Archivo misterioso" onclick="toggleGachaBox()" />
+          </div>
+          <div class="roo-file-text" id="gachaFileText">
+            Haz click para inspeccionar.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="gacha-nav-buttons">
+    <button id="gachaPrevBtn" aria-label="Anterior">◀</button>
+    <button id="gachaNextBtn" aria-label="Siguiente">▶</button>
+  </div>
+
+</div>
+
+<div id="collectionModal" class="roo-gacha-modal">
+    <div class="roo-modal-box">
+        <div class="roo-modal-header">
+            <span>ALBUM_STORAGE</span>
+            <span id="closeBtn" class="roo-modal-close">X</span>
+        </div>
+        <div id="collectionGrid" class="roo-modal-grid"></div>
+        <div id="collectionCounter" class="roo-modal-counter">0 / 20</div>
+    </div>
+</div>
+
+<style type="text/css">
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .gacha-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.gacha-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.gacha-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: gachaBlink 1.5s infinite alternate;
+}
+
+@keyframes gachaBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 180px;
+  background: #000000;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-slider-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* ===== ESTILOS INTERNOS DE GACHA.SYS ===== */
+.roo-gacha-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.roo-gacha-screen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 6px;
+    border: 1px solid rgba(131, 36, 42, 0.4);
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 6px;
+    background: #000000;
+}
+
+.roo-gacha-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+    transition: filter 0.3s ease;
+}
+
+.roo-gacha-screen img:hover {
+    filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-gacha-msg {
+    color: #ff001e;
+    font-size: 8.5px;
+    margin-bottom: 6px;
+    height: 12px;
+    font-weight: bold;
+}
+
+.roo-gacha-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.roo-gType-btn {
+    flex: 1;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #83242a;
+    color: #fff;
+    border: 1px solid #83242a;
+    padding: 5px 4px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    transition: all 0.2s ease;
+}
+
+.roo-gType-btn:hover {
+    background: #ff001e;
+    border-color: #ff001e;
+    box-shadow: 0 0 8px #ff001e;
+}
+
+.roo-gType-btn.secondary {
+    background: #000000;
+    color: #ff001e;
+}
+
+.roo-gType-btn.secondary:hover {
+    background: #ff001e;
+    color: #ffffff;
+}
+
+/* ===== ESTILOS INTERNOS DE MISTERIO ===== */
+.roo-mystery-widget {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.roo-file-screen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    margin-bottom: 8px;
+}
+
+#boxImage {
+    width: 80px;
+    height: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+#boxImage:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-file-text {
+    color: #d5d5d5;
+    font-size: 9.5px;
+    height: 14px;
+    transition: color 0.3s ease;
+}
+
+.roo-slider-widget:hover .roo-file-text {
+    color: #ffffff;
+}
+
+/* ===== ESTILOS DEL MODAL DEL ÁLBUM ===== */
+.roo-gacha-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999999;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: none;
+}
+
+.roo-modal-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    background: #111111;
+    border: 2px solid #83242a;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(131, 36, 42, 0.6);
+}
+
+.roo-modal-header {
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.roo-modal-close {
+    cursor: pointer;
+    border: 1px solid #83242a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #ff001e;
+    transition: background 0.2s;
+}
+
+.roo-modal-close:hover {
+    background: #83242a;
+    color: #fff;
+}
+
+.roo-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #050505;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.roo-modal-grid img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #83242a;
+}
+
+.roo-modal-counter {
+    color: #ff001e;
+    font-size: 11px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.roo-modal-grid::-webkit-scrollbar { width: 4px; }
+.roo-modal-grid::-webkit-scrollbar-track { background: #050505; }
+.roo-modal-grid::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.gacha-nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gacha-nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.gacha-nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- LÓGICA DE NAVEGACIÓN AISLADA CON INICIO ALEATORIO ---
+    const gachaPanels = [
+      { id: "slide-gacha", title: "[ GACHA.SYS ]" },
+      { id: "slide-mystery", title: "[ DESCONOCIDO ]" }
+    ];
+    
+    // Índice inicial aleatorio
+    let gachaCurrentIndex = Math.floor(Math.random() * gachaPanels.length);
+
+    const gachaTitleIndicator = document.getElementById("gachaSliderTitle");
+    const gachaPrevBtn = document.getElementById("gachaPrevBtn");
+    const gachaNextBtn = document.getElementById("gachaNextBtn");
+
+    function updateGachaSlider() {
+      gachaPanels.forEach((p, idx) => {
+        const el = document.getElementById(p.id);
+        if (el) {
+          if (idx === gachaCurrentIndex) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      });
+      if (gachaTitleIndicator) {
+        gachaTitleIndicator.innerText = gachaPanels[gachaCurrentIndex].title;
+      }
+    }
+
+    if (gachaNextBtn) {
+      gachaNextBtn.addEventListener("click", () => {
+        gachaCurrentIndex = (gachaCurrentIndex + 1) % gachaPanels.length;
+        updateGachaSlider();
+      });
+    }
+
+    if (gachaPrevBtn) {
+      gachaPrevBtn.addEventListener("click", () => {
+        gachaCurrentIndex = (gachaCurrentIndex - 1 + gachaPanels.length) % gachaPanels.length;
+        updateGachaSlider();
+      });
+    }
+
+    // Renderizar estado inicial aleatorio
+    updateGachaSlider();
+
+    // --- LÓGICA DE GACHA.SYS ---
+    const pool = ["https://imgur.com/NYF15Av.jpeg", "https://imgur.com/16HmOGg.jpeg", "https://imgur.com/QUSkCSA.jpeg", "https://imgur.com/2Endouc.jpeg", "https://imgur.com/PeixQHU.jpeg", "https://imgur.com/hh6l7GD.jpeg", "https://imgur.com/qk8iGFp.jpeg", "https://imgur.com/T12U98P.jpeg", "https://imgur.com/HqdvuJp.jpeg", "https://imgur.com/ATbgjq8.jpeg", "https://imgur.com/j7DGniV.jpeg", "https://imgur.com/bGVWqmh.jpeg", "https://imgur.com/Ie88TIK.jpeg", "https://imgur.com/JecI3ZL.jpeg", "https://imgur.com/ku8Yec7.jpeg", "https://imgur.com/Qva4krw.jpeg", "https://imgur.com/kk1c7l2.jpeg", "https://imgur.com/HiGtGp0.jpeg"];
+    
+    const dailyImg = document.getElementById("dailyImage");
+    const msg = document.getElementById("collectMessage");
+    const modal = document.getElementById("collectionModal");
+    const LAST_CLAIM_KEY = "gacha_last_claim_date";
+
+    function isAllowed() {
+        return localStorage.getItem(LAST_CLAIM_KEY) !== new Date().toLocaleDateString();
+    }
+
+    const gachaTrigger = document.getElementById("gachaTrigger");
+    if (gachaTrigger) {
+      gachaTrigger.onclick = function() {
+          if (!isAllowed()) { msg.textContent = "REGRESA MAÑANA"; return; }
+          if (dailyImg.src.includes("3wlolEh")) return;
+          dailyImg.src = "https://imgur.com/3wlolEh.jpeg";
+          msg.textContent = "SYSTEM: CARGANDO...";
+          
+          setTimeout(() => {
+              const res = pool[Math.floor(Math.random() * pool.length)];
+              dailyImg.src = res;
+              dailyImg.dataset.result = res;
+              msg.textContent = "¡RECLAMA AHORA!";
+          }, 4000);
+      };
+    }
+
+    const claimBtn = document.getElementById("claimBtn");
+    if (claimBtn) {
+      claimBtn.onclick = function() {
+          if (!isAllowed()) { msg.textContent = "REGRESA MAÑANA"; return; }
+          if (!dailyImg.dataset.result) { msg.textContent = "¡Haz clic primero!"; return; }
+          let album = JSON.parse(localStorage.getItem("my_gacha_album")) || [];
+          if (!album.includes(dailyImg.dataset.result)) {
+              album.push(dailyImg.dataset.result);
+              localStorage.setItem("my_gacha_album", JSON.stringify(album));
+              localStorage.setItem(LAST_CLAIM_KEY, new Date().toLocaleDateString());
+              msg.textContent = "¡Guardado!";
+          } else {
+              localStorage.setItem(LAST_CLAIM_KEY, new Date().toLocaleDateString());
+              msg.textContent = "Duplicado. Vuelve mañana.";
+          }
+      };
+    }
+
+    const openBtn = document.getElementById("openBtn");
+    if (openBtn) {
+      openBtn.onclick = function() {
+          const grid = document.getElementById("collectionGrid");
+          const album = JSON.parse(localStorage.getItem("my_gacha_album")) || [];
+          grid.innerHTML = album.map(url => `<img src="${url}">`).join("");
+          document.getElementById("collectionCounter").textContent = album.length + " / 20";
+          modal.style.display = "block";
+      };
+    }
+
+    const closeBtn = document.getElementById("closeBtn");
+    if (closeBtn) {
+      closeBtn.onclick = () => modal.style.display = "none";
+    }
+
+    // --- LÓGICA DE MISTERIO (DESCONOCIDO) - ESTÁTICA ---
+    let opened = false;
+    const boxImg = document.getElementById("boxImage");
+    const fileText = document.getElementById("gachaFileText");
+    const surprises = [
+      "https://i.imgur.com/kq9CfLf.gif",
+      "https://i.imgur.com/88GNsmK.gif"
+    ];
+
+    window.toggleGachaBox = function() {
+      if (!boxImg || !fileText) return;
+      if (!opened) {
+        const random = surprises[Math.floor(Math.random() * surprises.length)];
+        boxImg.src = random;
+        fileText.textContent = "Un mys mess OMG";
+      } else {
+        boxImg.src = "https://imgur.com/LW7mxKT.gif";
+        fileText.textContent = "Haz click para inspeccionar.";
+      }
+      opened = !opened;
+    };
+
+  });
+})();
+</script>

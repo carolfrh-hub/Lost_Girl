@@ -1,0 +1,181 @@
+<!-- ========== BOTÓN Y MODAL PADLET (ESTÉTICA TERMINAL LOST GIRL) ========== -->
+
+<!-- Contenedor del botón (para centrar y dar espacio uniforme) -->
+<div class="roo-padlet-widget-container">
+  <button type="button" id="rooOpenPadletBtn" class="roo-padlet-trigger-btn">
+    [ ABRIR TABLERO PADLET ]
+  </button>
+</div>
+
+<!-- Ventana Modal (Oculta por defecto) -->
+<div id="rooPadletModal" class="roo-padlet-modal" style="display: none !important;">
+  <div class="roo-padlet-window">
+    <div class="roo-padlet-bar">
+      <span>PADLET.LOG // COLABORATIVO</span>
+      <button type="button" id="rooClosePadletBtn" class="roo-padlet-close">✕</button>
+    </div>
+    <div class="roo-padlet-content">
+      <!-- Iframe del Padlet integrado -->
+      <iframe src="https://padlet.com/embed/s0251biul5j7o5nz3jtn" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%; height:480px; display:block; padding:0; margin:0"></iframe>
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+.roo-padlet-widget-container {
+  width: 190px;
+  margin: 20px auto;
+  text-align: center;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* Estilos idénticos al botón Lost Girl */
+.roo-padlet-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) igual al botón de referencia */
+.roo-padlet-trigger-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 2px,
+      transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-padlet-trigger-btn span, .roo-padlet-trigger-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo */
+.roo-padlet-trigger-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.9),
+      0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.roo-padlet-trigger-btn:active {
+  transform: scale(0.97);
+}
+
+/* Fondo oscuro de la ventana modal */
+.roo-padlet-modal {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  z-index: 999999 !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  user-select: none !important;
+}
+
+/* Caja de la ventana flotante */
+.roo-padlet-window {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 90% !important;
+  max-width: 720px !important;
+  background: #000000 !important;
+  border: 2px solid #ff001e !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.6) !important;
+}
+
+/* Barra superior del modal */
+.roo-padlet-bar {
+  background: #000000 !important;
+  border-bottom: 1px dashed rgba(255, 0, 30, 0.4) !important;
+  color: #ff001e !important;
+  padding: 8px 12px !important;
+  margin: -16px -16px 14px -16px !important;
+  font-weight: bold !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  position: relative !important;
+}
+
+/* Botón de cerrar (X) */
+.roo-padlet-close {
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  color: #ff001e !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+}
+
+.roo-padlet-content {
+  background: #000 !important;
+  border: 1px dashed rgba(255, 0, 30, 0.4) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const openBtn = document.getElementById("rooOpenPadletBtn");
+    const closeBtn = document.getElementById("rooClosePadletBtn");
+    const modal = document.getElementById("rooPadletModal");
+
+    if (!openBtn || !modal) return;
+
+    // Abrir ventana modal al hacer clic en el botón
+    openBtn.addEventListener("click", function() {
+      modal.style.display = "block";
+    });
+
+    // Cerrar ventana modal con el botón de la X
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function() {
+        modal.style.display = "none";
+      });
+    }
+
+    // Cerrar si hacen clic fuera de la ventana central
+    modal.addEventListener("click", function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  });
+})();
+</script>

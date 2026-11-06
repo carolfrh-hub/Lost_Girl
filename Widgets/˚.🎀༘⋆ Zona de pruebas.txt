@@ -1,0 +1,268 @@
+<!-- ============================================================ -->
+<!-- WIDGET MEJORADO: TESTING ZONE / FRIEND (ESTÁNDAR LOST GIRL) -->
+<!-- ============================================================ -->
+<div class="roo-trigger-container">
+  <button type="button" id="rooMediaTriggerBtn" class="roo-archive-trigger-btn">
+    <span class="roo-title">Friend</span> quiere darte un regalo
+  </button>
+</div>
+
+<!-- PANTALLA COMPLETA DE TRANSMISIÓN (OVERLAY) -->
+<div id="rooMediaOverlay" class="roo-media-overlay">
+  <div class="roo-media-content">
+    <!-- Contenedor para Videos -->
+    <video id="rooOverlayVideo" playsinline></video>
+    
+    <!-- Contenedor visual con Glitch para Audios -->
+    <div id="rooOverlayGlitch" class="roo-glitch-container">
+      <div class="roo-glitch-text" data-text="FIND HER">FIND HER</div>
+      <div class="roo-crt-lines"></div>
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+/* ===== CONTENEDOR EN LA SIDEBAR (190PX) SIN MARCO ===== */
+.roo-trigger-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-title {
+  color: #ffd700;
+}
+
+/* Estilo unificado de botón estándar Lost Girl */
+.roo-archive-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve dentro del botón */
+.roo-archive-trigger-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-archive-trigger-btn span, 
+.roo-archive-trigger-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo */
+.roo-archive-trigger-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.roo-archive-trigger-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== PANTALLA COMPLETA NEGRA ===== */
+.roo-media-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.roo-media-content {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== REPRODUCTOR DE VIDEO (MÁXIMA COBERTURA) ===== */
+#rooOverlayVideo {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #000000;
+}
+
+/* ===== CONTENEDOR DE GLITCH PARA AUDIOS ===== */
+#rooOverlayGlitch {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: #050505;
+}
+
+.roo-glitch-text {
+  color: #ff001e;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  position: relative;
+  text-shadow: 0 0 10px rgba(255, 0, 30, 0.8);
+  animation: rooAudioGlitchText 0.15s infinite;
+}
+
+.roo-glitch-text::before,
+.roo-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0.8;
+}
+
+.roo-glitch-text::before { color: #00ffff; transform: translateX(-3px); }
+.roo-glitch-text::after { color: #ff00ff; transform: translateX(3px); }
+
+/* Líneas CRT de fondo parpadeantes */
+.roo-crt-lines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(255, 0, 30, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  animation: rooCrtFlicker 0.1s infinite;
+}
+
+@keyframes rooAudioGlitchText {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 4px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, -4px); }
+  80% { transform: translate(4px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes rooCrtFlicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+</style>
+
+<script>
+(function() {
+  const mediaFiles = [
+    "https://files.catbox.moe/443ze2.mp4",
+    "https://files.catbox.moe/vcj3mq.mp4",
+    "https://files.catbox.moe/u4xip7.mp4",
+    "https://files.catbox.moe/0ezv6k.mp4",
+    "https://files.catbox.moe/mcttn9.mp4",
+    "https://files.catbox.moe/dt86z2.mp4",
+    "https://files.catbox.moe/shc0o5.mp4",
+    "https://files.catbox.moe/6hwxin.mp3",
+    "https://files.catbox.moe/xncogm.mp3"
+  ];
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const triggerBtn = document.getElementById("rooMediaTriggerBtn");
+    const overlay = document.getElementById("rooMediaOverlay");
+    const videoElem = document.getElementById("rooOverlayVideo");
+    const glitchElem = document.getElementById("rooOverlayGlitch");
+
+    if (!triggerBtn || !overlay) return;
+
+    let currentAudio = null;
+
+    function cerrarOverlay() {
+      overlay.style.display = "none";
+      videoElem.pause();
+      videoElem.currentTime = 0;
+      videoElem.style.display = "none";
+      
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      glitchElem.style.display = "none";
+    }
+
+    triggerBtn.addEventListener("click", function() {
+      const randomUrl = mediaFiles[Math.floor(Math.random() * mediaFiles.length)];
+      overlay.style.display = "flex";
+
+      if (randomUrl.endsWith(".mp4")) {
+        glitchElem.style.display = "none";
+        videoElem.style.display = "block";
+        videoElem.src = randomUrl;
+        
+        videoElem.play().catch(err => {
+          console.log("Reproducción automática bloqueada por políticas del navegador:", err);
+        });
+
+        videoElem.onended = function() {
+          cerrarOverlay();
+        };
+
+      } else if (randomUrl.endsWith(".mp3")) {
+        videoElem.style.display = "none";
+        glitchElem.style.display = "flex";
+
+        currentAudio = new Audio(randomUrl);
+        currentAudio.preload = "auto";
+        
+        currentAudio.play().catch(err => {
+          console.log("Reproducción automática bloqueada por políticas del navegador:", err);
+        });
+
+        currentAudio.onended = function() {
+          cerrarOverlay();
+        };
+      }
+    });
+
+    overlay.addEventListener("click", function() {
+      cerrarOverlay();
+    });
+  });
+})();
+</script>

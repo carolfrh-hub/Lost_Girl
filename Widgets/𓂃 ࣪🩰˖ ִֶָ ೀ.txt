@@ -1,0 +1,166 @@
+<!-- WIDGET MEJORADO: LOG.RECUPERADO (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-quote-widget">
+
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="quote-sys-header">
+    <span class="quote-sys-title-text">[ LOG.RECUPERADO ]</span>
+    <span class="quote-sys-status-dot">●</span>
+  </div>
+
+  <div class="roo-quote-screen">
+    <div class="roo-quote-text">
+      Un bailarín muere dos veces, una vez cuando deja de bailar, y esta primera muerte es la más dolorosa.
+    </div>
+
+    <div class="roo-quote-author">
+      — Martha Graham
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-quote-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-quote-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-quote-widget:hover .quote-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.quote-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.quote-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: quoteBlink 1.5s infinite alternate;
+}
+
+@keyframes quoteBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-quote-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-quote-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-quote-text {
+  color: #d5d5d5;
+  line-height: 1.4;
+  text-align: center;
+  font-size: 10px;
+  font-style: italic;
+  position: relative;
+  z-index: 6;
+  padding: 0 2px;
+  word-break: break-word;
+  transition: color 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-text {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Comillas tipográficas dinámicas en rojo neón */
+.roo-quote-text::before {
+  content: "\201C";
+  color: #83242a;
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-quote-text::after {
+  content: "\201D";
+  color: #83242a;
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-text::before,
+.roo-quote-widget:hover .roo-quote-text::after {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+.roo-quote-author {
+  margin-top: 10px;
+  text-align: right;
+  color: #83242a;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  padding-top: 6px;
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-author {
+  color: #ff001e;
+  border-top-color: rgba(255, 0, 30, 0.5);
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.6);
+}
+</style>

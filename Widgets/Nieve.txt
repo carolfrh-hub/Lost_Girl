@@ -1,0 +1,211 @@
+<!-- ============================================================
+     LOST GIRL — SISTEMA DE NIEVE ULTRA TENUE Y DISCRETO
+     ============================================================ -->
+
+<canvas id="rooSnowCanvas"></canvas>
+
+<div id="rooSnowPlow">
+  <img src="https://i.imgur.com/MMA5Sfd.gif" alt="Limpia-nieve" />
+</div>
+
+<style type="text/css">
+/* Capa de renderizado interactiva global */
+#rooSnowCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999990;
+}
+
+/* Vehículo recoge-nieve mucho más pequeño y discreto */
+#rooSnowPlow {
+  position: fixed;
+  bottom: 0;
+  left: -100px;
+  width: 60px; /* Reducido a la mitad para que sea tenue */
+  height: auto;
+  z-index: 999991;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0.7; /* Ligeramente transparente */
+}
+
+#rooSnowPlow img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scaleX(1);
+}
+
+/* Animación fluida de barrido horizontal */
+.roo-plow-active {
+  animation: rooSweepSnow 4.5s linear forwards;
+}
+
+@keyframes rooSweepSnow {
+  0% { left: -80px; }
+  100% { left: 100%; }
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const canvas = document.getElementById("rooSnowCanvas");
+    const plow = document.getElementById("rooSnowPlow");
+    if (!canvas || !plow) return;
+
+    const ctx = canvas.getContext("2d");
+
+    // Configuración tenue: Menos copos y menor acumulación
+    const MAX_FLAKES = 20; // Reducido para que sea muy ligero
+    const TIME_TO_SWEEP = 3 * 60 * 1000; // Sigue pasando cada 3 minutos exactos
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = window.devicePixelRatio || 1;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = window.devicePixelRatio || 1;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.scale(dpr, dpr);
+
+      if (!window.floorSnow || window.floorSnow.length !== width) {
+        window.floorSnow = new Array(width).fill(0);
+      }
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let floorSnow = window.floorSnow;
+    let flakes = [];
+
+    // Estructura de cada copo de nieve (más pequeños y sutiles)
+    class Flake {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * height;
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = -10;
+        this.r = Math.random() * 1.5 + 0.5; // Copos más pequeños
+        this.d = Math.random() * 1.0 + 0.3; // Caída más lenta y suave
+        this.swing = Math.random() * 2;
+        this.swingSpeed = Math.random() * 0.02 + 0.01;
+      }
+
+      update() {
+        this.y += this.d;
+        this.x += Math.sin(this.y * this.swingSpeed) * 0.3;
+
+        if (this.x > width || this.x < 0) {
+          this.x = Math.random() * width;
+        }
+
+        const currentX = Math.floor(this.x);
+        if (currentX >= 0 && currentX < width) {
+          const currentFloor = height - floorSnow[currentX];
+
+          if (this.y >= currentFloor) {
+            for (let i = -1; i <= 1; i++) {
+              const targetX = currentX + i;
+              if (targetX >= 0 && targetX < width) {
+                if (floorSnow[targetX] < 12) { // Acumulación máxima muy baja para que no estorbe
+                  floorSnow[targetX] += 0.15;
+                }
+              }
+            }
+            this.reset();
+          }
+        }
+      }
+
+      draw() {
+        // Copos ultra tenues sin halos pesados
+        ctx.fillStyle = "rgba(255, 255, 255, 0.5)"; // Transparencia para que no invadan
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < MAX_FLAKES; i++) {
+      flakes.push(new Flake());
+    }
+
+    let animationFrameId;
+    let isVisible = true;
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) {
+        isVisible = false;
+        cancelAnimationFrame(animationFrameId);
+      } else {
+        isVisible = true;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    });
+
+    function render() {
+      if (!isVisible) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      flakes.forEach(flake => {
+        flake.update();
+        flake.draw();
+      });
+
+      // Suelo nevado muy tenue y translúcido
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let x = 0; x < width; x++) {
+        ctx.lineTo(x, height - floorSnow[x]);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fill();
+
+      // Mecánica del limpia-nieve
+      if (plow.classList.contains("roo-plow-active")) {
+        const rect = plow.getBoundingClientRect();
+        const plowFront = rect.left + rect.width - 10;
+
+        for (let x = 0; x < width; x++) {
+          if (x < plowFront) {
+            if (floorSnow[x] > 0) floorSnow[x] -= 1.2;
+            if (floorSnow[x] < 0) floorSnow[x] = 0;
+          }
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    }
+
+    // Temporizador cíclico del Limpia-Nieve (Cada 3 minutos exactos)
+    setInterval(function() {
+      if (plow.classList.contains("roo-plow-active")) return;
+
+      plow.classList.add("roo-plow-active");
+
+      setTimeout(() => {
+        plow.classList.remove("roo-plow-active");
+        floorSnow.fill(0);
+      }, 4500);
+    }, TIME_TO_SWEEP);
+
+    animationFrameId = requestAnimationFrame(render);
+  });
+})();
+</script>

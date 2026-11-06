@@ -1,0 +1,927 @@
+<!-- WIDGET MEJORADO: MULTI-SYSTEM (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-outer-container">
+  
+  <!-- Rectángulo Principal del Widget (190px) -->
+  <div class="roo-slider-widget">
+    
+    <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+    <div class="multi-sys-header">
+      <span class="multi-sys-title-text" id="logCountThoughtCalendarSliderTitle">LOGROS_SISTEMA.LOG</span>
+      <span class="multi-sys-status-dot">●</span>
+    </div>
+
+    <div class="roo-slider-body">
+      
+      <!-- ========================================== -->
+      <!-- VISTA 1: LOGROS_SISTEMA.LOG -->
+      <!-- ========================================== -->
+      <div id="slide-achiev" class="roo-slide-panel active">
+        <div class="roo-achiev-grid">
+          <!-- Renglon 1 -->
+          <div class="achiev unlocked" data-tooltip="Tener blog [COMPLETADO]">💻</div>
+          <div class="achiev unlocked" data-tooltip="Decorar blog [COMPLETADO]">🎨</div>
+          <div class="achiev unlocked" data-tooltip="Conseguir laburo [COMPLETADO]">💼</div>
+          <!-- Renglon 2 -->
+          <div class="achiev locked" data-tooltip="Aprender guitarra [DESBLOQUEADO]">🎸</div>
+          <div class="achiev locked" data-tooltip="50 Coreografías [DESBLOQUEADO]">💃</div>
+          <div class="achiev locked" data-tooltip="Crochet [DESBLOQUEADO]">🧶</div>
+          <!-- Renglon 3 -->
+          <div class="achiev locked" data-tooltip="SIN OPCIÓN [BLOQUEADO]">X</div>
+          <div class="achiev locked" data-tooltip="SIN OPCIÓN [BLOQUEADO]">X</div>
+          <div class="achiev locked" data-tooltip="SIN OPCIÓN [BLOQUEADO]">X</div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 2: RECUPERACIÓN.EXE (CONTADOR) -->
+      <!-- ========================================== -->
+      <div id="slide-countdown" class="roo-slide-panel">
+        <div class="roo-countdown-widget-inner">
+          <div class="roo-countdown-sub-title">26 · MAR · 2027</div>
+          <div id="logCountThought-timer">Calculando...</div>
+          <div class="roo-countdown-footer">ARCHIVO TEMPORAL</div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 3: CURRENT THOUGHT -->
+      <!-- ========================================== -->
+      <div id="slide-thought" class="roo-slide-panel">
+        <div class="roo-thought-widget-inner">
+          <div class="roo-thought-screen">
+            "Asriel no es el caballero ptm"
+          </div>
+          <div class="roo-thought-footer">LAST UPDATED: 15/09/26</div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 4: SYSTEM.CALENDAR -->
+      <!-- ========================================== -->
+      <div id="slide-calendar" class="roo-slide-panel">
+        <div id="witch-calendar">
+          <div class="calendar-header">
+            <button id="prevMonth" type="button" title="Mes anterior">◄</button>
+            <div id="monthYear"></div>
+            <button id="nextMonth" type="button" title="Mes siguiente">►</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th>
+              </tr>
+            </thead>
+            <tbody id="calendar-body"></tbody>
+          </table>
+          <div id="event-box">
+            SYSTEM READY<br /><br />Selecciona una fecha del registro.
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 5: RABBIT ARCHIVE -->
+      <!-- ========================================== -->
+      <div id="slide-rabbit" class="roo-slide-panel">
+        <div class="roo-rabbit-archive">
+          <div class="roo-data-row">
+            <span>FAVORITE FOOD</span>
+            <span>PAPAS (TODAS SUS POSIBLES PREPARACIONES)</span>
+          </div>
+          <div class="roo-data-row">
+            <span>ENERGY</span>
+            <span>67%</span>
+          </div>
+          <div class="roo-data-row">
+            <span>CURRENT FEAR</span>
+            <span>PHONE CALLS</span>
+          </div>
+          <div class="roo-data-row">
+            <span>STATUS</span>
+            <span>MURIENDO POR DENTRO</span>
+          </div>
+          <div class="roo-data-row">
+            <span>LAST FIXATION</span>
+            <span>MUNDO GATURRO</span>
+          </div>
+          <div class="roo-data-row">
+            <span>TEMPERAMENT</span>
+            <span>CAOTIC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 6: SYSTEM STATS -->
+      <!-- ========================================== -->
+      <div id="slide-stats" class="roo-slide-panel">
+        <div class="roo-skills-inner-widget">
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Bloggear</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="45%">45%</div>
+            </div>
+          </div>
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Leer yaoi</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="95%">95%</div>
+            </div>
+          </div>
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Bailar</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="70%">70%</div>
+            </div>
+          </div>
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Leer fanfics</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="95%">95%</div>
+            </div>
+          </div>
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Invocar creepypastas</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="75%">75%</div>
+            </div>
+          </div>
+          <div class="roo-skill-item">
+            <div class="roo-skill-name">Teorías</div>
+            <div class="roo-skill-bar">
+              <div class="roo-skill-fill" data-width="100%">100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 7: AUDIO ARCHIVE -->
+      <!-- ========================================== -->
+      <div id="slide-audio" class="roo-slide-panel">
+        <div class="roo-audio-archive-inner">
+          <div class="roo-track">♫ Pretty little pyscho - ni puta idea</div>
+          <div class="roo-track">♫ Saucin - NEXZ</div>
+          <div class="roo-track">♫ Uno - Little Big</div>
+          <div class="roo-track">♫ WET - JYP</div>
+          <div class="roo-track">♫ Animal - Katseye</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Botones de navegación inferiores (Fuera, abajo y centrados) -->
+  <div class="log-count-thought-calendar-nav-buttons">
+    <button id="logCountThoughtCalendarPrevBtn" aria-label="Anterior">◀</button>
+    <button id="logCountThoughtCalendarNextBtn" aria-label="Siguiente">▶</button>
+  </div>
+
+</div>
+
+<style type="text/css">
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .multi-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.multi-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.multi-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: multiBlink 1.5s infinite alternate;
+}
+
+@keyframes multiBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 190px;
+  background: #000000;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-slider-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* ===== ESTILOS: LOGROS ===== */
+.roo-achiev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0;
+}
+
+.achiev {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  cursor: help;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.achiev.locked {
+  filter: grayscale(1) opacity(0.3);
+  border-color: rgba(131, 36, 42, 0.2);
+  background: #070707;
+}
+
+.achiev:hover { 
+  transform: scale(1.1); 
+  z-index: 50; 
+  border-color: #ff001e;
+  background: rgba(255, 0, 30, 0.08);
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.6);
+}
+
+.achiev.locked:hover {
+  filter: grayscale(0.3) opacity(0.8);
+}
+
+.achiev::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid #ff001e;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.5);
+  z-index: 9999;
+}
+
+.achiev:hover::after { 
+  opacity: 1; 
+  transform: translateX(-50%) scale(1);
+}
+
+/* ===== ESTILOS: CONTADOR (RECUPERACIÓN) ===== */
+.roo-countdown-widget-inner {
+  text-align: center;
+}
+
+.roo-countdown-sub-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.roo-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.roo-countdown-grid div {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.6);
+  border-radius: 6px;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.roo-countdown-grid span {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.roo-countdown-grid small {
+  color: #83242a;
+  font-size: 7.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-top: 2px;
+}
+
+.roo-slider-widget:hover .roo-countdown-grid small {
+  color: #ff001e;
+}
+
+.roo-countdown-footer {
+  margin-top: 8px;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #666666;
+}
+
+/* ===== ESTILOS: CURRENT THOUGHT ===== */
+.roo-thought-widget-inner {
+  text-align: center;
+}
+
+.roo-thought-screen {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42,.4);
+  border-radius: 6px;
+  padding: 10px;
+  color: #d5d5d5;
+  font-size: 9.5px;
+  line-height: 1.35;
+  text-align: center;
+  font-style: italic;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.roo-slider-widget:hover .roo-thought-screen {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-thought-footer {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* ===== ESTILOS: SYSTEM.CALENDAR ===== */
+#witch-calendar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  padding: 0 2px;
+}
+
+.calendar-header button {
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  color: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.calendar-header button:hover {
+  background: #ff001e;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+#monthYear {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+#witch-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#witch-calendar th {
+  color: #83242a;
+  padding-bottom: 3px;
+  font-size: 8.5px;
+  font-weight: bold;
+}
+
+#witch-calendar td {
+  text-align: center;
+  height: 18px;
+  color: #aaaaaa;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#witch-calendar td:hover {
+  background: rgba(255, 0, 30, 0.15);
+  color: #ffffff;
+}
+
+.today {
+  background: #83242a !important;
+  color: #ffffff !important;
+}
+
+.event-day {
+  border: 1px solid rgba(131, 36, 42, 0.8);
+  color: #ffb6b6 !important;
+}
+
+#event-box {
+  margin-top: 6px;
+  min-height: 34px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  padding: 5px;
+  color: #d5d5d5;
+  font-size: 8.5px;
+  line-height: 1.25;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ===== ESTILOS: RABBIT ARCHIVE ===== */
+.roo-rabbit-archive {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.roo-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 3px;
+  border-bottom: 1px dashed rgba(131, 36, 42,.3);
+  font-size: 8.5px;
+  color: #d5d5d5;
+}
+
+.roo-data-row:last-child {
+  border-bottom: none;
+}
+
+.roo-data-row:hover {
+  background: rgba(255,0,30,.12);
+  border-radius: 4px;
+}
+
+.roo-data-row span:first-child {
+  color: #888;
+}
+
+.roo-data-row span:last-child {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ===== ESTILOS: SYSTEM STATS ===== */
+.roo-skills-inner-widget {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.roo-skill-item {
+  margin-bottom: 6px;
+}
+
+.roo-skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.roo-skill-name {
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
+.roo-skill-bar {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  height: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.roo-slider-widget:hover .roo-skill-bar {
+  border-color: rgba(255, 0, 30, 0.6);
+}
+
+.roo-skill-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #83242a,
+    #ab2a31,
+    #ff001e
+  );
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: bold;
+  text-align: right;
+  padding-right: 4px;
+  line-height: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== ESTILOS: AUDIO ARCHIVE ===== */
+.roo-audio-archive-inner {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.roo-track {
+  padding: 4px 6px;
+  font-size: 9.5px;
+  color: #a5a5a5;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.3);
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s, background-color 0.2s;
+}
+
+.roo-track:last-child {
+  border-bottom: none;
+}
+
+.roo-slider-widget:hover .roo-track {
+  border-bottom-color: rgba(255, 0, 30, 0.3);
+}
+
+.roo-track:hover {
+  color: #ffffff;
+  background-color: rgba(255, 0, 30, 0.15);
+  border-radius: 4px;
+  cursor: pointer;
+  transform: translateX(4px); 
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.log-count-thought-calendar-nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.log-count-thought-calendar-nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.log-count-thought-calendar-nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- NAVEGACIÓN POR PESTAÑAS PRINCIPALES (SLIDER) CON INICIO ALEATORIO ---
+    const panels = [
+      { id: "slide-achiev", title: "LOGROS_SISTEMA.LOG" },
+      { id: "slide-countdown", title: "[ RECUPERACIÓN.EXE ]" },
+      { id: "slide-thought", title: "[ CURRENT THOUGHT ]" },
+      { id: "slide-calendar", title: "[ SYSTEM.CALENDAR ]" },
+      { id: "slide-rabbit", title: "[ RABBIT ARCHIVE ]" },
+      { id: "slide-stats", title: "[ SYSTEM STATS ]" },
+      { id: "slide-audio", title: "[ AUDIO ARCHIVE ]" }
+    ];
+    
+    // Índice inicial aleatorio
+    let currentIndex = Math.floor(Math.random() * panels.length);
+
+    const titleIndicator = document.getElementById("logCountThoughtCalendarSliderTitle");
+    const prevBtn = document.getElementById("logCountThoughtCalendarPrevBtn");
+    const nextBtn = document.getElementById("logCountThoughtCalendarNextBtn");
+
+    function updateSlider() {
+      panels.forEach((p, idx) => {
+        const el = document.getElementById(p.id);
+        if (el) {
+          if (idx === currentIndex) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      });
+      if (titleIndicator) {
+        titleIndicator.innerText = panels[currentIndex].title;
+      }
+
+      // Activar animación de las barras de porcentaje si se entra a System Stats
+      if (panels[currentIndex].id === "slide-stats") {
+        setTimeout(() => {
+          const fills = document.querySelectorAll("#slide-stats .roo-skill-fill");
+          fills.forEach(fill => {
+            const targetWidth = fill.getAttribute("data-width");
+            if (targetWidth) {
+              fill.style.width = targetWidth;
+            }
+          });
+        }, 100);
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % panels.length;
+        updateSlider();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + panels.length) % panels.length;
+        updateSlider();
+      });
+    }
+
+    // Renderizar estado inicial aleatorio
+    updateSlider();
+
+    // --- LÓGICA DEL CONTADOR REGRESIVO ---
+    const targetDate = new Date("March 26, 2027 00:00:00").getTime();
+
+    function updateCountdown() {
+      const timerContainer = document.getElementById("logCountThought-timer");
+      if (!timerContainer) return;
+
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        timerContainer.innerHTML = "<div style='color:#ff001e; font-size:10px; font-weight:bold; padding: 10px 0; text-shadow: 0 0 6px rgba(255,0,30,0.8);'>[ EVENTO ALCANZADO ]</div>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timerContainer.innerHTML = `
+        <div class="roo-countdown-grid">
+          <div>
+            <span>${days}</span>
+            <small>DÍAS</small>
+          </div>
+          <div>
+            <span>${hours}</span>
+            <small>HORAS</small>
+          </div>
+          <div>
+            <span>${minutes}</span>
+            <small>MIN</small>
+          </div>
+          <div>
+            <span>${seconds}</span>
+            <small>SEG</small>
+          </div>
+        </div>
+      `;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- LÓGICA DE SYSTEM.CALENDAR ---
+    const events = {
+      "2026-03-26": "🎂 ARCHIVO 03: Cumpleaños",
+      "2026-06-20": "🎪 ARCHIVO 04: Final The Amazing Digital Circus",
+      "2026-06-24": "🃏 ARCHIVO 05: Capítulo 5 Deltarune",
+      "2026-08-11": "🎉 ARCHIVO 07: Cumpleaños Jafet",
+      "2026-10-04": "🎼 ARCHIVO 06: Concierto Undertale",
+      "2026-11-02": "🎂 ARCHIVO 08: Cumpleaños Mich",
+      "2026-11-15": "💖 ARCHIVO 09: Aniversario",
+      "2027-01-01": "🎆 ARCHIVO 01: Año Nuevo"
+    };
+
+    const monthNames = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    let currentDate = new Date();
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      const monthYearEl = document.getElementById("monthYear");
+      const tbody = document.getElementById("calendar-body");
+      const eventBox = document.getElementById("event-box");
+
+      if (!monthYearEl || !tbody || !eventBox) return;
+
+      monthYearEl.textContent = monthNames[month] + " " + year;
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+
+      let startDay = firstDay.getDay();
+      startDay = startDay === 0 ? 6 : startDay - 1;
+
+      tbody.innerHTML = "";
+      let date = 1;
+
+      for (let i = 0; i < 6; i++) {
+        if (date > lastDay.getDate()) break;
+
+        const row = document.createElement("tr");
+        let rowHasData = false;
+
+        for (let j = 0; j < 7; j++) {
+          const cell = document.createElement("td");
+
+          if ((i === 0 && j < startDay) || date > lastDay.getDate()) {
+            cell.innerHTML = "";
+          } else {
+            rowHasData = true;
+            const currentDay = date;
+            cell.textContent = currentDay;
+
+            const monthString = String(month + 1).padStart(2, "0");
+            const dayString = String(currentDay).padStart(2, "0");
+            const dateKey = `${year}-${monthString}-${dayString}`;
+
+            const today = new Date();
+            if (
+              currentDay === today.getDate() &&
+              month === today.getMonth() &&
+              year === today.getFullYear()
+            ) {
+              cell.classList.add("today");
+            }
+
+            if (events[dateKey]) {
+              cell.classList.add("event-day");
+            }
+
+            cell.addEventListener("click", () => {
+              const formattedDate = `<strong>[ ${dayString}/${monthString}/${year} ]</strong><br><br>`;
+              if (events[dateKey]) {
+                eventBox.innerHTML = formattedDate + events[dateKey];
+              } else {
+                eventBox.innerHTML = formattedDate + "<span style='color:#777;'>[ LOGS EMPTY ]</span>";
+              }
+            });
+
+            date++;
+          }
+          row.appendChild(cell);
+        }
+        if (rowHasData) tbody.appendChild(row);
+      }
+    }
+
+    const prevMonthBtn = document.getElementById("prevMonth");
+    const nextMonthBtn = document.getElementById("nextMonth");
+
+    if (prevMonthBtn) {
+      prevMonthBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      });
+    }
+
+    if (nextMonthBtn) {
+      nextMonthBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      });
+    }
+
+    renderCalendar();
+
+  });
+})();
+</script>

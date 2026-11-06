@@ -1,0 +1,539 @@
+<!-- WIDGET MEJORADO: ALMA.QUIZ (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-outer-container">
+  
+  <!-- Rectángulo Principal del Widget -->
+  <div class="roo-slider-widget">
+    
+    <!-- Cabecera superior centrada con línea punteada muy leve -->
+    <div class="alma-quiz-header">
+      <span class="alma-quiz-title-text" id="gachaSoulSliderTitle">[ ALMA.QUIZ ]</span>
+      <span class="alma-quiz-status-dot">●</span>
+    </div>
+
+    <div class="roo-slider-body">
+      
+      <!-- ========================================== -->
+      <!-- VISTA 1 (PREDETERMINADA): QUIZ DE ALMA -->
+      <!-- ========================================== -->
+      <div id="slide-quiz" class="roo-slide-panel active">
+        <div id="gacha-quiz-body">
+          <!-- Pantalla de Inicio -->
+          <div id="gacha-start-screen" class="roo-quiz-screen roo-active">
+            <p class="roo-quiz-text">Descubre el color de tu alma antes de caer al subsuelo...</p>
+            <button type="button" class="roo-quiz-btn" id="gacha-start-quiz-btn">Comenzar</button>
+          </div>
+
+          <!-- Preguntas -->
+          <div id="gacha-question-screen" class="roo-quiz-screen">
+            <p id="gacha-question-text" class="roo-quiz-text">Pregunta aquí</p>
+            <div id="gacha-options-container"></div>
+          </div>
+
+          <!-- Pantalla de Resultado -->
+          <div id="gacha-result-screen" class="roo-quiz-screen">
+            <div id="gacha-result-heart" class="roo-result-heart">❤</div>
+            <h4 id="gacha-result-title">Alma</h4>
+            <p id="gacha-result-desc" class="roo-quiz-text">Descripción del alma.</p>
+            <button type="button" class="roo-quiz-btn" id="gacha-reset-quiz-btn">Reintentar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 2: ADIVINA EL ALMA (SOUL.DAT) -->
+      <!-- ========================================== -->
+      <div id="slide-soul" class="roo-slide-panel">
+        <div class="roo-soul-text">
+          He recuperado un alma humana.<br /><br />¿Cuál es?
+        </div>
+        <input type="text" id="gachaSoulGuess" placeholder="Color o virtud" spellcheck="false" autocomplete="off" />
+        <button type="button" id="gachaSoulCheckBtn" class="roo-quiz-btn">Identificar</button>
+        <div id="gachaSoulResult"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Botones de navegación inferiores con IDs únicos -->
+  <div class="nav-buttons">
+    <button id="gachaSoulPrevBtn" aria-label="Anterior">◀</button>
+    <button id="gachaSoulNextBtn" aria-label="Siguiente">▶</button>
+  </div>
+
+</div>
+
+<style type="text/css">
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general del widget */
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .alma-quiz-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.alma-quiz-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.alma-quiz-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: almaBlink 1.5s infinite alternate;
+}
+
+@keyframes almaBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 160px;
+  background: #000000;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-slider-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* Control de pantallas internas del Quiz */
+.roo-quiz-screen {
+  display: none;
+}
+.roo-quiz-screen.roo-active {
+  display: block;
+}
+
+/* ===== ESTILOS DEL QUIZ Y BOTONES INTERNOS ===== */
+.roo-quiz-text {
+  font-size: 10px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  color: #aaaaaa;
+}
+
+.roo-quiz-btn, #gachaSoulCheckBtn {
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+.roo-quiz-btn:hover, #gachaSoulCheckBtn:hover {
+  background-color: #ff001e;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+}
+
+.roo-result-heart {
+  font-size: 28px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 6px currentColor);
+  line-height: 1;
+}
+
+#gacha-result-title {
+  margin: 4px 0;
+  font-size: 10.5px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* ===== ESTILOS DE SOUL.DAT ===== */
+.roo-soul-text {
+  margin-bottom: 8px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #d5d5d5;
+}
+
+#gachaSoulGuess {
+  width: 100%;
+  padding: 6px;
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.3s ease;
+  margin-bottom: 5px;
+}
+
+#gachaSoulGuess:focus {
+  border-color: #ff001e;
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.7);
+}
+
+#gachaSoulGuess::placeholder {
+  color: #555555;
+  font-style: italic;
+}
+
+#gachaSoulResult {
+  min-height: 26px;
+  font-size: 9.5px;
+  line-height: 1.3;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soul-success {
+  color: #02c726;
+  text-shadow: 0 0 6px rgba(2, 199, 38, 0.5);
+}
+
+.soul-error {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- LÓGICA DE NAVEGACIÓN INFERIOR (AISLADA) CON INICIO ALEATORIO ---
+    const gachaSoulPanels = [
+      { id: "slide-quiz", title: "[ ALMA.QUIZ ]" },
+      { id: "slide-soul", title: "[ SOUL.DAT ]" }
+    ];
+    
+    // Índice inicial aleatorio
+    let gachaSoulIndex = Math.floor(Math.random() * gachaSoulPanels.length);
+
+    const titleIndicator = document.getElementById("gachaSoulSliderTitle");
+    const prevBtn = document.getElementById("gachaSoulPrevBtn");
+    const nextBtn = document.getElementById("gachaSoulNextBtn");
+
+    function updateGachaSoulSlider() {
+      gachaSoulPanels.forEach((p, idx) => {
+        const el = document.getElementById(p.id);
+        if (el) {
+          if (idx === gachaSoulIndex) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      });
+      if (titleIndicator) {
+        titleIndicator.innerText = gachaSoulPanels[gachaSoulIndex].title;
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        gachaSoulIndex = (gachaSoulIndex + 1) % gachaSoulPanels.length;
+        updateGachaSoulSlider();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        gachaSoulIndex = (gachaSoulIndex - 1 + gachaSoulPanels.length) % gachaSoulPanels.length;
+        updateGachaSoulSlider();
+      });
+    }
+
+    // Renderizar estado inicial aleatorio
+    updateGachaSoulSlider();
+
+    // --- LÓGICA DE SOUL.DAT (AISLADA) ---
+    const soulsList = [
+      { color: "rojo", trait: "determinacion" },
+      { color: "naranja", trait: "valentia" },
+      { color: "amarillo", trait: "justicia" },
+      { color: "azul", trait: "integridad" },
+      { color: "verde", trait: "amabilidad" },
+      { color: "morado", trait: "perseverancia" },
+      { color: "cian", trait: "paciencia" }
+    ];
+
+    let currentActiveSoul;
+
+    function initNewSoulGame() {
+      const inputEl = document.getElementById("gachaSoulGuess");
+      if(inputEl) inputEl.value = "";
+      currentActiveSoul = soulsList[Math.floor(Math.random() * soulsList.length)];
+    }
+
+    function verifySoulGuess() {
+      const inputEl = document.getElementById("gachaSoulGuess");
+      const resultEl = document.getElementById("gachaSoulResult");
+      if (!inputEl || !resultEl) return;
+      
+      const guess = inputEl.value.toLowerCase().trim();
+      if (!guess) return;
+
+      const cleanGuess = guess.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      if (cleanGuess === currentActiveSoul.color || cleanGuess === currentActiveSoul.trait) {
+        resultEl.innerHTML = `<span class="soul-success">✓ ACCESO CONCEDIDO<br>${currentActiveSoul.color.toUpperCase()} — ${currentActiveSoul.trait.toUpperCase()}</span>`;
+        inputEl.value = "";
+        
+        setTimeout(() => {
+          resultEl.innerHTML = "";
+          initNewSoulGame();
+        }, 3000);
+      } else {
+        resultEl.innerHTML = '<span class="soul-error">✗ ALMA INCORRECTA</span>';
+      }
+    }
+
+    const soulBtn = document.getElementById("gachaSoulCheckBtn");
+    if (soulBtn) {
+      soulBtn.addEventListener("click", verifySoulGuess);
+    }
+    
+    const soulInput = document.getElementById("gachaSoulGuess");
+    if (soulInput) {
+      soulInput.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") verifySoulGuess();
+      });
+    }
+
+    initNewSoulGame();
+
+    // --- LÓGICA DEL QUIZ DE ALMA (AISLADA) ---
+    const quizQuestions = [
+      {
+        text: "Te enfrentas a un problema difícil. ¿Qué haces?",
+        options: [
+          { text: "No me rindo, sigo intentando.", soul: "Rojo" },
+          { text: "Espero con calma el momento.", soul: "Celeste" },
+          { text: "Me lanzo de cabeza con valor.", soul: "Naranja" },
+          { text: "Busco la solución más justa.", soul: "Amarillo" }
+        ]
+      },
+      {
+        text: "Alguien necesita ayuda, pero estás muy ocupado...",
+        options: [
+          { text: "Dejo todo y le ayudo.", soul: "Verde" },
+          { text: "Analizo y busco información.", soul: "Morado" },
+          { text: "Le explico mi situación fiel.", soul: "Azul" },
+          { text: "Siento determinación de hacerlo.", soul: "Rojo" }
+        ]
+      },
+      {
+        text: "Para ti, lo más valioso del sistema es...",
+        options: [
+          { text: "La bondad y proteger.", soul: "Verde" },
+          { text: "Mantener mi propio camino.", soul: "Azul" },
+          { text: "La justicia y el bien.", soul: "Amarillo" },
+          { text: "La constancia mental.", soul: "Morado" }
+        ]
+      }
+    ];
+
+    const soulDescriptions = {
+      "Rojo": { name: "Determinación", color: "#ff001e", desc: "¡Tu voluntad es inquebrantable! Te mantienes firme ante cualquier adversidad." },
+      "Celeste": { name: "Paciencia", color: "#85e3ff", desc: "Sabes esperar el momento idóneo. La tranquilidad es tu mayor poder." },
+      "Naranja": { name: "Valentía", color: "#ff9d00", desc: "No temes al peligro. Te mueves con audacia y afrontas los retos cara a cara." },
+      "Azul": { name: "Integridad", color: "#003cff", desc: "Eres una persona honesta y moral. Te mantienes fiel a tu propio camino." },
+      "Morado": { name: "Perseverancia", color: "#d800ff", desc: "Tomas notas, analizas y resistes. Tu fuerza mental supera cualquier obstáculo." },
+      "Verde": { name: "Amabilidad", color: "#00ff1a", desc: "Tu corazón es generoso. Siempre estás dispuesto a proteger y sanar a los demás." },
+      "Amarillo": { name: "Justicia", color: "#ffff00", desc: "Tienes un fuerte sentido del bien y el mal. No dudas en actuar por lo que es correcto." }
+    };
+
+    let quizCurrentIdx = 0;
+    let quizScores = {};
+
+    const startBtn = document.getElementById("gacha-start-quiz-btn");
+    const resetBtn = document.getElementById("gacha-reset-quiz-btn");
+    const optionsContainer = document.getElementById("gacha-options-container");
+    const questionText = document.getElementById("gacha-question-text");
+
+    if (startBtn) startBtn.addEventListener("click", startGachaQuiz);
+    if (resetBtn) resetBtn.addEventListener("click", resetGachaQuiz);
+
+    function startGachaQuiz() {
+      quizCurrentIdx = 0;
+      quizScores = { "Rojo": 0, "Celeste": 0, "Naranja": 0, "Azul": 0, "Morado": 0, "Verde": 0, "Amarillo": 0 };
+      switchGachaQuizScreen("gacha-start-screen", "gacha-question-screen");
+      showGachaQuestion();
+    }
+
+    function showGachaQuestion() {
+      if (!questionText || !optionsContainer) return;
+      const q = quizQuestions[quizCurrentIdx];
+      questionText.innerText = q.text;
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "roo-quiz-btn";
+        btn.innerText = opt.text;
+        btn.addEventListener("click", () => selectGachaQuizOption(opt.soul));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectGachaQuizOption(soul) {
+      quizScores[soul] = (quizScores[soul] || 0) + 1;
+      quizCurrentIdx++;
+
+      if (quizCurrentIdx < quizQuestions.length) {
+        showGachaQuestion();
+      } else {
+        showGachaResult();
+      }
+    }
+
+    function showGachaResult() {
+      let finalSoul = "Rojo"; 
+      let maxScore = -1;
+      for (const soul in quizScores) {
+        if (quizScores[soul] > maxScore) {
+          maxScore = quizScores[soul];
+          finalSoul = soul;
+        }
+      }
+
+      const info = soulDescriptions[finalSoul];
+      const heart = document.getElementById("gacha-result-heart");
+      const title = document.getElementById("gacha-result-title");
+      const desc = document.getElementById("gacha-result-desc");
+        
+      if (heart) heart.style.color = info.color;
+      if (title) {
+        title.innerText = `ALMA: ${info.name}`;
+        title.style.color = info.color;
+      }
+      if (desc) desc.innerText = info.desc;
+
+      switchGachaQuizScreen("gacha-question-screen", "gacha-result-screen");
+    }
+
+    function resetGachaQuiz() {
+      switchGachaQuizScreen("gacha-result-screen", "gacha-start-screen");
+    }
+
+    function switchGachaQuizScreen(fromId, toId) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+      if (fromEl) fromEl.classList.remove("roo-active");
+      if (toEl) toEl.classList.add("roo-active");
+    }
+
+  });
+})();
+</script>

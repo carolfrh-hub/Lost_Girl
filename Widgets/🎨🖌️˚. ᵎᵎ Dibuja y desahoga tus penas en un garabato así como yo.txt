@@ -1,0 +1,339 @@
+<!-- WIDGET MEJORADO: UNTITLED.PAINT (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-paint-widget">
+
+  <!-- Barra de título superior centrada con línea punteada muy leve -->
+  <div class="paint-window-bar">
+    <span class="paint-title">[ UNTITLED.PAINT ]</span>
+    <span class="paint-status-dot">●</span>
+  </div>
+
+  <!-- Barra de menús -->
+  <div class="paint-menu-bar">
+    <span>File</span>
+    <span>Edit</span>
+    <span>View</span>
+    <span id="rooPaintClear" class="clear-menu-btn">Clear</span>
+  </div>
+
+  <!-- Lienzo -->
+  <div class="paint-body">
+    <canvas id="momiPaintCanvasLeft" width="172" height="116"></canvas>
+  </div>
+
+  <!-- Paleta inferior -->
+  <div class="paint-footer-palette">
+    <div class="selected-indicator-box">
+      <div id="momiCurrentColorPreview" style="background:#ffffff;"></div>
+    </div>
+
+    <div class="colors-grid-container">
+      <!-- FILA SUPERIOR -->
+      <div class="color-pixel" style="background:#000000" data-color="#000000"></div>
+      <div class="color-pixel" style="background:#808080" data-color="#808080"></div>
+      <div class="color-pixel" style="background:#800000" data-color="#800000"></div>
+      <div class="color-pixel" style="background:#808000" data-color="#808000"></div>
+      <div class="color-pixel" style="background:#008000" data-color="#008000"></div>
+      <div class="color-pixel" style="background:#008080" data-color="#008080"></div>
+      <div class="color-pixel" style="background:#000080" data-color="#000080"></div>
+      <div class="color-pixel" style="background:#800080" data-color="#800080"></div>
+      <div class="color-pixel" style="background:#808040" data-color="#808040"></div>
+      <div class="color-pixel" style="background:#004040" data-color="#004040"></div>
+      <div class="color-pixel" style="background:#0080ff" data-color="#0080ff"></div>
+      <div class="color-pixel" style="background:#004080" data-color="#004080"></div>
+      <div class="color-pixel" style="background:#400080" data-color="#400080"></div>
+      <div class="color-pixel" style="background:#804000" data-color="#804000"></div>
+
+      <!-- FILA INFERIOR -->
+      <div class="color-pixel" style="background:#ffffff" data-color="#ffffff"></div>
+      <div class="color-pixel" style="background:#c0c0c0" data-color="#c0c0c0"></div>
+      <div class="color-pixel" style="background:#ff0000" data-color="#ff0000"></div>
+      <div class="color-pixel" style="background:#ffff00" data-color="#ffff00"></div>
+      <div class="color-pixel" style="background:#00ff00" data-color="#00ff00"></div>
+      <div class="color-pixel" style="background:#00ffff" data-color="#00ffff"></div>
+      <div class="color-pixel" style="background:#0000ff" data-color="#0000ff"></div>
+      <div class="color-pixel" style="background:#ff00ff" data-color="#ff00ff"></div>
+      <div class="color-pixel" style="background:#ffff80" data-color="#ffff80"></div>
+      <div class="color-pixel" style="background:#00ff80" data-color="#00ff80"></div>
+      <div class="color-pixel" style="background:#e0f7fa" data-color="#e0f7fa"></div>
+      <div class="color-pixel" style="background:#aab6ff" data-color="#aab6ff"></div>
+      <div class="color-pixel" style="background:#ffa07a" data-color="#ffa07a"></div>
+      <div class="color-pixel" style="background:#ffb6c1" data-color="#ffb6c1"></div>
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-paint-widget {
+  width: 190px !important;
+  background: #111111 !important;
+  border: 2px solid #83242a !important;
+  border-radius: 10px !important; /* Esquinas a 10px */
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  padding: 8px 6px !important;
+  box-sizing: border-box !important;
+  font-family: 'Courier New', Courier, monospace;
+  margin: 20px auto;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: resplandor en rojo neón */
+.roo-paint-widget:hover {
+  border-color: #ff001e !important;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-paint-widget:hover .paint-window-bar {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.paint-window-bar {
+  background: #0a0a0d !important;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 6px 8px !important;
+  display: flex !important;
+  justify-content: center !important; /* Título centrado */
+  align-items: center !important;
+  position: relative;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.3s ease;
+}
+
+.paint-title {
+  font-size: 9.5px !important;
+  font-weight: bold !important;
+  color: #888888 !important; /* Título en gris leve por defecto */
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.roo-paint-widget:hover .paint-title {
+  color: #ff001e !important;
+}
+
+.paint-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 8px; /* Punto a la derecha */
+  animation: paintBlink 1.5s infinite alternate;
+}
+
+@keyframes paintBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.paint-menu-bar {
+  display: flex !important;
+  gap: 10px !important;
+  padding: 4px 6px !important;
+  font-size: 9px !important;
+  color: #888888 !important;
+  background: #050505;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.3);
+}
+
+.paint-menu-bar span:not(#rooPaintClear):hover {
+  color: #ffffff;
+}
+
+.clear-menu-btn {
+  color: #83242a !important;
+  cursor: pointer !important;
+  font-weight: bold;
+  margin-left: auto;
+}
+
+.clear-menu-btn:hover {
+  color: #ff001e !important;
+  text-decoration: underline !important;
+}
+
+.paint-body {
+  background: #000000 !important;
+  padding: 6px 4px !important;
+  display: flex !important;
+  justify-content: center !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.paint-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+#momiPaintCanvasLeft {
+  background: #ffffff !important;
+  border: 1px solid rgba(131, 36, 42, 0.6) !important;
+  border-radius: 4px;
+  cursor: crosshair;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+#momiPaintCanvasLeft.eraser-mode {
+  cursor: cell;
+}
+
+.paint-footer-palette {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 6px 4px 2px 4px !important;
+  background: #050505 !important;
+  border-radius: 0 0 6px 6px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.3);
+}
+
+.selected-indicator-box {
+  width: 20px !important;
+  height: 20px !important;
+  background: #111111 !important;
+  border: 1px solid rgba(131, 36, 42, 0.6) !important;
+  border-radius: 4px;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+#momiCurrentColorPreview {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 2px;
+}
+
+.colors-grid-container {
+  display: grid !important;
+  grid-template-columns: repeat(14, 1fr) !important;
+  gap: 2px !important;
+  flex-grow: 1 !important;
+}
+
+.color-pixel {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 2px;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease, border-color 0.2s ease;
+}
+
+.color-pixel:hover {
+  transform: scale(1.25);
+  z-index: 10;
+  outline: 1px solid #ff001e;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('momiPaintCanvasLeft');
+  const ctx = canvas.getContext('2d');
+  const preview = document.getElementById('momiCurrentColorPreview');
+  const clearBtn = document.getElementById('rooPaintClear');
+  const colorPixels = document.querySelectorAll('.color-pixel');
+
+  let painting = false;
+  let currentColor = '#000000';
+  let brushSize = 3;
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  function getCoordinates(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function startPosition(e) {
+    painting = true;
+    const coords = getCoordinates(e);
+    ctx.beginPath();
+    ctx.moveTo(coords.x, coords.y);
+    draw(e);
+  }
+
+  function endPosition() {
+    painting = false;
+    ctx.beginPath();
+  }
+
+  function draw(e) {
+    if (!painting) return;
+    const coords = getCoordinates(e);
+
+    ctx.lineWidth = brushSize;
+    ctx.strokeStyle = currentColor;
+
+    ctx.lineTo(coords.x, coords.y);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(coords.x, coords.y);
+  }
+
+  canvas.addEventListener('mousedown', startPosition);
+  canvas.addEventListener('mouseup', endPosition);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseleave', endPosition);
+
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    startPosition(e);
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', endPosition);
+  
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    draw(e);
+  }, { passive: false });
+
+  colorPixels.forEach(pixel => {
+    pixel.addEventListener('click', () => {
+      const color = pixel.getAttribute('data-color');
+      currentColor = color;
+      preview.style.background = color;
+
+      if (color === '#ffffff') {
+        brushSize = 12;
+        canvas.classList.add('eraser-mode');
+      } else {
+        brushSize = 3;
+        canvas.classList.remove('eraser-mode');
+      }
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+});
+</script>

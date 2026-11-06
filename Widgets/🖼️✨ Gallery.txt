@@ -1,0 +1,273 @@
+<!-- WIDGET MEJORADO: IG_FEED.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-cyber-window">
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="ig-sys-header">
+    <span class="ig-sys-title-text">[ IG_FEED.SYS ]</span>
+    <span class="ig-sys-status-dot">●</span>
+  </div>
+  
+  <!-- Cuerpo -->
+  <div class="roo-cyber-content">
+    <a href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener" style="text-decoration: none;">
+      <div class="roo-user-info">
+        <img src="https://i.imgur.com/JZxxRME.jpeg" alt="Avatar" class="roo-avatar" />
+        <span class="roo-username">@chaoticca_roo</span>
+      </div>
+    </a>
+    
+    <div class="roo-cyber-grid" id="rooGalleryGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL VISOR DE IMAGEN A TAMAÑO COMPLETO -->
+<div id="rooImageModal" class="roo-modal-overlay">
+  <div class="roo-modal-content">
+    <img id="rooModalImg" src="" alt="Expanded Post" />
+  </div>
+</div>
+
+<style type="text/css">
+.roo-cyber-window {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  font-family: 'Courier New', Courier, monospace;
+  margin: 20px auto;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-cyber-window:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-cyber-window:hover .ig-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.ig-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.ig-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: igBlink 1.5s infinite alternate;
+}
+
+@keyframes igBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-cyber-content { 
+  padding: 10px; 
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-cyber-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-user-info { 
+  display: flex; 
+  align-items: center; 
+  margin-bottom: 8px; 
+  color: #ffffff; 
+  padding: 4px;
+  border-radius: 6px;
+  position: relative;
+  z-index: 6;
+  transition: background 0.2s ease;
+}
+
+.roo-user-info:hover {
+  background: rgba(255, 0, 30, 0.15);
+}
+
+.roo-avatar { 
+  width: 28px; 
+  height: 28px; 
+  border: 1px solid #83242a; 
+  border-radius: 50%;
+  object-fit: cover;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-cyber-window:hover .roo-avatar {
+  border-color: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.roo-username { 
+  margin-left: 8px; 
+  font-weight: bold; 
+  font-size: 10px;
+  color: #d5d5d5;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-user-info:hover .roo-username {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.8);
+}
+
+.roo-cyber-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 4px; 
+  position: relative;
+  z-index: 6;
+}
+
+.roo-cyber-grid img { 
+  width: 100%; 
+  height: 50px; 
+  object-fit: cover; 
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  border-radius: 4px;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roo-cyber-grid img:hover {
+  transform: scale(1.08);
+  border-color: #ff001e;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+  z-index: 10;
+  position: relative;
+}
+
+/* ===== ESTILOS DEL MODAL (VISOR A TAMAÑO COMPLETO) ===== */
+.roo-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.roo-modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: #111111;
+  border: 2px solid #ff001e;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.7);
+  animation: rooModalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.roo-modal-content img {
+  max-width: 85vw;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+@keyframes rooModalPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<script>
+(function() {
+  const images = [
+    "https://i.imgur.com/T6nnvhu.jpeg", "https://i.imgur.com/Cg1WTtr.jpeg", 
+    "https://i.imgur.com/iQvOLhx.jpeg", "https://i.imgur.com/GD04K1U.jpeg", "https://i.imgur.com/Z7PbRqK.jpeg", 
+    "https://i.imgur.com/ki0Rvr2.jpeg", "https://i.imgur.com/Pxo9Web.jpeg", "https://i.imgur.com/opRtD59.jpeg", 
+    "https://i.imgur.com/zTG6h8c.jpeg", "https://i.imgur.com/Tzk4aQT.jpeg", "https://i.imgur.com/FPYHK2W.jpeg", 
+    "https://i.imgur.com/NwtlpjE.jpeg", "https://i.imgur.com/VRkUneg.jpeg", "https://i.imgur.com/Tuu0BDz.jpeg", 
+    "https://i.imgur.com/WhyXkUH.jpeg", "https://i.imgur.com/BKdF1p4.jpeg", "https://i.imgur.com/4nnrDWE.jpeg", 
+    "https://i.imgur.com/sdMhiWP.jpeg", "https://i.imgur.com/8Xj1G04.jpeg", "https://i.imgur.com/gfjz60w.jpeg", 
+    "https://i.imgur.com/OZGkTDK.jpeg", "https://i.imgur.com/yBV6Dmy.jpeg", "https://i.imgur.com/z5XflZL.png", 
+    "https://i.imgur.com/At3fm4k.png", "https://i.imgur.com/ZtA0x9s.jpeg", "https://i.imgur.com/oJYzVSk.jpeg", 
+    "https://i.imgur.com/BC1OSHv.jpeg", "https://i.imgur.com/1U24LZN.jpeg", "https://i.imgur.com/3UCsI7i.jpeg", 
+    "https://i.imgur.com/rlnhGTj.jpeg", "https://i.imgur.com/32xPaZr.jpeg", "https://i.imgur.com/gbGr8J5.jpeg", 
+    "https://i.imgur.com/mF4xQp4.jpeg", "https://i.imgur.com/KHqM8Wx.jpeg", "https://i.imgur.com/bR8C0Zm.jpeg", 
+    "https://i.imgur.com/DPDgV0g.jpeg", "https://i.imgur.com/QR5Ve0E.jpeg", "https://i.imgur.com/nciGVAZ.jpeg", 
+    "https://i.imgur.com/l01eYsW.jpeg", "https://i.imgur.com/jDi0br5.jpeg", "https://i.imgur.com/wrZnacw.jpeg", 
+    "https://i.imgur.com/Z5qWCy9.jpeg", "https://i.imgur.com/X0VRvSA.jpeg", "https://i.imgur.com/s5dqcre.jpeg", 
+    "https://i.imgur.com/Cy1cbT2.jpeg", "https://i.imgur.com/KCobRKC.jpeg", "https://i.imgur.com/RVHhfV0.jpeg", 
+    "https://i.imgur.com/rjrauZo.jpeg", "https://i.imgur.com/wZlGXz1.jpeg", "https://i.imgur.com/BRK2xkG.jpeg", 
+    "https://i.imgur.com/6uYJ4fD.jpeg", "https://i.imgur.com/QMyV41J.jpeg", "https://i.imgur.com/U1hz6z1.jpeg", 
+    "https://i.imgur.com/go3m2jC.jpeg", "https://i.imgur.com/E0mjzWO.jpeg", "https://i.imgur.com/xYgAdbx.jpeg", 
+    "https://i.imgur.com/0krUyJO.jpeg", "https://i.imgur.com/OEaPw6e.jpeg", "https://i.imgur.com/3bRnPZ9.jpeg", 
+    "https://i.imgur.com/EiRTS5e.jpeg", "https://i.imgur.com/zGGYSEY.jpeg", "https://i.imgur.com/QylzkSE.jpeg", 
+    "https://i.imgur.com/I2vGNmI.jpeg"
+  ];
+
+  const grid = document.getElementById('rooGalleryGrid');
+  const modal = document.getElementById('rooImageModal');
+  const modalImg = document.getElementById('rooModalImg');
+
+  if (grid && modal && modalImg) {
+    const randomImages = images.sort(() => 0.5 - Math.random()).slice(0, 9);
+    
+    randomImages.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = "Instagram Post";
+      
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        modalImg.src = src;
+        modal.style.display = 'flex';
+      });
+
+      grid.appendChild(img);
+    });
+
+    modal.addEventListener('click', function() {
+      modal.style.display = 'none';
+      modalImg.src = '';
+    });
+  }
+})();
+</script>

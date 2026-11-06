@@ -1,0 +1,70 @@
+<!-- WIDGET 8: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-8">
+  <img id="rooRandomImg8" src="" alt="Random System Asset V8" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-8 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-8 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-8 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom8() {
+    const imgElement = document.getElementById("rooRandomImg8");
+    if (!imgElement) return;
+
+    const widgetImages8 = [
+      "https://i.imgur.com/AId3jKh.jpeg",
+      "https://i.imgur.com/gHIut34.jpeg",
+      "https://i.imgur.com/GPJFDgn.jpeg",
+      "https://i.imgur.com/xOUqzAR.jpeg",
+      "https://i.imgur.com/n710B3T.jpeg"
+    ];
+
+    const selectedUrl = widgetImages8[Math.floor(Math.random() * widgetImages8.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom8();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom8);
+  }
+})();
+</script>

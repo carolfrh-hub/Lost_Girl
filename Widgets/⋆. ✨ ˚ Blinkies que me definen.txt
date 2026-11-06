@@ -1,0 +1,420 @@
+<!-- ============================================================ -->
+<!-- WIDGET: ASSETS.LOG (ESTÁNDAR LOST GIRL CON APERTURA ALEATORIA) -->
+<!-- ============================================================ -->
+<div class="roo-archive-box">
+
+  <!-- Barra de título superior centrada con línea punteada -->
+  <div class="archive-sys-header">
+    <span class="archive-sys-title-text">[ ASSETS.LOG ]</span>
+    <span class="archive-sys-status-dot">●</span>
+  </div>
+
+  <div class="roo-archive-screen">
+    <div class="roo-archive-tabs">
+      <button type="button" class="roo-tab-btn" data-target="roo-blinkies">Blinkies</button>
+      <button type="button" class="roo-tab-btn" data-target="roo-buttons">Buttons</button>
+      <button type="button" class="roo-tab-btn" data-target="roo-stamps">Stamps</button>
+      <button type="button" class="roo-tab-btn" data-target="roo-userboxes">Boxes</button>
+      <button type="button" class="roo-tab-btn" data-target="roo-graphics">Graphics</button>
+    </div>
+
+    <div id="roo-blinkies" class="roo-archive-panel"></div>
+    <div id="roo-buttons" class="roo-archive-panel"></div>
+    <div id="roo-stamps" class="roo-archive-panel"></div>
+    <div id="roo-userboxes" class="roo-archive-panel"></div>
+    <div id="roo-graphics" class="roo-archive-panel"></div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-archive-box {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-archive-box:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-archive-box:hover .archive-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior idéntica al estándar unificado */
+.archive-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.archive-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: archiveBlink 1.5s infinite alternate;
+}
+
+@keyframes archiveBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior con efecto de líneas de escaneo */
+.roo-archive-screen {
+  background: #000000;
+  padding: 10px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-archive-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Distribución en cuadrícula adaptativa para evitar desbordes */
+.roo-archive-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 6;
+}
+
+/* El último botón (Graphics) abarca dos columnas para balancear el diseño */
+.roo-tab-btn:nth-child(5) {
+  grid-column: span 2;
+}
+
+.roo-tab-btn {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.6);
+  color: #d5d5d5;
+  padding: 5px 2px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.roo-tab-btn:hover {
+  border-color: #83242a;
+  color: #ffffff;
+}
+
+.roo-tab-btn.active {
+  background: #83242a;
+  color: #ffffff;
+  border-style: solid;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+/* Pantallas de previsualización con scroll minimalista */
+.roo-archive-panel {
+  display: none;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-archive-panel.active {
+  display: block;
+}
+
+.roo-assets-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.roo-assets-gallery img {
+  display: block;
+  width: auto;
+  max-width: 90%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.roo-assets-gallery img:hover {
+  transform: scale(1.06);
+}
+
+/* Scrollbars personalizadas estilo consola */
+.roo-archive-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.roo-archive-panel::-webkit-scrollbar-track {
+  background: #050505;
+}
+.roo-archive-panel::-webkit-scrollbar-thumb {
+  background: #83242a;
+  border-radius: 4px;
+}
+.roo-archive-panel::-webkit-scrollbar-thumb:hover {
+  background: #ff001e;
+}
+</style>
+
+<script>
+(function() {
+  const baseDeDatos = {
+   "roo-blinkies": [
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20brown%20Domo-kun.gifv",
+      "https://external-media.spacehey.net/media/sRlfOkFDKz85E3f6xe4bjJyshbSBDyAkv180SSdn-q8o=/https://64.media.tumblr.com/61e7e7c647ef40f9522af2e1a432460a/c50dc93c89e251e3-cc/s250x400/5a16688843c6a406b76038d24a56814edb38b74f.gifv",
+      "https://shishka.neocities.org/nofollow/img/blinkie-my-printer-broke.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20white%20Slenderman.gifv",
+      "https://64.media.tumblr.com/b2108bcebb7ea4a4958ae65f4b79ad85/46b686b8519c325f-5d/s250x400/25a6702e6b539dd284e654549ae61f0ddc447473.gifv",
+      "https://64.media.tumblr.com/75cc0638be73598d45bc5865e46289ac/0a766ddebf900831-a4/s250x400/9571cf5f09a5f73a930bdf6ea2af6a3379a9953e.gifv",
+      "https://64.media.tumblr.com/b66010b76e670b81a10c37002742ca54/42b612e4cb769f00-5c/s250x250_c1/41f6b029e4d8ae659cd2dc731da9cd3c8598f577.gifv",
+      "https://adriansblinkiecollection.neocities.org/h12.gif",
+      "https://64.media.tumblr.com/b0f780ee70c17103b151d251a7fce89d/37901a7869227e54-2d/s500x750/606c3ffb1cd1d3c2ddf5f43abb1ad7163176677e.gifv",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20gray%20beware%20of%20the%20man%20who%20speaks%20in%20hands.gifv",
+      "https://64.media.tumblr.com/04e5fb83b0ef7516ac9e1c724747fa2e/dc21507ac18ddc83-ec/s500x750/2d64d3c5cd25490f5e841fe711371e3277236e9e.gifv",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20blue%20anime%20fan.gif",
+      "https://64.media.tumblr.com/339911795105b1cc295ad72a727820a3/d528a83251d9c175-dd/s250x400/20bea92cd62048f45490187a560bbd0f81a37bed.gifv",
+      "https://external-media.spacehey.net/media/s82mK0y5COA-EsjHOa8NPTbbuGHCOvWD1K7Sz3dxGkm4=/https://64.media.tumblr.com/b28e7acdfe945aed92925c1abc1e6eec/c50dc93c89e251e3-fa/s250x400/b47caca9786cff7700d34eb9190471759a5f7e2e.gifv",
+      "https://external-media.spacehey.net/media/stAeLrKX6-o7W7ukNUx5QtEyWpc1Tga2PT4QmYx-595E=/https://64.media.tumblr.com/11031d03bd6e3e5f104ab07da7556325/42f41ea30e6a3260-2b/s250x400/a3727ccd19ced672752562e2a9d199cdb9545ea7.gifv",
+      "https://external-media.spacehey.net/media/sn9A-wOX9TdyPZkH8i_Xya4jrfDIzhD7CQNyMizrfYiw=/https://64.media.tumblr.com/d853d0bb56d76fd7178f93b317bb12ac/d036e29354923fc6-35/s250x400/e083083925c0a9cd5354fdf86b63d89ea2eeebab.gifv",
+      "https://external-media.spacehey.net/media/ss3eOsJGyB-67hkcd6bw6BoOaXF8_03CFzHc8zmdlJI0=/https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5f74a35d-d3cc-4682-bb2f-670f2b41fb06/d6ndnew-fc42e5db-d6ab-42c1-9fa4-1f32fa49a420.gif?token=...",
+      "https://adriansblinkiecollection.neocities.org/y54.gif",
+      "https://external-media.spacehey.net/media/sGFPmTU0zaARIbr6FUocgs_jo6YdMGuCCAvvIisj2HNs=/https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6cc26ecb-8813-411b-b30d-5b9d682b0dcd/d7126li-4eef72f4-1898-4d18-a5ae-030b4f14922a.gif?token=...",
+      "https://64.media.tumblr.com/89b870464e2189d065106d6cfb15e9fc/42b612e4cb769f00-92/s500x750/3a9304bf128e52edd7c8abe788bac4121d004c01.gifv",
+      "https://shishka.neocities.org/graphics/img/blinkies/i-love-my-ipod.gif",
+      "https://i.postimg.cc/8PRxH59L/chocolate3.gif",
+      "https://i.postimg.cc/sgyCdS7n/cheese.gif",
+      "https://pinkukingdom.neocities.org/blinkies/creepycute.gif",
+      "https://adriansblinkiecollection.neocities.org/h10.gif",
+      "https://64.media.tumblr.com/6e5f60b76fcf38f276a1792d136c7cbb/46b686b8519c325f-a9/s250x400/862002a6a2c97d96ca17d5273b12f02510ad1451.gifv",
+      "https://i.postimg.cc/5t36w3xz/avrillavigne1.gif",
+      "https://adriansblinkiecollection.neocities.org/a15.gif",
+      "https://pinkukingdom.neocities.org/blinkies/introvert.gif",
+      "https://twitch.cymru/home%20images/blinkies/404notfound.gif",
+      "https://64.media.tumblr.com/b70e5ba502f58d0d8f43b7c4e29b0cf5/dc21507ac18ddc83-ad/s500x750/642c140009dde230e990e24c961c052cdd2c18f9.gifv",
+      "https://64.media.tumblr.com/490448f1d1f3d381642b0270a4f2c3da/42b612e4cb769f00-ae/s500x750/b1afbb3ff5f6201a9e162837152b1a010bd8f749.gifv",
+      "https://64.media.tumblr.com/d336715867127298590e80cbe2bcebc6/0a766ddebf900831-e5/s250x400/5f415b0bc4e520c614f2041f179c858b7839de51.webp",
+      "https://biscuit.crd.co/assets/images/gallery78/4d4532af.gif?v=edffcd2f",
+      "https://adriansblinkiecollection.neocities.org/z13.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20misc%20Slime%20Rancher%20tabby%20slime.gif",
+      "https://external-media.spacehey.net/media/s7P4u-TojwWmEuP21mcXYJM3DzZa7LKn-nAz-7Mq9FYo=/https://i.ibb.co/DwVmySs/minecraft.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20misc%20Stayed%20Gone.gif",
+      "https://i.postimg.cc/tT88rV9N/chocolate2.gif",
+      "https://adriansblinkiecollection.neocities.org/f26.gif",
+      "https://pinkukingdom.neocities.org/blinkies/aliens.gif",
+      "https://64.media.tumblr.com/9a58d7c1fd318968d081d3436e7c53a2/c16aaccba1cd1789-e0/s250x400/47ee2220192eb275ed399d9a009822ef2df610bb.gifv",
+      "https://64.media.tumblr.com/dc47054d1890857862ff43c10acba417/tumblr_pw0fjpXnLJ1wp4f5fo4_r1_250.gif",
+      "https://adriansblinkiecollection.neocities.org/a13.gif",
+      "https://64.media.tumblr.com/001d404ce8f7c7cbfc49b62e32d47bd1/0a766ddebf900831-f4/s250x400/d1c9388f70a9726504cf700db3435c7ed661a03b.gifv",
+      "https://shishka.neocities.org/nofollow/img/blinkie-i-love-html.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20misc%20DDLC.gif",
+      "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/17b8046e-e9f9-45e0-be4d-f66010fc57b0/dlz8ecr-18dfe5c8-bd65-463b-83b0-fef89be59b3f.gif?token=...",
+      "https://64.media.tumblr.com/68aeac9eef17fdb0708a057de60240e9/tumblr_omvhsrOBWn1w764zwo2_250.gif",
+      "https://colorfulwonders.neocities.org/images/blinkies/i%20heart%20suselle.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20pink%20Have%20a%20purrfect%20day.gif",
+      "https://64.media.tumblr.com/82445d76c6120a2cb76c48e3d2e220e5/46b686b8519c325f-9a/s250x400/1b73f871a9209090e0a2c1f0844ef8074b5b4dd1.gifv",
+      "https://adriansblinkiecollection.neocities.org/e116.gif",
+      "https://external-media.spacehey.net/media/s04s3D9onXQ6wJGN3IkxRVqV13BfLRH8O7cAfcaJ0o30=/https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4edb58be-3055-4efd-b080-ad0c6ffa012f/deiz15d-f61b09a7-c9f2-4683-9d63-6ed56ebcf662.gif?token=...",
+      "https://external-media.spacehey.net/media/sit4Ron2gsyeGEMc7cpPHoGSVzKAQ8G3YxXZNCN6_Qdw=/https://64.media.tumblr.com/fcc7f747bd540d3ad38680b271ae1a88/1f83afdcfcd85564-87/s250x400/4b77f4c42c63b6ba5b8dadff6e7285adee6a1544.gifv",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20white%20piano.gif",
+      "https://i.postimg.cc/VSG1C0BS/dustbun.gif",
+      "https://blinkies.cafe/b/display/0022-iheart.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20brown%20Domo-kun%20fan.gifv",
+      "https://pinkukingdom.neocities.org/blinkies/tvfilms/ilovehorrorfilms.gif",
+      "https://external-media.spacehey.net/media/s9UUqF9qyZLfF_yiWCglQ9cPhhtGv-nehdLwxSZUa72Q=/https://i.ibb.co/x7GBNSh/miscblink66.gif",
+      "https://adriansblinkiecollection.neocities.org/c64.gif",
+      "https://i.postimg.cc/501YF2Ds/bettyboop.gif",
+      "https://external-media.spacehey.net/media/skVVnz6iYhldVU_JPc3DzSmkWRGVSVTmCBgdbbCuYTGg=/https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5b5712f7-803b-4b98-ba97-749f1a107087/dadbkb0-3743b540-6644-4101-aa02-d7b1da769b1d.gif?token=...",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20white%20I%20hate%20fake%20PNGs.gif",
+      "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/17b8046e-e9f9-45e0-be4d-f66010fc57b0/dlz8ecr-18dfe5c8-bd65-463b-83b0-fef89be59b3f.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xN2I4MDQ2ZS1lOWY5LTQ1ZTAtYmU0ZC1mNjYwMTBmYzU3YjAvZGx6OGVjci0xOGRmZTVjOC1iZDY1LTQ2M2ItODNiMC1mZWY4OWJlNTliM2YuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.I_YGD2v4tdQOplasrlNkR020XnzzfwPtbcvHAqVPphM",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20brown%20FNaF%20hor%20hor%20hor.gifv",
+      "https://colorfulwonders.neocities.org/images/blinkies/starwalker%20blinkie.gif",
+      "https://adriansblinkiecollection.neocities.org/a7.gif",
+      "https://i.ibb.co/6RPtvfK6/image.gif",
+      "https://adriansblinkiecollection.neocities.org/d88.gif",
+      "https://64.media.tumblr.com/5c68eb124890e55cdc85962234482b75/46b686b8519c325f-47/s250x400/47b646901621f0f88d78c6f3c952963aad34dda8.gifv",
+      "https://64.media.tumblr.com/2fc92959e65e044919394f254d3043ea/197f12fa82e27886-44/s640x960/17266c6714f58c49eacf7ec91cfaa5f2be4bb09c.gif",
+      "https://supplies.ju.mp/assets/images/gallery07/6e883d93.gif?v=2e2c9a9d",
+      "https://64.media.tumblr.com/d7c160007bc262d234464af11a19cb17/42b612e4cb769f00-8c/s250x250_c1/840cc2c003810a3bf8471033388992a261aba154.gifv",
+      "https://external-media.spacehey.net/media/sxM0mbOj6OWwKxyuIvTPtQPo6Qq3mOAKkig9hnwRNCjk=/https://64.media.tumblr.com/71de6760f34a23604ff15a2af5c2967f/252b45850be3dd72-84/s250x400/77551272b85064835334d2b066d93b41466b5211.gifv",
+      "https://64.media.tumblr.com/0e5f4bc9ce0735a6b6c7d98c0738592b/46b686b8519c325f-15/s250x400/a40bd599a7c100db4ad844281b0b640e8fe36d6c.gifv",
+      "https://biscuit.crd.co/assets/images/gallery78/356bb442.gif?v=edffcd2f",
+      "https://adriansblinkiecollection.neocities.org/e117.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20brown%20Minecraft.gif",
+      "https://adriansblinkiecollection.neocities.org/h57.gif",
+      "https://i.postimg.cc/RVBDNmhh/hershy.gif",
+      "https://colorfulwonders.neocities.org/images/blinkies/noelle%20fan%20no%20border.gif",
+      "https://i.postimg.cc/RVZJrzq2/loner.gif",
+      "https://external-media.spacehey.net/media/sW3oB4GIURityIeWr6wAytuf_vGBLQ3tkWqiC0U3VX8g=/https://64.media.tumblr.com/5c0170dc627f83c377cd2fe93c9afaa5/d4a7cc3dd21753a1-93/s250x400/a6f067d55c72611f2831b9e9e08b37e2b94a5831.gifv",
+      "https://64.media.tumblr.com/9aaf5b9f82f2f2694926ef6a71351a9b/40a5f2f6c73ca09f-64/s250x400/68e4796aa170c403bbc9394dfbbfadab1c48bb2b.gifv",
+      "https://64.media.tumblr.com/da0558ee9ac2db81bfd424dc893b36b7/0673a001806eda6a-0b/s250x400/9f2d5ec957672f13d8da2ebbb15bb11f03898672.gifv",
+      "https://blinkies.neocities.org/b/display/0190-hittingfloor.gif",
+      "https://twitch.cymru/home%20images/blinkies/100percentaddicted.gif",
+      "https://file.garden/aTiWCoGB_i5vfo0E/Blinkie%20gray%20art%20program.gif",
+      "https://64.media.tumblr.com/0d16d196f6b28673d80fa0fd4eeeedba/46b686b8519c325f-69/s250x400/018f419b4b2dbfa2bb5aff786bf4eda1561f7178.gifv",
+      "https://external-media.spacehey.net/media/sLHBU2wmm39dzIae2j3RTZsG7C2O5_wHQi7UuYcjy0Tc=/https://64.media.tumblr.com/95b5bb359bb72ddaf69bf467fb75fb83/d4a7cc3dd21753a1-65/s250x400/351268c9c10416e716ef4e60771917355ba6c321.gifv",
+      "https://64.media.tumblr.com/64a63ca319c7a1a530491e0885a2165e/c16aaccba1cd1789-e2/s250x400/393be594719598ca8b06eabbef50bed8b2fd509d.gifv",
+      "https://colorfulwonders.neocities.org/images/blinkies/homophobic%20sans.gif",
+      "https://adriansblinkiecollection.neocities.org/q7.gif",
+      "https://64.media.tumblr.com/939f34f2486f768961554f119be3c9b8/46b686b8519c325f-7c/s250x400/bbc0546fd8b5050aa64abf91cc415f88c4604563.gifv",
+      "https://external-media.spacehey.net/media/sax8luUZT5dIZb2DeMI7wj5osYNMGv_KeLiENN54TZyY=/https://64.media.tumblr.com/97d7cba82e51d17df6a3a743fd2b821f/09cb80368d883cf3-3e/s250x400/fc0eb6940ceefecbc107281bc815c15d16d934b3.gifv",
+      "https://cdn.spacehey.net/layouts/95816_7a2f00697fe78d7bf99a3f6309bdee4d.gif?expires=1783757747&token=7f67689d729d74ffa2a729a81272e18894348003cae6ccd0ac5dbb4067f5f1c4",
+      "https://i.postimg.cc/1z04PZ4w/cutie-patootie.gif",
+      "https://colorfulwonders.neocities.org/images/blinkies/get%20lancered%20blinkie.gif",
+      "https://i.postimg.cc/CxNTF14w/cherry.gif",
+      "https://adriansblinkiecollection.neocities.org/a11.gif",
+      "https://64.media.tumblr.com/b66010b76e670b81a10c37002742ca54/42b612e4cb769f00-5c/s250x250_c1/41f6b029e4d8ae659cd2dc731da9cd3c8598f577.gifv"
+    ],
+    "roo-buttons": [
+      "https://adriansblinkiecollection.neocities.org/buttons/f15.gif",
+      "https://lallys.carrd.co/assets/images/gallery09/bbaaa780.gif?v=292bc4ff",
+      "https://adriansblinkiecollection.neocities.org/buttons/e19.gif",
+      "https://twitch.cymru/images/buttons/bestvw.gif",
+      "https://adriansblinkiecollection.neocities.org/buttons/a106.jpg",
+      "https://twitch.cymru/images/buttons/ilovemusic.gif",
+      "https://adriansblinkiecollection.neocities.org/buttons/e23.gif"
+    ],
+    "roo-stamps": [
+      "https://twitchcoded.neocities.org/home%20images/stamps/virus.jpg",
+      "https://adriansblinkiecollection.neocities.org/stamps/b12.gif",
+      "https://64.media.tumblr.com/b0b8182e3216c710e5c4d2251201af49/c4a7a5ecdea47622-1b/s100x200/d343c1f69e1a0c08a1b1002cf2657ece439c594f.gifv",
+      "https://supplies.ju.mp/assets/images/gallery01/dc5bd313.gif?v=6a50b904",
+      "https://64.media.tumblr.com/7f09413def10861ebdc24bfadf274b71/0de1c74e9f2b6803-dd/s100x200/33edfe09e21c88fe28f06d3a539fc1a780c02d85.gifv",
+      "https://adriansblinkiecollection.neocities.org/stamps/b13.png",
+      "https://adriansblinkiecollection.neocities.org/stamps/b5.gif",
+      "https://twitchcoded.neocities.org/home%20images/stamps/minecraft.gif",
+      "https://64.media.tumblr.com/81a581c80071375c0eae7ffd6a734567/0de1c74e9f2b6803-97/s100x200/161683f77ba6a682e3d3e68aeb84eee8036a7504.png",
+      "https://twitchcoded.neocities.org/home%20images/stamps/marina.gif",
+      "https://adriansblinkiecollection.neocities.org/stamps/e86.png",
+      "https://adriansblinkiecollection.neocities.org/stamps/b19.gif",
+      "https://64.media.tumblr.com/1e0055215fa10e61e8def1bc5f91ac97/40a5f2f6c73ca09f-d0/s100x200/a52b7df19e00a7b7ec202f5f78d37e9d7df098cc.png"
+    ],
+   "roo-userboxes": [
+      "https://64.media.tumblr.com/cc97b15618fc68bc31844d9d21191e68/tumblr_ooim5nXJEZ1w3tfm5o1_250.jpg",
+      "https://twitchcoded.neocities.org/home%20images/userboxes/curse.jpg",
+      "https://64.media.tumblr.com/53534cc9375bb53dbbb5b836ff782500/tumblr_inline_pb2i7w1XU01sy2y4m_540.png",
+      "https://64.media.tumblr.com/fec0e37c9cf77acb5b03d7363bfc9ddf/tumblr_ocunciPx9a1tganp7o1_250.png",
+      "https://64.media.tumblr.com/a8d9ce1bacf5c4e5304124b70d2112c0/tumblr_inline_oe822q3dFl1sd859g_540.png",
+      "https://64.media.tumblr.com/541aae0d87629d4eaa997b27e909526b/tumblr_inline_odawwv5Kep1rp8j7t_540.png"
+    ],
+    "roo-graphics": []
+  };
+
+  function renderizarPanel(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel || panel.hasAttribute("data-loaded")) return;
+
+    const urls = baseDeDatos[panelId] || [];
+    panel.innerHTML = "";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "roo-assets-gallery";
+
+    urls.forEach(url => {
+      const img = document.createElement("img");
+      img.src = url;
+      img.loading = "lazy";
+      img.alt = "pixel asset";
+      
+      img.onerror = function() { this.remove(); };
+      img.onclick = function() { window.open(url, "_blank"); };
+      
+      wrapper.appendChild(img);
+    });
+
+    panel.appendChild(wrapper);
+    panel.setAttribute("data-loaded", "true");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const tabs = document.querySelectorAll(".roo-tab-btn");
+    const panels = document.querySelectorAll(".roo-archive-panel");
+
+    if (tabs.length > 0) {
+      // Elegir un índice al azar entre los apartados disponibles
+      const randomIndex = Math.floor(Math.random() * tabs.length);
+      const selectedTab = tabs[randomIndex];
+      const targetId = selectedTab.getAttribute("data-target");
+
+      // Activar visualmente la pestaña aleatoria
+      selectedTab.classList.add("active");
+
+      // Mostrar el panel correspondiente
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+        renderizarPanel(targetId);
+      }
+    }
+
+    // Configurar los clics normales para cambiar de pestaña
+    tabs.forEach(tab => {
+      tab.addEventListener("click", function() {
+        tabs.forEach(t => t.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        this.classList.add("active");
+        
+        const targetId = this.getAttribute("data-target");
+        const targetPanel = document.getElementById(targetId);
+        
+        if (targetPanel) {
+          targetPanel.classList.add("active");
+          renderizarPanel(targetId);
+        }
+      });
+    });
+  });
+})();
+</script>

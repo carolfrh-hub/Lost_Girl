@@ -1,0 +1,64 @@
+<!-- WIDGET 12: IMAGEN ALEATORIA (PURO) -->
+<div class="roo-random-widget-12">
+  <img id="rooRandomImg12" src="" alt="Random System Asset 12" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-12 {
+  width: 100%;
+  max-width: 100%;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  user-select: none;
+}
+
+.roo-random-widget-12 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.roo-random-widget-12 img:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.6));
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const imgElement12 = document.getElementById("rooRandomImg12");
+    if (!imgElement12) return;
+
+    // Lista exclusiva para el Widget 12
+    const widgetImages12 = [
+      "https://i.pinimg.com/originals/9b/49/be/9b49be935ea9461b26173954e0568eb8.gif",
+      "https://i.imgur.com/ORR5SOT.jpg",
+      "https://i.imgur.com/sYuJFB4.jpg",
+      "https://i.imgur.com/qmVsLBG.jpg"
+    ];
+
+    // Selección aleatoria exclusiva para este widget
+    const selectedUrl12 = widgetImages12[Math.floor(Math.random() * widgetImages12.length)];
+    imgElement12.src = selectedUrl12;
+
+    // Manejo de error independiente
+    imgElement12.onerror = function() {
+      this.style.display = "none";
+    };
+  });
+})();
+</script>

@@ -1,0 +1,146 @@
+<!-- ========================================================== -->
+<!-- WIDGET DE INACTIVIDAD (CONFIGURADO A 12 SEGUNDOS)          -->
+<!-- ========================================================== -->
+<div id="idleBox">
+  <div id="idleText"></div>
+</div>
+
+<img id="peekCreature" src="https://i.imgur.com/k9Ka56h.gif" alt="anomalia" />
+
+<style type="text/css">
+/* Contenedor flotante superior estilizado (Estilo de recuadro y neón en hover) */
+#idleBox {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  width: 230px;
+  min-height: 42px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  z-index: 999999;
+  box-sizing: border-box;
+  transition: opacity 2s ease, transform 2s ease, visibility 2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#idleBox.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  border-color: #83242a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.4);
+}
+
+/* Efecto hover: se ve más neón al pasar el ratón */
+#idleBox:hover {
+  border-color: #ff001e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 0, 30, 0.8);
+}
+
+#idleText {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  text-align: center;
+  color: #ffffff; /* Texto blanco estricto */
+}
+
+/* Criatura misteriosa lateral limpia y fluida */
+#peekCreature {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 105px;
+  height: auto;
+  z-index: 999998;
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(-2px -2px 8px rgba(0, 0, 0, 0.8));
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 2.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 2.2s ease;
+}
+
+#peekCreature.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Prevenir desbordamientos horizontales accidentales */
+html, body {
+  overflow-x: hidden;
+}
+</style>
+
+<script>
+(function() {
+  let idleTimer;
+  let retreatTimer;
+  
+  const frases = [
+    "¿estas por ahi? :c",
+    "¿sigues leyendo? nmms",
+    "cuidado con el hombre detrás del arbol",
+    "hola?",
+    "no te duermas todavia",
+    "te perdiste?",
+    "ya te fuiste? :(",
+    "cuidado con el hombre que habla con las manos",
+    "disfrutas de la musica?",
+    "obtuviste un huevo"
+  ];
+
+  const idleBox = document.getElementById("idleBox");
+  const idleText = document.getElementById("idleText");
+  const creature = document.getElementById("peekCreature");
+
+  if (!idleBox || !creature) return;
+
+  function showMessage() {
+    const random = Math.floor(Math.random() * frases.length);
+    idleText.textContent = frases[random];
+    
+    // Muestra el susto
+    idleBox.classList.add("show");
+    creature.classList.add("show");
+
+    // Inicia inmediatamente la retirada lenta
+    clearTimeout(retreatTimer);
+    retreatTimer = setTimeout(() => {
+      idleBox.classList.remove("show");
+      creature.classList.remove("show");
+    }, 200);
+  }
+
+  function hideMessage() {
+    idleBox.classList.remove("show");
+    creature.classList.remove("show");
+    clearTimeout(retreatTimer);
+  }
+
+  function resetIdleTimer() {
+    hideMessage();
+    clearTimeout(idleTimer);
+    
+    // 12 segundos de inactividad restaurados
+    idleTimer = setTimeout(showMessage, 12000);
+  }
+
+  const activityEvents = ["mousemove", "keydown", "scroll", "touchstart"];
+  
+  activityEvents.forEach(event => {
+    document.addEventListener(event, resetIdleTimer, { passive: true });
+  });
+
+  resetIdleTimer();
+})();
+</script>

@@ -1,0 +1,67 @@
+<!-- WIDGET 3: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-3">
+  <img id="rooRandomImg3" src="" alt="Random System Asset V3" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-3 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-3 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-3 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom3() {
+    const imgElement = document.getElementById("rooRandomImg3");
+    if (!imgElement) return;
+
+    const widgetImages3 = [
+      "https://storage.ko-fi.com/cdn/useruploads/display/d2a77648-a60f-443c-8cf6-5a8e3c52d3f3_catrance1.gif",     "https://64.media.tumblr.com/7b13e8f81468183c00e02b3c949e1b9d/64a32fa80c6e5fa9-79/s500x750/2a46142398d3a5899897f9a5d713d30e24d7b7ff.gif",     "https://64.media.tumblr.com/386fd07ad135e1b31fe1c11f1bcab53f/2b1dfd07bc6a7acd-e2/s400x600/b0aef05c88460427f87febc83b823fda920a2554.gif",
+"https://i.pinimg.com/736x/c6/5b/d5/c65bd520169169ab9d22175214a81eff.jpg","https://i.redd.it/zivj0410iigd1.gif","https://i.pinimg.com/originals/c3/de/17/c3de175317b4a3e7510ea813db5c95a1.gif","https://i.redd.it/s6uc3710iigd1.gif","https://i.redd.it/kv27yuqo7wgd1.gif","https://media.tenor.com/pJaEbhfzhAUAAAAj/club-penguiin-pizza.gif","https://i.pinimg.com/originals/f4/3e/ac/f43eac80059631a3dde4aba576b79f7f.gif","https://storage.ko-fi.com/cdn/useruploads/display/caa59d1c-030f-46ae-b0e4-e6554754ec91_catrance2.gif","https://storage.ko-fi.com/cdn/useruploads/display/53075ca9-b5cd-48fd-bbae-e0b56c7a210a_catrance3.gif","https://storage.ko-fi.com/cdn/useruploads/display/e6fd1740-1da8-46e7-b207-5c49930f1174_catra.gif"
+    ];
+
+    const selectedUrl = widgetImages3[Math.floor(Math.random() * widgetImages3.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom3();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom3);
+  }
+})();
+</script>

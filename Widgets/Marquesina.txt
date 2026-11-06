@@ -1,0 +1,78 @@
+<!-- BARRA DE MARQUESINA DE AVISOS (LÍNEA SÓLIDA DELGADA - SIN BRILLO) -->
+<div id="roo-marquee-container">
+  <div class="roo-marquee-wrapper">
+    <div class="roo-marquee-text">
+      [ AVISO DEL SISTEMA ] : Actualizaciones: más seguido de lo que crees ₍ᐢ. ̫.ᐢ₎ , ¡Alerta de screamers!
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+/* Contenedor principal adaptable sin sombras */
+#roo-marquee-container {
+  width: 100% !important;
+  max-width: 1000px !important;
+  margin: 15px auto !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  letter-spacing: 1px !important;
+  
+  /* Borde inferior de línea sólida, normal y delgada (1px) */
+  border-bottom: 1px solid #83242a !important;
+  box-shadow: none !important;
+  
+  padding: 8px 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  user-select: none !important;
+  transition: border-color 0.3s ease !important;
+}
+
+#roo-marquee-container:hover {
+  border-bottom-color: #ff001e !important;
+  box-shadow: none !important; /* Sin brillo al pasar el ratón */
+}
+
+/* El canal por donde viaja el texto */
+.roo-marquee-wrapper {
+  width: 100% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  display: flex !important;
+}
+
+/* Animación de desplazamiento infinito y fluido */
+.roo-marquee-text {
+  display: inline-block !important;
+  padding-left: 100% !important;
+  animation: roo-marquee-slide 22s linear infinite !important;
+  color: #ffffff !important; /* Texto blanco limpio */
+  text-shadow: none !important; /* Sin resplandor en el texto */
+}
+
+/* Selección de texto adaptada */
+.roo-marquee-text::selection { 
+  background: #ff001e !important; 
+  color: white !important; 
+}
+
+@keyframes roo-marquee-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* Al pasar el mouse, el texto solo se detiene sin añadirle efectos de brillo */
+.roo-marquee-wrapper:hover .roo-marquee-text {
+  animation-play-state: paused !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+</style>

@@ -1,0 +1,1181 @@
+<!-- WIDGET MEJORADO: ARCADE.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-outer-container">
+  
+  <!-- Rectángulo Principal del Widget (190px) -->
+  <div class="roo-slider-widget">
+    
+    <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+    <div class="arcade-sys-header">
+      <span class="arcade-sys-title-text" id="arcadeSysSliderTitle">[ GLITCH_RUN.EXE ]</span>
+      <span class="arcade-sys-status-dot">●</span>
+    </div>
+
+    <div class="roo-slider-body">
+      
+      <!-- ========================================== -->
+      <!-- VISTA 1: GLITCH RUNNER -->
+      <!-- ========================================== -->
+      <div id="slide-glitchrun" class="roo-slide-panel active">
+        <div id="roo-glitchRunner">
+          <div id="roo-hud">
+            <span>RUNNER.SYS</span>
+            <span id="roo-score">0</span>
+          </div>
+          <canvas id="roo-game-canvas" width="166" height="110"></canvas>
+          <div class="roo-game-controls-tag">[ ESPACIO / ↑ / CLICK ]</div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 2: GATO RETRO (TIC-TAC-TOE) -->
+      <!-- ========================================== -->
+      <div id="slide-gato" class="roo-slide-panel">
+        <div id="roo-gato-widget">
+          <div id="rooTablero" class="roo-tablero">
+            <div class="roo-cell" data-index="0"></div>
+            <div class="roo-cell" data-index="1"></div>
+            <div class="roo-cell" data-index="2"></div>
+            <div class="roo-cell" data-index="3"></div>
+            <div class="roo-cell" data-index="4"></div>
+            <div class="roo-cell" data-index="5"></div>
+            <div class="roo-cell" data-index="6"></div>
+            <div class="roo-cell" data-index="7"></div>
+            <div class="roo-cell" data-index="8"></div>
+          </div>
+          <p id="rooEstado" class="roo-estado">TU_TURNO [X]</p>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 3: MEMORY MATRIX -->
+      <!-- ========================================== -->
+      <div id="slide-memory" class="roo-slide-panel">
+        <div class="roo-memory-widget">
+          <div id="nivelMemoria">Nivel 1</div>
+          <div id="tableroCartas" class="roo-memory-board"></div>
+          <div class="roo-memory-info">
+            <span id="movimientosCartas">LOG: 0 marcas</span>
+            <button type="button" id="reiniciarCartas">↻</button>
+          </div>
+          <div id="mensajeCartas" class="roo-memory-log-msg"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 4: SUDOKU.EXE (ACTUALIZADO) -->
+      <!-- ========================================== -->
+      <div id="slide-sudoku" class="roo-slide-panel">
+        <div class="roo-sudoku-inner-widget">
+          <div class="roo-sudoku-screen">
+            <div class="roo-sudoku-wrapper">
+              <iframe 
+                src="//widget.websudoku.com/?level=2" 
+                width="240" 
+                height="260" 
+                scrolling="no" 
+                frameborder="0"
+                allowtransparency="true">
+              </iframe>
+            </div>
+          </div>
+          <div class="roo-sudoku-footer">processing_logic: active</div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VISTA 5: TETRIS_CORE.EXE -->
+      <!-- ========================================== -->
+      <div id="slide-tetris" class="roo-slide-panel">
+        <div id="roo-tetris-widget-root">
+          <div class="roo-tetris-container-inner">
+            <div class="roo-tetris-workspace">
+              <div class="roo-tetris-canvas-border">
+                <canvas id="roo-tetris-canvas" width="110" height="220"></canvas>
+              </div>
+              <div class="roo-tetris-panel">
+                <div class="roo-tetris-data-box">
+                  <p>PUNTOS</p>
+                  <div id="roo-tetris-score">0</div>
+                </div>
+                <button type="button" id="roo-tetris-start-btn">JUGAR</button>
+              </div>
+            </div>
+            <div class="roo-tetris-dpad">
+              <button type="button" class="roo-dpad-btn" id="roo-tetris-rot">↻</button>
+              <button type="button" class="roo-dpad-btn" id="roo-tetris-left">←</button>
+              <button type="button" class="roo-dpad-btn" id="roo-tetris-down">↓</button>
+              <button type="button" class="roo-dpad-btn" id="roo-tetris-right">→</button>
+            </div>
+            <p class="roo-tetris-help-tag">[ BOTONES O FLECHAS ]</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Botones de navegación inferiores (Fuera, abajo y centrados) -->
+  <div class="arcade-sys-nav-buttons">
+    <button id="arcadeSysPrevBtn" aria-label="Anterior">◀</button>
+    <button id="arcadeSysNextBtn" aria-label="Siguiente">▶</button>
+  </div>
+
+</div>
+
+<style type="text/css">
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .arcade-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.arcade-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.arcade-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: arcadeBlink 1.5s infinite alternate;
+}
+
+@keyframes arcadeBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 255px;
+  background: #000000;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* ===== ESTILOS: GLITCH RUNNER ===== */
+#roo-glitchRunner {
+    width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+#roo-hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 6px;
+    background: #050505;
+    border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+    color: #83242a;
+    font-size: 9.5px;
+    font-weight: bold;
+}
+
+#roo-game-canvas {
+    display: block;
+    margin: 6px auto 2px auto;
+    background: #050505;
+    border: 1px solid rgba(131, 36, 42, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.roo-game-controls-tag {
+    padding: 2px;
+    text-align: center;
+    font-size: 8.5px;
+    font-weight: bold;
+    color: #666666;
+}
+
+/* ===== ESTILOS: GATO RETRO ===== */
+#roo-gato-widget {
+    width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.roo-tablero {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 140px;
+    margin: 0 auto 8px auto;
+}
+
+.roo-cell {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #050505;
+    border: 1px solid rgba(131, 36, 42, 0.5);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff001e;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.roo-cell:hover { 
+    background: #1a0505; 
+    border-color: #ff001e;
+}
+
+.roo-estado { 
+    color: #ffffff; 
+    font-size: 9.5px; 
+    letter-spacing: 1px;
+    margin: 4px 0 0 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ===== ESTILOS: MEMORY MATRIX ===== */
+.roo-memory-widget {
+    width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+#nivelMemoria {
+    font-size: 9.5px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+}
+
+.roo-memory-board {
+    display: grid;
+    gap: 4px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.roo-nivel1 { grid-template-columns: repeat(3, 46px); }
+.roo-nivel2 { grid-template-columns: repeat(4, 34px); }
+.roo-nivel3 { grid-template-columns: repeat(4, 34px); }
+
+.carta-memoria {
+    perspective: 600px;
+    cursor: pointer;
+}
+
+.roo-nivel1 .carta-memoria { width: 46px; height: 46px; }
+.roo-nivel2 .carta-memoria { width: 34px; height: 34px; }
+.roo-nivel3 .carta-memoria { width: 34px; height: 34px; }
+
+.carta-interior {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+}
+
+.girada .carta-interior {
+    transform: rotateY(180deg);
+}
+
+.cara-carta {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    font-weight: bold;
+}
+
+.dorso-carta {
+    background: #050505;
+    border: 1px dashed rgba(131, 36, 42, 0.6);
+    color: #83242a;
+    font-size: 10px;
+}
+
+.frente-carta {
+    background: #1a0505;
+    border: 1px solid #ff001e;
+    color: #ffffff;
+    transform: rotateY(180deg);
+    font-size: 14px;
+}
+
+.roo-memory-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    color: #aaaaaa;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+#reiniciarCartas {
+    border: none;
+    border-radius: 4px;
+    background: #83242a;
+    color: white;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#reiniciarCartas:hover {
+    background-color: #ff001e;
+    transform: rotate(180deg);
+}
+
+.roo-memory-log-msg {
+    height: 12px;
+    font-size: 8.5px;
+    font-weight: bold;
+    color: #00ff1a;
+    margin-top: 4px;
+}
+
+/* ===== ESTILOS: SUDOKU (NUEVO IFRAME) ===== */
+.roo-sudoku-inner-widget {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.roo-sudoku-screen {
+  width: 100%;
+  height: 210px;
+  background: #000000;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.roo-sudoku-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.68);
+  width: 240px;
+  height: 260px;
+  transform-origin: center center;
+}
+
+.roo-sudoku-wrapper iframe {
+  width: 240px;
+  height: 260px;
+  display: block;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.roo-sudoku-footer {
+  margin-top: 6px;
+  color: #555555;
+  font-size: 8.5px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ESTILOS: TETRIS ===== */
+#roo-tetris-widget-root, #roo-tetris-widget-root * {
+  box-sizing: border-box !important;
+}
+
+#roo-tetris-widget-root {
+  width: 100%;
+}
+
+.roo-tetris-container-inner {
+  background-color: transparent;
+  padding: 0;
+  text-align: center;
+}
+
+.roo-tetris-workspace {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.roo-tetris-canvas-border {
+  background-color: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+#roo-tetris-canvas {
+  display: block;
+  background: #000000;
+  border-radius: 4px;
+}
+
+.roo-tetris-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 226px;
+  width: 52px;
+}
+
+.roo-tetris-data-box {
+  background: #050505;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px dashed rgba(131, 36, 42, 0.4);
+}
+
+.roo-tetris-data-box p {
+  color: #83242a;
+  font-size: 8px;
+  font-weight: bold;
+  margin: 0 0 2px 0;
+}
+
+#roo-tetris-score {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  word-wrap: break-word;
+}
+
+#roo-tetris-start-btn {
+  background: #83242a;
+  color: #ffffff;
+  border: none;
+  padding: 6px 2px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+#roo-tetris-start-btn:hover {
+  background: #ff001e;
+  box-shadow: 0 0 8px #ff001e;
+}
+
+.roo-tetris-dpad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  width: 100%;
+}
+
+.roo-dpad-btn {
+  background: #050505;
+  color: #aaaaaa;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 4px;
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.roo-dpad-btn:hover {
+  border-color: #ff001e;
+  background: #1a0505;
+  color: #ffffff;
+}
+
+.roo-tetris-help-tag {
+  color: #555555;
+  font-size: 7.5px;
+  font-weight: bold;
+  margin: 4px 0 0 0;
+}
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.arcade-sys-nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.arcade-sys-nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.arcade-sys-nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- NAVEGACIÓN POR PESTAÑAS (SLIDER) CON INICIO ALEATORIO ---
+    const arcadeSysPanels = [
+      { id: "slide-glitchrun", title: "[ GLITCH_RUN.EXE ]" },
+      { id: "slide-gato", title: "[ GATO_GAME.EXE ]" },
+      { id: "slide-memory", title: "[ MEMORY_MATRIX.SYS ]" },
+      { id: "slide-sudoku", title: "[ SUDOKU.EXE ]" },
+      { id: "slide-tetris", title: "[ TETRIS_CORE.EXE ]" }
+    ];
+    
+    let arcadeSysIndex = Math.floor(Math.random() * arcadeSysPanels.length);
+
+    const titleIndicator = document.getElementById("arcadeSysSliderTitle");
+    const prevBtn = document.getElementById("arcadeSysPrevBtn");
+    const nextBtn = document.getElementById("arcadeSysNextBtn");
+
+    function updateArcadeSysSlider() {
+      arcadeSysPanels.forEach((p, idx) => {
+        const el = document.getElementById(p.id);
+        if (el) {
+          if (idx === arcadeSysIndex) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      });
+      if (titleIndicator) {
+        titleIndicator.innerText = arcadeSysPanels[arcadeSysIndex].title;
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        arcadeSysIndex = (arcadeSysIndex + 1) % arcadeSysPanels.length;
+        updateArcadeSysSlider();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        arcadeSysIndex = (arcadeSysIndex - 1 + arcadeSysPanels.length) % arcadeSysPanels.length;
+        updateArcadeSysSlider();
+      });
+    }
+
+    updateArcadeSysSlider();
+
+    // --- SCRIPT 1: GLITCH RUNNER ---
+    function initGlitchRunner() {
+      const canvas = document.getElementById("roo-game-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const cWidth = 166;
+      const cHeight = 110;
+      const floorY = 94;
+
+      let player = { x: 20, y: 76, w: 14, h: 14, vy: 0, jump: false };
+      let obstacle = { x: 190, y: 80, w: 12, h: 14 };
+
+      let score = 0;
+      let speed = 3.2;
+      let gameOver = false;
+      let animationFrameId = null;
+
+      function jump() {
+        if (!player.jump) {
+          player.vy = -6.8;
+          player.jump = true;
+        }
+      }
+
+      window.addEventListener("keydown", e => {
+        if (document.getElementById("roo-glitchRunner")) {
+          if (e.code === "Space" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (gameOver) {
+              restart();
+            } else {
+              jump();
+            }
+          }
+        }
+      });
+
+      canvas.onclick = (e) => {
+        e.preventDefault();
+        if (gameOver) {
+          restart();
+        } else {
+          jump();
+        }
+      };
+
+      function restart() {
+        score = 0;
+        speed = 3.2;
+        gameOver = false;
+        player.y = 76;
+        player.vy = 0;
+        player.jump = false;
+        obstacle.x = 190;
+        
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        loop();
+      }
+
+      function update() {
+        player.vy += 0.42;
+        player.y += player.vy;
+
+        if (player.y >= 76) {
+          player.y = 76;
+          player.vy = 0;
+          player.jump = false;
+        }
+
+        obstacle.x -= speed;
+
+        if (obstacle.x < -16) {
+          obstacle.x = cWidth + Math.random() * 90;
+          score++;
+          speed += 0.07;
+        }
+
+        if (
+          player.x < obstacle.x + obstacle.w &&
+          player.x + player.w > obstacle.x &&
+          player.y < obstacle.y + obstacle.h &&
+          player.y + player.h > obstacle.y
+        ) {
+          gameOver = true;
+        }
+
+        const scoreEl = document.getElementById("roo-score");
+        if (scoreEl) scoreEl.textContent = score;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, cWidth, cHeight);
+
+        ctx.fillStyle = "rgba(131, 36, 42, 0.08)";
+        for (let i = 0; i < 12; i++) {
+          ctx.fillRect(i * 15, 0, 1, cHeight);
+        }
+
+        ctx.strokeStyle = "#83242a";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, floorY);
+        ctx.lineTo(cWidth, floorY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ff001e";
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.shadowColor = "#ff001e";
+        ctx.shadowBlur = 6;
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#83242a";
+        ctx.beginPath();
+        ctx.moveTo(obstacle.x, floorY);
+        ctx.lineTo(obstacle.x + (obstacle.w / 2), floorY - obstacle.h);
+        ctx.lineTo(obstacle.x + obstacle.w, floorY);
+        ctx.fill();
+
+        if (gameOver) {
+          ctx.fillStyle = "rgba(5, 5, 5, 0.85)";
+          ctx.fillRect(0, 0, cWidth, cHeight);
+
+          ctx.fillStyle = "#ff001e";
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("GAME OVER", cWidth / 2, 40);
+
+          ctx.font = "9px monospace";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("LOG: " + score + " MARCAS", cWidth / 2, 58);
+
+          ctx.fillStyle = "#666666";
+          ctx.fillText("CLICK PARA REINICIAR", cWidth / 2, 82);
+        }
+      }
+
+      function loop() {
+        if (gameOver) {
+          draw();
+          return;
+        }
+        update();
+        draw();
+        animationFrameId = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+    initGlitchRunner();
+
+    // --- SCRIPT 2: GATO RETRO ---
+    const cells = document.querySelectorAll('.roo-cell');
+    const estado = document.getElementById('rooEstado');
+    let board = Array(9).fill(null);
+    let gameActive = true;
+    const winPatterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    cells.forEach(cell => cell.addEventListener('click', function() {
+      const idx = this.getAttribute('data-index');
+      if(board[idx] || !gameActive) return;
+
+      board[idx] = 'X';
+      this.textContent = 'X';
+      this.style.color = '#ff001e';
+      
+      if(checkWinner('X')) {
+        estado.textContent = "¡GANASTE!";
+        gameActive = false;
+        setTimeout(resetGame, 2000);
+        return;
+      }
+
+      if(!board.includes(null)) {
+        estado.textContent = "EMPATE";
+        gameActive = false;
+        setTimeout(resetGame, 2000);
+        return;
+      }
+
+      estado.textContent = "IA_PENSANDO...";
+      setTimeout(aiMove, 400);
+    }));
+
+    function aiMove() {
+      if(!gameActive) return;
+      let vacias = board.map((v, i) => v === null ? i : null).filter(v => v !== null);
+      if(vacias.length === 0) return;
+      
+      let move = vacias[Math.floor(Math.random() * vacias.length)];
+      board[move] = 'O';
+      cells[move].textContent = 'O';
+      cells[move].style.color = '#ffffff';
+      
+      if(checkWinner('O')) {
+        estado.textContent = "PERDISTE";
+        gameActive = false;
+        setTimeout(resetGame, 2000);
+      } else if(!board.includes(null)) {
+        estado.textContent = "EMPATE";
+        gameActive = false;
+        setTimeout(resetGame, 2000);
+      } else {
+        estado.textContent = "TU_TURNO [X]";
+      }
+    }
+
+    function checkWinner(p) {
+      return winPatterns.some(pat => pat.every(i => board[i] === p));
+    }
+
+    function resetGame() {
+      board = Array(9).fill(null);
+      cells.forEach(cell => {
+        cell.textContent = '';
+      });
+      gameActive = true;
+      estado.textContent = "TU_TURNO [X]";
+    }
+
+    // --- SCRIPT 3: MEMORY MATRIX ---
+    const tablero = document.getElementById("tableroCartas");
+    const nivelTexto = document.getElementById("nivelMemoria");
+    const movimientosTexto = document.getElementById("movimientosCartas");
+    const mensaje = document.getElementById("mensajeCartas");
+    const boton = document.getElementById("reiniciarCartas");
+
+    if (tablero) {
+      const simbolos = ["✦", "⚝", "✖", "⎔", "✣", "▲", "◆", "▼", "★", "❖", "✚", "⛃"];
+      let nivel = 1;
+      let primera = null;
+      let segunda = null;
+      let bloqueo = false;
+      let movimientos = 0;
+
+      function crearJuego() {
+          tablero.innerHTML = "";
+          mensaje.textContent = "";
+          primera = null;
+          segunda = null;
+          bloqueo = false;
+          movimientos = 0;
+          movimientosTexto.textContent = "LOG: 0 marcas";
+          
+          tablero.className = "roo-memory-board roo-nivel" + nivel;
+          nivelTexto.textContent = "FASE_0" + nivel;
+
+          let parejas;
+          if (nivel === 1) parejas = 3;
+          if (nivel === 2) parejas = 6;
+          if (nivel === 3) parejas = 8;
+
+          let cartas = [];
+          for (let i = 0; i < parejas; i++) {
+              cartas.push(simbolos[i]);
+              cartas.push(simbolos[i]);
+          }
+
+          cartas.sort(() => Math.random() - 0.5);
+
+          cartas.forEach(function(simbolo) {
+              let carta = document.createElement("div");
+              carta.className = "carta-memoria";
+              carta.dataset.simbolo = simbolo;
+
+              carta.innerHTML = `
+                  <div class="carta-interior">
+                      <div class="cara-carta dorso-carta">?</div>
+                      <div class="cara-carta frente-carta">${simbolo}</div>
+                  </div>
+              `;
+
+              carta.onclick = function() {
+                  if (bloqueo) return;
+                  if (this === primera) return;
+
+                  this.classList.add("girada");
+
+                  if (!primera) {
+                      primera = this;
+                  } else {
+                      segunda = this;
+                      bloqueo = true;
+                      movimientos++;
+                      movimientosTexto.textContent = "LOG: " + movimientos + " marcas";
+                      comprobar();
+                  }
+              };
+
+              tablero.appendChild(carta);
+          });
+      }
+
+      function comprobar() {
+          if (primera.dataset.simbolo === segunda.dataset.simbolo) {
+              primera = null;
+              segunda = null;
+              bloqueo = false;
+              comprobarVictoria();
+          } else {
+              setTimeout(function() {
+                  if(primera) primera.classList.remove("girada");
+                  if(segunda) segunda.classList.remove("girada");
+                  primera = null;
+                  segunda = null;
+                  bloqueo = false;
+              }, 700);
+          }
+      }
+
+      function comprobarVictoria() {
+          let abiertas = document.querySelectorAll(".girada");
+          let totalCartas = document.querySelectorAll(".carta-memoria");
+          
+          if (abiertas.length === totalCartas.length) {
+              if (nivel < 3) {
+                  mensaje.innerHTML = "CRITICAL: Nueva fase cargada.";
+                  nivel++;
+                  setTimeout(function() {
+                      crearJuego();
+                  }, 1200);
+              } else {
+                  mensaje.innerHTML = "[ STATUS : COMPLETADO ]";
+              }
+          }
+      }
+
+      if (boton) {
+          boton.onclick = function() {
+              nivel = 1;
+              crearJuego();
+          };
+      }
+
+      crearJuego();
+    }
+
+    // --- SCRIPT 5: TETRIS ---
+    const cvs = document.getElementById('roo-tetris-canvas');
+    if (cvs) {
+      const ctx = cvs.getContext('2d');
+      ctx.scale(11, 11);
+
+      function arenaSweep() {
+        let rowCount = 1;
+        for (let y = arena.length - 1; y > 0; --y) {
+          let isFull = true;
+          for (let x = 0; x < arena[y].length; ++x) {
+            if (arena[y][x] === 0) { isFull = false; break; }
+          }
+          if (isFull) {
+            const row = arena.splice(y, 1)[0].fill(0);
+            arena.unshift(row);
+            ++y;
+            player.score += rowCount * 10;
+            rowCount *= 2;
+          }
+        }
+      }
+
+      function collide(arena, player) {
+        const m = player.matrix;
+        const o = player.pos;
+        for (let y = 0; y < m.length; ++y) {
+          for (let x = 0; x < m[y].length; ++x) {
+            if (m[y][x] !== 0 && (arena[y + o.y] && arena[y + o.y][x + o.x]) !== 0) return true;
+          }
+        }
+        return false;
+      }
+
+      function createMatrix(w, h) {
+        const matrix = [];
+        while (h--) matrix.push(new Array(w).fill(0));
+        return matrix;
+      }
+
+      function createPiece(type) {
+        if (type === 'T') return [[0,0,0],[1,1,1],[0,1,0]];
+        if (type === 'O') return [[2,2],[2,2]];
+        if (type === 'L') return [[0,3,0],[0,3,0],[0,3,3]];
+        if (type === 'J') return [[0,4,0],[0,4,0],[4,4,0]];
+        if (type === 'I') return [[0,5,0,0],[0,5,0,0],[0,5,0,0],[0,5,0,0]];
+        if (type === 'S') return [[0,6,6],[6,6,0],[0,0,0]];
+        if (type === 'Z') return [[7,7,0],[0,7,7],[0,0,0]];
+      }
+
+      function drawMatrix(matrix, offset) {
+        matrix.forEach((row, y) => {
+          row.forEach((value, x) => {
+            if (value !== 0) {
+              ctx.fillStyle = colors[value];
+              ctx.fillRect(x + offset.x, y + offset.y, 1, 1);
+              ctx.strokeStyle = '#111111';
+              ctx.lineWidth = 0.08;
+              ctx.strokeRect(x + offset.x, y + offset.y, 1, 1);
+            }
+          });
+        });
+      }
+
+      function draw() {
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+        drawMatrix(arena, {x: 0, y: 0});
+        drawMatrix(player.matrix, player.pos);
+      }
+
+      function merge(arena, player) {
+        player.matrix.forEach((row, y) => {
+          row.forEach((value, x) => {
+            if (value !== 0) arena[y + player.pos.y][x + player.pos.x] = value;
+          });
+        });
+      }
+
+      function tetrisDrop() {
+        if(!isPlaying) return;
+        player.pos.y++;
+        if (collide(arena, player)) {
+          player.pos.y--;
+          merge(arena, player);
+          playerReset();
+          arenaSweep();
+          updateScore();
+        }
+        dropCounter = 0;
+      }
+
+      function tetrisMove(dir) {
+        if(!isPlaying) return;
+        player.pos.x += dir;
+        if (collide(arena, player)) player.pos.x -= dir;
+      }
+
+      function playerReset() {
+        const pieces = 'ILJOTSZ';
+        player.matrix = createPiece(pieces[pieces.length * Math.random() | 0]);
+        player.pos.y = 0;
+        player.pos.x = (arena[0].length / 2 | 0) - (player.matrix[0].length / 2 | 0);
+        if (collide(arena, player)) {
+          arena.forEach(row => row.fill(0));
+          isPlaying = false;
+          document.getElementById('roo-tetris-start-btn').innerText = 'REPETIR';
+        }
+      }
+
+      function tetrisRotate() {
+        if(!isPlaying) return;
+        const pos = player.pos.x;
+        let offset = 1;
+        rotate(player.matrix);
+        while (collide(arena, player)) {
+          player.pos.x += offset;
+          offset = -(offset + (offset > 0 ? 1 : -1));
+          if (offset > player.matrix[0].length) {
+            rotate(player.matrix, -1);
+            player.pos.x = pos;
+            return;
+          }
+        }
+      }
+
+      function rotate(matrix, dir=1) {
+        for (let y = 0; y < matrix.length; ++y) {
+          for (let x = 0; x < y; ++x) {
+            [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
+          }
+        }
+        if (dir > 0) matrix.forEach(row => row.reverse());
+        else matrix.reverse();
+      }
+
+      let dropCounter = 0;
+      let dropInterval = 850; 
+      let lastTime = 0;
+      let isPlaying = false;
+
+      function updateFrame(time = 0) {
+        if(!isPlaying) return;
+        const deltaTime = time - lastTime;
+        lastTime = time;
+        dropCounter += deltaTime;
+        if (dropCounter > dropInterval) tetrisDrop();
+        draw();
+        requestAnimationFrame(updateFrame);
+      }
+
+      function updateScore() {
+        const scoreEl = document.getElementById('roo-tetris-score');
+        if (scoreEl) scoreEl.innerText = player.score;
+      }
+
+      function startTetris() {
+        if (isPlaying) return;
+        document.getElementById('roo-tetris-start-btn').innerText = 'LIVE';
+        arena.forEach(row => row.fill(0));
+        player.score = 0;
+        updateScore();
+        isPlaying = true;
+        playerReset();
+        lastTime = performance.now();
+        updateFrame();
+      }
+
+      const colors = [null, '#83242a', '#ff001e', '#a8323a', '#ff4d5a', '#540e12', '#b81422', '#ff8093'];
+      const arena = createMatrix(10, 20);
+      const player = { pos: {x: 0, y: 0}, matrix: null, score: 0 };
+
+      document.getElementById('roo-tetris-start-btn').onclick = startTetris;
+      document.getElementById('roo-tetris-rot').onclick = tetrisRotate;
+      document.getElementById('roo-tetris-left').onclick = () => tetrisMove(-1);
+      document.getElementById('roo-tetris-right').onclick = () => tetrisMove(1);
+      document.getElementById('roo-tetris-down').onclick = tetrisDrop;
+
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, cvs.width, cvs.height);
+    }
+
+  });
+})();
+</script>

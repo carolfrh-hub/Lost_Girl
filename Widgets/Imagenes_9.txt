@@ -1,0 +1,67 @@
+<!-- WIDGET 9: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-9">
+  <img id="rooRandomImg9" src="" alt="Random System Asset V9" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-9 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-9 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-9 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom9() {
+    const imgElement = document.getElementById("rooRandomImg9");
+    if (!imgElement) return;
+
+    const widgetImages9 = [
+      "https://i.redd.it/brmw4enha58f1.gif",     "https://media.tenor.com/ZcpmQD3YhQ4AAAAM/veeunus-yandere-simulator.gif",
+"https://i.pinimg.com/originals/8d/d7/e9/8dd7e91ae4c73f27054ca0fb43bc80e3.gif","https://media.tenor.com/RjOleNLIjboAAAAj/puffle-black-puffle.gif","https://i.pinimg.com/originals/47/dc/ca/47dccac068ee2b1a3a2cbc068f933bb3.gif","https://64.media.tumblr.com/b78ee35459e528337ae68f63a6e14d19/tumblr_pqfee0mTSk1r8ura2_640.gif","https://i.makeagif.com/media/8-31-2017/caHGtm.gif","https://64.media.tumblr.com/e7aa51f2eea739c720326ba0596c63db/tumblr_ofc4yq4Q2J1vhobuko1_500.gifv"
+    ];
+
+    const selectedUrl = widgetImages9[Math.floor(Math.random() * widgetImages9.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom9();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom9);
+  }
+})();
+</script>

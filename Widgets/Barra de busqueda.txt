@@ -1,0 +1,114 @@
+<!-- WIDGET MEJORADO: SEARCH (ESTÉTICA BOTÓN / BARRA ESTÁNDAR LOST GIRL) -->
+<div class="roo-search-widget">
+  <form action="/search" method="get" class="roo-search-form">
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="¿Algo en específico?" 
+      aria-label="Buscar"
+      required 
+      class="roo-search-input"
+    />
+    <button type="submit" class="roo-search-btn" aria-label="Buscar ahora">
+      <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" class="roo-search-icon">
+        <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </path></svg>
+    </button>
+  </form>
+</div>
+
+<style>
+.roo-search-widget {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+}
+
+.roo-search-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  background: #000000; /* Fondo negro como los botones individuales */
+  border: 1px solid #83242a; /* Borde medio delgado en rojo vino */
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve */
+.roo-search-form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-search-form > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover general y al escribir (Rojo Neón completo para elementos tipo botón) */
+.roo-search-form:hover,
+.roo-search-form:focus-within {
+  border-color: #ff001e;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.roo-search-input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 0 0 12px;
+  color: #ffffff; /* Texto limpio en blanco */
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  box-sizing: border-box;
+}
+
+.roo-search-input::placeholder {
+  color: #888888;
+  font-style: italic;
+}
+
+.roo-search-btn {
+  width: 38px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #d5d5d5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.roo-search-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 0, 30, 0.2);
+}
+
+.roo-search-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+</style>

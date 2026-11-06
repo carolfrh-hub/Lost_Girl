@@ -1,0 +1,193 @@
+<!-- WIDGET MEJORADO: SYSTEM.ACTIVE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-timer-system">
+
+  <!-- Barra de título superior centrada con línea punteada -->
+  <div class="roo-timer-header-bar">
+    <span class="roo-timer-title-text">[ SYSTEM ACTIVE ]</span>
+    <span class="roo-timer-status-dot">●</span>
+  </div>
+
+  <div class="roo-timer-screen">
+    <div id="roo-time-display" class="roo-timer-glitch">
+      00:00
+    </div>
+  </div>
+
+  <div class="roo-timer-footer">
+    si, te estoy corriendo
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-timer-system {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget y sus elementos en rojo se encienden en rojo neón */
+.roo-timer-system:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-timer-system:hover .roo-timer-header-bar {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior con título en gris leve y línea punteada muy leve */
+.roo-timer-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-timer-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: timerBlink 1.5s infinite alternate;
+}
+
+@keyframes timerBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT (líneas de escaneo) */
+.roo-timer-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Líneas de escaneo CRT */
+.roo-timer-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-timer-glitch {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: bold;
+  display: block;
+  text-shadow: 0 0 8px rgba(131, 36, 42, 0.7);
+  animation: rooPulseGlow 3s infinite ease-in-out;
+  transition: text-shadow 0.3s ease;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-timer-system:hover .roo-timer-glitch {
+  text-shadow: 0 0 12px rgba(255, 0, 30, 0.9);
+}
+
+.roo-timer-footer {
+  margin: 0;
+  padding: 8px 8px;
+  background: #050505;
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-top: none;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, background 0.3s ease;
+}
+
+.roo-timer-system:hover .roo-timer-footer {
+  opacity: 1;
+}
+
+/* Efecto Glitch intermitente controlado por JS */
+.roo-timer-glitch.active-glitch {
+  animation: rooTimerGlitch 0.25s steps(2);
+}
+
+@keyframes rooTimerGlitch {
+  0% {
+    transform: translateX(-3px);
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ffff;
+  }
+  25% { transform: translateX(3px); }
+  50% { transform: translateX(-1px); text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; }
+  100% {
+    transform: translateX(0);
+    text-shadow: 0 0 10px #ff001e;
+  }
+}
+
+@keyframes rooPulseGlow {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px rgba(131, 36, 42, 0.5),
+      0 0 10px rgba(131, 36, 42, 0.3);
+  }
+  50% {
+    text-shadow: 
+      0 0 12px rgba(255, 0, 30, 0.8),
+      0 0 22px rgba(255, 0, 30, 0.5);
+  }
+}
+</style>
+
+<script>
+(function() {
+  let secondsElapsed = 0;
+  const timeDisplay = document.getElementById("roo-time-display");
+  
+  if (!timeDisplay) return;
+
+  setInterval(() => {
+    secondsElapsed++;
+
+    let minutes = Math.floor(secondsElapsed / 60);
+    let seconds = secondsElapsed % 60;
+
+    timeDisplay.textContent = 
+      String(minutes).padStart(2, '0') + ":" + 
+      String(seconds).padStart(2, '0');
+
+    if (Math.random() < 0.25) {
+      timeDisplay.classList.remove("active-glitch");
+      void timeDisplay.offsetWidth;
+      timeDisplay.classList.add("active-glitch");
+    }
+  }, 1000);
+})();
+</script>

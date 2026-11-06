@@ -1,0 +1,213 @@
+<!-- WIDGET AUDIO.LOG (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-audio-log-widget" id="rooAudioWidget">
+
+  <div class="roo-audio-header">
+    <span class="roo-audio-title-text">[ AUDIO.LOG ]</span>
+    <span class="roo-audio-status-dot" id="audioStatusDot">●</span>
+  </div>
+
+  <div class="roo-audio-screen">
+    <img
+      id="musicDisc"
+      class="roo-music-disc"
+      src="https://i.pinimg.com/originals/e9/39/15/e93915de0f13d4f47c8ddeecabe8a163.gif"
+      alt="Disco de transmisión"
+    />
+  </img
+></div>
+
+  <div class="roo-music-status" id="musicStatus">
+    ▶ RECUPERAR TRANSMISIÓN
+  </div>
+
+  <audio id="musicAudio" loop>
+    <source src="https://files.catbox.moe/vkpd5s.mp3" type="audio/mpeg" />
+  </source></audio>
+
+</div>
+
+<style type="text/css">
+.roo-audio-log-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-audio-log-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-audio-log-widget:hover .roo-audio-header {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior con título en gris leve y línea punteada muy leve */
+.roo-audio-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-audio-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: audioBlink 1.5s infinite alternate;
+}
+
+@keyframes audioBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Cuerpo interno del widget con fondo negro y efecto CRT (rayas) */
+.roo-audio-screen {
+  width: 100%;
+  background: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Líneas de escaneo CRT */
+.roo-audio-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-music-disc {
+  width: 90px;
+  height: 90px;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5)); /* Leve brillo en la imagen */
+}
+
+.roo-music-disc:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.8));
+}
+
+/* Cuando la música está sonando, el disco gira */
+.roo-music-disc.playing {
+  animation: rooSpinDisc 4s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.8));
+}
+
+.roo-music-disc.playing:hover {
+  transform: scale(1.06);
+}
+
+.roo-music-status {
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 8px 4px;
+  background: #050505;
+  border-top: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, color 0.2s ease, background 0.3s ease;
+}
+
+.roo-music-status:hover {
+  opacity: 1;
+  color: #ff001e;
+}
+
+/* Estado activo de transmisión */
+.roo-audio-log-widget.transmitting {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-audio-log-widget.transmitting .roo-audio-header {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+.roo-audio-log-widget.transmitting .roo-music-status {
+  color: #02c726 !important;
+  text-shadow: 0 0 6px rgba(2, 199, 38, 0.6);
+  opacity: 1;
+}
+
+@keyframes rooSpinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+(function() {
+  const widget = document.getElementById("rooAudioWidget");
+  const disc = document.getElementById("musicDisc");
+  const audio = document.getElementById("musicAudio");
+  const status = document.getElementById("musicStatus");
+
+  if (!disc || !audio || !status || !widget) return;
+
+  function toggleAudioLog() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        disc.classList.add("playing");
+        widget.classList.add("transmitting");
+        status.innerHTML = "♫ TRANSMISIÓN ACTIVA";
+      }).catch(err => {
+        console.log("Interacción previa requerida por el navegador:", err);
+      });
+    } else {
+      audio.pause();
+      disc.classList.remove("playing");
+      widget.classList.remove("transmitting");
+      status.innerHTML = "▶ RECUPERAR TRANSMISIÓN";
+    }
+  }
+
+  disc.addEventListener("click", toggleAudioLog);
+  status.addEventListener("click", toggleAudioLog);
+})();
+</script>

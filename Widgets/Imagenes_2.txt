@@ -1,0 +1,73 @@
+<!-- WIDGET 2: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-2">
+  <img id="rooRandomImg2" src="" alt="Random System Asset V2" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-2 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-2 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-2 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom2() {
+    const imgElement = document.getElementById("rooRandomImg2");
+    if (!imgElement) return;
+
+    const widgetImages2 = [
+      "https://i.imgur.com/F9NefAF.jpeg",
+      "https://i.imgur.com/NQwhMfY.jpeg",
+      "https://i.imgur.com/iAGoAl1.jpeg",
+      "https://i.imgur.com/8OLlZVV.jpeg",
+      "https://i.imgur.com/RR2lIWk.jpeg",
+      "https://i.imgur.com/Sg53pAT.jpeg",      "https://i.imgur.com/XOu7fZS.jpeg",
+"https://i.pinimg.com/originals/1f/07/97/1f07974a021a85c47004bc559e04a094.gif","https://i.pinimg.com/originals/20/fa/1f/20fa1fc707e4b9c783e883f440b61194.gif",
+"https://i.pinimg.com/originals/c8/ad/d5/c8add530356480ea909d02cc846bc2e8.gif","https://media.tenor.com/2lNQUZDpBkAAAAAj/puffle.gif"
+    ];
+
+    const selectedUrl = widgetImages2[Math.floor(Math.random() * widgetImages2.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom2();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom2);
+  }
+})();
+</script>

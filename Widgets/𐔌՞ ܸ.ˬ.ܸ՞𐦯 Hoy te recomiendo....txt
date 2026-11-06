@@ -1,0 +1,217 @@
+<!-- WIDGET MEJORADO: RECOMENDACIÓN (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-recommend-widget">
+
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="roo-recommend-header">
+    <span class="roo-recommend-title-text">[ RECOMENDACIÓN ]</span>
+    <span class="roo-recommend-status-dot">●</span>
+  </div>
+
+  <div class="roo-recommend-screen-container">
+    <button type="button" id="rooRecomBtn" class="roo-recommend-btn">
+      Generar archivo
+    </button>
+
+    <div id="roo-resultado-recom" class="roo-recom-screen">
+      Haz clic para escanear
+    </div>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-recommend-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-recommend-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-recommend-widget:hover .roo-recommend-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.roo-recommend-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-recommend-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: recomBlink 1.5s infinite alternate;
+}
+
+@keyframes recomBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal interior */
+.roo-recommend-screen-container {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-recommend-screen-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-recommend-btn {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  color: #ffffff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 6px rgba(131, 36, 42, 0.3);
+  position: relative;
+  z-index: 6;
+}
+
+.roo-recommend-btn:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+
+/* Pantalla del terminal de resultados */
+.roo-recom-screen {
+  margin-top: 10px;
+  padding: 10px 6px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  color: #d5d5d5;
+  font-weight: bold;
+  font-size: 10px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1.35;
+  position: relative;
+  z-index: 6;
+  transition: border-color 0.3s ease;
+}
+
+.roo-recommend-widget:hover .roo-recom-screen {
+  border-color: rgba(255, 0, 30, 0.5);
+}
+
+/* ===== EFECTO DE ERROR/GLITCH AL GENERAR CON HARDWARE ===== */
+.roo-recom-screen.active-glitch {
+  border-color: #ff001e;
+  animation: rooGlitchAnim 0.4s steps(2);
+}
+
+@keyframes rooGlitchAnim {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+    text-shadow: 1.5px 0 #ff0000, -1.5px 0 #00ffff;
+  }
+  25% { transform: translateX(4px); }
+  50% { transform: translateX(-2px); text-shadow: -1.5px 0 #ff0000, 1.5px 0 #00ffff; }
+  75% { transform: translateX(2px); }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+    color: #ffffff;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const archivos = [
+    "Cyberpunk Edgerunners",
+    "She-Ra and the Princesses of Power",
+    "Undertale",
+    "Deltarune",
+    "Inside Job",
+    "My Hero Academia",
+    "Bungou Stray Dogs",
+    "Doki Doki Literature Club",
+    "The Amazing Digital Circus",
+    "The Handmaid's Tale",
+    "Kamisama Hajimemashita",
+    "Sweetpea",
+    "Helluva Boss",
+    "Hazbin Hotel",
+    "Próximamente más archivos..."
+  ];
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("rooRecomBtn");
+    const resultado = document.getElementById("roo-resultado-recom");
+
+    if (!btn || !resultado) return;
+
+    btn.addEventListener("click", function() {
+      const r = archivos[Math.floor(Math.random() * archivos.length)];
+      
+      resultado.classList.remove("active-glitch");
+      void resultado.offsetWidth; 
+      
+      resultado.textContent = r;
+      resultado.classList.add("active-glitch");
+    });
+  });
+})();
+</script>

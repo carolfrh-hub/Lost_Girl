@@ -1,0 +1,165 @@
+<!-- WIDGET MEJORADO: SOBRE MÍ (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-about-system">
+
+  <!-- Barra de título superior centrada con línea punteada -->
+  <div class="roo-about-header-bar">
+    <span class="roo-about-title-text">[ SOBRE MÍ ]</span>
+    <span class="roo-about-status-dot">●</span>
+  </div>
+
+  <!-- Pantalla del terminal con efecto CRT -->
+  <div class="roo-about-screen">
+    <!-- Imagen de perfil -->
+    <div class="roo-about-avatar-wrap">
+      <img src="https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg" alt="Avatar" class="roo-about-avatar" />
+    </div>
+    
+    <!-- Nombre / Alias -->
+    <div class="roo-about-name">Wasd</div>
+    <span class="roo-about-sub">Computer Engineering Student 💻</span>
+    
+    <!-- Descripción corta -->
+    <p class="roo-about-desc">
+      Este espacio existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar. ✨
+    </p>
+  </div>
+
+</div>
+
+<style type="text/css">
+.roo-about-system {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover unificado del sistema */
+.roo-about-system:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-about-system:hover .roo-about-header-bar {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior idéntica al estándar */
+.roo-about-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-about-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: aboutBlink 1.5s infinite alternate;
+}
+
+@keyframes aboutBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT (líneas de escaneo) */
+.roo-about-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-about-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Contenido interior adaptado al nuevo ancho */
+.roo-about-avatar-wrap {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 8px auto;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(160deg, #111 0%, #83242a 50%, #000 100%);
+  box-shadow: 0 0 0 2px #ff001e;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #ff001e;
+}
+
+.roo-about-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+  text-shadow: 0 0 4px #ff001e;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-sub {
+  display: block;
+  font-size: 8px;
+  color: #aaaaaa;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-desc {
+  font-size: 9px;
+  line-height: 1.4;
+  color: #cccccc;
+  margin: 0;
+  padding: 6px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  text-align: left;
+  position: relative;
+  z-index: 6;
+}
+</style>

@@ -1,0 +1,52 @@
+<!-- CÁMARA DE VIGILANCIA INTERACTIVA (SOLO EFECTO DE BRILLO) -->
+<a href="#" id="rooSurveillanceCam" class="roo-cam-link" target="_blank" rel="noopener">
+  <img src="http://i.imgur.com/IUzZhG3.gif" alt="Cámara de vigilancia" />
+</a>
+
+<style type="text/css">
+.roo-cam-link {
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  z-index: 99995;
+  display: inline-block;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.roo-cam-link img {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Efecto hover: solo enciende el brillo neón rojo alrededor */
+.roo-cam-link:hover img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(255, 0, 30, 0.9)) drop-shadow(0 0 20px rgba(255, 0, 30, 0.6));
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const camLink = document.getElementById("rooSurveillanceCam");
+    if (!camLink) return;
+
+    // Lista de enlaces con 50% de probabilidad cada uno
+    const youtubeLinks = [
+      "https://youtu.be/HPIoiYMnBXQ?si=nI9zhEtua0oJwV5n",
+      "https://youtu.be/5om2F-SG0Ic?si=v81wEbCNWlXxxiRP"
+    ];
+
+    camLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      const randomLink = youtubeLinks[Math.random() < 0.5 ? 0 : 1];
+      window.open(randomLink, "_blank");
+    });
+  });
+})();
+</script>

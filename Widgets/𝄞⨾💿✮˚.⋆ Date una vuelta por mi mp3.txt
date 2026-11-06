@@ -1,0 +1,537 @@
+<!-- =====================================================
+     LOST GIRL — INNIOAIS.SYS (REPRODUCTOR DE MÚSICA 190PX)
+     ===================================================== -->
+<div class="roo-music-widget">
+  <div class="roo-player-box">
+
+    <!-- Cabecera superior unificada con título en gris leve y punto parpadeante -->
+    <div class="roo-player-header-bar">
+      <span class="roo-player-title-text">[ INNIOAIS.SYS ]</span>
+      <span class="roo-player-status-dot">●</span>
+    </div>
+
+    <!-- Pantalla LCD interactiva con Ecualizador de Audio -->
+    <div class="ipod-screen">
+      <div class="roo-eq-overlay" id="rooPlayerEq">
+        <div class="roo-eq-bar"></div>
+        <div class="roo-eq-bar"></div>
+        <div class="roo-eq-bar"></div>
+        <div class="roo-eq-bar"></div>
+      </div>
+      <img id="coverArt" src="https://placehold.co/300x300/111111/83242a?text=LOADING" alt="Cover Art" />
+    </div>
+
+    <!-- Título de pista limpio sin recuadros punteados -->
+    <div class="roo-player-track-info">
+      <div id="rooTrackName" class="roo-track-title">Cargando datos...</div>
+    </div>
+
+    <div class="roo-media-controls">
+      <button id="prevBtn" type="button" title="Anterior">⏮</button>
+      <button id="playBtn" type="button" title="Reproducir / Pausar">▶</button>
+      <button id="nextBtn" type="button" title="Siguiente">⏭</button>
+    </div>
+
+    <div class="roo-volume-container">
+      <span class="roo-vol-icon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="100" value="80" step="1" title="Volumen" />
+    </div>
+
+    <div class="playerOptions">
+      <button id="shuffleBtn" type="button" title="Modo Aleatorio">🔀</button>
+      <button id="repeatBtn" type="button" title="Repetir Canción">🔁</button>
+    </div>
+
+    <select id="playlistSelect"></select>
+
+  </div>
+</div>
+
+<!-- Contenedor seguro aislado de la API de YouTube -->
+<div id="youtube-player"></div>
+
+<style type="text/css">
+.roo-music-widget {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+.roo-player-box {
+  width: 100%;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-music-widget:hover .roo-player-box {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-music-widget:hover .roo-player-header-bar {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y punto parpadeante */
+.roo-player-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-player-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: musicBlink 1.5s infinite alternate;
+}
+
+@keyframes musicBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla LCD con CRT */
+.ipod-screen {
+  width: 100px;
+  height: 100px;
+  margin: 12px auto 8px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000000;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ipod-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-music-widget:hover .ipod-screen {
+  border-color: #ff001e;
+  box-shadow: 0 0 12px rgba(255, 0, 30, 0.6);
+}
+
+#coverArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* Ecualizador digital */
+.roo-eq-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.roo-eq-bar {
+  width: 5px;
+  height: 2px;
+  background: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.roo-music-playing .roo-eq-overlay { opacity: 1; }
+.roo-music-playing .roo-eq-bar:nth-child(1) { animation: rooEqWave 0.6s infinite ease-in-out alternate; }
+.roo-music-playing .roo-eq-bar:nth-child(2) { animation: rooEqWave 0.4s infinite ease-in-out alternate 0.1s; }
+.roo-music-playing .roo-eq-bar:nth-child(3) { animation: rooEqWave 0.7s infinite ease-in-out alternate 0.2s; }
+.roo-music-playing .roo-eq-bar:nth-child(4) { animation: rooEqWave 0.5s infinite ease-in-out alternate 0.05s; }
+
+@keyframes rooEqWave {
+  0% { height: 4px; }
+  100% { height: 26px; }
+}
+
+/* Panel de texto limpio (sin recuadros punteados) */
+.roo-player-track-info {
+  width: 166px;
+  overflow: hidden;
+  background: transparent;
+  padding: 4px 5px;
+  margin: 0 auto 8px auto;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.roo-track-title {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: bold;
+  display: inline-block;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.roo-track-marquee {
+  animation: rooTrackScroll 8s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes rooTrackScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Controles multimedia mejorados */
+.roo-media-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.roo-media-controls button {
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-media-controls button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 8px #ff001e;
+}
+
+/* Control de volumen mejorado */
+.roo-volume-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+}
+
+.roo-vol-icon {
+  color: #888888;
+  font-size: 10px;
+  transition: color 0.3s ease;
+}
+
+.roo-music-widget:hover .roo-vol-icon {
+  color: #ff001e;
+}
+
+#volumeSlider {
+  flex-grow: 1;
+  height: 5px;
+  background: #000000;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  accent-color: #ff001e;
+}
+
+/* Opciones de reproducción (Shuffle y Repeat) */
+.playerOptions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.playerOptions button {
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  flex: 1;
+  transition: all 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.playerOptions button:hover {
+  border-color: #ff001e;
+  background: rgba(131, 36, 42, 0.3);
+}
+
+/* Selector de playlist */
+#playlistSelect {
+  width: calc(100% - 24px);
+  margin: 0 12px 12px 12px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #050505;
+  color: #d5d5d5;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.roo-music-widget:hover #playlistSelect {
+  border-color: #ff001e;
+}
+
+#youtube-player {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+</style>
+
+<script>
+(function() {
+  const songs = [
+    { title: "Here comes the cats", youtube: "PCM-7LyNxtk", cover: "https://i.pinimg.com/736x/45/07/09/450709c9848476c58ff7bac98e440fd0.jpg" },
+    { title: "Aint in LA", youtube: "gBL7bDBbhT8", cover: "https://i.pinimg.com/736x/81/e9/81/81e981d831b491966a84de602565de7e.jpg" },
+    { title: "Expectations", youtube: "4J9iIg8NMDs", cover: "https://i.pinimg.com/736x/f6/e3/2f/f6e32fc50fd8ccaf1f37957ed0dd1103.jpg" },
+    { title: "Wait by the river", youtube: "QPYk6jEopvw", cover: "https://i.pinimg.com/736x/82/19/54/821954582e00ff606cd14c4d04b00a38.jpg" },
+    { title: "Weekender girl", youtube: "vpYkz5WU1Vg", cover: "https://imgur.com/xJ30VR2.jpeg" },
+    { title: "Matoryoshka", youtube: "HOz-9FzIDf0", cover: "https://imgur.com/dYdcD6S.jpeg" },
+    { title: "Pretty little pyscho", youtube: "2U-bOpClMmo", cover: "https://imgur.com/E3JZOGm.jpeg" },
+    { title: "Saucin", youtube: "qF01mUF9XBo", cover: "https://imgur.com/dx13Waz.jpeg" },
+    { title: "Psycho teddy German ver.", youtube: "BHmnIsos3V0", cover: "https://i.imgur.com/m5rGLoi.jpeg" },
+    { title: "ALL IN YOUR HEAD (vs. Friend)", youtube: "QzfP6B1W054", cover: "https://imgur.com/EsDxunG.jpeg" },
+    { title: "Alone", youtube: "tQXdQnM6jtI", cover: "https://i.imgur.com/XiHynaP.jpeg" },
+    { title: "Animal", youtube: "dMu1ZqaaCNI", cover: "https://imgur.com/62jLBTI.jpeg" },
+    { title: "Black swan orchestra ver.", youtube: "mTDAtuYj2A4", cover: "https://i.imgur.com/nqYRDSJ.jpeg" },
+    { title: "Cannibal", youtube: "CwpK8KdM3rg", cover: "https://i.imgur.com/A7KdNCy.jpeg" },
+    { title: "Chica gamer", youtube: "V_Sii6IQZ_k", cover: "https://i.imgur.com/TwGlwPb.jpeg" },
+    { title: "Crazyz", youtube: "H7FrssDbXiU", cover: "https://i.imgur.com/AsT0oZb.jpeg" },
+    { title: "Cutie Mew Mew Magic!", youtube: "W17i54FKZCY", cover: "https://i.imgur.com/dqmvHjz.jpeg" },
+    { title: "Disney princess", youtube: "5o6veEf1f4Q", cover: "https://imgur.com/tQE6tfn.jpeg" },
+    { title: "Feel special", youtube: "vZ4JGgfoI_k", cover: "https://i.imgur.com/BeDxGry.jpeg" },
+    { title: "Flower Man", youtube: "IsaVLrmJ6Nk", cover: "https://imgur.com/V8Zf1eh.jpeg" },
+    { title: "From the start (Good kid)", youtube: "3Pgv7VdNBgE", cover: "https://i.imgur.com/fEJ4D4t.jpeg" },
+    { title: "Grudges", youtube: "Wn1u_ia9ZHQ", cover: "https://imgur.com/EOwhvkA" },
+    { title: "Happy place", youtube: "tupn10x9b6o", cover: "https://i.imgur.com/SPiE7Yq.jpeg" },
+    { title: "Harley Quinn", youtube: "Id5RQwQHgBA", cover: "https://i.imgur.com/BOBjgM9.jpeg" },
+    { title: "Heart burn", youtube: "W_jEqYhbTcY", cover: "https://i.imgur.com/8TfJiHK.jpeg" },
+    { title: "I got a boy", youtube: "wZUb17hCUMs", cover: "https://i.imgur.com/VvbEied.jpeg" },
+    { title: "Isn't She Lovely", youtube: "V7Erdc1N350", cover: "https://i.imgur.com/ouRqI1q.jpeg" },
+    { title: "Lemonade 2010 ver.", youtube: "WS43sKm2dhs", cover: "https://i.imgur.com/emjBkoa.jpeg" },
+    { title: "Linda", youtube: "taHo7t_jk3A", cover: "https://i.imgur.com/ntpTxHf.jpeg" },
+    { title: "Merry sinsmas", youtube: "OL7kLsuewMI", cover: "https://i.imgur.com/R7frk73.jpeg" },
+    { title: "Monitoring", youtube: "cCFwY1i6sdE", cover: "https://i.imgur.com/Cl2bSQh.jpeg" },
+    { title: "Play love", youtube: "XXfntpmrQ08", cover: "https://i.imgur.com/E3DvBPe.jpeg" },
+    { title: "Raise up your bat", youtube: "yRGEo9UDHIo", cover: "https://i.imgur.com/6kon3u3.jpeg" },
+    { title: "Step on Up", youtube: "RXi8T13oFlY", cover: "https://i.imgur.com/FiJXX0o.jpeg" },
+    { title: "The lost one's weeping", youtube: "Dwous9iTyWw", cover: "https://i.imgur.com/yg6zZnn.jpeg" },
+    { title: "The red means i love you", youtube: "-52aqt9PZ6g", cover: "https://i.imgur.com/Af8ypmL.jpeg" },
+    { title: "Tu sancho", youtube: "s04rcJLhugI", cover: "https://i.imgur.com/aLo9ohA.jpeg" },
+    { title: "Uncanny valley", youtube: "x7mcV0BXRt8", cover: "https://imgur.com/Z1chjoF.jpeg" },
+    { title: "Vivo por ti", youtube: "u3JbMHswQqI", cover: "https://i.imgur.com/errSgDj.jpeg" }
+  ];
+
+  let currentSong = parseInt(localStorage.getItem("roo_deck_current")) || 0;
+  let savedVol = parseInt(localStorage.getItem("roo_deck_vol")) || 80;
+  let isShuffle = localStorage.getItem("roo_deck_shuffle") === "true";
+  let isRepeat = localStorage.getItem("roo_deck_repeat") === "true";
+  let player = null;
+
+  const select = document.getElementById("playlistSelect");
+  const playBtn = document.getElementById("playBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const shuffleBtn = document.getElementById("shuffleBtn");
+  const repeatBtn = document.getElementById("repeatBtn");
+  const volumeSlider = document.getElementById("volumeSlider");
+  const coverArt = document.getElementById("coverArt");
+  const trackName = document.getElementById("rooTrackName");
+  const widgetBox = document.querySelector(".roo-player-box");
+
+  if (!select || !playBtn) return;
+
+  select.innerHTML = "";
+  songs.forEach((song, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = song.title;
+    select.appendChild(option);
+  });
+
+  volumeSlider.value = savedVol;
+
+  if (isShuffle) {
+    shuffleBtn.style.background = "#83242a";
+    shuffleBtn.style.borderColor = "#ff001e";
+  }
+  if (isRepeat) {
+    repeatBtn.style.background = "#83242a";
+    repeatBtn.style.borderColor = "#ff001e";
+  }
+
+  if (!window.YT) {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player("youtube-player", {
+      height: "0",
+      width: "0",
+      videoId: songs[currentSong].youtube,
+      playerVars: { autoplay: 0, controls: 0, rel: 0, disablekb: 1 },
+      events: {
+        onReady: onPlayerReady,
+        onStateChange: onPlayerStateChange
+      }
+    });
+  };
+
+  function onPlayerReady() {
+    updateUI();
+    player.setVolume(volumeSlider.value);
+  }
+
+  function updateUI() {
+    if (coverArt) coverArt.src = songs[currentSong].cover;
+    if (select) select.value = currentSong;
+    
+    trackName.textContent = songs[currentSong].title;
+    if (songs[currentSong].title.length > 18) {
+      trackName.classList.add("roo-track-marquee");
+    } else {
+      trackName.classList.remove("roo-track-marquee");
+    }
+
+    localStorage.setItem("roo_deck_current", currentSong);
+  }
+
+  function loadSong(index) {
+    currentSong = index;
+    if (player && player.loadVideoById) {
+      player.loadVideoById({ videoId: songs[index].youtube, startSeconds: 0 });
+      playBtn.innerHTML = "&#10074;&#10074;";
+      widgetBox.classList.add("roo-music-playing");
+    }
+    updateUI();
+  }
+
+  playBtn.addEventListener("click", function() {
+    if (!player || !player.getPlayerState) return;
+    const state = player.getPlayerState();
+    
+    if (state === YT.PlayerState.PLAYING) {
+      player.pauseVideo();
+      this.innerHTML = "&#9654;";
+      widgetBox.classList.remove("roo-music-playing");
+    } else {
+      player.playVideo();
+      this.innerHTML = "&#10074;&#10074;";
+      widgetBox.classList.add("roo-music-playing");
+    }
+  });
+
+  nextBtn.addEventListener("click", function() {
+    if (!player) return;
+    if (isShuffle) {
+      currentSong = Math.floor(Math.random() * songs.length);
+    } else {
+      currentSong = (currentSong + 1) % songs.length;
+    }
+    loadSong(currentSong);
+  });
+
+  prevBtn.addEventListener("click", function() {
+    if (!player) return;
+    currentSong = currentSong - 1 < 0 ? songs.length - 1 : currentSong - 1;
+    loadSong(currentSong);
+  });
+
+  select.addEventListener("change", function() {
+    loadSong(Number(this.value));
+  });
+
+  shuffleBtn.addEventListener("click", function() {
+    isShuffle = !isShuffle;
+    localStorage.setItem("roo_deck_shuffle", isShuffle);
+    this.style.background = isShuffle ? "#83242a" : "#050505";
+    this.style.borderColor = isShuffle ? "#ff001e" : "rgba(131, 36, 42, 0.5)";
+  });
+
+  repeatBtn.addEventListener("click", function() {
+    isRepeat = !isRepeat;
+    localStorage.setItem("roo_deck_repeat", isRepeat);
+    this.style.background = isRepeat ? "#83242a" : "#050505";
+    this.style.borderColor = isRepeat ? "#ff001e" : "rgba(131, 36, 42, 0.5)";
+  });
+
+  volumeSlider.addEventListener("input", function() {
+    const volValue = Number(this.value);
+    if (player && player.setVolume) {
+      player.setVolume(volValue);
+    }
+    localStorage.setItem("roo_deck_vol", volValue);
+  });
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.PLAYING) {
+      playBtn.innerHTML = "&#10074;&#10074;";
+      widgetBox.classList.add("roo-music-playing");
+    }
+    if (event.data === YT.PlayerState.ENDED) {
+      if (isRepeat) {
+        player.playVideo();
+      } else {
+        nextBtn.click();
+      }
+    }
+  }
+})();
+</script>

@@ -1,0 +1,74 @@
+<!-- WIDGET 7: IMAGEN ALEATORIA ADAPTATIVA -->
+<div class="roo-random-widget-7">
+  <img id="rooRandomImg7" src="" alt="Random System Asset V7" />
+</div>
+
+<style type="text/css">
+.roo-random-widget-7 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-7 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-7 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+</style>
+
+<script>
+(function() {
+  function initRooRandom7() {
+    const imgElement = document.getElementById("rooRandomImg7");
+    if (!imgElement) return;
+
+    const widgetImages7 = [
+      "https://i.imgur.com/FCEerec.jpeg",
+      "https://i.imgur.com/s3onV9B.jpeg",
+
+      "https://i.imgur.com/uFRPvdd.jpeg",
+      "https://i.imgur.com/HCnRvrj.jpeg",
+      "https://i.imgur.com/zHHN1bz.jpeg",
+      "https://i.imgur.com/YMUXeNs.jpeg",
+      "https://i.imgur.com/XWLBskH.jpeg",
+      "https://i.imgur.com/gYPMV4I.jpeg"
+    ];
+
+    const selectedUrl = widgetImages7[Math.floor(Math.random() * widgetImages7.length)];
+    imgElement.src = selectedUrl;
+
+    imgElement.onerror = function() {
+      this.style.display = "none";
+    };
+  }
+
+  if (document.readyState === 'complete') {
+    initRooRandom7();
+  } else {
+    document.addEventListener("DOMContentLoaded", initRooRandom7);
+  }
+})();
+</script>
