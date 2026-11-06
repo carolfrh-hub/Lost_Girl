@@ -1,3 +1,14 @@
+  <!-- SVG FILTRO DE TRAZO TORPE / HAND-DRAWN BORDER EFFECT -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="rooHandDrawnBorder" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="3" result="noise" seed="1">
+          <animate attributeName="seed" values="1;4;8;15;3;9;2" dur="0.65s" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -27,6 +38,8 @@
 
   <!-- ================= CONTENEDOR PRINCIPAL (SE VE AL DESPLAZAR ABAJO) ================= -->
   <div class="frame">
+    <!-- TRAZO TORPE / SKETCHY HAND-DRAWN TERMINAL BORDER -->
+    <div class="frame-sketchy-border" aria-hidden="true"></div>
 
     <div class="ticker"><span id="rooMainTickerText">[ AVISO DEL SISTEMA ] : Actualizaciones: más seguido de lo que crees ₍ᐢ. ̫.ᐢ₎ , ¡Alerta de screamers!</span></div>
 
@@ -1729,96 +1742,10 @@
 </div>
 
 <!-- ============================================================
-     LOST GIRL — SISTEMA COMPLETO: SPLASH, TOUR & ASISTENTE
+     LOST GIRL — LEVE EFECTO DE ESTÁTICA CRT / TV INTERFERENCE
      ============================================================ -->
-
-<!-- 1. WIDGET DEL ASISTENTE FLOTANTE (DERECHA) -->
-<div id="rooAssistantContainer" class="roo-assistant-minimized">
-  <div id="rooAssistantTab" class="roo-assistant-tab">
-    <span class="roo-tab-text">¿necesitas ayuda?</span>
-    <span class="roo-tab-icon">💬</span>
-  </div>
-
-  <div id="rooAssistantExpanded" class="roo-assistant-expanded" style="display: none;">
-    <div class="roo-comic-wrapper">
-      <div class="roo-speech-box">
-        <div class="roo-speech-header">
-          <span class="roo-speech-title-text">[ SYSTEM.LOG ]</span>
-          <span class="roo-speech-status-dot">●</span>
-          <button type="button" id="rooCloseAssistantBtn" class="roo-speech-close" aria-label="Cerrar">✕</button>
-        </div>
-        
-        <div class="roo-speech-scroll">
-          <div class="roo-speech-body">
-            <p class="roo-txt-welcome">¡Bienvenid@ a <strong>Lost girl</strong>!</p>
-            
-            <div class="roo-txt-section">
-              <span class="roo-txt-title">📍 Distribución del sitio:</span>
-              <ul>
-                <li><strong>Centro:</strong> Posts recientes y zona de lectura principal.</li>
-                <li><strong>Izquierda:</strong> Actividades interactivas y widgets.</li>
-                <li><strong>Derecha:</strong> Más sobre mí y redes.</li>
-              </ul>
-            </div>
-
-            <div class="roo-txt-section">
-              <span class="roo-txt-title">🗺️ Guía rápida de exploración:</span>
-              <ul>
-                <li>📌 <strong>Entrada fijada:</strong> Mi obra maestra. Si eres nuev@, es un buen punto de partida.</li>
-                <li>🕒 <strong>Últimas 5 entradas:</strong> Acceso rápido a los archivos más recientes.</li>
-                <li>🎲 <strong>Botón "No sé qué leer":</strong> Te enviará a una entrada aleatoria.</li>
-              </ul>
-            </div>
-
-            <div class="roo-txt-section">
-              <span class="roo-txt-title">🦌 No te pierdas:</span>
-              <ul>
-                <li>🧩 <strong>Widgets aleatorios:</strong> Algunos widgets cambian al actualizar.</li>
-                <li>📚 <strong>¿Llegaste al final?:</strong> Pulsa <strong>"Entradas antiguas"</strong> para más archivos.</li>
-                <li>🏠 <strong>¿Te has perdido?:</strong> Haz clic en el banner principal para volver al inicio.</li>
-                <li>🎵 <strong>Consejo importante:</strong> Cuidado con reproducir todos los reproductores a la vez &gt;.&lt;</li>
-                <li>👻 <strong>Si aparece un screamer:</strong> Mantén la calma, te devolverá automáticamente.</li>
-              </ul>
-            </div>
-
-            <div class="roo-txt-section">
-              <span class="roo-txt-title">🔎 Sugerencias:</span>
-              <ul>
-                <li>Explora más allá de los posts principales.</li>
-                <li>No todo el contenido está pensado para encontrarse a la primera.</li>
-              </ul>
-            </div>
-
-            <p class="roo-txt-footer">
-              <em>Este blog existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar. Gracias por visitar Lost Girl. ✨ Pásatela bien :b.</em>
-            </p>
-
-            <!-- Botón integrado para repetir el tour -->
-            <div style="text-align: center; margin-top: 10px;">
-              <button type="button" id="rooRepeatTourBtn" style="background: #0a0a0d; color: #fff; border: 1px solid #555555; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: bold; box-shadow: 0 2px 0 rgba(255,255,255,0.25); transition: all 0.2s;">
-                🔁 Repetir tour
-              </button>
-            </div>
-
-          </div>
-        </div>
-        <div class="roo-comic-tail"></div>
-      </div>
-
-      <div id="rooAssistantAvatar">
-        <img src="Recursos/Conejo inteligente.jpg" alt="system assistant" />
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     LOST GIRL — SISTEMA DE NIEVE ULTRA TENUE Y DISCRETO
-     ============================================================ -->
-<canvas id="rooSnowCanvas"></canvas>
-<div id="rooSnowPlow">
-  <img src="Recursos/Principal/Eventos especiales/Sans recoge nieve.gif" onerror="if(this.src.indexOf('Sans recoge nieve.gif')===-1)this.src='https://i.imgur.com/MMA5Sfd.gif';" alt="Limpia-nieve" />
-</div>
+<canvas id="rooStaticCanvas" class="roo-static-overlay" aria-hidden="true"></canvas>
+<div class="roo-static-bands" aria-hidden="true"></div>
 
 <!-- WIDGET DE MASCOTA NEKO (GATITO CAMINANTE) -->
 <div id="roo-event-neko" class="roo-special-event">
@@ -2590,159 +2517,78 @@
   });
 })();
 
-/* ===================== 2. SISTEMA DE NIEVE ULTRA TENUE ===================== */
+/* ===================== 2. LEVE EFECTO DE ESTÁTICA CRT / TV NOISE ===================== */
 (function() {
   document.addEventListener("DOMContentLoaded", function() {
-    const canvas = document.getElementById("rooSnowCanvas");
-    const plow = document.getElementById("rooSnowPlow");
-    if (!canvas || !plow) return;
-
+    const canvas = document.getElementById("rooStaticCanvas");
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const MAX_FLAKES = 20;
-    const TIME_TO_SWEEP = 3 * 60 * 1000;
+    if (!ctx) return;
 
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = window.devicePixelRatio || 1;
-    let floorSnow = [];
+    // Buffer offscreen a baja resolución para máximo rendimiento y grano estilo CRT
+    const off = document.createElement("canvas");
+    const offCtx = off.getContext("2d");
+    const W = 220, H = 150;
+    off.width = W;
+    off.height = H;
+    const imgData = offCtx.createImageData(W, H);
+    const data = new Uint32Array(imgData.data.buffer);
 
-    function resizeCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = window.devicePixelRatio || 1;
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      if (!window.floorSnow || window.floorSnow.length !== width) {
-        window.floorSnow = new Array(width).fill(0);
-      }
-      floorSnow = window.floorSnow;
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    let flakes = [];
-
-    class Flake {
-      constructor() {
-        this.reset();
-        this.y = Math.random() * height;
-      }
-
-      reset() {
-        this.x = Math.random() * width;
-        this.y = -10;
-        this.r = Math.random() * 1.5 + 0.5;
-        this.d = Math.random() * 1.0 + 0.3;
-        this.swing = Math.random() * 2;
-        this.swingSpeed = Math.random() * 0.02 + 0.01;
-      }
-
-      update() {
-        this.y += this.d;
-        this.x += Math.sin(this.y * this.swingSpeed) * 0.3;
-
-        if (this.x > width || this.x < 0) {
-          this.x = Math.random() * width;
-        }
-
-        const currentX = Math.floor(this.x);
-        if (currentX >= 0 && currentX < width) {
-          const currentFloor = height - floorSnow[currentX];
-
-          if (this.y >= currentFloor) {
-            for (let i = -1; i <= 1; i++) {
-              const targetX = currentX + i;
-              if (targetX >= 0 && targetX < width) {
-                if (floorSnow[targetX] < 12) {
-                  floorSnow[targetX] += 0.15;
-                }
-              }
-            }
-            this.reset();
-          }
-        }
-      }
-
-      draw() {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < MAX_FLAKES; i++) {
-      flakes.push(new Flake());
-    }
-
-    let animationFrameId;
     let isVisible = true;
-
     document.addEventListener("visibilitychange", function() {
-      if (document.hidden) {
-        isVisible = false;
-        cancelAnimationFrame(animationFrameId);
-      } else {
-        isVisible = true;
-        animationFrameId = requestAnimationFrame(render);
-      }
+      isVisible = !document.hidden;
+      if (isVisible) requestAnimationFrame(loop);
     });
 
-    function render() {
+    let lastTime = 0;
+    const FPS = 20; // 20fps para estática analógica clásica
+    const interval = 1000 / FPS;
+
+    function loop(now) {
       if (!isVisible) return;
+      requestAnimationFrame(loop);
 
-      ctx.clearRect(0, 0, width, height);
+      if (now - lastTime < interval) return;
+      lastTime = now;
 
-      flakes.forEach(flake => {
-        flake.update();
-        flake.draw();
-      });
+      // Barras de interferencia horizontales en desplazamiento (como en las imágenes de referencia)
+      const barY1 = (Math.floor(now * 0.04) % (H + 40)) - 20;
+      const barY2 = (Math.floor(now * 0.07 + 60) % (H + 40)) - 20;
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-      ctx.beginPath();
-      ctx.moveTo(0, height);
-      // Muestreo optimizado cada 16px en vez de 1920 veces por frame
-      for (let x = 0; x <= width; x += 16) {
-        const sampleX = Math.min(x, width - 1);
-        ctx.lineTo(x, height - (floorSnow[sampleX] || 0));
-      }
-      ctx.lineTo(width, height);
-      ctx.closePath();
-      ctx.fill();
+      for (let y = 0; y < H; y++) {
+        const inBar1 = Math.abs(y - barY1) < 8;
+        const inBar2 = Math.abs(y - barY2) < 4;
+        const isScanline = (y % 2 === 0);
 
-      if (plow.classList.contains("roo-plow-active")) {
-        const rect = plow.getBoundingClientRect();
-        const plowFront = rect.left + rect.width - 10;
-
-        for (let x = 0; x < width; x++) {
-          if (x < plowFront) {
-            if (floorSnow[x] > 0) floorSnow[x] -= 1.2;
-            if (floorSnow[x] < 0) floorSnow[x] = 0;
+        for (let x = 0; x < W; x++) {
+          const idx = y * W + x;
+          const r = Math.random();
+          if (r > 0.88 || (inBar1 && r > 0.6) || (inBar2 && r > 0.5)) {
+            const v = Math.floor(Math.random() * 120 + 135);
+            data[idx] = (255 << 24) | (v << 16) | (v << 8) | v;
+          } else if (isScanline && r > 0.5) {
+            data[idx] = 0x18ffffff;
+          } else {
+            data[idx] = 0x00000000;
           }
         }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      offCtx.putImageData(imgData, 0, 0);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
     }
 
-    setInterval(function() {
-      if (plow.classList.contains("roo-plow-active")) return;
-
-      plow.classList.add("roo-plow-active");
-
-      setTimeout(() => {
-        plow.classList.remove("roo-plow-active");
-        floorSnow.fill(0);
-      }, 4500);
-    }, TIME_TO_SWEEP);
-
-    animationFrameId = requestAnimationFrame(render);
+    requestAnimationFrame(loop);
   });
 })();
 
@@ -6143,7 +5989,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <img id="peekCreature" src="https://i.imgur.com/17Dqf3f.png" referrerpolicy="no-referrer" alt="Creature" />
 
-<!-- CANVAS DEL CURSOR (BRILLOS, NIEVE Y HUELLITAS) -->
+<!-- CANVAS DEL CURSOR (BRILLOS, PÍXELES Y HUELLITAS) -->
 <canvas id="rooCursorCanvas"></canvas>
 
 
@@ -6259,7 +6105,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 })();
 
-/* ---------- 4. CANVAS DE BRILLOS, NIEVE Y HUELLITAS EN EL CURSOR ---------- */
+/* ---------- 4. CANVAS DE BRILLOS, PÍXELES Y HUELLITAS EN EL CURSOR ---------- */
 (function () {
   function initCursorEffects() {
     let canvas = document.getElementById("rooCursorCanvas");
@@ -6287,19 +6133,19 @@ document.addEventListener("DOMContentLoaded", function() {
       const dist = Math.hypot(dx, dy);
 
       if (dist > 6) {
-        const isSnow = Math.random() > 0.65;
+        const isPixel = Math.random() > 0.5;
         particles.push({
           x: e.clientX + (Math.random() - 0.5) * 10,
           y: e.clientY + (Math.random() - 0.5) * 10,
           vx: (Math.random() - 0.5) * 0.8,
           vy: Math.random() * 1.2 + 0.4,
-          size: isSnow ? Math.random() * 2.5 + 2 : Math.random() * 4 + 3,
+          size: isPixel ? Math.random() * 3 + 2 : Math.random() * 4 + 3,
           color: colors[Math.floor(Math.random() * colors.length)],
           alpha: 1,
           decay: Math.random() * 0.02 + 0.015,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.08,
-          type: isSnow ? "snow" : "sparkle"
+          type: isPixel ? "pixel" : "sparkle"
         });
         lastMouse.x = e.clientX;
         lastMouse.y = e.clientY;
@@ -6355,7 +6201,7 @@ document.addEventListener("DOMContentLoaded", function() {
       ctx.restore();
     }
 
-    function drawSnow(x, y, size, rot, color, alpha) {
+    function drawPixel(x, y, size, rot, color, alpha) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rot);
@@ -6440,7 +6286,7 @@ document.addEventListener("DOMContentLoaded", function() {
         if (p.type === "sparkle") {
           drawSparkle(p.x, p.y, p.size, p.rot, p.color, p.alpha);
         } else {
-          drawSnow(p.x, p.y, p.size, p.rot, p.color, p.alpha);
+          drawPixel(p.x, p.y, p.size, p.rot, p.color, p.alpha);
         }
       }
 

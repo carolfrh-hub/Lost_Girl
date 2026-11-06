@@ -756,37 +756,7 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
 @keyframes rooCatWiggle { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-5px) rotate(-6deg); } 75% { transform: translateX(5px) rotate(6deg); } }
 @keyframes rooExpandPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-/* ---------- SISTEMA DE NIEVE ---------- */
-#rooSnowCanvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999990;
-}
-#rooSnowPlow {
-  position: fixed;
-  bottom: 0;
-  left: -100px;
-  width: 60px;
-  height: auto;
-  z-index: 999991;
-  pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  opacity: 0.7;
-}
-#rooSnowPlow img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transform: scaleX(1);
-}
-.roo-plow-active {
-  animation: rooSweepSnow 4.5s linear forwards;
-}
-@keyframes rooSweepSnow {
-  0% { left: -80px; }
-  100% { left: 100%; }
+100% { left: 100%; }
 }
 
 /* ---------- WIDGET DE MASCOTA NEKO ---------- */
@@ -5855,7 +5825,7 @@ img.roo-recent-thumb:hover {
   cursor: url(https://cur.cursors-4u.net/anime/ani-11/ani1090.cur), auto !important;
 }
 
-/* ---------- 4. CANVAS DE BRILLOS, NIEVE Y HUELLITAS ---------- */
+/* ---------- 4. CANVAS DE BRILLOS, PÍXELES Y HUELLITAS ---------- */
 #rooCursorCanvas {
   position: fixed !important;
   top: 0 !important;
@@ -7986,4 +7956,134 @@ html {
 }
 #rooHud .roo-main-trigger {
   filter: drop-shadow(2px 3px 8px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.2)) !important;
+}
+
+/* ========================================================== */
+/* BORDE DEL CONTENEDOR PRINCIPAL: TRAZO TORPE ANIMADO        */
+/* Simula una terminal dibujada a mano alzada con temblor     */
+/* ========================================================== */
+.frame {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(0, 0, 0, 0.96) 100%);
+  box-shadow:
+    0 -12px 50px rgba(255, 255, 255, 0.1),
+    0 0 35px rgba(255, 255, 255, 0.08),
+    0 0 0 4px #000000,
+    8px 8px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.frame-sketchy-border {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  z-index: 99;
+  border: 2.5px solid #ffffff;
+  border-radius: 255px 18px 225px 15px / 15px 225px 18px 255px;
+  filter: url(#rooHandDrawnBorder);
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.4),
+    inset 0 0 8px rgba(255, 255, 255, 0.15);
+  animation: rooWobblyBorder 0.65s steps(1) infinite;
+}
+
+.frame-sketchy-border::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 18px 245px 14px 235px / 235px 14px 245px 18px;
+  pointer-events: none;
+  animation: rooWobblyBorderSecondary 0.65s steps(1) infinite;
+}
+
+.frame-sketchy-border::before {
+  content: "[_TERMINAL_SYS_]";
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  background: #000000;
+  color: #ffffff;
+  font: bold 10px var(--mono);
+  letter-spacing: 2px;
+  padding: 0 6px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  text-shadow: 0 0 6px #ffffff;
+}
+
+@keyframes rooWobblyBorder {
+  0% {
+    border-radius: 255px 18px 225px 15px / 15px 225px 18px 255px;
+    transform: translate(0, 0);
+  }
+  25% {
+    border-radius: 18px 235px 14px 245px / 245px 14px 235px 18px;
+    transform: translate(-1px, 0.5px);
+  }
+  50% {
+    border-radius: 235px 22px 255px 14px / 22px 245px 14px 235px;
+    transform: translate(0.5px, -0.5px);
+  }
+  75% {
+    border-radius: 16px 255px 18px 225px / 245px 18px 225px 16px;
+    transform: translate(-0.5px, 0.5px);
+  }
+}
+
+@keyframes rooWobblyBorderSecondary {
+  0% {
+    border-radius: 15px 245px 18px 235px / 235px 18px 245px 15px;
+    transform: translate(0.5px, -0.5px);
+  }
+  25% {
+    border-radius: 245px 16px 235px 20px / 16px 235px 20px 245px;
+    transform: translate(-0.5px, 0);
+  }
+  50% {
+    border-radius: 18px 255px 15px 245px / 255px 15px 245px 18px;
+    transform: translate(0, 0.5px);
+  }
+  75% {
+    border-radius: 235px 20px 245px 16px / 20px 245px 16px 235px;
+    transform: translate(-0.5px, -0.5px);
+  }
+}
+
+/* ========================================================== */
+/* LEVE EFECTO DE ESTÁTICA CRT / TV NOISE                     */
+/* ========================================================== */
+.roo-static-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99980;
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+.roo-static-bands {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99985;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: rooScanDrift 12s linear infinite;
+}
+
+@keyframes rooScanDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
 }
