@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 
 /* ==========================================================================
    BLOQUE DE ESTILOS #1
@@ -2178,33 +2178,45 @@ a:hover {
 /* ============================================================
    PALETAS DE MONITOR CRT / FÓSFORO MONOCROMÁTICO
    ============================================================ */
-[data-palette="green"] {
-  --bg: #030e05 !important;
-  --panel: #061709 !important;
-  --text: #33ff66 !important;
-  --muted: #1f943e !important;
-  --wine: #124d20 !important;
-  --red: #33ff66 !important;
+[data-palette="red"] {
+  --bg: #0a0101 !important;
+  --panel: #140303 !important;
+  --text: #ff2b2b !important;
+  --muted: #b02020 !important;
+  --wine: #5c0a0a !important;
+  --red: #ff3333 !important;
 }
-
-[data-palette="amber"] {
-  --bg: #110801 !important;
-  --panel: #1a0d02 !important;
-  --text: #ffb000 !important;
-  --muted: #a67200 !important;
-  --wine: #593d00 !important;
-  --red: #ffb000 !important;
+[data-palette="red"] body {
+  background-color: var(--bg) !important;
 }
-
-[data-palette="paper"] {
-  --bg: #e6e2d8 !important;
-  --panel: #dad5c9 !important;
-  --text: #111111 !important;
-  --muted: #4a4a4a !important;
-  --wine: #777777 !important;
-  --red: #111111 !important;
+[data-palette="red"] ::selection {
+  background: #ff2b2b !important;
+  color: #000000 !important;
 }
-
+[data-palette="red"] .roo-foot-pill {
+  border-color: #ff2b2b !important;
+  color: #ff2b2b !important;
+}
+[data-palette="red"] .roo-foot-pill:hover {
+  background: #ff2b2b !important;
+  color: #000000 !important;
+}
+[data-palette="red"] .win,
+[data-palette="red"] .roo-terminal-window,
+[data-palette="red"] .vp-survey-window,
+[data-palette="red"] .roo-rc-window,
+[data-palette="red"] .roo-glitch-window,
+[data-palette="red"] .frame {
+  border-color: #ff2b2b !important;
+  box-shadow: 0 0 16px rgba(255, 43, 43, 0.22) !important;
+}
+[data-palette="red"] a {
+  color: #ff4d4d !important;
+}
+[data-palette="red"] .title a,
+[data-palette="red"] .hero-rpg-star {
+  color: #ff2b2b !important;
+}
 /* ============================================================
    TERMINAL CLI OVERLAY
    ============================================================ */

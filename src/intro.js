@@ -1,11 +1,5 @@
-/* ============================================================
-   LOST GIRL — INTRO
-   1. Pantalla negra + "Gente hablando" en bucle.
-   2. Movimiento brusco -> corte de golpe; aparecen lentamente los ojos mientras suena "Huesos largo".
-   3. Al terminar: 3 s de silencio -> "Bienvenida" (Presentación.wav) -> 5 s de silencio.
-   4. "Nivel de dificultad" + botones (fade). El cursor funciona como linterna.
-   5. Easy -> Coward / Coward preacher (50/50) y la linterna crece hasta mostrar el blog.
-      Hard -> Sonrisa + "Huesos corto" 5 s; luego el blog con la linterna fija + FIND ME / FIND HER (50/50).
+﻿/* ============================================================
+   LOST GIRL — INTRO & SISTEMA DE NIVELES
    ============================================================ */
 (function () {
   "use strict";
@@ -25,6 +19,13 @@
       BASE + "Please%20find%20me.mp3",
       BASE + "Find%20her%20preacher.mp3"
     ],
+    abandonedAudios: [
+      BASE + "I%20see%20you%20preacher.mp3",
+      BASE + "No%20me%20dejes.mp3",
+      BASE + "Tienes%20que%20encontrarme.mp3",
+      BASE + "Vuelve.mp3"
+    ],
+    normalAmbient: "Recursos/Sin%20usar/Revisar/Delta%20Rune%20%5BOST%5D%20-%20Man%20(Secret%20Room%20).mp3",
     ojos: BASE + "Ojos%20sin%20pupila.png",
     sonrisa: BASE + "Sonrisa.png"
   };
@@ -33,15 +34,16 @@
   const SILENCE_AFTER_BONES = 3000;
   const SILENCE_AFTER_WELCOME = 5000;
   const HARD_SMILE_DURATION = 5000;
-  const REVEAL_DURATION = 2800; // linterna creciendo al elegir Easy
+  const REVEAL_DURATION = 2800;
 
-  // Linterna
-  const FLASHLIGHT_RADIUS = 150; // px
+  // Linternas
+  const FLASHLIGHT_HARD_R = 150;
+  const FLASHLIGHT_NORMAL_R = 290;
 
-  // Ajustes de "movimiento brusco"
-  const SHAKE_SPEED = 2.6;    // px por ms
-  const SHAKE_WINDOW = 90;    // ms
-  const SHAKE_MIN_DIST = 180; // px recorridos dentro de la ventana
+  // Ajustes de movimiento brusco
+  const SHAKE_SPEED = 2.6;
+  const SHAKE_WINDOW = 90;
+  const SHAKE_MIN_DIST = 180;
 
   document.documentElement.classList.add("lg-intro-active");
 
@@ -51,12 +53,14 @@
   root.setAttribute("aria-label", "Introducción");
   root.innerHTML =
     '<div class="lg-backdrop"></div>' +
+    '<div class="lg-spirals-wrap" id="lgSpirals"></div>' +
     '<div class="lg-levels" id="lgLevels">' +
       '<button type="button" class="lg-level-btn" data-level="easy">Easy</button>' +
       '<button type="button" class="lg-level-btn" data-level="normal">Normal</button>' +
       '<button type="button" class="lg-level-btn" data-level="hard">Hard</button>' +
     '</div>' +
     '<div class="lg-flashlight" id="lgFlash"></div>' +
+    '<div class="lg-shadow-eyes" id="lgShadowEyes"><img src="' + SRC.ojos + '" alt="" draggable="false" /></div>' +
     '<div class="lg-smile" id="lgSmile"><img src="' + SRC.sonrisa + '" alt="" draggable="false" /></div>' +
     '<div class="lg-eyes" id="lgEyes">' +
       '<img src="' + SRC.ojos + '" alt="" draggable="false" />' +
@@ -65,7 +69,10 @@
     '</div>' +
     '<div class="lg-intro-hint" id="lgHint">· · ·   haz clic   · · ·</div>';
 
-  const mount = () => document.body.appendChild(root);
+  const mount = () => {
+    document.body.appendChild(root);
+    buildSpirals();
+  };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 
   const q = sel => root.querySelector(sel);
@@ -79,14 +86,57 @@
   const bienvenida = mk(SRC.bienvenida);
   const nivel = mk(SRC.nivel);
 
-  let phase = "dark"; // dark -> eyes -> levels -> done | hard
+  let phase = "dark"; // dark -> eyes -> levels -> done | normal | hard
   let genteStarted = false;
   let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-  let flashR = FLASHLIGHT_RADIUS;
+  let flashR = FLASHLIGHT_HARD_R;
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-  // Reproduce un audio y llama a "done" una sola vez al terminar (con respaldo si falla)
+  /* ---------- GENERADOR DE ESPIRALES CON TRAZO TORPE ---------- */
+  function buildSpirals() {
+    const wrap = q("#lgSpirals");
+    if (!wrap) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+
+    // Cantidad densa y envolvente de espirales
+    const count = Math.max(75, Math.floor((w * h) / 12000));
+    for (let i = 0; i < count; i++) {
+      const cx = Math.random() * w;
+      const cy = Math.random() * h;
+      const maxR = 30 + Math.random() * 210;
+      const turns = 3.0 + Math.random() * 3.5;
+      const totalAngle = turns * 2 * Math.PI;
+      const steps = Math.floor(turns * 26);
+      const strokeW = (1.0 + Math.random() * 1.8).toFixed(1);
+      const opacity = (0.22 + Math.random() * 0.58).toFixed(2);
+      const angleOffset = Math.random() * Math.PI * 2;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+
+      let d = "";
+      for (let s = 0; s <= steps; s++) {
+        const theta = (s / steps) * totalAngle;
+        const r = (theta / totalAngle) * maxR;
+        const a = angleOffset + dir * theta;
+        const px = (cx + r * Math.cos(a)).toFixed(1);
+        const py = (cy + r * Math.sin(a)).toFixed(1);
+        d += (s === 0 ? "M " : " L ") + px + " " + py;
+      }
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("stroke-width", strokeW);
+      path.setAttribute("stroke", "rgba(255, 255, 255, " + opacity + ")");
+      svg.appendChild(path);
+    }
+    wrap.innerHTML = "";
+    wrap.appendChild(svg);
+  }
+
   function playThen(audio, done, fallbackMs) {
     let fired = false;
     const fire = () => { if (!fired) { fired = true; done(); } };
@@ -96,7 +146,7 @@
     later(fire, (isFinite(dur) && dur > 0 ? dur * 1000 : fallbackMs) + 1500);
   }
 
-  /* ---------- 1. Pantalla negra + murmullo ---------- */
+  /* ---------- 1. PANTALLA NEGRA + MURMULLO ---------- */
   function startGente() {
     if (genteStarted || phase !== "dark") return;
     gente.play().then(() => {
@@ -111,7 +161,7 @@
     window.addEventListener(ev, () => { if (!genteStarted) startGente(); }, { passive: true })
   );
 
-  /* ---------- Movimiento: brusco / pupilas / linterna ---------- */
+  /* ---------- DETECCIÓN DE MOVIMIENTO BRUSCO & LINTERNA ---------- */
   const samples = [];
   function onMove(x, y) {
     pointer = { x, y };
@@ -144,11 +194,15 @@
     f.style.setProperty("--r", Math.max(1, flashR) + "px");
   }
 
-  /* ---------- 2. Ojos apareciendo + Huesos largo ---------- */
+  /* ---------- 2. MOVIMIENTO BRUSCO: CORTE DE GOLPE + PANTALLA NEGRA ---------- */
   function showEyes() {
     phase = "eyes";
     gente.pause();
     gente.currentTime = 0;
+
+    // Los espirales desaparecen DE GOLPE, la pantalla queda puramente negra
+    const spirals = q("#lgSpirals");
+    if (spirals) spirals.remove();
 
     const eyes = q("#lgEyes");
     eyes.classList.add("show");
@@ -158,7 +212,7 @@
     playThen(huesosLargo, () => later(playWelcome, SILENCE_AFTER_BONES), 8000);
   }
 
-  /* ---------- 3. Bienvenida + 5 s de silencio ---------- */
+  /* ---------- 3. BIENVENIDA + 5 S DE SILENCIO ---------- */
   function playWelcome() {
     if (phase !== "eyes") return;
     playThen(bienvenida, () => later(showLevels, SILENCE_AFTER_WELCOME), 6000);
@@ -181,7 +235,7 @@
     });
   }
 
-  /* ---------- 4. Nivel + botones + linterna ---------- */
+  /* ---------- 4. NIVEL + BOTONES + LINTERNA ---------- */
   function showLevels() {
     if (phase !== "eyes") return;
     phase = "levels";
@@ -191,7 +245,7 @@
     q("#lgFlash").classList.add("on");
   }
 
-  /* ---------- 5. Selección de dificultad ---------- */
+  /* ---------- 5. SELECCIÓN DE DIFICULTADES ---------- */
   const pick = (a, b) => (Math.random() < 0.5 ? a : b);
 
   function playCoward() {
@@ -207,6 +261,7 @@
     [gente, huesosLargo, bienvenida, nivel].forEach(a => a.pause());
   }
 
+  /* --- MODO EASY --- */
   function chooseEasy() {
     phase = "done";
     try { sessionStorage.setItem("lostGirlDifficulty", "easy"); } catch (err) {}
@@ -219,21 +274,110 @@
     const to = Math.hypot(window.innerWidth, window.innerHeight) * 1.6;
     const step = now => {
       const t = Math.min(1, (now - start) / REVEAL_DURATION);
-      flashR = from + (to - from) * t * t * t; // ease-in: lento y luego se abre de golpe
+      flashR = from + (to - from) * t * t * t;
       updateFlash();
       if (t < 1) requestAnimationFrame(step);
       else {
-        root.remove();
+        root.style.display = "none";
+        root.classList.remove("lg-leaving", "lg-normal-mode", "lg-hard-mode");
         window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "easy" } }));
       }
     };
     requestAnimationFrame(step);
   }
 
+  /* --- CONTROL DINÁMICO DE DIFICULTAD (CLI / TERMINAL) --- */
+  window.setLostGirlDifficulty = function(level) {
+    try { sessionStorage.setItem("lostGirlDifficulty", level); } catch (e) {}
+    if (!document.body.contains(root)) {
+      document.body.appendChild(root);
+    }
+    document.documentElement.classList.remove("lg-intro-active");
+    if (level === "easy") {
+      document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
+      const readyBox = document.getElementById("lgReadyBox");
+      if (readyBox) readyBox.remove();
+      if (normalAmbientAudio) { normalAmbientAudio.pause(); }
+      root.style.display = "none";
+      root.classList.remove("lg-normal-mode", "lg-hard-mode");
+      window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "easy" } }));
+    } else if (level === "normal") {
+      document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
+      const readyBox = document.getElementById("lgReadyBox");
+      if (readyBox) readyBox.remove();
+      root.style.display = "block";
+      root.classList.remove("lg-hard-mode", "lg-leaving");
+      root.classList.add("lg-chosen", "lg-normal-mode");
+      flashR = FLASHLIGHT_NORMAL_R;
+      updateFlash();
+      const fl = q("#lgFlash");
+      if (fl) fl.classList.add("on");
+      try {
+        if (!normalAmbientAudio) {
+          normalAmbientAudio = new Audio(SRC.normalAmbient);
+          normalAmbientAudio.loop = true;
+          normalAmbientAudio.volume = 0.32;
+        }
+        normalAmbientAudio.play().catch(() => {});
+      } catch (e) {}
+      initShadowEyes();
+      initFlashlightFlicker();
+      window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "normal" } }));
+    } else if (level === "hard") {
+      if (normalAmbientAudio) { normalAmbientAudio.pause(); }
+      document.body.classList.add("lg-hide-welcome");
+      root.style.display = "block";
+      root.classList.remove("lg-normal-mode", "lg-leaving");
+      root.classList.add("lg-chosen", "lg-hard-mode");
+      flashR = FLASHLIGHT_HARD_R;
+      updateFlash();
+      const fl = q("#lgFlash");
+      if (fl) fl.classList.add("on");
+
+      showReadyPrompt(function() {
+        document.body.classList.add("lg-hard-blackout");
+        const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
+        new Audio(chosenAudioSrc).play().catch(() => {});
+        initShadowEyes();
+        initFlashlightFlicker();
+        initAbandonedTabWatcher();
+        initInactivityWatcher();
+        window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
+      });
+    }
+  };
+
+  /* --- MODO NORMAL --- */
+  let normalAmbientAudio = null;
+  function chooseNormal() {
+    phase = "normal";
+    try { sessionStorage.setItem("lostGirlDifficulty", "normal"); } catch (err) {}
+    document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
+    root.classList.add("lg-chosen", "lg-normal-mode");
+    document.documentElement.classList.remove("lg-intro-active");
+
+    flashR = FLASHLIGHT_NORMAL_R;
+    updateFlash();
+
+    try {
+      normalAmbientAudio = new Audio(SRC.normalAmbient);
+      normalAmbientAudio.loop = true;
+      normalAmbientAudio.volume = 0.32;
+      normalAmbientAudio.play().catch(() => {});
+    } catch (e) {}
+
+    initShadowEyes();
+    initFlashlightFlicker();
+
+    window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "normal" } }));
+  }
+
+  /* --- MODO HARD --- */
   function chooseHard() {
     phase = "hard";
     try { sessionStorage.setItem("lostGirlDifficulty", "hard"); } catch (err) {}
     root.classList.add("lg-chosen");
+    document.body.classList.add("lg-hide-welcome");
 
     const smile = q("#lgSmile");
     smile.classList.add("show");
@@ -241,31 +385,374 @@
     huesosCorto.play().catch(() => {});
 
     later(() => {
-      // Blog visible, la linterna se queda del mismo tamaño
-      flashR = FLASHLIGHT_RADIUS;
+      flashR = FLASHLIGHT_HARD_R;
       updateFlash();
       root.classList.add("lg-hard-mode");
       document.documentElement.classList.remove("lg-intro-active");
-      const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
-      new Audio(chosenAudioSrc).play().catch(() => {});
-      window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
+
+      // Mostrar prompt terminal "Ready?" en el centro
+      showReadyPrompt(function() {
+        document.body.classList.add("lg-hard-blackout");
+
+        const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
+        new Audio(chosenAudioSrc).play().catch(() => {});
+
+        initShadowEyes();
+        initFlashlightFlicker();
+        initAbandonedTabWatcher();
+        initInactivityWatcher();
+
+        window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
+      });
     }, HARD_SMILE_DURATION);
   }
 
+  function showReadyPrompt(onYes) {
+    const prev = document.getElementById("lgReadyBox");
+    if (prev) prev.remove();
+
+    const box = document.createElement("div");
+    box.id = "lgReadyBox";
+    box.className = "lg-ready-box";
+    box.innerHTML =
+      '<div class="lg-ready-title">Ready?</div>' +
+      '<div class="lg-ready-form">' +
+        '<span class="lg-ready-arrow">&gt;</span>' +
+        '<input type="text" id="lgReadyInput" class="lg-ready-input" autofocus autocomplete="off" spellcheck="false" placeholder="..." />' +
+      '</div>';
+    document.body.appendChild(box);
+
+    const input = box.querySelector("#lgReadyInput");
+    setTimeout(() => { if (input) input.focus(); }, 150);
+
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        const val = (input.value || "").trim().toLowerCase();
+        if (val === "yes" || val === "si" || val === "y") {
+          box.remove();
+          onYes();
+        } else {
+          input.value = "";
+          box.classList.remove("denied");
+          void box.offsetWidth;
+          box.classList.add("denied");
+        }
+      }
+    });
+  }
+  /* ============================================================
+     MEJORA: SOMBRAS QUE HUYEN DE LA LUZ (OJOS EN LA OSCURIDAD)
+     ============================================================ */
+  function initShadowEyes() {
+    const el = q("#lgShadowEyes");
+    if (!el) return;
+
+    let shadowPos = { x: -999, y: -999 };
+    let isActive = false;
+    let fleeTimer = null;
+
+    function spawn() {
+      if (isActive) return;
+      const minDistance = flashR + 180;
+      let x, y, dist;
+      let tries = 0;
+      do {
+        x = 60 + Math.random() * (window.innerWidth - 120);
+        y = 60 + Math.random() * (window.innerHeight - 120);
+        dist = Math.hypot(x - pointer.x, y - pointer.y);
+        tries++;
+      } while (dist < minDistance && tries < 20);
+
+      shadowPos = { x, y };
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.classList.remove("flee");
+      el.classList.add("visible");
+      isActive = true;
+    }
+
+    function checkProximity() {
+      if (!isActive) return;
+      const dist = Math.hypot(shadowPos.x - pointer.x, shadowPos.y - pointer.y);
+      if (dist < flashR + 75) {
+        isActive = false;
+        el.classList.add("flee");
+        el.classList.remove("visible");
+        clearTimeout(fleeTimer);
+        fleeTimer = setTimeout(spawn, 7000 + Math.random() * 8000);
+      }
+    }
+
+    window.addEventListener("mousemove", checkProximity, { passive: true });
+    window.addEventListener("touchmove", checkProximity, { passive: true });
+
+    setTimeout(spawn, 4000);
+  }
+
+  /* ============================================================
+     MEJORA: FALLO DE LA LINTERNA (FLICKER & SCROLL RÁPIDO)
+     ============================================================ */
+  function initFlashlightFlicker() {
+    const flash = q("#lgFlash");
+    if (!flash) return;
+    let flickering = false;
+
+    function doFlicker() {
+      if (flickering) return;
+      flickering = true;
+      flash.classList.add("flicker-dim");
+      setTimeout(() => {
+        flash.classList.remove("flicker-dim");
+        flash.classList.add("flicker-off");
+        setTimeout(() => {
+          flash.classList.remove("flicker-off");
+          setTimeout(() => {
+            flash.classList.add("flicker-off");
+            setTimeout(() => {
+              flash.classList.remove("flicker-off");
+              flickering = false;
+              scheduleNext();
+            }, 550);
+          }, 80);
+        }, 110);
+      }, 90);
+    }
+
+    function scheduleNext() {
+      const wait = 18000 + Math.random() * 22000;
+      setTimeout(doFlicker, wait);
+    }
+    scheduleNext();
+
+    // Glitch al hacer scroll rápido
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    window.addEventListener("scroll", () => {
+      const now = performance.now();
+      const dy = Math.abs(window.scrollY - lastY);
+      const dt = Math.max(1, now - lastT);
+      if (dy / dt > 3.6 && Math.random() < 0.6) {
+        doFlicker();
+      }
+      lastY = window.scrollY;
+      lastT = now;
+    }, { passive: true });
+  }
+
+  /* ============================================================
+     MEJORA (HARD): PESTAÑA ABANDONADA & CHASQUIDO AL VOLVER
+     ============================================================ */
+  function playReturnSnap() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const bufLen = Math.floor(ctx.sampleRate * 0.16);
+      const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 850;
+      filter.Q.value = 2.0;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.75, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    } catch (e) {}
+  }
+
+  function initAbandonedTabWatcher() {
+    const originalTitle = document.title;
+    const creepyTitles = [
+      "¿A DÓNDE FUISTE?",
+      "NO ME DEJES",
+      "TIENES QUE ENCONTRARME",
+      "VUELVE...",
+      "I SEE YOU..."
+    ];
+    let titleInterval = null;
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        try {
+          const chosen = SRC.abandonedAudios[Math.floor(Math.random() * SRC.abandonedAudios.length)];
+          const a = new Audio(chosen);
+          a.play().catch(() => {});
+        } catch (e) {}
+
+        let idx = 0;
+        document.title = creepyTitles[0];
+        titleInterval = setInterval(() => {
+          idx = (idx + 1) % creepyTitles.length;
+          document.title = creepyTitles[idx];
+        }, 1800);
+      } else {
+        if (titleInterval) {
+          clearInterval(titleInterval);
+          titleInterval = null;
+        }
+        document.title = originalTitle;
+        playReturnSnap();
+      }
+    });
+  }
+
+  /* ============================================================
+     MEJORA (HARD): DETECCIÓN DE INACTIVIDAD
+     ============================================================ */
+  function initInactivityWatcher() {
+    let afkTimer = null;
+    const AFK_TIME = 22000; // 22 segundos quieto
+    let isAfk = false;
+
+    function resetAfk() {
+      if (isAfk) {
+        isAfk = false;
+        root.classList.remove("lg-afk");
+        playReturnSnap();
+      }
+      clearTimeout(afkTimer);
+      afkTimer = setTimeout(() => {
+        isAfk = true;
+        root.classList.add("lg-afk");
+      }, AFK_TIME);
+    }
+
+    ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(ev => {
+      window.addEventListener(ev, resetAfk, { passive: true });
+    });
+    resetAfk();
+  }
+
+  /* ---------- GESTOR DE CLIC EN DIFICULTADES ---------- */
   root.addEventListener("click", e => {
     const btn = e.target.closest(".lg-level-btn");
     if (!btn || phase !== "levels") return;
     const level = btn.dataset.level;
 
-    if (level === "easy" || level === "hard") {
-      timers.forEach(clearTimeout);
-      stopIntroAudio();
-      if (level === "easy") chooseEasy(); else chooseHard();
-    } else {
-      // Normal: aún sin contenido
-      btn.classList.remove("denied");
-      void btn.offsetWidth;
-      btn.classList.add("denied");
-    }
+    timers.forEach(clearTimeout);
+    stopIntroAudio();
+
+    if (level === "easy") chooseEasy();
+    else if (level === "normal") chooseNormal();
+    else if (level === "hard") chooseHard();
   });
+  /* ============================================================
+     COMANDO: EVENEASIER (VIRUS POPUPS + SILENCIO + SCREAMER + REDIRECT)
+     ============================================================ */
+  window.triggerEvenEasier = function() {
+    const term = document.getElementById("rooTerminalModal");
+    if (term) term.style.display = "none";
+
+    const overlay = document.createElement("div");
+    overlay.id = "lgIdiotOverlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:2147483600;pointer-events:none;overflow:hidden;";
+    document.body.appendChild(overlay);
+
+    const masterVideo = document.createElement("video");
+    masterVideo.src = "Recursos/Bienvenida/You%20are%20an%20idiot!!.mp4";
+    masterVideo.autoplay = true;
+    masterVideo.playsInline = true;
+    masterVideo.volume = 1.0;
+    masterVideo.style.cssText = "position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;";
+    document.body.appendChild(masterVideo);
+
+    let popupCount = 0;
+    let spawnTimer = null;
+    let ended = false;
+
+    function spawnPopup() {
+      if (ended) return;
+      popupCount++;
+      const win = document.createElement("div");
+      const w = Math.min(290, window.innerWidth * 0.7);
+      const h = Math.round(w * 0.75);
+      const maxX = Math.max(10, window.innerWidth - w - 20);
+      const maxY = Math.max(10, window.innerHeight - h - 20);
+      const posX = Math.random() * maxX;
+      const posY = Math.random() * maxY;
+
+      win.style.cssText =
+        "position:fixed;left:" + Math.round(posX) + "px;top:" + Math.round(posY) + "px;" +
+        "width:" + w + "px;height:" + h + "px;z-index:" + (2147483600 + popupCount) + ";" +
+        "background:#000;border:2px solid #fff;box-shadow:4px 4px 0 #000, 0 0 16px rgba(255,255,255,0.4);" +
+        "display:flex;flex-direction:column;pointer-events:auto;user-select:none;animation:lgPopIn 0.15s ease-out;";
+
+      win.innerHTML =
+        '<div style="background:#000080;color:#fff;font-family:monospace;font-size:12px;padding:3px 6px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;border-bottom:1px solid #fff;">' +
+          '<span>You are an idiot!!</span>' +
+          '<span style="background:#c0c0c0;color:#000;padding:0 5px;font-size:10px;border:1px outset #fff;cursor:pointer;">✕</span>' +
+        '</div>' +
+        '<video src="Recursos/Bienvenida/You%20are%20an%20idiot!!.mp4" autoplay loop muted playsinline style="width:100%;flex:1;object-fit:cover;background:#000;display:block;"></video>';
+
+      overlay.appendChild(win);
+      const vid = win.querySelector("video");
+      if (vid) vid.play().catch(() => {});
+    }
+
+    spawnPopup();
+    masterVideo.play().catch(() => {});
+
+    spawnTimer = setInterval(() => {
+      spawnPopup();
+      if (Math.random() < 0.5) spawnPopup();
+    }, 450);
+
+    function onVideoFinish() {
+      if (ended) return;
+      ended = true;
+      if (spawnTimer) clearInterval(spawnTimer);
+      masterVideo.pause();
+      masterVideo.remove();
+      overlay.remove();
+
+      const black = document.createElement("div");
+      black.id = "lgSilenceScreen";
+      black.style.cssText = "position:fixed;inset:0;background:#000;z-index:2147483645;display:flex;align-items:center;justify-content:center;cursor:none;";
+      document.body.appendChild(black);
+
+      setTimeout(() => {
+        const screamers = [
+          "Recursos/Bienvenida/Dess%20lago.jpg",
+          "Recursos/Bienvenida/Screamer_1.jpg",
+          "Recursos/Bienvenida/Screamer_2.jpg"
+        ];
+        const chosen = screamers[Math.floor(Math.random() * screamers.length)];
+        const img = document.createElement("img");
+        img.src = chosen;
+        img.style.cssText = "max-width:94vw;max-height:94vh;object-fit:contain;filter:contrast(1.3) brightness(1.15);animation:lgShake 0.07s infinite alternate;";
+        black.appendChild(img);
+
+        const preacher = new Audio("Recursos/Bienvenida/The%20Preacher%20Sound%20Effect.mp3");
+        preacher.play().catch(() => {});
+
+        let finished = false;
+        const doRedirect = () => {
+          if (finished) return;
+          finished = true;
+          img.remove();
+          black.style.background = "#000";
+          setTimeout(() => {
+            window.location.href = "https://lostgirl-wasd.blogspot.com";
+          }, 1000);
+        };
+
+        preacher.addEventListener("ended", doRedirect, { once: true });
+        setTimeout(doRedirect, 6000);
+      }, 5000);
+    }
+
+    masterVideo.addEventListener("ended", onVideoFinish, { once: true });
+    setTimeout(() => { if (!ended) onVideoFinish(); }, 20000);
+  };
 })();

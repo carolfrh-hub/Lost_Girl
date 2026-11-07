@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
@@ -50,8 +50,6 @@
     <!-- TRAZO TORPE / SKETCHY HAND-DRAWN TERMINAL BORDER -->
     <div class="frame-sketchy-border" aria-hidden="true"></div>
 
-    <div class="ticker"><span id="rooMainTickerText">[ AVISO DEL SISTEMA ] : Actualizaciones: más seguido de lo que crees ₍ᐢ. ̫.ᐢ₎ , ¡Alerta de screamers!</span></div>
-
     <!-- ================= COLUMNAS ================= -->
     <div class="columns">
       <!-- ---------- CONTENIDO CENTRAL ---------- -->
@@ -60,7 +58,7 @@
           <div class="win-bar"><span class="ico">♥</span><span class="title">bienvenida.exe</span><span class="btns"><b>_</b><b>□</b><b>x</b></span></div>
           <div class="win-body" style="text-align:center">
             <h1>¡Bienvenid@!</h1>
-            <p style="margin:10px 0 0">Este es mi pedacito de internet: teorías, dibujos, fanfics, copias descaradas y todo lo que se me ocurra.</p>
+            <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo . De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado abrá un nuevo anuncio.</p>
             <div class="hero-rpg-box" id="rooHeroSavePoint" title="Haz clic en el punto de guardado">
               <span class="hero-rpg-star">✦</span>
               <span id="rooHeroFlavorText">* (La luz blanca del monitor parpadea en la oscuridad. Saber que cada visita cambia el sistema te llena de DETERMINACIÓN.)</span>
@@ -82,8 +80,7 @@
     </div>
 
     <footer class="foot-main">
-      <div>☹︎⚐︎💧︎❄︎ ☝︎✋︎☼︎☹︎ · wasd © <span id="yr"></span> · hecho con sangre, sudor y CSS · <span id="rooFooterFunStatus">FUN: --</span></div>
-          <!-- CONTROLES RETRO DEL SISTEMA: PALETA, AUDIO Y ACCESIBILIDAD -->
+      <!-- CONTROLES RETRO DEL SISTEMA: PALETA, AUDIO Y ACCESIBILIDAD -->
       <div class="roo-footer-controls">
         <button type="button" class="roo-foot-pill" id="rooFootPaletteBtn" title="Cambiar fósforo de monitor">[ PALETA: B&amp;W ]</button>
         <button type="button" class="roo-foot-pill" id="rooFootSfxBtn" title="Efectos de sonido 8-bits">[ SFX: ON ]</button>
@@ -228,11 +225,6 @@
   </div>
 </div>
 
-<!-- CÁMARA DE VIGILANCIA INTERACTIVA (SOLO EFECTO DE BRILLO) -->
-<a href="#" id="rooSurveillanceCam" class="roo-cam-link" target="_blank" rel="noopener">
-  <img src="Recursos/Principal/Eventos especiales/Camara.gif" onerror="if(this.src.indexOf('Camara.gif')===-1)this.src='https://i.imgur.com/IUzZhG3.gif';" alt="Cámara de vigilancia" />
-</a>
-
 <!-- ============================================================ -->
 <!-- HUD + PERSONAJE (DETRÁS DEL BANNER) + MENÚ + REPRODUCTOR      -->
 <!-- ============================================================ -->
@@ -251,9 +243,7 @@
       <button type="button" class="roo-hud-btn" id="rooMusicToggleBtn" style="--i:2; --tx:-38px; --ty:14px; --rot:-14deg;" title="Control de audio" aria-label="Control de audio">
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></path></svg>
       </button>
-          <button type="button" class="roo-hud-btn" id="rooTerminalBtn" style="--i:3; --tx:-16px; --ty:32px; --rot:10deg;" title="Consola de comandos [CLI]" aria-label="Abrir terminal CLI">
-        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.4-1.4 3.6-3.6-3.6-3.6L7.5 7l5 5-5 5z"/></svg>
-      </button>
+          
     </div>
 
     <!-- Personaje (recortado en el borde del contenedor para verse detrás del marco) -->
@@ -267,16 +257,9 @@
   <!-- Navegación: botones estilo etiquetas debajo del personaje -->
   <nav class="roo-nav-container" aria-label="Navegación principal">
     <ul class="roo-navbar" id="rooNavbar">
-      <li style="--i:0"><a href="https://lostgirl-wasd.blogspot.com/"><span class="roo-nav-label">Home</span></a></li>
-      <li style="--i:1"><a href="https://lostgirl-wasd.blogspot.com/search/label/Carograf%C3%ADa"><span class="roo-nav-label">Carografías</span></a></li>
-      <li style="--i:2"><a href="https://lostgirl-wasd.blogspot.com/search/label/CaroInvocaci%C3%B3n"><span class="roo-nav-label">CaroInvocaciones</span></a></li>
-      <li style="--i:3"><a href="https://lostgirl-wasd.blogspot.com/search/label/CaroTeor%C3%ADa"><span class="roo-nav-label">CaroTeorías</span></a></li>
-      <li style="--i:4"><a href="https://lostgirl-wasd.blogspot.com/search/label/Michgajero"><span class="roo-nav-label">Michgajero</span></a></li>
-      <li style="--i:5"><a href="https://lostgirl-wasd.blogspot.com/search/label/Copy"><span class="roo-nav-label">No soy creativa</span></a></li>
-      <li style="--i:6"><a href="https://lostgirl-wasd.blogspot.com/search/label/Fanfic"><span class="roo-nav-label">Fanfic</span></a></li>
-      <li style="--i:7"><a href="https://lostgirl-wasd.blogspot.com/search/label/Yo%20merengues"><span class="roo-nav-label">Yo merengues</span></a></li>
-      <li style="--i:8" class="roo-nav-fun-item"><a href="javascript:void(0)" id="rooFunBadge" title="Valor Fun actual de tu sesión"><span class="roo-nav-label">FUN: <span id="rooFunBadgeVal">--</span></span></a></li>
-      <li style="--i:9"><a href="javascript:void(0)" id="rooTerminalNavLink" title="Terminal CLI"><span class="roo-nav-label">&gt;_ Terminal</span></a></li>
+      <li style="--i:0"><a href="#header" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span class="roo-nav-label">Home</span></a></li>
+      <li style="--i:1" class="roo-nav-fun-item"><a href="javascript:void(0)" id="rooFunBadge" title="Valor Fun actual de tu sesión"><span class="roo-nav-label">FUN: <span id="rooFunBadgeVal">--</span></span></a></li>
+      <li style="--i:2"><a href="javascript:void(0)" id="rooTerminalNavLink" title="Terminal CLI"><span class="roo-nav-label">&gt;_ Terminal</span></a></li>
     </ul>
   </nav>
 </div>

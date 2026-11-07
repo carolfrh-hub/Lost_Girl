@@ -1,5 +1,5 @@
 /* ============================================================
-   LOST GIRL — INTRO: PANTALLA NEGRA + OJOS + SONRISA + DIFICULTAD + LINTERNA
+   LOST GIRL — INTRO: PANTALLA NEGRA + ESPIRALES + OJOS + SONRISA + DIFICULTAD + LINTERNA
    ============================================================ */
 html.lg-intro-active,
 html.lg-intro-active body {
@@ -17,10 +17,14 @@ html.lg-intro-active body {
   background: transparent;
   cursor: default;
 }
-/* Hard: el blog queda usable con la linterna encima */
-#lgIntro.lg-hard-mode { pointer-events: none; }
 
-/* Capa 0: fondo negro sólido (se retira al mostrar el blog) */
+/* Modo Normal y Hard: el blog queda completamente interactivo debajo */
+#lgIntro.lg-normal-mode,
+#lgIntro.lg-hard-mode {
+  pointer-events: none;
+}
+
+/* Capa 0: fondo negro sólido */
 .lg-backdrop {
   position: absolute;
   inset: 0;
@@ -28,9 +32,37 @@ html.lg-intro-active body {
   transition: opacity 0.5s ease;
 }
 #lgIntro.lg-leaving .lg-backdrop,
-#lgIntro.lg-hard-mode .lg-backdrop { opacity: 0; }
+#lgIntro.lg-normal-mode .lg-backdrop,
+#lgIntro.lg-hard-mode .lg-backdrop {
+  opacity: 0;
+}
 
-/* Aviso casi invisible (solo si el navegador bloquea el audio) */
+/* ============================================================
+   ESPIRALES EN PANTALLA NEGRA CON TRAZO TORPE
+   ============================================================ */
+.lg-spirals-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  filter: url(#rooHandDrawnBorder);
+}
+.lg-spirals-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lg-spirals-wrap path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Aviso casi invisible (solo si el navegador bloquea el audio inicial) */
 .lg-intro-hint {
   position: absolute;
   bottom: 8vh;
@@ -187,13 +219,77 @@ html.lg-intro-active body {
     circle var(--r) at var(--x) var(--y),
     rgba(0, 0, 0, 0) 0%,
     rgba(0, 0, 0, 0.35) 45%,
-    rgba(0, 0, 0, 0.8) 75%,
-    rgba(0, 0, 0, 0.95) 100%
+    rgba(0, 0, 0, 0.80) 75%,
+    rgba(0, 0, 0, 0.96) 100%
   );
   opacity: 0;
   transition: opacity 3s ease;
 }
 .lg-flashlight.on { opacity: 1; }
+
+/* Linterna en modo NORMAL: brillo intermedio (ni tan libre como fácil ni tan cerrado como difícil) */
+#lgIntro.lg-normal-mode .lg-flashlight {
+  --r: 290px;
+  background: radial-gradient(
+    circle var(--r, 290px) at var(--x) var(--y),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.16) 42%,
+    rgba(0, 0, 0, 0.45) 70%,
+    rgba(0, 0, 0, 0.70) 100%
+  ) !important;
+}
+
+/* Fallo / Flicker de la linterna */
+.lg-flashlight.flicker-off {
+  opacity: 0.03 !important;
+  transition: opacity 0.04s ease !important;
+}
+.lg-flashlight.flicker-dim {
+  opacity: 0.28 !important;
+  transition: opacity 0.04s ease !important;
+}
+
+/* Inactividad en Modo Difícil: la oscuridad devora la pantalla */
+#lgIntro.lg-afk .lg-flashlight {
+  --r: 25px !important;
+  opacity: 0.98 !important;
+  background: radial-gradient(
+    circle 25px at var(--x) var(--y),
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.98) 100%
+  ) !important;
+  transition: --r 3.5s ease, opacity 2.5s ease !important;
+}
+
+/* ============================================================
+   SOMBRAS QUE HUYEN DE LA LUZ (OJOS EN LA OSCURIDAD)
+   ============================================================ */
+.lg-shadow-eyes {
+  position: absolute;
+  z-index: 2;
+  width: min(22vw, 150px);
+  aspect-ratio: 1152 / 694;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  user-select: none;
+}
+.lg-shadow-eyes img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mix-blend-mode: screen;
+  filter: brightness(1.25) contrast(1.1);
+}
+.lg-shadow-eyes.visible {
+  opacity: 0.65;
+}
+.lg-shadow-eyes.flee {
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) scale(0.7) !important;
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out !important;
+}
 
 /* Botones se apagan al elegir; rostro se apaga al mostrar el blog */
 #lgIntro.lg-chosen .lg-levels {
@@ -204,9 +300,92 @@ html.lg-intro-active body {
 #lgIntro.lg-leaving .lg-eyes img,
 #lgIntro.lg-leaving .lg-pupil,
 #lgIntro.lg-leaving .lg-smile img,
+#lgIntro.lg-normal-mode .lg-eyes img,
+#lgIntro.lg-normal-mode .lg-pupil,
+#lgIntro.lg-normal-mode .lg-smile img,
 #lgIntro.lg-hard-mode .lg-eyes img,
 #lgIntro.lg-hard-mode .lg-pupil,
 #lgIntro.lg-hard-mode .lg-smile img {
   opacity: 0 !important;
   transition: opacity 0.6s ease !important;
+}
+
+/* ============================================================
+   NIVEL DIFÍCIL: PROMPT TERMINAL "READY?" Y PANTALLA EN NEGRO
+   ============================================================ */
+.lg-ready-box {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2147483015;
+  background: #000;
+  border: 2px solid #fff;
+  padding: 24px 36px;
+  font-family: 'Pixel Operator', 'VT323', monospace;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto !important;
+  user-select: none;
+  filter: url(#rooHandDrawnBorder);
+}
+.lg-ready-title {
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+.lg-ready-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #060606;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 8px 16px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+.lg-ready-arrow {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+.lg-ready-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 24px;
+  width: 140px;
+  caret-color: #fff;
+}
+
+/* Pantalla en negro manteniendo la linterna */
+body.lg-hard-blackout .content,
+body.lg-hard-blackout .frame,
+body.lg-hard-blackout header {
+  visibility: hidden !important;
+}
+body.lg-hard-blackout {
+  background: #000 !important;
+}
+
+/* Ocultar bienvenida en modo difícil */
+body.lg-hide-welcome .win.hero {
+  display: none !important;
+}
+
+/* Animaciones para Even Easier y Screamers */
+@keyframes lgPopIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes lgShake {
+  0% { transform: scale(1) translate(-3px, -2px); }
+  50% { transform: scale(1.05) translate(3px, 2px); }
+  100% { transform: scale(1.02) translate(-3px, 3px); }
 }

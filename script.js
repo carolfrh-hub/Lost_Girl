@@ -1,4 +1,4 @@
-/* ===================== 2. LEVE EFECTO DE ESTÁTICA CRT / TV NOISE (ULTRA OPTIMIZADO) ===================== */
+﻿/* ===================== 2. LEVE EFECTO DE ESTÁTICA CRT / TV NOISE (ULTRA OPTIMIZADO) ===================== */
 (function() {
   document.addEventListener("DOMContentLoaded", function() {
     const canvas = document.getElementById("rooStaticCanvas");
@@ -886,10 +886,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // -------------------------------------------------------------------------
   const Palettes = (function() {
     const list = [
-      { id: 'bw', label: 'B&W' },
-      { id: 'green', label: 'FÓSFORO VERDE' },
-      { id: 'amber', label: 'FÓSFORO ÁMBAR' },
-      { id: 'paper', label: 'PAPEL 1-BIT' }
+      { id: 'bw', label: 'BLANCO' },
+      { id: 'red', label: 'ROJO' }
     ];
     let currentIndex = 0;
 
@@ -921,7 +919,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return current;
       },
       set(id) {
-        const found = list.findIndex(function(x) { return x.id === id.toLowerCase(); });
+        const raw = (id || '').toLowerCase();
+        const norm = (raw === 'blanco' || raw === 'bw' || raw === 'white') ? 'bw' : (raw === 'rojo' || raw === 'red') ? 'red' : raw;
+        const found = list.findIndex(function(x) { return x.id === norm; });
         if (found >= 0) {
           currentIndex = found;
           apply(list[currentIndex].id);
@@ -1087,16 +1087,12 @@ document.addEventListener("DOMContentLoaded", () => {
         case '?':
           print('--- COMANDOS DISPONIBLES EN LOST GIRL SYSTEM ---', 'highlight');
           print('  help                 - Muestra esta lista de comandos.');
+          print('  config               - Menú de configuraciones (nivel, paleta, sfx, movimiento).');
+          print('  eveneasier           - [CLASIFICADO // EXPERIMENTAL]');
           print('  clear / cls          - Limpia la pantalla de la terminal.');
           print('  save                 - Guarda tu Determinación en este punto.');
-          print('  palette [tipo]       - Cambia el monitor: bw, green, amber, paper.');
-          print('  sfx [on|off]         - Activa o silencia el sintetizador de 8-bits.');
-          print('  motion [on|off]      - Activa o reduce animaciones y movimiento.');
-          print('  posts                - Consulta las últimas entradas del blog.');
-          print('  read [id]            - Lee un extracto de entrada o abre el lector.');
           print('  fun                  - Consulta el valor FUN de tu sesión actual.');
           print('  whoami               - Ficha técnica de tu terminal y visitante.');
-          print('  secret               - Ejecuta un escaneo en frecuencias no autorizadas.');
           print('  date / time          - Muestra la fecha y hora del sistema.');
           print('  exit                 - Cierra la consola de terminal.');
           break;
@@ -1115,98 +1111,116 @@ document.addEventListener("DOMContentLoaded", () => {
           print('  Slot: #' + sv.saveCount + ' | LV: ' + sv.lv + ' | Hora: ' + sv.timestamp);
           break;
 
-        case 'palette':
-          if (!arg) {
-            print('Paleta activa: ' + Palettes.get().label);
-            print('Opciones: palette bw | palette green | palette amber | palette paper');
-          } else {
-            const res = Palettes.set(arg);
-            if (res) {
-              print('Paleta cambiada a: ' + res.label, 'highlight');
-              Sfx.beep(480, 0.08);
+        case 'config':
+        case 'settings':
+        case 'configuracion':
+        case 'setup':
+          const subArgs = arg.split(/\s+/);
+          const subCmd = subArgs[0] ? subArgs[0].toLowerCase() : '';
+          const subVal = subArgs.slice(1).join(' ').trim().toLowerCase();
+
+          const currentLevel = (sessionStorage.getItem('lostGirlDifficulty') || 'normal').toUpperCase();
+          const currentPalette = Palettes.get().label;
+          const currentSfx = Sfx.isEnabled() ? 'ON' : 'OFF';
+          const currentMotion = Motion.isReduced() ? 'REDUCIDO [OFF]' : 'NORMAL [ON]';
+
+          if (!subCmd) {
+            print('╔═════════════════════════════════════════════════════════════╗', 'highlight');
+            print('║              MENÚ DE CONFIGURACIÓN DEL SISTEMA              ║', 'highlight');
+            print('╚═════════════════════════════════════════════════════════════╝', 'highlight');
+            print('  1. DIFICULTAD / NIVEL : [' + currentLevel + ']');
+            print('     -> Comando: config level [easy | normal | hard]');
+            print('  2. MONITOR / PALETA   : [' + currentPalette + ']');
+            print('     -> Comando: config palette [blanco | rojo]');
+            print('  3. AUDIO / SFX        : [' + currentSfx + ']');
+            print('     -> Comando: config sfx [on | off]');
+            print('  4. MOVIMIENTO         : [' + currentMotion + ']');
+            print('     -> Comando: config motion [on | off]');
+            print('───────────────────────────────────────────────────────────────');
+            print('Escribe "config [opcion] [valor]" para modificar cualquier ajuste.');
+            break;
+          }
+
+          if (subCmd === 'level' || subCmd === 'nivel' || subCmd === 'dificultad') {
+            if (subVal === 'easy' || subVal === 'facil' || subVal === '1') {
+              window.setLostGirlDifficulty && window.setLostGirlDifficulty('easy');
+              print('✓ Nivel establecido a: EASY (Sin linterna, exploración libre).', 'highlight');
+              Sfx.beep(520, 0.1);
+            } else if (subVal === 'normal' || subVal === '2') {
+              window.setLostGirlDifficulty && window.setLostGirlDifficulty('normal');
+              print('✓ Nivel establecido a: NORMAL (Linterna intermedia y ambientación).', 'highlight');
+              Sfx.beep(460, 0.1);
+            } else if (subVal === 'hard' || subVal === 'dificil' || subVal === '3') {
+              window.setLostGirlDifficulty && window.setLostGirlDifficulty('hard');
+              print('⚠ Nivel establecido a: HARD (Oscuridad total, sombras y anomalías).', 'highlight');
+              Sfx.beep(260, 0.2);
             } else {
-              print('Paleta desconocida "' + arg + '". Usa: bw, green, amber, paper.', 'system');
+              print('Nivel desconocido "' + subVal + '". Opciones: easy, normal, hard.', 'system');
               Sfx.error();
             }
+          } else if (subCmd === 'palette' || subCmd === 'paleta') {
+            const res = Palettes.set(subVal);
+            if (res) {
+              print('✓ Paleta cambiada a: ' + res.label, 'highlight');
+              Sfx.beep(480, 0.08);
+            } else {
+              print('Paleta desconocida "' + subVal + '". Usa: blanco o rojo.', 'system');
+              Sfx.error();
+            }
+          } else if (subCmd === 'sfx' || subCmd === 'audio' || subCmd === 'fx') {
+            if (subVal === 'on' || subVal === '1') {
+              Sfx.toggle(true);
+              const btn = document.getElementById('rooFootSfxBtn');
+              if (btn) btn.textContent = '[ SFX: ON ]';
+              print('✓ Audio sintetizado: ACTIVADO', 'highlight');
+              Sfx.beep(600, 0.1);
+            } else if (subVal === 'off' || subVal === '0') {
+              Sfx.toggle(false);
+              const btn = document.getElementById('rooFootSfxBtn');
+              if (btn) btn.textContent = '[ SFX: OFF ]';
+              print('✓ Audio sintetizado: SILENCIADO', 'system');
+            } else {
+              print('Usa: config sfx on | config sfx off', 'system');
+              Sfx.error();
+            }
+          } else if (subCmd === 'motion' || subCmd === 'movimiento') {
+            if (subVal === 'off' || subVal === 'reduce' || subVal === '0') {
+              Motion.set(true);
+              const btn = document.getElementById('rooFootMotionBtn');
+              if (btn) btn.textContent = '[ MOVIMIENTO: OFF ]';
+              print('✓ Reducción de movimiento: ACTIVADA', 'highlight');
+            } else if (subVal === 'on' || subVal === 'normal' || subVal === '1') {
+              Motion.set(false);
+              const btn = document.getElementById('rooFootMotionBtn');
+              if (btn) btn.textContent = '[ MOVIMIENTO: ON ]';
+              print('✓ Animación normal: RESTAURADA', 'highlight');
+            } else {
+              print('Usa: config motion on | config motion off', 'system');
+              Sfx.error();
+            }
+          } else {
+            print('Opción desconocida "' + subCmd + '". Escribe "config" para ver el menú.', 'system');
+            Sfx.error();
           }
           break;
 
+        case 'level':
+        case 'nivel':
+        case 'palette':
+        case 'paleta':
         case 'sfx':
-          if (!arg) {
-            print('SFX actual: ' + (Sfx.isEnabled() ? 'ACTIVADO [ON]' : 'SILENCIADO [OFF]'));
-            print('Uso: sfx on | sfx off');
-          } else if (arg === 'on') {
-            Sfx.toggle(true);
-            const btn = document.getElementById('rooFootSfxBtn');
-            if (btn) btn.textContent = '[ SFX: ON ]';
-            print('Audio sintetizado 8-bits: ACTIVADO', 'highlight');
-            Sfx.beep(600, 0.1);
-          } else if (arg === 'off') {
-            Sfx.toggle(false);
-            const btn = document.getElementById('rooFootSfxBtn');
-            if (btn) btn.textContent = '[ SFX: OFF ]';
-            print('Audio sintetizado: SILENCIADO', 'system');
-          } else {
-            print('Parámetro inválido. Usa "sfx on" o "sfx off".');
-            Sfx.error();
-          }
-          break;
-
         case 'motion':
-          if (!arg) {
-            print('Movimiento actual: ' + (Motion.isReduced() ? 'REDUCIDO' : 'NORMAL'));
-            print('Uso: motion on | motion off');
-          } else if (arg === 'off' || arg === 'reduce') {
-            Motion.set(true);
-            print('Modo de reducción de movimiento: ACTIVADO', 'highlight');
-          } else if (arg === 'on' || arg === 'normal') {
-            Motion.set(false);
-            print('Modo de animación normal: RESTAURADO', 'highlight');
-          } else {
-            print('Uso: motion on | motion off');
-            Sfx.error();
-          }
+          execute('config ' + cmd + (arg ? ' ' + arg : ''));
           break;
-
-        case 'posts':
-        case 'dir':
-        case 'ls':
-          print('Consultando feed de Blogger (lostgirl-wasd)...', 'system');
-          fetch("https://lostgirl-wasd.blogspot.com/feeds/posts/default?alt=json&max-results=5")
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-              const entries = data && data.feed && data.feed.entry;
-              if (entries && entries.length) {
-                print('Archivos encontrados (' + entries.length + '):', 'highlight');
-                entries.forEach(function(e, i) {
-                  let url = '#';
-                  if (e.link) {
-                    for (let j = 0; j < e.link.length; j++) {
-                      if (e.link[j].rel === 'alternate') { url = e.link[j].href; break; }
-                    }
-                  }
-                  print('  [' + (i + 1) + '] ' + e.title.$t);
-                });
-                print('Escribe "read 1" para abrir la primera entrada en el lector.', 'system');
-              } else {
-                print('No se pudieron recuperar las entradas en este sector.');
-              }
-            })
-            .catch(function() {
-              print('Servidor de Blogger no accesible por red directa. Consulta index.html.', 'system');
-            });
-          break;
-
-        case 'read':
-          const targetIndex = parseInt(arg, 10) || 1;
-          print('Cargando entrada #' + targetIndex + ' en el visor modal...', 'system');
-          const latestBtn = document.getElementById('rooLatestBtn');
-          if (latestBtn) {
-            latestBtn.click();
+        case 'eveneasier':
+        case 'even_easier':
+        case 'idiot':
+          print('EJECUTANDO EVEN_EASIER.EXE...', 'highlight');
+          printHtml('<span style="color:#ff3333;font-weight:bold;cursor:pointer;text-decoration:underline;" onclick="window.triggerEvenEasier && window.triggerEvenEasier()">[ CLICK AQUÍ PARA INICIAR EVEN_EASIER ]</span>');
+          setTimeout(function() {
             TerminalCLI.close();
-          } else {
-            print('Visor modal no disponible en esta vista.');
-          }
+            if (window.triggerEvenEasier) window.triggerEvenEasier();
+          }, 350);
           break;
 
         case 'fun':
@@ -1228,15 +1242,6 @@ document.addEventListener("DOMContentLoaded", () => {
           print('  Guardados realizados: ' + saveInfo.saveCount);
           print('  Dispositivo: ' + navigator.userAgent.substring(0, 48) + '...');
           print('  Audio WebAudio: Soportado y enlazado');
-          break;
-
-        case 'secret':
-        case 'gaster':
-        case 'void':
-          Sfx.beep(220, 0.3);
-          print('💧︎☜︎☠︎❄︎☼︎✌︎👎︎✌︎ ☠︎🕆︎💣︎☜︎☼︎⚐︎ 📂︎🖰︎', 'highlight');
-          print('"OSCURO, MÁS OSCURO, AÚN MÁS OSCURO..."');
-          print('* El hombre que habla con las manos observa tus acciones.');
           break;
 
         case 'date':
