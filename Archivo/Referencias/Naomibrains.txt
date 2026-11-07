@@ -1,0 +1,78 @@
+<!-- WIDGET VOLVER ARRIBA (SOLO IMAGEN CON EFECTO DE SALTO) -->
+<div id="systemUp" class="system-glow" title="Volver arriba">
+  <img src="https://i.pinimg.com/736x/86/d6/8e/86d68e3ccfce9b239dac0664d9bc95a6.jpg" alt="Volver arriba" />
+</div>
+
+<style>
+.system-glow {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  z-index: 9999;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  user-select: none;
+}
+
+.system-glow.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Imagen limpia con animación de salto constante */
+.system-glow img {
+  width: 65px;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 6px rgba(131, 36, 42, 0.6));
+  animation: rooImageBounce 1.8s infinite ease-in-out;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Efecto Hover: Salto más marcado y brillo neón rojo intenso */
+.system-glow:hover img {
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(255, 0, 30, 0.95));
+  animation-play-state: paused; /* Pausa el salto sutil para hacer un brinco limpio al hacer hover */
+}
+
+/* Animación de salto de la mascota */
+@keyframes rooImageBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const systemUp = document.getElementById("systemUp");
+    if (!systemUp) return;
+
+    window.addEventListener("scroll", function() {
+      if (document.documentElement.scrollTop > 300 || window.pageYOffset > 300) {
+        systemUp.classList.add("show");
+      } else {
+        systemUp.classList.remove("show");
+      }
+    });
+
+    systemUp.addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  });
+})();
+</script>
