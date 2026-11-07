@@ -1,0 +1,212 @@
+/* ============================================================
+   LOST GIRL — INTRO: PANTALLA NEGRA + OJOS + SONRISA + DIFICULTAD + LINTERNA
+   ============================================================ */
+html.lg-intro-active,
+html.lg-intro-active body {
+  overflow: hidden !important;
+}
+
+#lgIntro {
+  /* Tamaño de los ojos (ancho). Alto = ancho * 694/1152 */
+  --ew: min(38vw, 300px);
+  /* Brillo extra de las imágenes de Ojos y Sonrisa */
+  --face-brightness: 1.7;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: transparent;
+  cursor: default;
+}
+/* Hard: el blog queda usable con la linterna encima */
+#lgIntro.lg-hard-mode { pointer-events: none; }
+
+/* Capa 0: fondo negro sólido (se retira al mostrar el blog) */
+.lg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transition: opacity 0.5s ease;
+}
+#lgIntro.lg-leaving .lg-backdrop,
+#lgIntro.lg-hard-mode .lg-backdrop { opacity: 0; }
+
+/* Aviso casi invisible (solo si el navegador bloquea el audio) */
+.lg-intro-hint {
+  position: absolute;
+  bottom: 8vh;
+  left: 0; right: 0;
+  z-index: 5;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.lg-intro-hint.show { opacity: 1; animation: lgHintPulse 3s ease-in-out infinite; }
+@keyframes lgHintPulse { 50% { color: rgba(255, 255, 255, 0.06); } }
+
+/* ---------- Capa 3: Rostro (encima de la linterna para verse siempre) ---------- */
+.lg-eyes,
+.lg-smile {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  user-select: none;
+  pointer-events: none;
+}
+.lg-eyes.show,
+.lg-smile.show { display: block; }
+
+.lg-eyes img,
+.lg-smile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-user-drag: none;
+  mix-blend-mode: screen; /* el fondo negro de la imagen no tapa nada */
+  filter: brightness(var(--face-brightness)) contrast(1.1);
+  opacity: 0;
+}
+
+/* Ojos: centrados, a 1/4 del alto de la pantalla */
+.lg-eyes {
+  width: var(--ew);
+  aspect-ratio: 1152 / 694;
+  left: calc(50% - var(--ew) / 2);
+  top: calc(25% - var(--ew) * 0.3012);
+}
+.lg-eyes img { transition: opacity 8s ease-in; }
+.lg-eyes.visible img { opacity: 1; }
+
+/* Sonrisa: justo debajo de los ojos */
+.lg-smile {
+  --sw: calc(var(--ew) * 1.15);
+  width: var(--sw);
+  aspect-ratio: 1152 / 970;
+  left: calc(50% - var(--sw) / 2);
+  top: calc(25% + var(--ew) * 0.08);
+}
+.lg-smile img { transition: opacity 1.4s ease-out; }
+.lg-smile.visible img { opacity: 1; }
+
+/* Pupila: punto blanco pequeño y muy brillante */
+.lg-pupil {
+  position: absolute;
+  width: 2.4%;
+  min-width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 2px 1px #fff,
+    0 0 6px 2px rgba(255, 255, 255, 0.95),
+    0 0 14px 4px rgba(255, 255, 255, 0.55),
+    0 0 28px 8px rgba(255, 255, 255, 0.22);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 8s ease-in;
+}
+.lg-eyes.visible .lg-pupil { opacity: 1; }
+.lg-pupil-l { left: 26.65%; top: 56.9%; }
+.lg-pupil-r { left: 69.1%;  top: 57.5%; }
+
+/* ---------- Capa 1: Botones de dificultad (abajo) ---------- */
+.lg-levels {
+  position: absolute;
+  z-index: 1;
+  left: 0; right: 0;
+  bottom: 11vh;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 3s ease, visibility 0s linear 3s;
+}
+.lg-levels.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 3s ease, visibility 0s;
+}
+.lg-level-btn {
+  position: relative;
+  font-family: "VT323", monospace;
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e9e6df;
+  background: transparent;
+  border: none;
+  padding: 8px 26px;
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+/* Trazo torpe: borde animado con el filtro SVG #rooHandDrawnBorder */
+.lg-level-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  filter: url(#rooHandDrawnBorder);
+  pointer-events: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.lg-level-btn:hover,
+.lg-level-btn:focus-visible {
+  outline: none;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+.lg-level-btn:hover::before,
+.lg-level-btn:focus-visible::before {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.lg-level-btn.denied { animation: lgDenied 0.35s steps(2) 1; }
+@keyframes lgDenied {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- Capa 2: Linterna ---------- */
+.lg-flashlight {
+  --x: 50vw;
+  --y: 50vh;
+  --r: 150px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.8) 75%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+.lg-flashlight.on { opacity: 1; }
+
+/* Botones se apagan al elegir; rostro se apaga al mostrar el blog */
+#lgIntro.lg-chosen .lg-levels {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.8s ease !important;
+}
+#lgIntro.lg-leaving .lg-eyes img,
+#lgIntro.lg-leaving .lg-pupil,
+#lgIntro.lg-leaving .lg-smile img,
+#lgIntro.lg-hard-mode .lg-eyes img,
+#lgIntro.lg-hard-mode .lg-pupil,
+#lgIntro.lg-hard-mode .lg-smile img {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease !important;
+}
