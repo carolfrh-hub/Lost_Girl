@@ -205,9 +205,6 @@
     const spirals = q("#lgSpirals");
     if (spirals) spirals.remove();
 
-    const skipBtn = q("#lgSkipBtn");
-    if (skipBtn) skipBtn.remove();
-
     const eyes = q("#lgEyes");
     eyes.classList.add("show");
     aimPupils(pointer.x, pointer.y);
@@ -241,12 +238,41 @@
 
   /* ---------- 4. NIVEL + BOTONES + LINTERNA ---------- */
   function showLevels() {
-    if (phase !== "eyes") return;
+    if (phase !== "eyes" && phase !== "dark") return;
     phase = "levels";
+    const skipBtn = q("#lgSkipBtn");
+    if (skipBtn) skipBtn.remove();
     nivel.play().catch(() => {});
     q("#lgLevels").classList.add("show");
     updateFlash();
     q("#lgFlash").classList.add("on");
+  }
+
+  /* ---------- SALTAR DIRECTO A BOTONES DE DIFICULTAD ---------- */
+  function skipToLevels() {
+    timers.forEach(clearTimeout);
+    timers.length = 0;
+    stopIntroAudio();
+
+    const spirals = q("#lgSpirals");
+    if (spirals) spirals.remove();
+
+    const hint = q("#lgHint");
+    if (hint) hint.remove();
+
+    const eyes = q("#lgEyes");
+    if (eyes) {
+      eyes.classList.add("show", "visible", "lg-instant");
+      aimPupils(pointer.x, pointer.y);
+    }
+
+    const levels = q("#lgLevels");
+    if (levels) levels.classList.add("lg-instant");
+
+    const flash = q("#lgFlash");
+    if (flash) flash.classList.add("lg-instant");
+
+    showLevels();
   }
 
   /* ---------- 5. SELECCIÓN DE DIFICULTADES ---------- */
@@ -641,9 +667,9 @@
   /* ---------- GESTOR DE CLIC EN DIFICULTADES & SALTAR ---------- */
   root.addEventListener("click", e => {
     const skipBtn = e.target.closest("#lgSkipBtn");
-    if (skipBtn && phase === "dark") {
+    if (skipBtn && (phase === "dark" || phase === "eyes")) {
       e.stopPropagation();
-      showEyes();
+      skipToLevels();
       return;
     }
     const btn = e.target.closest(".lg-level-btn");

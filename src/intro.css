@@ -438,3 +438,17 @@ body.lg-hide-welcome .win.hero {
   50% { transform: scale(1.05) translate(3px, 2px); }
   100% { transform: scale(1.02) translate(-3px, 3px); }
 }
+
+
+/* Transición rápida al saltar directamente a niveles */
+.lg-eyes.lg-instant img,
+.lg-eyes.lg-instant .lg-pupil {
+  transition: opacity 0.4s ease-in !important;
+  opacity: 1 !important;
+}
+.lg-levels.lg-instant {
+  transition: opacity 0.4s ease, visibility 0s !important;
+}
+.lg-flashlight.lg-instant {
+  transition: opacity 0.4s ease !important;
+}
