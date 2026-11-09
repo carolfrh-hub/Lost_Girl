@@ -54,6 +54,7 @@
   root.innerHTML =
     '<div class="lg-backdrop"></div>' +
     '<div class="lg-spirals-wrap" id="lgSpirals"></div>' +
+    '<button type="button" class="lg-skip-btn" id="lgSkipBtn" aria-label="Saltar">[ SALTAR ]</button>' +
     '<div class="lg-levels" id="lgLevels">' +
       '<button type="button" class="lg-level-btn" data-level="easy">Easy</button>' +
       '<button type="button" class="lg-level-btn" data-level="normal">Normal</button>' +
@@ -203,6 +204,9 @@
     // Los espirales desaparecen DE GOLPE, la pantalla queda puramente negra
     const spirals = q("#lgSpirals");
     if (spirals) spirals.remove();
+
+    const skipBtn = q("#lgSkipBtn");
+    if (skipBtn) skipBtn.remove();
 
     const eyes = q("#lgEyes");
     eyes.classList.add("show");
@@ -634,8 +638,14 @@
     resetAfk();
   }
 
-  /* ---------- GESTOR DE CLIC EN DIFICULTADES ---------- */
+  /* ---------- GESTOR DE CLIC EN DIFICULTADES & SALTAR ---------- */
   root.addEventListener("click", e => {
+    const skipBtn = e.target.closest("#lgSkipBtn");
+    if (skipBtn && phase === "dark") {
+      e.stopPropagation();
+      showEyes();
+      return;
+    }
     const btn = e.target.closest(".lg-level-btn");
     if (!btn || phase !== "levels") return;
     const level = btn.dataset.level;
