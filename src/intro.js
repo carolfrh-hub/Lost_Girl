@@ -451,6 +451,45 @@
     }, 380);
   }
 
+    /* ---------- ANIMACIÓN DE ZOOM INMERSIVO A PANTALLA COMPLETA ---------- */
+  function triggerFullscreenDive(onComplete) {
+    playCrtTurnOnSound();
+    playDiskSeekSound();
+
+    let overlay = document.getElementById("lgFullscreenDiveOverlay");
+    if (overlay) overlay.remove();
+
+    overlay = document.createElement("div");
+    overlay.id = "lgFullscreenDiveOverlay";
+    overlay.className = "lg-fullscreen-dive-overlay";
+    overlay.innerHTML =
+      '<div class="lg-dive-tunnel-grid"></div>' +
+      '<div class="lg-dive-crt-flash"></div>' +
+      '<div class="lg-dive-speed-lines"></div>' +
+      '<div class="lg-dive-screen-label">[ TRANSMISIÓN ANALÓGICA CONECTANDO ]</div>';
+
+    document.body.appendChild(overlay);
+
+    const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+    if (heroWin) {
+      heroWin.classList.remove("tv-power-on");
+      heroWin.classList.add("screen-zoom-dive");
+    }
+
+    document.body.classList.add("lg-screen-diving");
+
+    setTimeout(() => {
+      if (overlay) overlay.remove();
+      document.body.classList.remove("lg-screen-diving");
+      if (heroWin) {
+        heroWin.classList.remove("screen-zoom-dive");
+      }
+      if (typeof onComplete === "function") {
+        onComplete();
+      }
+    }, 920);
+  }
+
   function initHeroModeActions() {
     const menu = document.getElementById("rooHeroModeMenu");
     const btnBack = document.getElementById("rooBtnBack");
@@ -470,18 +509,10 @@
           // Nivel fácil: pantalla en negro con mensaje
           showEasyEscapeScreen();
         } else {
-          // Nivel normal y difícil: animación de zoom hacia dentro de la pantalla y simular escritorio
-          const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
-          if (heroWin) {
-            heroWin.classList.remove("tv-power-on");
-            heroWin.classList.add("screen-zoom-dive");
-          }
-          playCrtTurnOnSound();
-          playDiskSeekSound();
-
-          setTimeout(() => {
+          // Nivel normal y difícil: animación de zoom inmersivo en TODA la pantalla
+          triggerFullscreenDive(() => {
             openRetroDesktop();
-          }, 850);
+          });
         }
       });
     }
@@ -623,50 +654,270 @@
 
   /* ---------- SIMULADOR DE ESCRITORIO CON CARPETAS (NORMAL Y DIFÍCIL) ---------- */
   function openRetroDesktop() {
-    // 1. Ocultar linterna (ya sin linterna en esta pantalla)
+    // 1. Ocultar linterna y elementos de la intro
     const flash = q("#lgFlash");
     if (flash) flash.style.display = "none";
     if (root) root.style.display = "none";
 
-    // 2. Iniciar zumbido ambiental de computadora vieja y sonido de lectura de disco
+    // 2. Ocultar widgets de FUN del blog para que no choquen con el escritorio
+    const blogFunWidgets = [
+      "roo-bouncing-system",
+      "roo-event-captcha",
+      "roo-event-neko",
+      "roo-event-gaster",
+      "roo-event-night",
+      "roo-event-decrypt",
+      "roo-event-void-messages"
+    ];
+    blogFunWidgets.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    const decryptModal = document.getElementById("rooDecryptModal");
+    if (decryptModal) decryptModal.style.display = "none";
+
+    // 3. Audio ambiental de computadora vieja y lectura de cabezal
     startOldPcHum();
     playDiskSeekSound();
+
+    // 4. Obtener o inicializar el valor de FUN para esta sesión
+    let funVal = parseInt(sessionStorage.getItem("lostGirlFunValue"), 10);
+    if (!funVal || isNaN(funVal)) {
+      funVal = window.lostGirlFun || Math.floor(Math.random() * 100) + 1;
+      try { sessionStorage.setItem("lostGirlFunValue", funVal); } catch (e) {}
+    }
+    window.lostGirlFun = funVal;
+
+    // 5. Mapear el sector y la anomalía según el valor de FUN
+    function getDesktopFunInfo(val) {
+      if (val >= 96) {
+        return {
+          range: "96-100",
+          code: "SEC-99-VOID",
+          status: "CRÍTICO // FILTRACIÓN_DEL_VACÍO",
+          cssClass: "dt-anomaly-void",
+          desc: "Brecha del Vacío. El monitor proyecta residuos de la entidad. Las sombras se filtran al sistema de archivos."
+        };
+      }
+      if (val >= 89) {
+        return {
+          range: "89-95",
+          code: "SEC-666-WINGDINGS",
+          status: "DESFASADO // EXPERIMENTO_17",
+          cssClass: "dt-anomaly-gaster",
+          desc: "Frecuencia 666. Fragmentos del hombre que habla con las manos. Los registros están codificados en Wingdings."
+        };
+      }
+      if (val >= 79) {
+        return {
+          range: "79-88",
+          code: "SEC-04-NIGHT",
+          status: "VIGILANCIA // MOVIMIENTO_DETECTADO",
+          cssClass: "dt-anomaly-night",
+          desc: "Transmisión Nocturna. Fósforo ámbar activado. Registros de cámaras de seguridad en tiempo real."
+        };
+      }
+      if (val >= 66) {
+        return {
+          range: "66-78",
+          code: "SEC-77-DECRYPT",
+          status: "ENCRIPTADO // CLAVE_REQUERIDA",
+          cssClass: "dt-anomaly-decrypt",
+          desc: "Sector Criptográfico. Bitácoras confidenciales de WASD protegidas bajo cifrado analógico."
+        };
+      }
+      if (val >= 51) {
+        return {
+          range: "51-65",
+          code: "SEC-55-NEKO",
+          status: "SUBRUTINA_FELINA // ACTIVA",
+          cssClass: "dt-anomaly-neko",
+          desc: "Subrutina Neko. Un compañero pixelado habita el escritorio e interactúa con el cursor."
+        };
+      }
+      if (val >= 36) {
+        return {
+          range: "36-50",
+          code: "SEC-42-PANIC",
+          status: "ALERTA // CORRUPCIÓN_PILA",
+          cssClass: "dt-anomaly-panic",
+          desc: "Desbordamiento de Memoria. El sistema operativo sufre excepciones críticas y cascadas de error."
+        };
+      }
+      if (val >= 21) {
+        return {
+          range: "21-35",
+          code: "SEC-28-MIKE",
+          status: "LÚDICO // SALVAPANTALLAS_ACTIVO",
+          cssClass: "dt-anomaly-mike",
+          desc: "Salvapantallas Mike 95. Rutina de rebote pixelado en tubo CRT para evitar quemaduras de fósforo."
+        };
+      }
+      return {
+        range: "1-20",
+        code: "SEC-01-ROOT",
+        status: "ÓPTIMO // FRECUENCIA_LIMPIA",
+        cssClass: "dt-anomaly-stable",
+        desc: "Estado Sereno. Estación de trabajo CRT estándar sin anomalías electromagnéticas invasivas."
+      };
+    }
+
+    const funInfo = getDesktopFunInfo(funVal);
 
     let dt = document.getElementById("lgRetroDesktop");
     if (dt) dt.remove();
 
     dt = document.createElement("div");
     dt.id = "lgRetroDesktop";
-    dt.className = "lg-retro-desktop";
+    dt.className = "lg-retro-desktop " + funInfo.cssClass;
     dt.innerHTML =
       '<div class="retro-top-bar">' +
-        '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ESTACIÓN DE TRABAJO ]</span></div>' +
+        '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ' + funInfo.code + ' ]</span></div>' +
+        '<button type="button" class="retro-fun-chip" id="rooDesktopFunChip" title="Calibrar frecuencia FUN">[ FUN: ' + funVal + ' // CALIBRAR ]</button>' +
         '<button type="button" class="retro-shutdown-btn" id="rooDesktopShutdownBtn">⏻ CERRAR SESIÓN</button>' +
       '</div>' +
       '<div class="retro-desktop-canvas" id="rooDesktopCanvas">' +
-        '<div class="retro-desktop-icon" data-folder="expedientes">' +
-          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Expedientes</span>' +
+        '<div class="retro-desktop-icon" data-folder="question">' +
+          '<img src="Recursos/Game/Folder.png" alt="?" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">?</span>' +
         '</div>' +
-        '<div class="retro-desktop-icon" data-folder="cintas">' +
-          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Cintas_Audio</span>' +
+        '<div class="retro-desktop-icon" data-folder="notes">' +
+          '<img src="Recursos/Game/Folder.png" alt="Notes" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Notes</span>' +
         '</div>' +
-        '<div class="retro-desktop-icon" data-folder="notas">' +
-          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Notas_WASD</span>' +
+        '<div class="retro-desktop-icon" data-folder="memories">' +
+          '<img src="Recursos/Game/Folder.png" alt="Memories" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Memories</span>' +
         '</div>' +
-        '<div class="retro-desktop-icon" data-folder="imagenes">' +
-          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Imágenes</span>' +
-        '</div>' +
-        '<div class="retro-desktop-icon" data-folder="void">' +
-          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Basurero_Void</span>' +
+        '<div class="retro-desktop-icon" data-folder="trash">' +
+          '<img src="Recursos/Game/Folder.png" alt="Trash" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Trash</span>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(dt);
+
+    const canvas = dt.querySelector("#rooDesktopCanvas");
+
+    // Inyectar icono anómalo en el escritorio según FUN
+    if (funVal >= 96) {
+      const voidIcon = document.createElement("div");
+      voidIcon.className = "retro-desktop-icon void-anomaly-icon";
+      voidIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Void" class="retro-folder-img" style="filter: invert(1) hue-rotate(180deg);" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ff2266;">VOID_BREACH.exe</span>';
+      voidIcon.addEventListener("click", () => {
+        playSpasmClick();
+        try {
+          if (SRC.abandonedAudios && SRC.abandonedAudios[0]) {
+            new Audio(SRC.abandonedAudios[0]).play().catch(() => {});
+          }
+        } catch (e) {}
+        showDesktopDialog(
+          "BRECHA CRÍTICA // SECTOR VACÍO",
+          "ADVERTENCIA DE INTEGRIDAD:\n\nNO DEBISTE BUSCAR EN ESTE SECTOR.\nELLA YA NO ESTÁ EN LA CARPETA, ESTÁ DENTRO DE TU MONITOR.\n\n[ CODIGO 99-VOID: TRANSMISIÓN INTERCEPTADA ]"
+        );
+      });
+      canvas.appendChild(voidIcon);
+    } else if (funVal >= 89) {
+      const gasterIcon = document.createElement("div");
+      gasterIcon.className = "retro-desktop-icon gaster-anomaly-icon";
+      gasterIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Gaster" class="retro-folder-img" style="filter: grayscale(1) brightness(1.8);" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#fff;">ENTRY_17.sys</span>';
+      gasterIcon.addEventListener("click", () => {
+        playDiskSeekSound();
+        showGasterDesktopEntry();
+      });
+      canvas.appendChild(gasterIcon);
+    } else if (funVal >= 79) {
+      const nightIcon = document.createElement("div");
+      nightIcon.className = "retro-desktop-icon";
+      nightIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Cam" class="retro-folder-img" style="filter: sepia(1) hue-rotate(340deg);" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ffaa44;">CAM_04_NOCHE.rec</span>';
+      nightIcon.addEventListener("click", () => {
+        playDiskSeekSound();
+        showDesktopDialog(
+          "CIRCUITO CERRADO // CÁMARA 04",
+          "[03:14:02 AM] Sensor infrarrojo activo en pasillo este.\n" +
+          "[03:14:18 AM] Distorsión electromagnética de 15.75 kHz.\n" +
+          "[03:14:26 AM] Una figura alargada con sonrisa se asoma por el cristal.\n" +
+          "[03:14:50 AM] La entidad observa fijamente el lente... ¡APAGA LA PANTALLA!\n" +
+          "[03:15:00 AM] SEÑAL PERDIDA."
+        );
+      });
+      canvas.appendChild(nightIcon);
+    } else if (funVal >= 66) {
+      const decryptIcon = document.createElement("div");
+      decryptIcon.className = "retro-desktop-icon";
+      decryptIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Lock" class="retro-folder-img" style="filter: drop-shadow(0 0 6px #00ffcc);" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#00ffcc;">EXPEDIENTE.enc</span>';
+      decryptIcon.addEventListener("click", () => {
+        playDiskSeekSound();
+        showDecryptDesktopTool();
+      });
+      canvas.appendChild(decryptIcon);
+    } else if (funVal >= 51) {
+      const nekoIcon = document.createElement("div");
+      nekoIcon.className = "retro-desktop-icon";
+      nekoIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Neko" class="retro-folder-img" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ff88dd;">Neko_OS.exe</span>';
+      nekoIcon.addEventListener("click", () => {
+        spawnDesktopNeko();
+      });
+      canvas.appendChild(nekoIcon);
+      spawnDesktopNeko();
+    } else if (funVal >= 36) {
+      const panicIcon = document.createElement("div");
+      panicIcon.className = "retro-desktop-icon";
+      panicIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Panic" class="retro-folder-img" style="filter: drop-shadow(0 0 8px #ff2222);" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ff4444;">KERNEL_PANIC.vbs</span>';
+      panicIcon.addEventListener("click", () => {
+        playSpasmClick();
+        triggerDesktopKernelPanic();
+      });
+      canvas.appendChild(panicIcon);
+    } else if (funVal >= 21) {
+      const mikeIcon = document.createElement("div");
+      mikeIcon.className = "retro-desktop-icon";
+      mikeIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Mike" class="retro-folder-img" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ffff55;">Mike_95.scr</span>';
+      mikeIcon.addEventListener("click", () => {
+        playDiskSeekSound();
+        openMikeScreensaverWindow();
+      });
+      canvas.appendChild(mikeIcon);
+    } else {
+      const stableIcon = document.createElement("div");
+      stableIcon.className = "retro-desktop-icon";
+      stableIcon.innerHTML =
+        '<img src="Recursos/Game/Folder.png" alt="Diag" class="retro-folder-img" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#88ff88;">DIAGNOSTICO.txt</span>';
+      stableIcon.addEventListener("click", () => {
+        playDiskSeekSound();
+        showDesktopDialog(
+          "DIAGNÓSTICO DEL SISTEMA // MODO RAÍZ",
+          "ESTACIÓN LOST GIRL OS v1.04:\n\n" +
+          "* Estado de Tubos CRT: 15.75 kHz (Estable).\n" +
+          "* Frecuencia FUN Actual: " + funVal + " (Sector Sereno).\n" +
+          "* Sin intrusiones electromagnéticas en la memoria RAM.\n\n" +
+          "NOTA:\n" +
+          "El valor de FUN modula las anomalías del monitor analógico.\n" +
+          "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] para sintonizar otras frecuencias."
+        );
+      });
+      canvas.appendChild(stableIcon);
+    }
+
+    // Modal de Calibración interactiva de FUN
+    dt.querySelector("#rooDesktopFunChip").addEventListener("click", () => {
+      openFunCalibratorModal();
+    });
 
     // Botón de salir / cerrar sesión
     dt.querySelector("#rooDesktopShutdownBtn").addEventListener("click", () => {
@@ -678,7 +929,6 @@
         heroWin.style.opacity = "1";
         triggerTvPowerOn();
       }
-      // Restaurar linterna si corresponde
       const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase;
       if (curLvl === "normal" || curLvl === "hard") {
         if (flash) flash.style.display = "block";
@@ -686,39 +936,27 @@
       }
     });
 
-    // Gestión de clics en las carpetas
+    // Carpetas del sistema (?, Notes, Memories, Trash)
     const folderContents = {
-      expedientes: {
-        title: "EXPEDIENTES_DEL_ABISMO",
+      notes: {
+        title: "NOTES // ARCHIVOS_WASD",
         files: [
-          { name: "informe_01.txt", text: "INFORME #01:\nEl monitor CRT no se apaga completamente. Se detectan pulsos en 15.7 kHz incluso con la antena desconectada. Quien lo mira por más de 3 minutos afirma ver siluetas reflejadas." },
-          { name: "sujeto_04.log", text: "SUJETO #04:\nRelató haber escuchado crujidos de huesos cerca de la medianoche. Cuando encendió la linterna, las sombras huyeron hacia el marco de la ventana." },
+          { name: "bitacora_desarrollo.txt", text: "WASD - NOTA INTERNA:\n'Estaba intentando hacer un blog normal con HTML y CSS retro. Pero los archivos comenzaron a modificarse solos. Hay carpetas en el servidor que no reconozco.'" },
+          { name: "recordatorio.txt", text: "NO APAGUES EL MONITOR MIENTRAS LA LUZ BLANCA SIGA PARPADEANDO." },
           { name: "coordenadas.dat", text: "FRECUENCIAS CAPTADAS:\nCH 01: 54 MHz (Realidad)\nCH 02: 88 MHz (Man Room)\nCH 03: 666 MHz (Sin retorno)" }
         ]
       },
-      cintas: {
-        title: "CINTAS_RECUPERADAS",
+      memories: {
+        title: "MEMORIES // RECUERDOS_RECUPERADOS",
         files: [
           { name: "Cinta_FindMe.wav", text: "REPRODUCIENDO CINTA DE AUDIO...\n* 'Please find me... I see you.'\n(Voz susurrada en el canal izquierdo)" },
-          { name: "Registro_Preacher.mp3", text: "TRANSMISIÓN INTERCEPTADA:\n* 'Coward... You have to be stronger.'" }
+          { name: "Registro_Preacher.mp3", text: "TRANSMISIÓN INTERCEPTADA:\n* 'Coward... You have to be stronger.'" },
+          { name: "Foto_Undertale.jpg", text: "REGISTRO EN LA NIEVE:\n'La luz blanca te llena de determinación'" },
+          { name: "Friend_Asomandose.png", text: "ARCHIVO GRÁFICO #082\n[ Se observa una entidad de ojos alargados asomándose detrás del marco de la terminal ]" }
         ]
       },
-      notas: {
-        title: "NOTAS_DE_WASD",
-        files: [
-          { name: "bitacora_desarrollo.txt", text: "WASD - NOTA INTERNA:\n'Estaba intentando hacer un blog normal con HTML y CSS retro. Pero los archivos comenzaron a modificarse solos. Hay carpetas en el servidor que no reconozco.'" },
-          { name: "recordatorio.txt", text: "NO APAGUES EL MONITOR MIENTRAS LA LUZ BLANCA SIGA PARPADEANDO." }
-        ]
-      },
-      imagenes: {
-        title: "IMÁGENES_INTERCEPTADAS",
-        files: [
-          { name: "Friend_Asomandose.png", text: "ARCHIVO GRÁFICO #082\n[ Se observa una entidad de ojos alargados asomándose detrás del marco de la terminal ]" },
-          { name: "Foto_Undertale.jpg", text: "ARCHIVO GRÁFICO #104\n[ Registro en la nieve: 'La luz blanca te llena de determinación' ]" }
-        ]
-      },
-      void: {
-        title: "BASURERO // ARCHIVOS_ELIMINADOS",
+      trash: {
+        title: "TRASH // BASURERO",
         files: [
           { name: "Gaster_Fragment.sys", text: "ENTRY NUMBER SEVENTEEN\nDARK DARKER YET DARKER\nTHE DARKNESS KEEPS GROWING\nTHE SHADOWS CUTTING DEEPER\nPHOTON READINGS NEGATIVE" },
           { name: "No_Mires.tmp", text: "ELLA TE ESTÁ BUSCANDO AHORA." }
@@ -726,13 +964,118 @@
       }
     };
 
-    dt.querySelectorAll(".retro-desktop-icon").forEach(icon => {
+    if (funVal >= 96) {
+      folderContents.trash.files.push({
+        name: "EL_ABISMO_TE_OBSERVA.dat",
+        text: "NO HUBO ERROR DE COMPILACIÓN.\nELLA ES LA DUEÑA DEL DISCO RÍGIDO."
+      });
+    }
+
+    // Ventana mensaje burla para 200X y 201X
+    function showSmirkDialog(timeline) {
+      playSpasmClick();
+      let prevSmirk = dt.querySelector(".retro-smirk-dialog");
+      if (prevSmirk) prevSmirk.remove();
+
+      const smirkWin = document.createElement("div");
+      smirkWin.className = "retro-folder-window retro-smirk-dialog";
+      smirkWin.style.width = "min(460px, 90vw)";
+      smirkWin.style.left = "calc(50% - 230px)";
+      smirkWin.style.top = "calc(50% - 90px)";
+      smirkWin.style.zIndex = "300";
+      smirkWin.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ ' + timeline + ' // ACCESS DENIED ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-smirk-message">' +
+            '"Did you think it was going to be that easy? :)"' +
+          '</div>' +
+          '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
+            '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ENTENDIDO ]</button>' +
+          '</div>' +
+        '</div>';
+
+      smirkWin.querySelectorAll(".retro-win-close, #rooBtnSmirkClose").forEach(b => {
+        b.addEventListener("click", () => smirkWin.remove());
+      });
+      dt.appendChild(smirkWin);
+    }
+
+    // Navegador especial para la carpeta "?" con las subcarpetas 200X, 201X, 202X
+    function openQuestionBrowser() {
+      let prevWin = dt.querySelector(".retro-folder-window");
+      if (prevWin) prevWin.remove();
+
+      const win = document.createElement("div");
+      win.className = "retro-folder-window";
+      win.style.width = "min(560px, 92vw)";
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ NAVEGADOR // ? // DIRECTORIO TEMPORAL ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-browser-pathbar">' +
+          '<span>UBICACIÓN:</span> C:\\ROOT\\?\\TIMELINES\\' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-subfolder-grid">' +
+            '<div class="retro-subfolder-item" data-timeline="200X">' +
+              '<img src="Recursos/Game/Folder.png" alt="200X" class="retro-subfolder-img" draggable="false" />' +
+              '<span class="retro-subfolder-label">200X</span>' +
+            '</div>' +
+            '<div class="retro-subfolder-item" data-timeline="201X">' +
+              '<img src="Recursos/Game/Folder.png" alt="201X" class="retro-subfolder-img" draggable="false" />' +
+              '<span class="retro-subfolder-label">201X</span>' +
+            '</div>' +
+            '<div class="retro-subfolder-item" data-timeline="202X">' +
+              '<img src="Recursos/Game/Folder.png" alt="202X" class="retro-subfolder-img" draggable="false" />' +
+              '<span class="retro-subfolder-label">202X</span>' +
+            '</div>' +
+          '</div>' +
+          '<div id="roo202xView" class="retro-file-content-view" style="display:none; margin:12px; border-color:#00ffcc; color:#00ffcc;"></div>' +
+        '</div>';
+
+      // Clics en 200X y 201X
+      win.querySelectorAll('.retro-subfolder-item[data-timeline="200X"], .retro-subfolder-item[data-timeline="201X"]').forEach(item => {
+        item.addEventListener("click", () => {
+          showSmirkDialog(item.dataset.timeline);
+        });
+      });
+
+      // Clic en 202X
+      const item202x = win.querySelector('.retro-subfolder-item[data-timeline="202X"]');
+      if (item202x) {
+        item202x.addEventListener("click", () => {
+          playDiskSeekSound();
+          const view = win.querySelector("#roo202xView");
+          view.style.display = "block";
+          view.textContent =
+            "LÍNEA TEMPORAL 202X [ PRESENTE CONECTADO ]:\n\n" +
+            "El blog ha sido abierto en el presente.\n" +
+            "La pantalla responde a tus clics.\n" +
+            "Sientes que cada segundo que pasas aquí, la distancia entre el juego y la realidad se reduce.\n\n" +
+            "* 'You have to be stronger to be able to find her.'";
+        });
+      }
+
+      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
+      dt.appendChild(win);
+    }
+
+    dt.querySelectorAll(".retro-desktop-icon[data-folder]").forEach(icon => {
       icon.addEventListener("click", () => {
         playFolderOpenSound();
         dt.querySelectorAll(".retro-desktop-icon").forEach(i => i.classList.remove("selected"));
         icon.classList.add("selected");
 
         const fKey = icon.dataset.folder;
+        if (fKey === "question") {
+          openQuestionBrowser();
+          return;
+        }
+
         const data = folderContents[fKey];
         if (!data) return;
 
@@ -759,12 +1102,12 @@
           item.className = "retro-file-item";
           item.innerHTML = '<span>📄 ' + file.name + '</span>';
           item.addEventListener("click", () => {
-          if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
-            try {
-              const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
-              new Audio(src).play().catch(() => {});
-            } catch (e) {}
-          }
+            if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
+              try {
+                const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
+                new Audio(src).play().catch(() => {});
+              } catch (e) {}
+            }
             playDiskSeekSound();
             contentView.style.display = "block";
             contentView.textContent = file.text;
@@ -779,6 +1122,281 @@
         dt.appendChild(win);
       });
     });
+
+    // Diálogos y utilidades del escritorio
+    function showDesktopDialog(title, text) {
+      let prev = dt.querySelector(".retro-folder-window");
+      if (prev) prev.remove();
+
+      const win = document.createElement("div");
+      win.className = "retro-folder-window";
+      win.style.width = "min(500px, 90vw)";
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ ' + title + ' ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-file-content-view" style="display:block; white-space:pre-wrap;">' + text + '</div>' +
+        '</div>';
+      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
+      dt.appendChild(win);
+    }
+
+    function showGasterDesktopEntry() {
+      let prev = dt.querySelector(".retro-folder-window");
+      if (prev) prev.remove();
+
+      const win = document.createElement("div");
+      win.className = "retro-folder-window";
+      win.style.width = "min(560px, 92vw)";
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ ENTRY_NUMBER_SEVENTEEN // SECTOR 666 ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<div id="rooGasterContent" class="wingdings-font" style="margin-bottom:12px; font-size:18px; line-height:1.5;">' +
+            'ENTRY NUMBER SEVENTEEN\n' +
+            'DARK DARKER YET DARKER\n' +
+            'THE DARKNESS KEEPS GROWING\n' +
+            'THE SHADOWS CUTTING DEEPER\n' +
+            'PHOTON READINGS NEGATIVE\n' +
+            'THIS NEXT EXPERIMENT SEEMS VERY VERY INTERESTING\n' +
+            'WHAT DO YOU TWO THINK?' +
+          '</div>' +
+          '<button type="button" id="rooBtnTranslateGaster" class="retro-shutdown-btn" style="color:#fff; border-color:#fff;">[ TRADUCIR ENTRADA ]</button>' +
+        '</div>';
+
+      const btnTr = win.querySelector("#rooBtnTranslateGaster");
+      const txt = win.querySelector("#rooGasterContent");
+      btnTr.addEventListener("click", () => {
+        playSpasmClick();
+        txt.classList.remove("wingdings-font");
+        txt.style.fontFamily = "'Courier New', monospace";
+        txt.style.color = "#ff4444";
+        txt.textContent =
+          "ENTRADA NÚMERO DIECISIETE:\n" +
+          "OSCURO, MÁS OSCURO, AÚN MÁS OSCURO.\n" +
+          "LA OSCURIDAD SIGUE CRECIENDO.\n" +
+          "LAS SOMBRAS CORTANDO CADA VEZ MÁS PROFUNDO.\n" +
+          "LECTURAS DE FOTONES NEGATIVAS.\n" +
+          "ESTE PRÓXIMO EXPERIMENTO PARECE MUY, MUY INTERESANTE...\n" +
+          "¿QUÉ OPINAN USTEDES DOS?";
+        btnTr.style.display = "none";
+      });
+
+      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
+      dt.appendChild(win);
+    }
+
+    function showDecryptDesktopTool() {
+      let prev = dt.querySelector(".retro-folder-window");
+      if (prev) prev.remove();
+
+      const win = document.createElement("div");
+      win.className = "retro-folder-window";
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ DESENCRIPTADOR ANALÓGICO // WASD ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<p style="color:#00ffcc;">ARCHIVO: expediente_clasificado.enc (BLOQUEADO)</p>' +
+          '<button type="button" id="rooBtnRunDecrypt" class="retro-shutdown-btn" style="color:#00ffcc; border-color:#00ffcc; margin:10px 0;">[ EJECUTAR FUERZA BRUTA ]</button>' +
+          '<div id="rooDecryptOutput" class="retro-file-content-view" style="display:none; color:#00ffcc; border-color:#00ffcc;"></div>' +
+        '</div>';
+
+      const btn = win.querySelector("#rooBtnRunDecrypt");
+      const out = win.querySelector("#rooDecryptOutput");
+
+      btn.addEventListener("click", () => {
+        btn.disabled = true;
+        btn.textContent = "DESENCRIPTANDO...";
+        let step = 0;
+        const interval = setInterval(() => {
+          playDiskSeekSound();
+          step++;
+          out.style.display = "block";
+          out.textContent = "DECODIFICANDO SECTOR: 0x" + Math.random().toString(16).substr(2, 6).toUpperCase() + " ... " + (step * 25) + "%";
+          if (step >= 4) {
+            clearInterval(interval);
+            playSpasmClick();
+            btn.style.display = "none";
+            out.textContent =
+              "DESENCRIPTACIÓN COMPLETADA:\n\n" +
+              "CONFIDENCIAL - DIARIO DE WASD #109:\n" +
+              "'Creí que los fallos del blog eran errores míos en el CSS. Pero al inspeccionar la consola vi líneas que nunca programé. La linterna no la mueve el código del navegador... la mueve alguien del otro lado de la pantalla.'";
+          }
+        }, 320);
+      });
+
+      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
+      dt.appendChild(win);
+    }
+
+    function spawnDesktopNeko() {
+      let existingNeko = dt.querySelector(".retro-desktop-neko-sprite");
+      if (existingNeko) return;
+
+      const neko = document.createElement("div");
+      neko.className = "retro-desktop-neko-sprite";
+      neko.innerHTML = '<span style="font-size:32px;">🐱</span><div class="retro-desktop-neko-speech" style="display:none;"></div>';
+      neko.style.left = "60px";
+      neko.style.top = (window.innerHeight - 100) + "px";
+
+      const bubble = neko.querySelector(".retro-desktop-neko-speech");
+      let moveTimer = setInterval(() => {
+        if (!document.body.contains(dt)) {
+          clearInterval(moveTimer);
+          return;
+        }
+        const newX = Math.max(20, Math.min(window.innerWidth - 80, parseInt(neko.style.left || 60, 10) + (Math.random() - 0.5) * 120));
+        const newY = Math.max(60, Math.min(window.innerHeight - 80, parseInt(neko.style.top || 100, 10) + (Math.random() - 0.5) * 80));
+        neko.style.left = newX + "px";
+        neko.style.top = newY + "px";
+      }, 3500);
+
+      neko.addEventListener("click", () => {
+        playFolderOpenSound();
+        bubble.style.display = "block";
+        bubble.textContent = 'ฅ^•ﻌ•^ฅ Miau... FUN=' + funVal + '! Cuidado con los glitches!';
+        setTimeout(() => { bubble.style.display = "none"; }, 2800);
+      });
+
+      dt.appendChild(neko);
+    }
+
+    function triggerDesktopKernelPanic() {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          playSpasmClick();
+          const err = document.createElement("div");
+          err.className = "retro-error-dialog";
+          err.style.left = (150 + i * 40) + "px";
+          err.style.top = (120 + i * 45) + "px";
+          err.innerHTML =
+            '<div class="retro-error-titlebar">' +
+              '<span>ERROR FATAL // EXCEPCIÓN 0x00' + (i + 4) + 'F</span>' +
+              '<button type="button" class="retro-win-close" style="width:16px;height:16px;font-size:10px;">✕</button>' +
+            '</div>' +
+            '<div class="retro-error-body">' +
+              '<div class="retro-error-icon">❌</div>' +
+              '<div>Falla crítica en módulo KERNEL_WASD.DLL.<br>Se detectó intento de escritura en sector protegido.</div>' +
+            '</div>' +
+            '<div class="retro-error-actions">' +
+              '<button type="button" class="retro-error-btn">Reintentar</button>' +
+              '<button type="button" class="retro-error-btn">Ignorar</button>' +
+            '</div>';
+
+          err.querySelectorAll(".retro-win-close, .retro-error-btn").forEach(b => {
+            b.addEventListener("click", () => err.remove());
+          });
+          dt.appendChild(err);
+        }, i * 200);
+      }
+    }
+
+    function openMikeScreensaverWindow() {
+      let prev = dt.querySelector(".retro-folder-window");
+      if (prev) prev.remove();
+
+      const win = document.createElement("div");
+      win.className = "retro-folder-window";
+      win.style.width = "min(480px, 90vw)";
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ TEST_SCREENSAVER // MIKE_95.SCR ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-screensaver-box" id="rooMikeBox">' +
+            '<img src="Recursos/Game/Folder.png" alt="Mike" class="retro-mike-bouncer" id="rooMikeBouncer" />' +
+          '</div>' +
+        '</div>';
+
+      const box = win.querySelector("#rooMikeBox");
+      const bouncer = win.querySelector("#rooMikeBouncer");
+      let x = 20, y = 20, vx = 2.5, vy = 2;
+
+      let animId = setInterval(() => {
+        if (!document.body.contains(win)) {
+          clearInterval(animId);
+          return;
+        }
+        x += vx;
+        y += vy;
+        const maxW = box.clientWidth - 50;
+        const maxH = box.clientHeight - 50;
+        if (x <= 0 || x >= maxW) { vx = -vx; playFolderOpenSound(); }
+        if (y <= 0 || y >= maxH) { vy = -vy; playFolderOpenSound(); }
+        bouncer.style.left = Math.max(0, Math.min(maxW, x)) + "px";
+        bouncer.style.top = Math.max(0, Math.min(maxH, y)) + "px";
+      }, 30);
+
+      win.querySelector(".retro-win-close").addEventListener("click", () => {
+        clearInterval(animId);
+        win.remove();
+      });
+      dt.appendChild(win);
+    }
+
+    function openFunCalibratorModal() {
+      let prevModal = dt.querySelector(".retro-fun-calibrator-modal");
+      if (prevModal) prevModal.remove();
+
+      const modal = document.createElement("div");
+      modal.className = "retro-fun-calibrator-modal";
+      modal.innerHTML =
+        '<div class="retro-fun-modal-header">' +
+          '<span>[ SINTONIZADOR DE FRECUENCIA FUN - LOST GIRL OS ]</span>' +
+          '<button type="button" class="retro-win-close" id="rooCloseFunModal">✕</button>' +
+        '</div>' +
+        '<div class="retro-fun-modal-body">' +
+          '<p>Dentro de esta computadora analógica, el <strong>Valor de FUN</strong> modula la permeabilidad electromagnética y las anomalías activas del sistema.</p>' +
+          '<p style="color:#ffaa44;">Frecuencia actual: <strong>' + funVal + '</strong> (' + funInfo.status + ')</p>' +
+          '<p style="font-size:14px; color:#aaa;">' + funInfo.desc + '</p>' +
+          '<div class="retro-fun-presets-grid">' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal <= 20 ? 'active' : '') + '" data-val="10">10: Raíz (Limpio)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 21 && funVal <= 35 ? 'active' : '') + '" data-val="28">28: Mike (SCR)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 36 && funVal <= 50 ? 'active' : '') + '" data-val="42">42: Panic (Virus)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 51 && funVal <= 65 ? 'active' : '') + '" data-val="55">55: Neko (Gatito)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 66 && funVal <= 78 ? 'active' : '') + '" data-val="72">72: Decrypt (WASD)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 79 && funVal <= 88 ? 'active' : '') + '" data-val="84">84: Noche (Cam 04)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 89 && funVal <= 95 ? 'active' : '') + '" data-val="92">92: Gaster (666)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 96 ? 'active' : '') + '" data-val="98">98: Vacío (Brecha)</button>' +
+          '</div>' +
+          '<div style="display:flex; gap:10px; align-items:center; margin-top:10px;">' +
+            '<span>O ingresar valor manual (1-100):</span>' +
+            '<input type="number" id="rooInputFunVal" min="1" max="100" value="' + funVal + '" style="width:65px; background:#000; border:1px solid #ff4444; color:#fff; font-family:monospace; padding:3px;" />' +
+            '<button type="button" id="rooBtnApplyFunVal" class="retro-shutdown-btn" style="color:#ff4444;">APLICAR</button>' +
+          '</div>' +
+        '</div>';
+
+      modal.querySelector("#rooCloseFunModal").addEventListener("click", () => modal.remove());
+
+      function applyNewVal(v) {
+        v = Math.max(1, Math.min(100, parseInt(v, 10) || 1));
+        try { sessionStorage.setItem("lostGirlFunValue", v); } catch (e) {}
+        window.lostGirlFun = v;
+        playCrtTurnOnSound();
+        modal.remove();
+        openRetroDesktop();
+      }
+
+      modal.querySelectorAll(".retro-fun-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          applyNewVal(btn.dataset.val);
+        });
+      });
+
+      modal.querySelector("#rooBtnApplyFunVal").addEventListener("click", () => {
+        const inp = modal.querySelector("#rooInputFunVal");
+        applyNewVal(inp.value);
+      });
+
+      dt.appendChild(modal);
+    }
   }
 
   /* --- MODO EASY --- */

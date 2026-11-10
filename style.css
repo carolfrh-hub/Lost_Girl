@@ -660,8 +660,6 @@ footer.foot-main .big { font: 36px var(--hand); color: #fff; text-shadow: 2px 2p
 @keyframes rooCatWiggle { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-5px) rotate(-6deg); } 75% { transform: translateX(5px) rotate(6deg); } }
 @keyframes rooExpandPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-100% { left: 100%; }
-}
 
 /* ---------- WIDGET DE MASCOTA NEKO ---------- */
 #roo-event-neko {
@@ -2885,4 +2883,456 @@ body.reduce-motion #rooHandDrawnBorder feTurbulence animate {
   white-space: pre-wrap;
   font-family: 'Courier New', monospace;
   font-size: 14px;
+}
+
+/* ============================================================
+   ANIMACIÓN DE ZOOM INMERSIVO A PANTALLA COMPLETA
+   ============================================================ */
+.lg-fullscreen-dive-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(30, 0, 0, 0.5) 0%, rgba(5, 5, 8, 0.98) 85%);
+  animation: lgDiveOverlaySequence 0.92s cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+@keyframes lgDiveOverlaySequence {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+    filter: brightness(1) contrast(1);
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(2.2) contrast(1.8) drop-shadow(0 0 40px #ff2222);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(4.8);
+    filter: brightness(6.5) contrast(2.6) drop-shadow(0 0 100px #ff0000);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(26);
+    filter: brightness(20) blur(10px);
+    background: #ffffff;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(34);
+    filter: brightness(28) blur(18px);
+    background: #ffffff;
+  }
+}
+
+.lg-dive-tunnel-grid {
+  position: absolute;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  background-image:
+    radial-gradient(circle, transparent 20%, #ff2222 21%, transparent 22%),
+    radial-gradient(circle, transparent 40%, #ff4444 41%, transparent 42%),
+    radial-gradient(circle, transparent 60%, #ff2222 61%, transparent 62%),
+    radial-gradient(circle, transparent 80%, #ff1111 81%, transparent 82%);
+  background-size: 100% 100%;
+  animation: lgDiveTunnelZoom 0.92s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes lgDiveTunnelZoom {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 0.2; }
+  60% { transform: scale(3.5) rotate(15deg); opacity: 0.9; }
+  100% { transform: scale(18) rotate(35deg); opacity: 1; }
+}
+
+.lg-dive-speed-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 40, 40, 0.15) 0deg 6deg,
+    transparent 6deg 12deg,
+    rgba(255, 255, 255, 0.22) 12deg 15deg,
+    transparent 15deg 20deg
+  );
+  animation: lgSpeedLinesPulse 0.92s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes lgSpeedLinesPulse {
+  0% { transform: scale(1); opacity: 0; }
+  35% { transform: scale(1.6); opacity: 0.85; }
+  85% { transform: scale(8.5); opacity: 1; }
+  100% { transform: scale(16); opacity: 0; }
+}
+
+.lg-dive-crt-flash {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 140px rgba(255, 30, 30, 0.95);
+  pointer-events: none;
+}
+
+.lg-dive-screen-label {
+  position: relative;
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  letter-spacing: 5px;
+  color: #ff3333;
+  text-shadow: 0 0 14px #ff0000, 0 0 32px #ffffff;
+  z-index: 10;
+  animation: lgDiveLabelAnim 0.85s ease-out forwards;
+}
+
+@keyframes lgDiveLabelAnim {
+  0% { transform: scale(0.8); opacity: 0; letter-spacing: 2px; }
+  30% { transform: scale(1.3); opacity: 1; letter-spacing: 6px; }
+  80% { transform: scale(3.2); opacity: 0.85; letter-spacing: 16px; filter: blur(2px); }
+  100% { transform: scale(7); opacity: 0; filter: blur(10px); }
+}
+
+body.lg-screen-diving {
+  overflow: hidden !important;
+  animation: lgBodyScreenDive 0.92s cubic-bezier(0.7, 0, 0.25, 1) forwards !important;
+  transform-origin: center center;
+}
+
+@keyframes lgBodyScreenDive {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.6); filter: brightness(2) contrast(1.6); }
+  88% { transform: scale(5.5); filter: brightness(8) blur(6px); }
+  100% { transform: scale(12); filter: brightness(18) blur(14px); }
+}
+
+/* ============================================================
+   ESTILOS AVANZADOS DE FUN VALUE DENTRO DEL RETRO DESKTOP
+   ============================================================ */
+
+/* Chip de estado FUN en la barra de tareas */
+.retro-fun-chip {
+  background: #000000;
+  border: 1px solid #ff4444;
+  color: #ff5555;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  padding: 2px 10px;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.retro-fun-chip:hover {
+  background: #ff4444;
+  color: #000000;
+  box-shadow: 0 0 12px #ff2222;
+}
+
+/* Modal del Calibrador de Frecuencia FUN */
+.retro-fun-calibrator-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(580px, 92vw);
+  background: #0c0f14;
+  border: 2px solid #ff4444;
+  box-shadow: 10px 10px 0 #000, 0 0 30px rgba(255, 50, 50, 0.4);
+  z-index: 250;
+  animation: rooWinPop 0.22s ease-out forwards;
+}
+
+.retro-fun-modal-header {
+  background: #ff2222;
+  color: #000;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 1px;
+}
+
+.retro-fun-modal-body {
+  padding: 16px 20px;
+  font-family: 'VT323', monospace;
+  font-size: 17px;
+  color: #e0e0e0;
+  line-height: 1.4;
+}
+
+.retro-fun-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.retro-fun-preset-btn {
+  background: #161b22;
+  border: 1px solid #444;
+  color: #ff8888;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  padding: 6px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+.retro-fun-preset-btn:hover {
+  background: #ff3333;
+  color: #000;
+  border-color: #ff3333;
+}
+.retro-fun-preset-btn.active {
+  background: #ff2222;
+  color: #000;
+  border-color: #ffffff;
+  font-weight: bold;
+}
+
+/* Modos del monitor por Anomalía FUN */
+/* 1. FUN 96-100: VOID BREACH */
+.lg-retro-desktop.dt-anomaly-void {
+  background: #040206;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(45, 0, 20, 0.7), #020104),
+    repeating-linear-gradient(0deg, rgba(255, 0, 50, 0.05) 0px, rgba(255, 0, 50, 0.05) 1px, transparent 1px, transparent 3px);
+  animation: rooVoidGlitch 4s infinite alternate;
+}
+@keyframes rooVoidGlitch {
+  0% { filter: contrast(1.1) brightness(0.9); }
+  50% { filter: contrast(1.4) brightness(1.1) hue-rotate(15deg); }
+  98% { filter: contrast(1.2) brightness(0.95); }
+  100% { filter: invert(0.85) contrast(2); }
+}
+
+.retro-desktop-icon.void-anomaly-icon {
+  border: 1px dashed #ff0044;
+  background: rgba(255, 0, 68, 0.12);
+  animation: rooIconPulse 1.8s infinite alternate;
+}
+@keyframes rooIconPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 2px #ff0044); }
+  100% { transform: scale(1.06); filter: drop-shadow(0 0 12px #ff0044); }
+}
+
+/* 2. FUN 89-95: GASTER / 666 */
+.lg-retro-desktop.dt-anomaly-gaster {
+  filter: contrast(1.2);
+}
+.retro-desktop-icon.gaster-anomaly-icon {
+  border: 1px solid #e0e0e0;
+  background: rgba(255, 255, 255, 0.08);
+}
+.wingdings-font {
+  font-family: 'Wingdings', 'Segoe UI Symbol', sans-serif !important;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: #ffffff;
+}
+
+/* 3. FUN 79-88: NIGHT SURVEILLANCE */
+.lg-retro-desktop.dt-anomaly-night {
+  background: #0c0804;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(50, 25, 0, 0.8), #060402),
+    repeating-linear-gradient(0deg, rgba(255, 120, 0, 0.06) 0px, rgba(255, 120, 0, 0.06) 1px, transparent 1px, transparent 2px);
+  color: #ffaa55;
+}
+.lg-retro-desktop.dt-anomaly-night .retro-top-bar {
+  border-bottom-color: #ff8800;
+  color: #ffaa55;
+}
+
+/* 4. FUN 51-65: NEKO COMPANION EN EL ESCRITORIO */
+.retro-desktop-neko-sprite {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 180;
+  user-select: none;
+  transition: left 0.6s ease-out, top 0.6s ease-out;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+.retro-desktop-neko-speech {
+  position: absolute;
+  bottom: 48px;
+  left: -20px;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 1px solid #000;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: rooPanelFadeIn 0.2s ease-out;
+}
+.retro-desktop-neko-speech::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 28px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+
+/* 5. FUN 36-50: KERNEL PANIC CASCADA DE ERRORES */
+.retro-error-dialog {
+  position: absolute;
+  width: min(380px, 85vw);
+  background: #c0c0c0;
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  color: #000000;
+  font-family: 'MS Sans Serif', Tahoma, sans-serif;
+  font-size: 13px;
+  z-index: 220;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.7);
+  animation: rooWinPop 0.15s ease-out forwards;
+}
+.retro-error-titlebar {
+  background: #000080;
+  color: #ffffff;
+  padding: 3px 6px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.retro-error-body {
+  padding: 14px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.retro-error-icon {
+  font-size: 32px;
+}
+.retro-error-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 12px 10px;
+}
+.retro-error-btn {
+  background: #c0c0c0;
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  padding: 3px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+.retro-error-btn:active {
+  border-color: #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* 6. FUN 21-35: SCREENSAVER MIKE EMBEBIDO */
+.retro-screensaver-box {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: #000000;
+  border: 1px inset #333;
+  overflow: hidden;
+}
+.retro-mike-bouncer {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+/* Subcarpetas y Navegador de Carpeta ? */
+.retro-browser-pathbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #111418;
+  border-bottom: 1px solid #30363d;
+  padding: 6px 14px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: #ff5555;
+  user-select: none;
+}
+.retro-browser-pathbar span {
+  color: #ffffff;
+}
+.retro-subfolder-grid {
+  display: flex;
+  gap: 28px;
+  padding: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.retro-subfolder-item {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+.retro-subfolder-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.retro-subfolder-item:active {
+  transform: scale(0.95);
+}
+.retro-subfolder-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.8));
+}
+.retro-subfolder-label {
+  margin-top: 6px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+}
+.retro-smirk-dialog {
+  animation: rooWinPop 0.18s ease-out forwards;
+}
+.retro-smirk-message {
+  padding: 24px 18px;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #ff3333;
+  text-shadow: 0 0 10px rgba(255, 50, 50, 0.5);
+  animation: rooIconPulse 1.2s infinite alternate;
 }
