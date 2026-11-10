@@ -75,6 +75,7 @@
     buildSpirals();
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHeroModeActions); else initHeroModeActions();
 
   const q = sel => root.querySelector(sel);
   new Image().src = SRC.ojos;
@@ -91,6 +92,8 @@
   let genteStarted = false;
   let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   let flashR = FLASHLIGHT_HARD_R;
+  let flashOffset = { x: 0, y: 0 };
+  let ghostCursorEl = null;
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
@@ -190,8 +193,8 @@
   function updateFlash() {
     const f = q("#lgFlash");
     if (!f) return;
-    f.style.setProperty("--x", pointer.x + "px");
-    f.style.setProperty("--y", pointer.y + "px");
+    f.style.setProperty("--x", (pointer.x + flashOffset.x) + "px");
+    f.style.setProperty("--y", (pointer.y + flashOffset.y) + "px");
     f.style.setProperty("--r", Math.max(1, flashR) + "px");
   }
 
@@ -238,7 +241,7 @@
 
   /* ---------- 4. NIVEL + BOTONES + LINTERNA ---------- */
   function showLevels() {
-    if (phase !== "eyes" && phase !== "dark") return;
+    if (phase !== "eyes" && phase !== "dark" && phase !== "levels") return;
     phase = "levels";
     const skipBtn = q("#lgSkipBtn");
     if (skipBtn) skipBtn.remove();
@@ -291,11 +294,499 @@
     [gente, huesosLargo, bienvenida, nivel].forEach(a => a.pause());
   }
 
+  
+  /* ---------- SONIDO & ANIMACIÓN TV CRT ENCENDIÉNDOSE ---------- */
+  function playCrtTurnOnSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const bufLen = Math.floor(ctx.sampleRate * 0.14);
+      const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.35, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      noise.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(now);
+
+      const osc = ctx.createOscillator();
+      const oGain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(3200, now + 0.38);
+      oGain.gain.setValueAtTime(0.12, now);
+      oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.connect(oGain);
+      oGain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.42);
+    } catch (e) {}
+  }
+
+  function playSpasmClick() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(35, now + 0.05);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } catch (e) {}
+  }
+
+  function triggerTvPowerOn() {
+    const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+    if (!heroWin) return;
+    heroWin.classList.remove("tv-power-on", "tv-power-off");
+    void heroWin.offsetWidth;
+    heroWin.classList.add("tv-power-on");
+    playCrtTurnOnSound();
+  }
+
+  function showHeroModePanel(level) {
+    const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+    const welcomeContent = document.getElementById("rooHeroWelcomeContent");
+    const panel = document.getElementById("rooHeroModePanel");
+    const menu = document.getElementById("rooHeroModeMenu");
+
+    if (level === "easy") {
+      // En modo fácil: se conserva la bienvenida de WASD intacta
+      if (welcomeContent) welcomeContent.style.display = "block";
+      if (panel) panel.style.display = "block";
+      if (menu) menu.style.display = "flex";
+    } else {
+      // En modo normal y difícil: no hay bienvenida en el contenedor principal
+      if (welcomeContent) welcomeContent.style.display = "none";
+      if (panel) panel.style.display = "block";
+      if (menu) menu.style.display = "flex";
+    }
+  }
+
+  function hideHeroModePanel() {
+    const panel = document.getElementById("rooHeroModePanel");
+    if (panel) panel.style.display = "none";
+  }
+
+  function getGhostCursor() {
+    if (!ghostCursorEl) {
+      ghostCursorEl = document.getElementById("lgGhostCursor");
+      if (!ghostCursorEl) {
+        ghostCursorEl = document.createElement("div");
+        ghostCursorEl.id = "lgGhostCursor";
+        ghostCursorEl.className = "lg-ghost-cursor";
+        ghostCursorEl.innerHTML = '<svg viewBox="0 0 16 16"><path fill="#ff2222" d="M0 0l6 15 3-5 5 5 2-2-5-5 5-3L0 0z"/></svg>';
+        document.body.appendChild(ghostCursorEl);
+      }
+    }
+    return ghostCursorEl;
+  }
+
+  function triggerBlackout() {
+    let black = document.getElementById("lgBlackoutScreen");
+    if (!black) {
+      black = document.createElement("div");
+      black.id = "lgBlackoutScreen";
+      black.className = "lg-blackout-screen";
+      document.body.appendChild(black);
+    }
+    requestAnimationFrame(() => {
+      black.classList.add("active");
+    });
+  }
+
+  function regresarToLevels() {
+    const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+    if (heroWin) {
+      heroWin.classList.remove("tv-power-on");
+      heroWin.classList.add("tv-power-off");
+    }
+
+    if (normalAmbientAudio) {
+      try { normalAmbientAudio.pause(); } catch (e) {}
+    }
+
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      if (heroWin) heroWin.classList.remove("tv-power-off");
+      hideHeroModePanel();
+
+      document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
+      document.documentElement.classList.add("lg-intro-active");
+
+      if (!document.body.contains(root)) {
+        document.body.appendChild(root);
+      }
+      root.style.display = "block";
+      root.classList.remove("lg-normal-mode", "lg-hard-mode", "lg-chosen", "lg-leaving");
+
+      const smile = q("#lgSmile");
+      if (smile) smile.classList.remove("show", "visible");
+
+      const eyes = q("#lgEyes");
+      if (eyes) {
+        eyes.classList.add("show", "visible", "lg-instant");
+        aimPupils(pointer.x, pointer.y);
+      }
+
+      flashR = FLASHLIGHT_HARD_R;
+      phase = "levels";
+      showLevels();
+    }, 380);
+  }
+
+  function initHeroModeActions() {
+    const menu = document.getElementById("rooHeroModeMenu");
+    const btnBack = document.getElementById("rooBtnBack");
+    const btnStart = document.getElementById("rooBtnStart");
+    const btnRead = document.getElementById("rooBtnRead");
+
+    if (btnBack) {
+      btnBack.addEventListener("click", () => {
+        regresarToLevels();
+      });
+    }
+
+    if (btnStart) {
+      btnStart.addEventListener("click", () => {
+        const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase;
+        if (curLvl === "easy") {
+          // Nivel fácil: pantalla en negro con mensaje
+          showEasyEscapeScreen();
+        } else {
+          // Nivel normal y difícil: animación de zoom hacia dentro de la pantalla y simular escritorio
+          const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+          if (heroWin) {
+            heroWin.classList.remove("tv-power-on");
+            heroWin.classList.add("screen-zoom-dive");
+          }
+          playCrtTurnOnSound();
+          playDiskSeekSound();
+
+          setTimeout(() => {
+            openRetroDesktop();
+          }, 850);
+        }
+      });
+    }
+
+    if (btnRead) {
+      btnRead.addEventListener("click", () => {
+        const target = document.querySelector(".columns") || document.getElementById("main");
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY + 120;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      });
+    }
+
+    if (confirmNo) {
+      confirmNo.addEventListener("click", () => {
+        if (confirmBox) confirmBox.style.display = "none";
+        if (menu) menu.style.display = "flex";
+      });
+    }
+
+    if (confirmYes) {
+      confirmYes.addEventListener("click", () => {
+        triggerBlackout();
+      });
+    }
+  }
+
+  
+  /* ---------- MOTOR DE AUDIO DE COMPUTADORA VIEJA ---------- */
+  let pcHumNode = null;
+  let pcAudioCtx = null;
+
+  function startOldPcHum() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      pcAudioCtx = new AC();
+      const now = pcAudioCtx.currentTime;
+
+      // Zumbido grave de ventilador / fuente de poder
+      const osc = pcAudioCtx.createOscillator();
+      const gain = pcAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(58, now);
+
+      // Filtro pasa bajas para sonido sordo de gabinete
+      const filter = pcAudioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(140, now);
+
+      gain.gain.setValueAtTime(0.08, now);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(pcAudioCtx.destination);
+      osc.start(now);
+      pcHumNode = osc;
+    } catch (e) {}
+  }
+
+  function stopOldPcHum() {
+    try {
+      if (pcHumNode) {
+        pcHumNode.stop();
+        pcHumNode = null;
+      }
+      if (pcAudioCtx && pcAudioCtx.state !== "closed") {
+        pcAudioCtx.close();
+        pcAudioCtx = null;
+      }
+    } catch (e) {}
+  }
+
+  function playDiskSeekSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      // Serie rápida de 4 micro-ticks de lectura de disco
+      for (let i = 0; i < 4; i++) {
+        const t = now + i * 0.035;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(320 + Math.random() * 180, t);
+        g.gain.setValueAtTime(0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.02);
+      }
+    } catch (e) {}
+  }
+
+  function playFolderOpenSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.07);
+      g.gain.setValueAtTime(0.2, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    } catch (e) {}
+  }
+
+  /* ---------- PANTALLA EN NEGRO MODO FÁCIL (YOU CANNOT ESCAPE REALITY) ---------- */
+  function showEasyEscapeScreen() {
+    let esc = document.getElementById("lgEasyEscapeScreen");
+    if (!esc) {
+      esc = document.createElement("div");
+      esc.id = "lgEasyEscapeScreen";
+      esc.className = "lg-easy-escape-screen";
+      esc.innerHTML =
+        '<div class="lg-escape-content">' +
+          '<div class="lg-escape-main-msg">You cannot escape reality.</div>' +
+          '<div class="lg-escape-sub-msg">You have to be stronger to be able to find her.</div>' +
+          '<button type="button" class="lg-escape-back-btn" id="rooEscapeBackBtn">[ Volver ]</button>' +
+        '</div>';
+      document.body.appendChild(esc);
+
+      esc.querySelector("#rooEscapeBackBtn").addEventListener("click", () => {
+        esc.remove();
+        regresarToLevels();
+      });
+    }
+  }
+
+  /* ---------- SIMULADOR DE ESCRITORIO CON CARPETAS (NORMAL Y DIFÍCIL) ---------- */
+  function openRetroDesktop() {
+    // 1. Ocultar linterna (ya sin linterna en esta pantalla)
+    const flash = q("#lgFlash");
+    if (flash) flash.style.display = "none";
+    if (root) root.style.display = "none";
+
+    // 2. Iniciar zumbido ambiental de computadora vieja y sonido de lectura de disco
+    startOldPcHum();
+    playDiskSeekSound();
+
+    let dt = document.getElementById("lgRetroDesktop");
+    if (dt) dt.remove();
+
+    dt = document.createElement("div");
+    dt.id = "lgRetroDesktop";
+    dt.className = "lg-retro-desktop";
+    dt.innerHTML =
+      '<div class="retro-top-bar">' +
+        '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ESTACIÓN DE TRABAJO ]</span></div>' +
+        '<button type="button" class="retro-shutdown-btn" id="rooDesktopShutdownBtn">⏻ CERRAR SESIÓN</button>' +
+      '</div>' +
+      '<div class="retro-desktop-canvas" id="rooDesktopCanvas">' +
+        '<div class="retro-desktop-icon" data-folder="expedientes">' +
+          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Expedientes</span>' +
+        '</div>' +
+        '<div class="retro-desktop-icon" data-folder="cintas">' +
+          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Cintas_Audio</span>' +
+        '</div>' +
+        '<div class="retro-desktop-icon" data-folder="notas">' +
+          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Notas_WASD</span>' +
+        '</div>' +
+        '<div class="retro-desktop-icon" data-folder="imagenes">' +
+          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Imágenes</span>' +
+        '</div>' +
+        '<div class="retro-desktop-icon" data-folder="void">' +
+          '<img src="Recursos/Game/Folder.png" alt="Carpeta" class="retro-folder-img" draggable="false" />' +
+          '<span class="retro-folder-label">Basurero_Void</span>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(dt);
+
+    // Botón de salir / cerrar sesión
+    dt.querySelector("#rooDesktopShutdownBtn").addEventListener("click", () => {
+      stopOldPcHum();
+      dt.remove();
+      const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
+      if (heroWin) {
+        heroWin.classList.remove("screen-zoom-dive");
+        heroWin.style.opacity = "1";
+        triggerTvPowerOn();
+      }
+      // Restaurar linterna si corresponde
+      const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase;
+      if (curLvl === "normal" || curLvl === "hard") {
+        if (flash) flash.style.display = "block";
+        if (root) root.style.display = "block";
+      }
+    });
+
+    // Gestión de clics en las carpetas
+    const folderContents = {
+      expedientes: {
+        title: "EXPEDIENTES_DEL_ABISMO",
+        files: [
+          { name: "informe_01.txt", text: "INFORME #01:\nEl monitor CRT no se apaga completamente. Se detectan pulsos en 15.7 kHz incluso con la antena desconectada. Quien lo mira por más de 3 minutos afirma ver siluetas reflejadas." },
+          { name: "sujeto_04.log", text: "SUJETO #04:\nRelató haber escuchado crujidos de huesos cerca de la medianoche. Cuando encendió la linterna, las sombras huyeron hacia el marco de la ventana." },
+          { name: "coordenadas.dat", text: "FRECUENCIAS CAPTADAS:\nCH 01: 54 MHz (Realidad)\nCH 02: 88 MHz (Man Room)\nCH 03: 666 MHz (Sin retorno)" }
+        ]
+      },
+      cintas: {
+        title: "CINTAS_RECUPERADAS",
+        files: [
+          { name: "Cinta_FindMe.wav", text: "REPRODUCIENDO CINTA DE AUDIO...\n* 'Please find me... I see you.'\n(Voz susurrada en el canal izquierdo)" },
+          { name: "Registro_Preacher.mp3", text: "TRANSMISIÓN INTERCEPTADA:\n* 'Coward... You have to be stronger.'" }
+        ]
+      },
+      notas: {
+        title: "NOTAS_DE_WASD",
+        files: [
+          { name: "bitacora_desarrollo.txt", text: "WASD - NOTA INTERNA:\n'Estaba intentando hacer un blog normal con HTML y CSS retro. Pero los archivos comenzaron a modificarse solos. Hay carpetas en el servidor que no reconozco.'" },
+          { name: "recordatorio.txt", text: "NO APAGUES EL MONITOR MIENTRAS LA LUZ BLANCA SIGA PARPADEANDO." }
+        ]
+      },
+      imagenes: {
+        title: "IMÁGENES_INTERCEPTADAS",
+        files: [
+          { name: "Friend_Asomandose.png", text: "ARCHIVO GRÁFICO #082\n[ Se observa una entidad de ojos alargados asomándose detrás del marco de la terminal ]" },
+          { name: "Foto_Undertale.jpg", text: "ARCHIVO GRÁFICO #104\n[ Registro en la nieve: 'La luz blanca te llena de determinación' ]" }
+        ]
+      },
+      void: {
+        title: "BASURERO // ARCHIVOS_ELIMINADOS",
+        files: [
+          { name: "Gaster_Fragment.sys", text: "ENTRY NUMBER SEVENTEEN\nDARK DARKER YET DARKER\nTHE DARKNESS KEEPS GROWING\nTHE SHADOWS CUTTING DEEPER\nPHOTON READINGS NEGATIVE" },
+          { name: "No_Mires.tmp", text: "ELLA TE ESTÁ BUSCANDO AHORA." }
+        ]
+      }
+    };
+
+    dt.querySelectorAll(".retro-desktop-icon").forEach(icon => {
+      icon.addEventListener("click", () => {
+        playFolderOpenSound();
+        dt.querySelectorAll(".retro-desktop-icon").forEach(i => i.classList.remove("selected"));
+        icon.classList.add("selected");
+
+        const fKey = icon.dataset.folder;
+        const data = folderContents[fKey];
+        if (!data) return;
+
+        let prevWin = dt.querySelector(".retro-folder-window");
+        if (prevWin) prevWin.remove();
+
+        const win = document.createElement("div");
+        win.className = "retro-folder-window";
+        win.innerHTML =
+          '<div class="retro-win-titlebar">' +
+            '<span>[ ' + data.title + ' ]</span>' +
+            '<button type="button" class="retro-win-close">✕</button>' +
+          '</div>' +
+          '<div class="retro-win-body">' +
+            '<div class="retro-file-list"></div>' +
+            '<div class="retro-file-content-view" style="display:none;"></div>' +
+          '</div>';
+
+        const list = win.querySelector(".retro-file-list");
+        const contentView = win.querySelector(".retro-file-content-view");
+
+        data.files.forEach(file => {
+          const item = document.createElement("div");
+          item.className = "retro-file-item";
+          item.innerHTML = '<span>📄 ' + file.name + '</span>';
+          item.addEventListener("click", () => {
+          if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
+            try {
+              const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
+              new Audio(src).play().catch(() => {});
+            } catch (e) {}
+          }
+            playDiskSeekSound();
+            contentView.style.display = "block";
+            contentView.textContent = file.text;
+          });
+          list.appendChild(item);
+        });
+
+        win.querySelector(".retro-win-close").addEventListener("click", () => {
+          win.remove();
+        });
+
+        dt.appendChild(win);
+      });
+    });
+  }
+
   /* --- MODO EASY --- */
   function chooseEasy() {
     phase = "done";
     try { sessionStorage.setItem("lostGirlDifficulty", "easy"); } catch (err) {}
     playCoward();
+    showHeroModePanel("easy");
     root.classList.add("lg-chosen", "lg-leaving");
     document.documentElement.classList.remove("lg-intro-active");
 
@@ -325,16 +816,13 @@
     document.documentElement.classList.remove("lg-intro-active");
     if (level === "easy") {
       document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
-      const readyBox = document.getElementById("lgReadyBox");
-      if (readyBox) readyBox.remove();
+      showHeroModePanel("easy");
       if (normalAmbientAudio) { normalAmbientAudio.pause(); }
       root.style.display = "none";
       root.classList.remove("lg-normal-mode", "lg-hard-mode");
       window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "easy" } }));
     } else if (level === "normal") {
       document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
-      const readyBox = document.getElementById("lgReadyBox");
-      if (readyBox) readyBox.remove();
       root.style.display = "block";
       root.classList.remove("lg-hard-mode", "lg-leaving");
       root.classList.add("lg-chosen", "lg-normal-mode");
@@ -350,12 +838,13 @@
         }
         normalAmbientAudio.play().catch(() => {});
       } catch (e) {}
+      triggerTvPowerOn();
+      showHeroModePanel("normal");
       initShadowEyes();
       initFlashlightFlicker();
       window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "normal" } }));
     } else if (level === "hard") {
       if (normalAmbientAudio) { normalAmbientAudio.pause(); }
-      document.body.classList.add("lg-hide-welcome");
       root.style.display = "block";
       root.classList.remove("lg-normal-mode", "lg-leaving");
       root.classList.add("lg-chosen", "lg-hard-mode");
@@ -364,16 +853,16 @@
       const fl = q("#lgFlash");
       if (fl) fl.classList.add("on");
 
-      showReadyPrompt(function() {
-        document.body.classList.add("lg-hard-blackout");
-        const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
-        new Audio(chosenAudioSrc).play().catch(() => {});
-        initShadowEyes();
-        initFlashlightFlicker();
-        initAbandonedTabWatcher();
-        initInactivityWatcher();
-        window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
-      });
+      triggerTvPowerOn();
+      showHeroModePanel("hard");
+
+      const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
+      new Audio(chosenAudioSrc).play().catch(() => {});
+      initShadowEyes();
+      initFlashlightFlicker();
+      initAbandonedTabWatcher();
+      initInactivityWatcher();
+      window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
     }
   };
 
@@ -396,6 +885,9 @@
       normalAmbientAudio.play().catch(() => {});
     } catch (e) {}
 
+    triggerTvPowerOn();
+    showHeroModePanel("normal");
+
     initShadowEyes();
     initFlashlightFlicker();
 
@@ -407,7 +899,6 @@
     phase = "hard";
     try { sessionStorage.setItem("lostGirlDifficulty", "hard"); } catch (err) {}
     root.classList.add("lg-chosen");
-    document.body.classList.add("lg-hide-welcome");
 
     const smile = q("#lgSmile");
     smile.classList.add("show");
@@ -420,20 +911,18 @@
       root.classList.add("lg-hard-mode");
       document.documentElement.classList.remove("lg-intro-active");
 
-      // Mostrar prompt terminal "Ready?" en el centro
-      showReadyPrompt(function() {
-        document.body.classList.add("lg-hard-blackout");
+      triggerTvPowerOn();
+      showHeroModePanel("hard");
 
-        const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
-        new Audio(chosenAudioSrc).play().catch(() => {});
+      const chosenAudioSrc = SRC.findAudios[Math.floor(Math.random() * SRC.findAudios.length)];
+      new Audio(chosenAudioSrc).play().catch(() => {});
 
-        initShadowEyes();
-        initFlashlightFlicker();
-        initAbandonedTabWatcher();
-        initInactivityWatcher();
+      initShadowEyes();
+      initFlashlightFlicker();
+      initAbandonedTabWatcher();
+      initInactivityWatcher();
 
-        window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
-      });
+      window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "hard" } }));
     }, HARD_SMILE_DURATION);
   }
 
@@ -530,26 +1019,82 @@
     function doFlicker() {
       if (flickering) return;
       flickering = true;
+
+      const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase;
+      const isHard = curLvl === "hard";
+      const isNormal = curLvl === "normal";
+
+      // En Normal y Difícil: fallo eléctrico y jalón involuntario del haz y cursor
+      if (isNormal || isHard) {
+        // En normal 55px-75px, en hard 75px-95px
+        const maxDist = isHard ? (75 + Math.random() * 20) : (55 + Math.random() * 20);
+        const angle = Math.random() * Math.PI * 2;
+        const jx = Math.round(Math.cos(angle) * maxDist);
+        const jy = Math.round(Math.sin(angle) * maxDist);
+
+        flashOffset = { x: jx, y: jy };
+        updateFlash();
+        playSpasmClick();
+
+        const gc = getGhostCursor();
+        gc.style.left = (pointer.x + jx) + "px";
+        gc.style.top = (pointer.y + jy) + "px";
+        gc.classList.add("active");
+      }
+
       flash.classList.add("flicker-dim");
+
       setTimeout(() => {
         flash.classList.remove("flicker-dim");
         flash.classList.add("flicker-off");
+
+        if (isNormal || isHard) {
+          // Tirón secundario opuesto errático
+          const jitterMult = isHard ? 0.85 : 0.6;
+          flashOffset = {
+            x: -Math.round(flashOffset.x * jitterMult) + (isHard ? Math.round((Math.random() - 0.5) * 30) : 0),
+            y: -Math.round(flashOffset.y * jitterMult) + (isHard ? Math.round((Math.random() - 0.5) * 30) : 0)
+          };
+          updateFlash();
+          if (ghostCursorEl) {
+            ghostCursorEl.style.left = (pointer.x + flashOffset.x) + "px";
+            ghostCursorEl.style.top = (pointer.y + flashOffset.y) + "px";
+          }
+        }
+
         setTimeout(() => {
           flash.classList.remove("flicker-off");
+
+          if (isNormal || isHard) {
+            // Tercer tirón menor antes de estabilizar
+            flashOffset = {
+              x: Math.round(flashOffset.x * 0.35),
+              y: Math.round(flashOffset.y * 0.35)
+            };
+            updateFlash();
+          }
+
           setTimeout(() => {
             flash.classList.add("flicker-off");
             setTimeout(() => {
               flash.classList.remove("flicker-off");
+              flashOffset = { x: 0, y: 0 };
+              updateFlash();
+              if (ghostCursorEl) {
+                ghostCursorEl.classList.remove("active");
+              }
               flickering = false;
               scheduleNext();
-            }, 550);
+            }, isHard ? 380 : 280);
           }, 80);
         }, 110);
       }, 90);
     }
 
     function scheduleNext() {
-      const wait = 18000 + Math.random() * 22000;
+      const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase;
+      // En modo difícil (Pesadilla) ocurre con mayor frecuencia (12-18s); en normal cada (18-25s)
+      const wait = curLvl === "hard" ? (12000 + Math.random() * 6000) : (18000 + Math.random() * 7000);
       setTimeout(doFlicker, wait);
     }
     scheduleNext();

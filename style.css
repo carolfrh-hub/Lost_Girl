@@ -2368,3 +2368,521 @@ body.reduce-motion .crt-power-overlay {
 body.reduce-motion #rooHandDrawnBorder feTurbulence animate {
   display: none !important;
 }
+
+
+
+
+/* ============================================================
+   LOST GIRL — TV TURN-ON, BOTONES NEÓN FLOTANTES & ESCRITORIO RETRO
+   ============================================================ */
+
+/* Animación TV encendiéndose para el contenedor de bienvenida */
+.win.hero.tv-power-on {
+  animation: rooTvPowerOnAnim 0.75s cubic-bezier(0.18, 0.9, 0.22, 1) forwards !important;
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+}
+
+@keyframes rooTvPowerOnAnim {
+  0% {
+    transform: scale(0.96, 0.003);
+    filter: brightness(8) contrast(3) drop-shadow(0 0 35px rgba(255, 30, 30, 1));
+    opacity: 0.1;
+  }
+  22% {
+    transform: scale(1.02, 0.006);
+    filter: brightness(10) contrast(3) drop-shadow(0 0 45px rgba(255, 50, 50, 1));
+    opacity: 1;
+  }
+  48% {
+    transform: scale(0.99, 0.65);
+    filter: brightness(3) contrast(1.6) drop-shadow(0 0 20px rgba(255, 30, 30, 0.6));
+    opacity: 0.95;
+  }
+  72% {
+    transform: scale(1.01, 1.03);
+    filter: brightness(1.4) contrast(1.2) drop-shadow(0 0 10px rgba(255, 30, 30, 0.3));
+    opacity: 1;
+  }
+  86% {
+    transform: scale(1, 0.995);
+    filter: brightness(0.95) contrast(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+    filter: brightness(1) contrast(1);
+    opacity: 1;
+  }
+}
+
+/* Transición suave al regresar */
+.win.hero.tv-power-off {
+  animation: rooTvPowerOffAnim 0.38s ease-in forwards !important;
+}
+
+@keyframes rooTvPowerOffAnim {
+  0% { transform: scale(1, 1); opacity: 1; }
+  60% { transform: scale(1, 0.005); opacity: 0.9; filter: brightness(4); }
+  100% { transform: scale(0, 0.005); opacity: 0; }
+}
+
+/* Animación como si se metiera en la pantalla al dar Iniciar */
+.screen-zoom-dive {
+  animation: rooZoomIntoScreen 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards !important;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+@keyframes rooZoomIntoScreen {
+  0% {
+    transform: scale(1);
+    filter: brightness(1) contrast(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(2.4);
+    filter: brightness(4) contrast(2.2) drop-shadow(0 0 50px #ff2222);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(9.5);
+    filter: brightness(14) blur(10px);
+    opacity: 0;
+  }
+}
+
+/* Panel de Opciones en el Contenedor (Normal y Difícil) */
+.hero-mode-panel {
+  width: 100%;
+  padding: 24px 10px 18px;
+  animation: rooPanelFadeIn 0.4s ease-out forwards;
+}
+
+@keyframes rooPanelFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-mode-menu {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: clamp(12px, 3vw, 28px);
+  flex-wrap: wrap;
+  min-height: 140px;
+  padding: 10px 0;
+}
+
+/* Estilo base de los botones retro neón */
+.hero-mode-btn {
+  position: relative;
+  font-family: "VT323", monospace;
+  font-size: clamp(20px, 2.4vw, 27px);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(12, 2, 4, 0.88);
+  border: 1px solid rgba(255, 60, 60, 0.5);
+  padding: 10px 24px;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 0 8px rgba(255, 30, 30, 0.45));
+  will-change: transform, filter;
+  transition: color 0.2s, background 0.2s, filter 0.2s;
+}
+
+.hero-mode-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid rgba(255, 70, 70, 0.7);
+  filter: url(#rooHandDrawnBorder);
+  pointer-events: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Botón Regresar: caído hacia la izquierda y flotando */
+.hero-btn-back {
+  color: #d0c8c8 !important;
+  transform: rotate(-3.5deg) translateY(6px);
+  animation: rooFloatLeft 3.6s ease-in-out infinite alternate, rooNeonGlow 3s infinite alternate;
+}
+
+/* Botón Iniciar: prominente al centro, caído hacia la derecha y flotando con pulso neón */
+.hero-btn-start {
+  font-size: clamp(26px, 3.4vw, 34px) !important;
+  padding: 14px 38px !important;
+  color: #ff3333 !important;
+  border-color: rgba(255, 40, 40, 0.95) !important;
+  transform: rotate(2deg) translateY(-4px);
+  animation: rooFloatCenter 3s ease-in-out infinite alternate, rooNeonPulse 2s infinite alternate;
+}
+.hero-btn-start::before {
+  border-color: #ff3333 !important;
+  box-shadow: 0 0 14px rgba(255, 40, 40, 0.6), inset 0 0 10px rgba(255, 40, 40, 0.3) !important;
+}
+
+/* Botón Leer Entradas: caído hacia la derecha y flotando */
+.hero-btn-read {
+  color: #d0c8c8 !important;
+  transform: rotate(-2deg) translateY(8px);
+  animation: rooFloatRight 4.2s ease-in-out infinite alternate, rooNeonGlow 3.5s infinite alternate;
+}
+
+/* Animaciones flotantes independientes (ligeramente caídas y flotando) */
+@keyframes rooFloatLeft {
+  0% { transform: rotate(-3.5deg) translateY(6px); }
+  50% { transform: rotate(-1.8deg) translateY(-5px); }
+  100% { transform: rotate(-4.2deg) translateY(11px); }
+}
+
+@keyframes rooFloatCenter {
+  0% { transform: rotate(2.2deg) translateY(-6px); }
+  50% { transform: rotate(0.6deg) translateY(6px); }
+  100% { transform: rotate(3deg) translateY(-8px); }
+}
+
+@keyframes rooFloatRight {
+  0% { transform: rotate(-2deg) translateY(8px); }
+  50% { transform: rotate(-3.6deg) translateY(-3px); }
+  100% { transform: rotate(-1.4deg) translateY(13px); }
+}
+
+/* Brillo neón parpadeante suave */
+@keyframes rooNeonGlow {
+  0%, 100% {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 14px rgba(255, 50, 50, 0.55);
+    filter: drop-shadow(0 0 7px rgba(255, 50, 50, 0.45));
+  }
+  50% {
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.45), 0 0 8px rgba(255, 50, 50, 0.25);
+    filter: drop-shadow(0 0 2px rgba(255, 50, 50, 0.2));
+  }
+}
+
+@keyframes rooNeonPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px #ffffff, 0 0 20px #ff2222, 0 0 30px rgba(255, 0, 0, 0.85);
+    filter: drop-shadow(0 0 16px rgba(255, 30, 30, 0.85));
+  }
+  38% {
+    text-shadow: 0 0 4px #ff8888, 0 0 10px #ff2222;
+    filter: drop-shadow(0 0 6px rgba(255, 30, 30, 0.4));
+  }
+  42% {
+    text-shadow: 0 0 1px #882222;
+    opacity: 0.82;
+  }
+  46% {
+    text-shadow: 0 0 10px #ffffff, 0 0 24px #ff1111;
+    opacity: 1;
+  }
+}
+
+.hero-mode-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 40, 40, 0.26) !important;
+  text-shadow: 0 0 14px #ffffff, 0 0 24px #ff0000 !important;
+  filter: drop-shadow(0 0 20px #ff3333) !important;
+}
+
+/* ============================================================
+   PANTALLA DE NIVEL FÁCIL (YOU CANNOT ESCAPE REALITY)
+   ============================================================ */
+.lg-easy-escape-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: lgFadeInFast 0.8s ease-out forwards;
+}
+
+@keyframes lgFadeInFast {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lg-escape-content {
+  text-align: center;
+  padding: 24px;
+  max-width: 680px;
+}
+
+.lg-escape-main-msg {
+  font-family: "VT323", monospace;
+  font-size: clamp(28px, 4.4vw, 44px);
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+  animation: lgEscapeMainReveal 2s ease-out forwards;
+}
+
+@keyframes lgEscapeMainReveal {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.lg-escape-sub-msg {
+  margin-top: 26px;
+  font-family: "VT323", monospace;
+  font-size: clamp(17px, 2.3vw, 25px);
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: lgEscapeSubReveal 5.5s 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes lgEscapeSubReveal {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 0.38; transform: translateY(0); text-shadow: 0 0 6px rgba(255, 255, 255, 0.25); }
+}
+
+.lg-escape-back-btn {
+  margin-top: 52px;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.38);
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  cursor: pointer;
+  opacity: 0;
+  animation: lgEscapeSubReveal 4s 4.2s forwards;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.lg-escape-back-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   SIMULADOR DE ESCRITORIO DE COMPUTADORA VIEJA (OLD PC OS)
+   ============================================================ */
+.lg-retro-desktop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0d1117;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(20, 26, 35, 0.8), #07090d),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15) 0px, rgba(0, 0, 0, 0.15) 1px, transparent 1px, transparent 2px);
+  z-index: 2147483645;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rooDesktopBoot 0.7s ease-out forwards;
+  font-family: 'Pixel Operator', 'VT323', monospace;
+  color: #e0e0e0;
+}
+
+@keyframes rooDesktopBoot {
+  0% { opacity: 0; filter: brightness(4) blur(4px); }
+  100% { opacity: 1; filter: brightness(1) blur(0); }
+}
+
+/* Scanlines del monitor de computadora vieja */
+.lg-retro-desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+  z-index: 200;
+}
+
+/* Barra superior del sistema retro */
+.retro-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px;
+  background: #161b22;
+  border-bottom: 2px solid #30363d;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ff4444;
+  z-index: 100;
+  user-select: none;
+}
+
+.retro-top-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.retro-shutdown-btn {
+  background: transparent;
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  padding: 2px 10px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, color 0.15s;
+}
+.retro-shutdown-btn:hover {
+  background: #ff4444;
+  color: #000000;
+}
+
+/* Área de trabajo del escritorio */
+.retro-desktop-canvas {
+  flex: 1;
+  position: relative;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 24px;
+}
+
+/* Iconos de carpeta en el escritorio */
+.retro-desktop-icon {
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.retro-desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.retro-desktop-icon.selected {
+  background: rgba(255, 50, 50, 0.25);
+  border-color: #ff4444;
+}
+
+.retro-folder-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7));
+}
+
+.retro-folder-label {
+  margin-top: 6px;
+  font-family: 'VT323', monospace;
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+  word-break: break-word;
+}
+
+/* Ventana emergente al abrir una carpeta */
+.retro-folder-window {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: min(540px, 90vw);
+  background: #0d1117;
+  border: 2px solid #ff4444;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 50, 50, 0.35);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  animation: rooWinPop 0.2s ease-out forwards;
+}
+
+@keyframes rooWinPop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.retro-win-titlebar {
+  background: #ff2222;
+  color: #000000;
+  padding: 4px 10px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.retro-win-close {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.retro-win-body {
+  padding: 16px;
+  max-height: 380px;
+  overflow-y: auto;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  color: #e6edf3;
+  background: #07090d;
+}
+
+.retro-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+}
+.retro-file-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.retro-file-content-view {
+  margin-top: 12px;
+  padding: 12px;
+  background: #020406;
+  border: 1px dashed #ff4444;
+  color: #ff6666;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}

@@ -54,24 +54,35 @@
     <div class="columns">
       <!-- ---------- CONTENIDO CENTRAL ---------- -->
       <main class="col" id="main">
-        <section class="win hero">
+        <section class="win hero" id="rooHeroWin">
           <div class="win-bar"><span class="ico">♥</span><span class="title">bienvenida.exe</span><span class="btns"><b>_</b><b>□</b><b>x</b></span></div>
           <div class="win-body" style="text-align:center">
-            <h1>¡Bienvenid@!</h1>
-            <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo . De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado abrá un nuevo anuncio.</p>
-            <div class="hero-rpg-box" id="rooHeroSavePoint" title="Haz clic en el punto de guardado">
-              <span class="hero-rpg-star">✦</span>
-              <span id="rooHeroFlavorText">* (La luz blanca del monitor parpadea en la oscuridad. Saber que cada visita cambia el sistema te llena de DETERMINACIÓN.)</span>
-              <span class="hero-rpg-hint">[ CLICK PARA INSPECCIONAR EL PUNTO DE GUARDADO ]</span>
+            <!-- CONTENIDO DE BIENVENIDA (SOLO VISIBLE EN MODO FÁCIL; EN NORMAL Y DIFÍCIL NO HAY BIENVENIDA) -->
+            <div class="hero-welcome-content" id="rooHeroWelcomeContent">
+              <h1>¡Bienvenid@!</h1>
+              <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo . De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado abrá un nuevo anuncio.</p>
+              <div class="hero-rpg-box" id="rooHeroSavePoint" title="Haz clic en el punto de guardado">
+                <span class="hero-rpg-star">✦</span>
+                <span id="rooHeroFlavorText">* (La luz blanca del monitor parpadea en la oscuridad. Saber que cada visita cambia el sistema te llena de DETERMINACIÓN.)</span>
+                <span class="hero-rpg-hint">[ CLICK PARA INSPECCIONAR EL PUNTO DE GUARDADO ]</span>
+              </div>
+              <div class="warn">
+                <span>contenido raro</span>
+                <span>maldiciones</span>
+                <span>en progreso</span>
+                <span>alerta de screamers</span>
+                <span id="rooFunAnomalyTag">línea temporal inestable</span>
+              </div>
             </div>
-            <div class="warn">
-              <span>contenido raro</span>
-              <span>maldiciones</span>
-              <span>en progreso</span>
-              <span>alerta de screamers</span>
-              <span id="rooFunAnomalyTag">línea temporal inestable</span>
+
+            <!-- PANEL DE ACCIONES DEL CONTENEDOR (NORMAL Y DIFÍCIL: CAÍDAS, FLOTANDO Y CON BRILLO NEÓN) -->
+            <div class="hero-mode-panel" id="rooHeroModePanel" style="display: none;">
+              <div class="hero-mode-menu" id="rooHeroModeMenu">
+                <button type="button" class="hero-mode-btn hero-btn-back" id="rooBtnBack" title="Regresar a selección de dificultad">&lt; Regresar</button>
+                <button type="button" class="hero-mode-btn hero-btn-start" id="rooBtnStart" title="Iniciar">[ INICIAR ]</button>
+                <button type="button" class="hero-mode-btn hero-btn-read" id="rooBtnRead" title="Leer entradas del blog">Leer entradas &gt;</button>
+              </div>
             </div>
-          </div>
         </section>
 
 

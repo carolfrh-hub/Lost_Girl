@@ -15,7 +15,7 @@ html.lg-intro-active body {
   inset: 0;
   z-index: 2147483000;
   background: transparent;
-  cursor: default;
+  cursor: var(--cursor-default, default);
 }
 
 /* Modo Normal y Hard: el blog queda completamente interactivo debajo */
@@ -424,9 +424,7 @@ body.lg-hard-blackout {
 }
 
 /* Ocultar bienvenida en modo difícil */
-body.lg-hide-welcome .win.hero {
-  display: none !important;
-}
+/* bienvenida se mantiene visible */
 
 /* Animaciones para Even Easier y Screamers */
 @keyframes lgPopIn {
@@ -451,4 +449,32 @@ body.lg-hide-welcome .win.hero {
 }
 .lg-flashlight.lg-instant {
   transition: opacity 0.4s ease !important;
+}
+
+/* Cursor fantasma analógico durante parpadeo / espasmo de linterna */
+.lg-ghost-cursor {
+  position: fixed;
+  width: 20px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2147483020;
+  display: none;
+  opacity: 0;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 0 8px #ff2222) drop-shadow(-2px 0 2px #00ffff);
+  transition: opacity 0.12s ease-out;
+}
+.lg-ghost-cursor.active {
+  display: block;
+  opacity: 1;
+  animation: lgGhostTwitch 0.07s infinite alternate;
+}
+.lg-ghost-cursor svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4px #ff0000);
+}
+@keyframes lgGhostTwitch {
+  0% { transform: translate(-2px, -2px) skewX(-4deg); opacity: 0.95; }
+  100% { transform: translate(3px, 1px) skewX(5deg); opacity: 0.7; filter: drop-shadow(2px 0 8px #ff0033) drop-shadow(-2px 0 4px #00e5ff); }
 }
