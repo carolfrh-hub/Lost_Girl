@@ -459,6 +459,16 @@
     let overlay = document.getElementById("lgFullscreenDiveOverlay");
     if (overlay) overlay.remove();
 
+    let funVal = parseInt(sessionStorage.getItem("lostGirlFunValue"), 10);
+    if (!funVal || isNaN(funVal)) {
+      funVal = window.lostGirlFun || 66;
+    }
+
+    let labelHtml = "";
+    if (funVal === 5) {
+      labelHtml = '<div class="lg-dive-screen-label lg-dive-find-her">FIND HER</div>';
+    }
+
     overlay = document.createElement("div");
     overlay.id = "lgFullscreenDiveOverlay";
     overlay.className = "lg-fullscreen-dive-overlay";
@@ -466,7 +476,7 @@
       '<div class="lg-dive-tunnel-grid"></div>' +
       '<div class="lg-dive-crt-flash"></div>' +
       '<div class="lg-dive-speed-lines"></div>' +
-      '<div class="lg-dive-screen-label">[ TRANSMISIÓN ANALÓGICA CONECTANDO ]</div>';
+      labelHtml;
 
     document.body.appendChild(overlay);
 
@@ -729,10 +739,10 @@
       if (val >= 51) {
         return {
           range: "51-65",
-          code: "SEC-55-NEKO",
-          status: "SUBRUTINA_FELINA // ACTIVA",
-          cssClass: "dt-anomaly-neko",
-          desc: "Subrutina Neko. Un compañero pixelado habita el escritorio e interactúa con el cursor."
+          code: "SEC-55-IDLE",
+          status: "EN ESPERA // SIN ANOMALÍAS",
+          cssClass: "",
+          desc: "Sector inactivo de momento."
         };
       }
       if (val >= 36) {
@@ -747,18 +757,18 @@
       if (val >= 21) {
         return {
           range: "21-35",
-          code: "SEC-28-MIKE",
-          status: "LÚDICO // SALVAPANTALLAS_ACTIVO",
-          cssClass: "dt-anomaly-mike",
-          desc: "Salvapantallas Mike 95. Rutina de rebote pixelado en tubo CRT para evitar quemaduras de fósforo."
+          code: "SEC-28-IDLE",
+          status: "EN ESPERA // SIN ANOMALÍAS",
+          cssClass: "",
+          desc: "Sector inactivo de momento."
         };
       }
       return {
         range: "1-20",
-        code: "SEC-01-ROOT",
+        code: "SEC-01-ROOTS",
         status: "ÓPTIMO // FRECUENCIA_LIMPIA",
         cssClass: "dt-anomaly-stable",
-        desc: "Estado Sereno. Estación de trabajo CRT estándar sin anomalías electromagnéticas invasivas."
+        desc: "SEC-01-ROOTS. Estado sereno con archivo de diagnóstico e instrucciones activas."
       };
     }
 
@@ -799,8 +809,36 @@
 
     const canvas = dt.querySelector("#rooDesktopCanvas");
 
-    // Inyectar icono anómalo en el escritorio según FUN
+    // Archivo de Instrucciones (siempre en el escritorio)
+    const instructionsIcon = document.createElement("div");
+    instructionsIcon.className = "retro-desktop-icon" + (funVal <= 20 ? " retro-instructions-blinking" : "");
+    instructionsIcon.innerHTML =
+      '<img src="Recursos/Game/Folder.png" alt="Instrucciones" class="retro-folder-img" style="filter: drop-shadow(0 0 4px #00ffcc);" draggable="false" />' +
+      '<span class="retro-folder-label" style="color:#00ffcc;">Instrucciones.txt</span>';
+    instructionsIcon.addEventListener("click", () => {
+      playDiskSeekSound();
+      showDesktopDialog(
+        "INSTRUCCIONES.TXT // LOST GIRL OS",
+        "INSTRUCCIONES DE LA ESTACIÓN (LOST GIRL OS):\n\n" +
+        "En los valores fun:\n" +
+        "1 – 20 SEC-01-ROOTS\n" +
+        "El archivo de instrucciones parpadea y también está el archivo de diagnostico donde se muestra un pequeño resumen de lo que pasó antes de llegar a ese punto.\n" +
+        "21 – 35 No tiene nada de momento\n" +
+        "36 – 50 se queda igual\n" +
+        "51 – 65 No tiene nada de moemento\n" +
+        "66 – 78 se queda igual\n" +
+        "79 – 88 se queda igual\n" +
+        "89 – 95 se queda igual\n" +
+        "96 – 100 se queda igual pero el mensaje es \"You are straying from the path.\"\n\n" +
+        "--------------------------------------------------\n" +
+        "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] en la barra superior para cambiar la frecuencia."
+      );
+    });
+    canvas.appendChild(instructionsIcon);
+
+    // Inyectar iconos anómalos según FUN
     if (funVal >= 96) {
+      // 96 - 100: Void Breach pero mensaje "You are straying from the path."
       const voidIcon = document.createElement("div");
       voidIcon.className = "retro-desktop-icon void-anomaly-icon";
       voidIcon.innerHTML =
@@ -814,12 +852,13 @@
           }
         } catch (e) {}
         showDesktopDialog(
-          "BRECHA CRÍTICA // SECTOR VACÍO",
-          "ADVERTENCIA DE INTEGRIDAD:\n\nNO DEBISTE BUSCAR EN ESTE SECTOR.\nELLA YA NO ESTÁ EN LA CARPETA, ESTÁ DENTRO DE TU MONITOR.\n\n[ CODIGO 99-VOID: TRANSMISIÓN INTERCEPTADA ]"
+          "BRECHA CRÍTICA // SECTOR 99",
+          "You are straying from the path."
         );
       });
       canvas.appendChild(voidIcon);
     } else if (funVal >= 89) {
+      // 89 - 95: se queda igual (Gaster / Entry 17)
       const gasterIcon = document.createElement("div");
       gasterIcon.className = "retro-desktop-icon gaster-anomaly-icon";
       gasterIcon.innerHTML =
@@ -831,6 +870,7 @@
       });
       canvas.appendChild(gasterIcon);
     } else if (funVal >= 79) {
+      // 79 - 88: se queda igual (Night CCTV)
       const nightIcon = document.createElement("div");
       nightIcon.className = "retro-desktop-icon";
       nightIcon.innerHTML =
@@ -849,6 +889,7 @@
       });
       canvas.appendChild(nightIcon);
     } else if (funVal >= 66) {
+      // 66 - 78: se queda igual (Decrypt)
       const decryptIcon = document.createElement("div");
       decryptIcon.className = "retro-desktop-icon";
       decryptIcon.innerHTML =
@@ -860,17 +901,9 @@
       });
       canvas.appendChild(decryptIcon);
     } else if (funVal >= 51) {
-      const nekoIcon = document.createElement("div");
-      nekoIcon.className = "retro-desktop-icon";
-      nekoIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Neko" class="retro-folder-img" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#ff88dd;">Neko_OS.exe</span>';
-      nekoIcon.addEventListener("click", () => {
-        spawnDesktopNeko();
-      });
-      canvas.appendChild(nekoIcon);
-      spawnDesktopNeko();
+      // 51 - 65: No tiene nada de momento
     } else if (funVal >= 36) {
+      // 36 - 50: se queda igual (Kernel Panic)
       const panicIcon = document.createElement("div");
       panicIcon.className = "retro-desktop-icon";
       panicIcon.innerHTML =
@@ -882,36 +915,35 @@
       });
       canvas.appendChild(panicIcon);
     } else if (funVal >= 21) {
-      const mikeIcon = document.createElement("div");
-      mikeIcon.className = "retro-desktop-icon";
-      mikeIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Mike" class="retro-folder-img" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#ffff55;">Mike_95.scr</span>';
-      mikeIcon.addEventListener("click", () => {
-        playDiskSeekSound();
-        openMikeScreensaverWindow();
-      });
-      canvas.appendChild(mikeIcon);
+      // 21 - 35: No tiene nada de momento
     } else {
-      const stableIcon = document.createElement("div");
-      stableIcon.className = "retro-desktop-icon";
-      stableIcon.innerHTML =
+      // 1 - 20: SEC-01-ROOTS archivo de diagnóstico con resumen de lo que pasó antes de llegar a este punto
+      const diagIcon = document.createElement("div");
+      diagIcon.className = "retro-desktop-icon";
+      diagIcon.innerHTML =
         '<img src="Recursos/Game/Folder.png" alt="Diag" class="retro-folder-img" draggable="false" />' +
         '<span class="retro-folder-label" style="color:#88ff88;">DIAGNOSTICO.txt</span>';
-      stableIcon.addEventListener("click", () => {
+      diagIcon.addEventListener("click", () => {
         playDiskSeekSound();
         showDesktopDialog(
-          "DIAGNÓSTICO DEL SISTEMA // MODO RAÍZ",
-          "ESTACIÓN LOST GIRL OS v1.04:\n\n" +
-          "* Estado de Tubos CRT: 15.75 kHz (Estable).\n" +
-          "* Frecuencia FUN Actual: " + funVal + " (Sector Sereno).\n" +
-          "* Sin intrusiones electromagnéticas en la memoria RAM.\n\n" +
-          "NOTA:\n" +
-          "El valor de FUN modula las anomalías del monitor analógico.\n" +
-          "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] para sintonizar otras frecuencias."
+          "DIAGNÓSTICO DEL SISTEMA // HISTORIAL PREVIO",
+          "ESTACIÓN LOST GIRL OS // SEC-01-ROOTS\n\n" +
+          "RESUMEN DE SUCESOS ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
+          "1. LA SALA A OSCURAS Y EL ENCUENTRO:\n" +
+          "   Comenzaste en una oscuridad absoluta. Al mover la linterna, una silueta de ojos sin pupila y una sonrisa acechaba en las sombras.\n\n" +
+          "2. EL RUIDO Y LA ADVERTENCIA:\n" +
+          "   Se escucharon crujidos de huesos en la penumbra y ecos distorsionados pidiéndote que buscaras una presencia perdida.\n\n" +
+          "3. LA BIENVENIDA Y LA DETERMINACIÓN:\n" +
+          "   Apareció la ventana de bienvenida de WASD y el punto de guardado de DETERMINACIÓN, ofreciendo la elección de dificultad.\n\n" +
+          "4. LA ELECCIÓN Y LOS ESPASMOS DE LA LUZ:\n" +
+          "   Al elegir dificultad, la linterna comenzó a sufrir fallas violentas, tirando involuntariamente de tu cursor en un forcejeo contra una entidad.\n\n" +
+          "5. EL SALTO INMERSIVO:\n" +
+          "   Al pulsar [ INICIAR ], la pantalla CRT colapsó hacia adentro en una sobrecarga electromagnética, absorbiéndote hacia el escritorio de esta computadora vieja.\n\n" +
+          "ESTADO ACTUAL:\n" +
+          "Sector SEC-01-ROOTS conectado. La señal está estable... de momento."
         );
       });
-      canvas.appendChild(stableIcon);
+      canvas.appendChild(diagIcon);
     }
 
     // Modal de Calibración interactiva de FUN
@@ -967,7 +999,7 @@
     if (funVal >= 96) {
       folderContents.trash.files.push({
         name: "EL_ABISMO_TE_OBSERVA.dat",
-        text: "NO HUBO ERROR DE COMPILACIÓN.\nELLA ES LA DUEÑA DEL DISCO RÍGIDO."
+        text: "You are straying from the path."
       });
     }
 
@@ -1235,38 +1267,6 @@
       dt.appendChild(win);
     }
 
-    function spawnDesktopNeko() {
-      let existingNeko = dt.querySelector(".retro-desktop-neko-sprite");
-      if (existingNeko) return;
-
-      const neko = document.createElement("div");
-      neko.className = "retro-desktop-neko-sprite";
-      neko.innerHTML = '<span style="font-size:32px;">🐱</span><div class="retro-desktop-neko-speech" style="display:none;"></div>';
-      neko.style.left = "60px";
-      neko.style.top = (window.innerHeight - 100) + "px";
-
-      const bubble = neko.querySelector(".retro-desktop-neko-speech");
-      let moveTimer = setInterval(() => {
-        if (!document.body.contains(dt)) {
-          clearInterval(moveTimer);
-          return;
-        }
-        const newX = Math.max(20, Math.min(window.innerWidth - 80, parseInt(neko.style.left || 60, 10) + (Math.random() - 0.5) * 120));
-        const newY = Math.max(60, Math.min(window.innerHeight - 80, parseInt(neko.style.top || 100, 10) + (Math.random() - 0.5) * 80));
-        neko.style.left = newX + "px";
-        neko.style.top = newY + "px";
-      }, 3500);
-
-      neko.addEventListener("click", () => {
-        playFolderOpenSound();
-        bubble.style.display = "block";
-        bubble.textContent = 'ฅ^•ﻌ•^ฅ Miau... FUN=' + funVal + '! Cuidado con los glitches!';
-        setTimeout(() => { bubble.style.display = "none"; }, 2800);
-      });
-
-      dt.appendChild(neko);
-    }
-
     function triggerDesktopKernelPanic() {
       for (let i = 0; i < 3; i++) {
         setTimeout(() => {
@@ -1297,50 +1297,6 @@
       }
     }
 
-    function openMikeScreensaverWindow() {
-      let prev = dt.querySelector(".retro-folder-window");
-      if (prev) prev.remove();
-
-      const win = document.createElement("div");
-      win.className = "retro-folder-window";
-      win.style.width = "min(480px, 90vw)";
-      win.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ TEST_SCREENSAVER // MIKE_95.SCR ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
-        '<div class="retro-win-body">' +
-          '<div class="retro-screensaver-box" id="rooMikeBox">' +
-            '<img src="Recursos/Game/Folder.png" alt="Mike" class="retro-mike-bouncer" id="rooMikeBouncer" />' +
-          '</div>' +
-        '</div>';
-
-      const box = win.querySelector("#rooMikeBox");
-      const bouncer = win.querySelector("#rooMikeBouncer");
-      let x = 20, y = 20, vx = 2.5, vy = 2;
-
-      let animId = setInterval(() => {
-        if (!document.body.contains(win)) {
-          clearInterval(animId);
-          return;
-        }
-        x += vx;
-        y += vy;
-        const maxW = box.clientWidth - 50;
-        const maxH = box.clientHeight - 50;
-        if (x <= 0 || x >= maxW) { vx = -vx; playFolderOpenSound(); }
-        if (y <= 0 || y >= maxH) { vy = -vy; playFolderOpenSound(); }
-        bouncer.style.left = Math.max(0, Math.min(maxW, x)) + "px";
-        bouncer.style.top = Math.max(0, Math.min(maxH, y)) + "px";
-      }, 30);
-
-      win.querySelector(".retro-win-close").addEventListener("click", () => {
-        clearInterval(animId);
-        win.remove();
-      });
-      dt.appendChild(win);
-    }
-
     function openFunCalibratorModal() {
       let prevModal = dt.querySelector(".retro-fun-calibrator-modal");
       if (prevModal) prevModal.remove();
@@ -1357,17 +1313,17 @@
           '<p style="color:#ffaa44;">Frecuencia actual: <strong>' + funVal + '</strong> (' + funInfo.status + ')</p>' +
           '<p style="font-size:14px; color:#aaa;">' + funInfo.desc + '</p>' +
           '<div class="retro-fun-presets-grid">' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal <= 20 ? 'active' : '') + '" data-val="10">10: Raíz (Limpio)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 21 && funVal <= 35 ? 'active' : '') + '" data-val="28">28: Mike (SCR)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 36 && funVal <= 50 ? 'active' : '') + '" data-val="42">42: Panic (Virus)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 51 && funVal <= 65 ? 'active' : '') + '" data-val="55">55: Neko (Gatito)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 66 && funVal <= 78 ? 'active' : '') + '" data-val="72">72: Decrypt (WASD)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 79 && funVal <= 88 ? 'active' : '') + '" data-val="84">84: Noche (Cam 04)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 89 && funVal <= 95 ? 'active' : '') + '" data-val="92">92: Gaster (666)</button>' +
-            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 96 ? 'active' : '') + '" data-val="98">98: Vacío (Brecha)</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal <= 20 ? 'active' : '') + '" data-val="10">1-20: SEC-01-ROOTS</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 21 && funVal <= 35 ? 'active' : '') + '" data-val="28">21-35: En espera</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 36 && funVal <= 50 ? 'active' : '') + '" data-val="42">36-50: Panic</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 51 && funVal <= 65 ? 'active' : '') + '" data-val="55">51-65: En espera</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 66 && funVal <= 78 ? 'active' : '') + '" data-val="72">66-78: Decrypt</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 79 && funVal <= 88 ? 'active' : '') + '" data-val="84">79-88: Noche</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 89 && funVal <= 95 ? 'active' : '') + '" data-val="92">89-95: Gaster</button>' +
+            '<button type="button" class="retro-fun-preset-btn ' + (funVal >= 96 ? 'active' : '') + '" data-val="98">96-100: Straying</button>' +
           '</div>' +
           '<div style="display:flex; gap:10px; align-items:center; margin-top:10px;">' +
-            '<span>O ingresar valor manual (1-100):</span>' +
+            '<span>O ingresar valor manual (1-100) [Prueba FUN=5 para zoom]:</span>' +
             '<input type="number" id="rooInputFunVal" min="1" max="100" value="' + funVal + '" style="width:65px; background:#000; border:1px solid #ff4444; color:#fff; font-family:monospace; padding:3px;" />' +
             '<button type="button" id="rooBtnApplyFunVal" class="retro-shutdown-btn" style="color:#ff4444;">APLICAR</button>' +
           '</div>' +
