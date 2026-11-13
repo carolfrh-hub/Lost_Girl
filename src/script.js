@@ -653,20 +653,20 @@ function bindWindows(root) {
           if (Math.random() < 0.25 && !w.dataset.forcedClose) {
             w.dataset.forcedClose = "1";
             const titleEl = w.querySelector(".win-bar .title");
-            const oldTitle = titleEl ? titleEl.textContent : "";
+            const oldTitle = titleEl ? titleEl.innerHTML : "";
             w.style.borderColor = "#ffffff";
             w.style.boxShadow = "0 0 25px rgba(255,255,255,0.8)";
             w.style.transform = "translateX(-4px) rotate(-0.5deg)";
             if (titleEl) {
               titleEl.textContent = "[ ACCESO DENEGADO: NO PUEDES BORRAR ESTO ]";
-              titleEl.style.color = "#ffffff";
+              titleEl.style.color = "var(--bg, #000)";
             }
             setTimeout(() => {
               w.style.transform = "translateX(4px) rotate(0.5deg)";
               setTimeout(() => {
                 w.style.transform = "";
                 if (titleEl) {
-                  titleEl.textContent = oldTitle;
+                  titleEl.innerHTML = oldTitle;
                   titleEl.style.color = "";
                 }
               }, 150);

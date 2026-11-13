@@ -3501,3 +3501,289 @@ body.lg-screen-diving {
 .warn a.roo-blog-tag span {
   cursor: pointer;
 }
+
+
+/* ==========================================================================
+   REDISEÑO LIGERO — TERMINAL ATERRADORA (capa final, solo CSS)
+   - Usa variables de paleta (--text, --bg, --muted, --wine) para que
+     B&W / Verde / Ámbar / Papel sigan funcionando.
+   - Animaciones solo con opacity/transform (baratas para la GPU).
+   ========================================================================== */
+
+/* ---------- Selección y scrollbar estilo terminal ---------- */
+::selection { background: var(--text, #fff); color: var(--bg, #000); }
+html { scrollbar-color: var(--muted, #888) var(--bg, #000); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg, #000); }
+::-webkit-scrollbar-thumb { background: var(--wine, #555); border: 2px solid var(--bg, #000); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted, #aaa); }
+
+/* ---------- Viñeta CRT: bordes oscuros que "cierran" la pantalla ---------- */
+.lg-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99970;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 85%, rgba(0, 0, 0, 0.9) 100%);
+  animation: lgVignetteBreath 9s ease-in-out infinite;
+}
+@keyframes lgVignetteBreath {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 1; }
+  52%      { opacity: 0.6; }   /* micro-parpadeo, como si la luz fallara */
+  53%      { opacity: 1; }
+}
+[data-palette="paper"] .lg-vignette { opacity: 0.35; animation: none; }
+
+/* ---------- Título principal con glitch monocromo ---------- */
+.Header h1.title .lg-glitch-title {
+  position: relative;
+  display: inline-block;
+  color: var(--text, #fff);
+  animation: lgTitleFlicker 7s steps(1) infinite;
+}
+.Header h1.title .lg-glitch-title::before,
+.Header h1.title .lg-glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.Header h1.title .lg-glitch-title::before {
+  color: var(--muted, #aaa);
+  animation: lgGlitchA 7s steps(1) infinite;
+}
+.Header h1.title .lg-glitch-title::after {
+  color: var(--text, #fff);
+  mix-blend-mode: difference;
+  animation: lgGlitchB 7s steps(1) infinite;
+}
+@keyframes lgTitleFlicker {
+  0%, 100% { opacity: 1; }
+  61% { opacity: 0.25; }
+  62% { opacity: 1; }
+  63% { opacity: 0.5; }
+  64% { opacity: 1; }
+}
+@keyframes lgGlitchA {
+  0%, 100% { opacity: 0; transform: none; }
+  60% { opacity: 0.9; transform: translate(-4px, 1px); clip-path: inset(10% 0 55% 0); }
+  61% { opacity: 0.9; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
+  62% { opacity: 0; transform: none; }
+}
+@keyframes lgGlitchB {
+  0%, 100% { opacity: 0; transform: none; }
+  60.5% { opacity: 0.8; transform: translate(5px, 0); clip-path: inset(40% 0 30% 0); }
+  61.5% { opacity: 0; transform: none; }
+}
+
+/* Línea de comando bajo el título */
+.lg-header-sub {
+  margin: 10px 0 0;
+  font: 15px/1.2 var(--mono);
+  letter-spacing: 1.5px;
+  color: var(--muted, #aaa);
+  text-transform: lowercase;
+  opacity: 0.85;
+}
+.lg-header-sub .lg-prompt { color: var(--text, #fff); margin-right: 4px; }
+.lg-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--text, #fff);
+  animation: lgCursorBlink 1s steps(1) infinite;
+}
+@keyframes lgCursorBlink { 50% { opacity: 0; } }
+
+/* ---------- Ventanas (.win) con look de terminal ---------- */
+.win {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #060607 0%, #010101 100%);
+  border: 2px solid var(--text, #fff);
+  outline: 1px dashed var(--wine, #555);
+  outline-offset: 3px;
+  box-shadow:
+    5px 5px 0 rgba(0, 0, 0, 0.9),
+    0 0 22px rgba(255, 255, 255, 0.06),
+    inset 0 0 40px rgba(0, 0, 0, 0.85);
+}
+[data-palette="paper"] .win { background: var(--panel, #dad5c9); box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
+
+.win-bar {
+  background: var(--text, #fff);
+  color: var(--bg, #000);
+  border-bottom: 2px solid var(--text, #fff);
+  font: 16px/1 var(--mono);
+  letter-spacing: 1.5px;
+  padding: 4px 6px 4px 8px;
+  text-transform: uppercase;
+}
+.win-bar .title { color: var(--bg, #000); font-weight: bold; flex: 1; text-align: left; }
+.win-bar .lg-path { opacity: 0.55; font-weight: normal; }
+.win-bar .ico {
+  color: var(--bg, #000);
+  text-shadow: none;
+  animation: lgHeartbeat 1.6s ease-in-out infinite;
+}
+@keyframes lgHeartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.3); }
+  20% { transform: scale(0.95); }
+  30% { transform: scale(1.2); }
+}
+.win-bar .btns b {
+  background: var(--bg, #000);
+  color: var(--text, #fff);
+  border-color: var(--bg, #000);
+}
+.win-bar .btns b:hover { background: var(--bg, #000); color: var(--text, #fff); transform: scale(1.12); }
+
+/* ---------- Bienvenida ---------- */
+.hero h1 {
+  font: 58px/0.95 var(--hand);
+  color: var(--text, #fff);
+  letter-spacing: 2px;
+  text-shadow:
+    2px 2px 0 #000,
+    0 0 12px rgba(255, 255, 255, 0.35);
+  transform: rotate(-1.5deg);
+  animation: lgWelcomeShake 11s steps(1) infinite;
+}
+@keyframes lgWelcomeShake {
+  0%, 100% { transform: rotate(-1.5deg) translate(0, 0); }
+  80%   { transform: rotate(-1.5deg) translate(-2px, 1px); }
+  80.5% { transform: rotate(-0.5deg) translate(2px, -1px); }
+  81%   { transform: rotate(-1.5deg) translate(0, 0); }
+}
+.hero-welcome-content > p {
+  font-family: var(--mono);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--muted, #ccc);
+  max-width: 520px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 8px 12px;
+  border-left: 2px solid var(--wine, #555);
+  text-align: left;
+}
+.hero-welcome-content > p::before {
+  content: "> ";
+  color: var(--text, #fff);
+}
+
+/* ---------- Etiquetas del blog como comandos [ tag ] ---------- */
+#rooBlogTagsContainer {
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--wine, #444);
+}
+#rooBlogTagsContainer a.roo-blog-tag span {
+  font: 14px/1 var(--mono);
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  background: transparent;
+  color: var(--text, #fff);
+  border: 1px solid var(--wine, #555);
+  padding: 5px 9px;
+  box-shadow: none;
+  transform: none;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+#rooBlogTagsContainer a.roo-blog-tag span::before { content: "["; opacity: 0.5; margin-right: 4px; }
+#rooBlogTagsContainer a.roo-blog-tag span::after  { content: "]"; opacity: 0.5; margin-left: 4px; }
+#rooBlogTagsContainer a.roo-blog-tag:nth-child(2n) span { transform: none; }
+#rooBlogTagsContainer a.roo-blog-tag:hover span,
+#rooBlogTagsContainer a.roo-blog-tag:focus-visible span {
+  background: var(--text, #fff);
+  color: var(--bg, #000);
+  border-color: var(--text, #fff);
+  transform: none;
+  animation: lgTagJitter 0.25s steps(2) 1;
+}
+@keyframes lgTagJitter {
+  0%   { transform: translate(-1px, 0); }
+  50%  { transform: translate(1px, 1px); }
+  100% { transform: none; }
+}
+
+/* ---------- Footer: línea de estado del sistema ---------- */
+.foot-main {
+  background: var(--bg, #000);
+  border-top: 1px dashed var(--wine, #555);
+  padding: 10px 14px;
+}
+.lg-foot-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font: 13px/1.3 var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted, #888);
+}
+.lg-foot-sep { opacity: 0.4; }
+.lg-foot-warn { color: var(--text, #fff); animation: lgCursorBlink 2.4s steps(1) infinite; }
+.lg-foot-led {
+  width: 8px; height: 8px;
+  background: var(--text, #fff);
+  box-shadow: 0 0 6px var(--text, #fff);
+  animation: lgCursorBlink 1.2s steps(1) infinite;
+}
+
+/* ---------- Panel de acciones: estética de terminal monocroma ---------- */
+.hero-mode-btn {
+  font-family: var(--mono), "VT323", monospace;
+  background: rgba(0, 0, 0, 0.9);
+}
+.hero-mode-btn:hover,
+.hero-mode-btn:focus-visible {
+  outline: none;
+  background: var(--text, #fff);
+  color: var(--bg, #000) !important;
+}
+
+/* ---------- Ventanas modales (terminal / config) ---------- */
+.roo-terminal-window,
+.roo-config-window {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    var(--bg, #000);
+  box-shadow: 0 0 0 4px #000, 0 0 30px rgba(255, 255, 255, 0.12), inset 0 0 60px rgba(0, 0, 0, 0.9);
+  animation: lgModalOpen 0.18s steps(3) 1;
+}
+@keyframes lgModalOpen {
+  0%   { opacity: 0; transform: scaleY(0.04); }
+  60%  { opacity: 1; transform: scaleY(1.02); }
+  100% { transform: none; }
+}
+.roo-config-row .roo-foot-pill { min-width: 170px; text-align: center; }
+
+/* ---------- Accesibilidad: apagar efectos ---------- */
+body.reduce-motion .lg-vignette,
+body.reduce-motion .lg-glitch-title,
+body.reduce-motion .lg-glitch-title::before,
+body.reduce-motion .lg-glitch-title::after,
+body.reduce-motion .hero h1,
+body.reduce-motion .win-bar .ico,
+body.reduce-motion .lg-cursor,
+body.reduce-motion .lg-foot-warn,
+body.reduce-motion .lg-foot-led {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-vignette, .lg-glitch-title, .lg-glitch-title::before, .lg-glitch-title::after,
+  .hero h1, .win-bar .ico, .lg-cursor, .lg-foot-warn, .lg-foot-led { animation: none !important; }
+}
+
+@media (max-width: 600px) {
+  .lg-header-sub { font-size: 12px; letter-spacing: 1px; }
+  .hero h1 { font-size: 44px; }
+  .lg-foot-status { font-size: 11px; }
+}
