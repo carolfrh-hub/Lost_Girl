@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
+<!--
+=============================================================================
+ARCHIVO DE REFERENCIA / HISTÓRICO
+-----------------------------------------------------------------------------
+Este archivo es una copia de respaldo y material de REFERENCIA técnica de la
+plantilla original de Blogger (Lost Girl / Wasd Blog).
+Se conserva únicamente con fines de consulta histórica, respaldo y referencia
+de código/estilos.
+=============================================================================
+-->
 <html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
     <meta expr:content='data:blog.isMobile         ? &quot;width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0&quot;         : &quot;width=1100&quot;' name='viewport'/>
