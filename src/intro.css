@@ -86,7 +86,7 @@ html.lg-intro-active body {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border: 2.5px solid rgba(255, 255, 255, 0.7);
   filter: url(#rooHandDrawnBorder);
   pointer-events: none;
   transition: border-color 0.2s, background 0.2s;
@@ -232,7 +232,7 @@ html.lg-intro-active body {
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 3px solid rgba(255, 255, 255, 0.85);
   filter: url(#rooHandDrawnBorder);
   pointer-events: none;
   transition: background 0.2s, border-color 0.2s;

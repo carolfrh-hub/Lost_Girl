@@ -27,7 +27,7 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="3" result="noise" seed="1">
           <animate attributeName="seed" values="1;4;8;15;3;9;2" dur="0.65s" repeatCount="indefinite" />
         </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -57,21 +57,19 @@
         <section class="win hero" id="rooHeroWin">
           <div class="win-bar"><span class="ico">♥</span><span class="title">bienvenida.exe</span><span class="btns"><b>_</b><b>□</b><b>x</b></span></div>
           <div class="win-body" style="text-align:center">
-            <!-- CONTENIDO DE BIENVENIDA (SOLO VISIBLE EN MODO FÁCIL; EN NORMAL Y DIFÍCIL NO HAY BIENVENIDA) -->
+            <!-- CONTENIDO DE BIENVENIDA (SOLO VISIBLE EN MODO FÁCIL O AL DAR CLIC EN ENTRADAS) -->
             <div class="hero-welcome-content" id="rooHeroWelcomeContent">
               <h1>¡Bienvenid@!</h1>
-              <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo . De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado abrá un nuevo anuncio.</p>
-              <div class="hero-rpg-box" id="rooHeroSavePoint" title="Haz clic en el punto de guardado">
-                <span class="hero-rpg-star">✦</span>
-                <span id="rooHeroFlavorText">* (La luz blanca del monitor parpadea en la oscuridad. Saber que cada visita cambia el sistema te llena de DETERMINACIÓN.)</span>
-                <span class="hero-rpg-hint">[ CLICK PARA INSPECCIONAR EL PUNTO DE GUARDADO ]</span>
-              </div>
-              <div class="warn">
-                <span>contenido raro</span>
-                <span>maldiciones</span>
-                <span>en progreso</span>
-                <span>alerta de screamers</span>
-                <span id="rooFunAnomalyTag">línea temporal inestable</span>
+              <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo. De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado habrá un nuevo anuncio.</p>
+              <div class="warn" id="rooBlogTagsContainer">
+                <a href="https://lostgirl-wasd.blogspot.com/" class="roo-blog-tag"><span>Home</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Carograf%C3%ADa" class="roo-blog-tag"><span>Carografías</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/CaroInvocaci%C3%B3n" class="roo-blog-tag"><span>CaroInvocaciones</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/CaroTeor%C3%ADa" class="roo-blog-tag"><span>CaroTeorías</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Michgajero" class="roo-blog-tag"><span>Michgajero</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Copy" class="roo-blog-tag"><span>No soy creativa</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Fanfic" class="roo-blog-tag"><span>Fanfic</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Yo%20merengues" class="roo-blog-tag"><span>Yo merengues</span></a>
               </div>
             </div>
 
@@ -81,6 +79,7 @@
                 <button type="button" class="hero-mode-btn hero-btn-back" id="rooBtnBack" title="Regresar a selección de dificultad">&lt; Regresar</button>
                 <button type="button" class="hero-mode-btn hero-btn-start" id="rooBtnStart" title="Iniciar">[ INICIAR ]</button>
                 <button type="button" class="hero-mode-btn hero-btn-read" id="rooBtnRead" title="Leer entradas del blog">Leer entradas &gt;</button>
+                <button type="button" class="hero-mode-btn hero-btn-config" id="rooBtnConfig" title="Configuración del sistema">[ Configuración ]</button>
               </div>
             </div>
         </section>
@@ -91,13 +90,6 @@
     </div>
 
     <footer class="foot-main">
-      <!-- CONTROLES RETRO DEL SISTEMA: PALETA, AUDIO Y ACCESIBILIDAD -->
-      <div class="roo-footer-controls">
-        <button type="button" class="roo-foot-pill" id="rooFootPaletteBtn" title="Cambiar fósforo de monitor">[ PALETA: B&amp;W ]</button>
-        <button type="button" class="roo-foot-pill" id="rooFootSfxBtn" title="Efectos de sonido 8-bits">[ SFX: ON ]</button>
-        <button type="button" class="roo-foot-pill" id="rooFootMotionBtn" title="Reducir movimiento">[ MOVIMIENTO: ON ]</button>
-        <button type="button" class="roo-foot-pill" id="rooFootTermBtn" title="Abrir terminal CLI">[ &gt;_ TERMINAL ]</button>
-      </div>
     </footer>
   </div>
 </div>
@@ -400,11 +392,46 @@
 <!-- ============================================================ -->
 <!-- TERMINAL INTERACTIVA DE COMANDOS (CLI // terminal.exe)       -->
 <!-- ============================================================ -->
+
+<!-- ============================================================ -->
+<!-- MODAL DE CONFIGURACIÓN RETRO DEL SISTEMA                     -->
+<!-- ============================================================ -->
+<div id="rooConfigModal" class="roo-config-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="rooConfigTitle">
+  <div class="roo-config-window">
+    <div class="roo-config-bar">
+      <span class="roo-config-title" id="rooConfigTitle">[ CONFIGURACIÓN DEL SISTEMA // LOST GIRL ]</span>
+      <button type="button" id="rooConfigClose" class="roo-config-close" aria-label="Cerrar configuración">✕</button>
+    </div>
+    <div class="roo-config-body">
+      <p class="roo-config-desc">Personaliza los parámetros de visualización, audio y consola:</p>
+      <div class="roo-config-options">
+        <div class="roo-config-row">
+          <span class="roo-config-label">FÓSFORO DEL MONITOR:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootPaletteBtn" title="Cambiar fósforo de monitor">[ PALETA: B&amp;W ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">AUDIO SINTETIZADO 8-BITS:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootSfxBtn" title="Efectos de sonido 8-bits">[ SFX: ON ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">ACCESIBILIDAD / MOVIMIENTO:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootMotionBtn" title="Reducir movimiento">[ MOVIMIENTO: ON ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">CONSOLA / TERMINAL CLI:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootTermBtn" title="Abrir terminal CLI">[ &gt;_ TERMINAL ]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="rooTerminalModal" class="roo-terminal-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="rooTerminalTitle">
   <div class="roo-terminal-window">
     <div class="roo-terminal-bar">
       <span class="roo-terminal-title" id="rooTerminalTitle">[ TERMINAL.EXE // LOST GIRL ROOT CLI ]</span>
       <span class="roo-terminal-status-dot">●</span>
+      <button type="button" id="rooTerminalSaveBtn" class="roo-terminal-save-btn" title="Guardar punto de Determinación">[ ✦ GUARDAR ]</button>
       <button type="button" id="rooTerminalClose" class="roo-terminal-close" aria-label="Cerrar terminal">✕</button>
     </div>
     <div class="roo-terminal-output" id="rooTerminalOutput" role="log" aria-live="polite">

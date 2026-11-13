@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    LOST GIRL — INTRO & SISTEMA DE NIVELES
    ============================================================ */
 (function () {
@@ -365,15 +365,18 @@
     const welcomeContent = document.getElementById("rooHeroWelcomeContent");
     const panel = document.getElementById("rooHeroModePanel");
     const menu = document.getElementById("rooHeroModeMenu");
+    const tagsBox = document.getElementById("rooBlogTagsContainer") || (welcomeContent ? welcomeContent.querySelector(".warn") : null);
 
     if (level === "easy") {
-      // En modo fácil: se conserva la bienvenida de WASD intacta
+      // En modo fácil: bienvenida visible con las etiquetas
       if (welcomeContent) welcomeContent.style.display = "block";
+      if (tagsBox) tagsBox.style.display = "flex";
       if (panel) panel.style.display = "block";
       if (menu) menu.style.display = "flex";
     } else {
-      // En modo normal y difícil: no hay bienvenida en el contenedor principal
+      // En modo normal y difícil: bienvenida oculta hasta dar clic en Leer entradas
       if (welcomeContent) welcomeContent.style.display = "none";
+      if (tagsBox) tagsBox.style.display = "none";
       if (panel) panel.style.display = "block";
       if (menu) menu.style.display = "flex";
     }
@@ -529,10 +532,38 @@
 
     if (btnRead) {
       btnRead.addEventListener("click", () => {
-        const target = document.querySelector(".columns") || document.getElementById("main");
-        if (target) {
-          const y = target.getBoundingClientRect().top + window.scrollY + 120;
-          window.scrollTo({ top: y, behavior: "smooth" });
+        const welcomeContent = document.getElementById("rooHeroWelcomeContent");
+        const tagsBox = document.getElementById("rooBlogTagsContainer") || (welcomeContent ? welcomeContent.querySelector(".warn") : null);
+        if (welcomeContent) {
+          const isCurrentlyHidden = (welcomeContent.style.display === "none" || !welcomeContent.style.display);
+          welcomeContent.style.display = isCurrentlyHidden ? "block" : "none";
+          if (tagsBox) tagsBox.style.display = isCurrentlyHidden ? "flex" : "none";
+          if (isCurrentlyHidden) {
+            welcomeContent.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    }
+
+    const btnConfig = document.getElementById("rooBtnConfig");
+    const configModal = document.getElementById("rooConfigModal");
+    const configClose = document.getElementById("rooConfigClose");
+
+    if (btnConfig && configModal) {
+      btnConfig.addEventListener("click", () => {
+        configModal.style.display = "flex";
+        if (window.Sfx && typeof window.Sfx.beep === "function") window.Sfx.beep(540, 0.05);
+      });
+    }
+    if (configClose && configModal) {
+      configClose.addEventListener("click", () => {
+        configModal.style.display = "none";
+        if (window.Sfx && typeof window.Sfx.click === "function") window.Sfx.click();
+      });
+      configModal.addEventListener("click", (e) => {
+        if (e.target === configModal) {
+          configModal.style.display = "none";
+          if (window.Sfx && typeof window.Sfx.click === "function") window.Sfx.click();
         }
       });
     }
@@ -808,6 +839,30 @@
     document.body.appendChild(dt);
 
     const canvas = dt.querySelector("#rooDesktopCanvas");
+
+    // Punto de Guardado (SavePoint.exe) en el escritorio para modo Normal y Difícil
+    const savePointIcon = document.createElement("div");
+    savePointIcon.className = "retro-desktop-icon";
+    savePointIcon.id = "rooDesktopSaveIcon";
+    savePointIcon.innerHTML =
+      '<div style="font-size:30px;color:#fff;text-shadow:0 0 10px #ffffff;line-height:1;margin-bottom:4px;">✦</div>' +
+      '<span class="retro-folder-label" style="color:#fff;">SavePoint.exe</span>';
+    savePointIcon.addEventListener("click", () => {
+      playDiskSeekSound();
+      if (window.Sfx && typeof window.Sfx.saveFanfare === "function") window.Sfx.saveFanfare();
+      if (window.SaveEngine && typeof window.SaveEngine.save === "function") {
+        const sv = window.SaveEngine.save();
+        showDesktopDialog(
+          "PUNTO DE GUARDADO // DETERMINACIÓN",
+          "✦ [ARCHIVO GUARDADO CON ÉXITO]\n\n" +
+          "Nivel (LV): " + sv.lv + "\n" +
+          "Guardado #" + sv.saveCount + "\n" +
+          "Fecha/Hora: " + sv.timestamp + "\n\n" +
+          "* Tu Determinación ha sido grabada en el sistema."
+        );
+      }
+    });
+    canvas.appendChild(savePointIcon);
 
     // Archivo de Instrucciones (siempre en el escritorio)
     const instructionsIcon = document.createElement("div");

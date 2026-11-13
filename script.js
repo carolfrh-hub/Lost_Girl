@@ -761,7 +761,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // -------------------------------------------------------------------------
   // 1. WEB AUDIO API SYNTHESIZER (8-BIT SFX NATIVO)
   // -------------------------------------------------------------------------
-  const Sfx = (function() {
+  const Sfx = window.Sfx = (function() {
     let ctx = null;
     let enabled = true;
 
@@ -983,7 +983,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // -------------------------------------------------------------------------
   // 4. PUNTO DE GUARDADO RPG PERSISTENTE (DETERMINACIÓN)
   // -------------------------------------------------------------------------
-  const SaveEngine = (function() {
+  const SaveEngine = window.SaveEngine = (function() {
     const KEY = 'lostGirlSaveData';
 
     function getSave() {
@@ -1270,6 +1270,15 @@ document.addEventListener("DOMContentLoaded", () => {
         closeBtn = document.getElementById('rooTerminalClose');
 
         if (!modal || !input) return;
+
+        // Botón de guardar en la barra de la terminal
+        const termSaveBtn = document.getElementById('rooTerminalSaveBtn');
+        if (termSaveBtn) {
+          termSaveBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            execute('save');
+          });
+        }
 
         // Cerrar modal
         if (closeBtn) {
