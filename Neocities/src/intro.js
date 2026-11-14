@@ -30,7 +30,14 @@
     regNormalMusic: "",
     regHardMusic: "",
     regConnectedBg: "img/connected.gif",
-    regAlma: "img/alma.png"
+    regAlma: "img/alma.png",
+    missingHeader: "img/missing.jpg",
+    missingRandoms: [
+      "img/random_1.jpg",
+      "img/random_2.jpg",
+      "img/random_3.jpg",
+      "img/random_4.jpg"
+    ]
   };
 
   // Tiempos (ms)
@@ -824,9 +831,9 @@
     } catch (e) {}
   }
 
-  function runSoulRegistration(onComplete) {
+  function runSoulRegistration(onComplete, forceRun) {
     const existing = getUserRegistration();
-    if (existing) {
+    if (existing && !forceRun) {
       window.lostGirlUser = existing;
       if (typeof onComplete === "function") onComplete(existing);
       return;
@@ -859,6 +866,7 @@
     reg.style.backgroundImage = 'url("' + SRC.regConnectedBg + '")';
     reg.innerHTML =
       '<div class="lg-soul-reg-vignette"></div>' +
+      '<button type="button" class="lg-soul-skip-btn" id="lgSoulSkipBtn">[ SALTAR INICIO DE SESIÃ“N â­ ]</button>' +
       '<div class="lg-soul-reg-stage">' +
         '<div class="lg-soul-reg-text" id="lgSoulRegText"></div>' +
         '<div class="lg-soul-center-wrap" id="lgSoulCenterWrap">' +
@@ -1094,8 +1102,23 @@
       });
     }
 
-    function finishRegistration(userName) {
+    const skipBtn = reg.querySelector("#lgSoulSkipBtn");
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        if (!active) return;
+        const prev = getUserRegistration();
+        const fallbackName = (prev && prev.name) ? prev.name : "WASD_USER";
+        lgLog("Saltaste el inicio de sesiÃ³n.");
+        finishRegistration(fallbackName, true);
+      });
+    }
+
+    function finishRegistration(userName, skipped) {
       active = false;
+      if (keyHandler) {
+        window.removeEventListener("keydown", keyHandler);
+        keyHandler = null;
+      }
       playSoulMoveBeep(960);
       if (bgAudio) {
         try {
@@ -1265,6 +1288,7 @@
       '<div class="retro-top-bar">' +
         '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ' + funInfo.code + (userReg && userReg.name ? ' // USUARIO: ' + escHtml(userReg.name) : '') + ' ]</span></div>' +
         '<button type="button" class="retro-fun-chip" id="rooDesktopFunChip" title="Calibrar frecuencia FUN">[ FUN: ' + funVal + ' // CALIBRAR ]</button>' +
+        '<button type="button" class="retro-shutdown-btn" id="rooDesktopReloginBtn" title="Repetir preguntas de inicio de sesiÃ³n">â†» REPETIR INICIO DE SESIÃ“N</button>' +
         '<button type="button" class="retro-shutdown-btn" id="rooDesktopShutdownBtn">⏻ CERRAR SESIÓN</button>' +
       '</div>' +
       '<div class="retro-desktop-canvas" id="rooDesktopCanvas">' +
@@ -1437,11 +1461,15 @@
       }, 160 + Math.random() * 120);
     }, 6500 + Math.random() * 3000);
     WIN_OPENERS["instrucciones"] = () => {
+      const curUser = getUserRegistration();
+      const uName = (curUser && curUser.name) ? escHtml(curUser.name) : "operador";
       showDesktopDialog(
         "INSTRUCCIONES.TXT // LOST GIRL OS",
-        "INSTRUCCIONES DE LA ESTACIÓN (LOST GIRL OS):\n" +
-        "Bienvenido. \n" +
-        '<span class="retro-hidden-msg" title="">Debes encontrarla</span>\n' +
+        "INSTRUCCIONES DE LA ESTACIÃ“N (LOST GIRL OS):\n" +
+        "Bienvenido, " + uName + ".\n" +
+        "Computadora encontrada, recopila informaciÃ³n relevante antes de desechar el equipo.\n" +
+        "Revisa el diagnostico proporcionado. \n" +
+        '<span class="retro-hidden-msg" title="">Debes encontrarla. Ella sigue ahÃ­.</span>\n' +
         "--------------------------------------------------\n" +
         "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] en la barra superior para cambiar la frecuencia.",
         "instrucciones"
@@ -1449,7 +1477,6 @@
     };
     instructionsIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["instrucciones"](); });
     canvas.appendChild(instructionsIcon);
-
     /* ===== DIAGNOSTICO.TXT (resumen de lo que pasó antes de llegar aquí) ===== */
     const diagIcon = document.createElement("div");
     diagIcon.className = "retro-desktop-icon";
@@ -1457,40 +1484,62 @@
       '<img src="' + FOLDER_IMG + '" alt="Diag" class="retro-folder-img" style="filter: hue-rotate(90deg) drop-shadow(2px 2px 0 rgba(0,0,0,.7));" draggable="false" />' +
       '<span class="retro-folder-label" style="color:#88ff88;">Diagnostico.txt</span>';
     WIN_OPENERS["diagnostico"] = () => {
-      const log = lgGetLog();
-      const lvl = sessionStorage.getItem("lostGirlDifficulty") || "desconocida";
-      const lvlName = { easy: "EASY", normal: "NORMAL", hard: "HARD" }[lvl] || lvl.toUpperCase();
-      let resumen;
-      if (log.length) {
-        resumen = log.map(e => "[" + e.t + "] " + e.m).join("\n");
-      } else {
-        resumen =
-          "[--:--:--] Oscuridad absoluta. Voces murmurando alrededor de los espirales.\n" +
-          "[--:--:--] Movimiento brusco. Silencio. Dos ojos aparecieron en la negrura.\n" +
-          "[--:--:--] Crujido de huesos. Una voz dio la bienvenida.\n" +
-          "[--:--:--] Elegiste una dificultad y la linterna empezó a fallar.\n" +
-          "[--:--:--] La pantalla te absorbió hasta esta computadora.";
+      function buildDiagText() {
+        const log = lgGetLog();
+        const curUser = getUserRegistration();
+        const lvl = sessionStorage.getItem("lostGirlDifficulty") || "desconocida";
+        const lvlName = { easy: "EASY", normal: "NORMAL", hard: "HARD" }[lvl] || lvl.toUpperCase();
+        let resumen;
+        if (log.length) {
+          resumen = log.map(e => "[" + e.t + "] " + e.m).join("\n");
+        } else {
+          resumen =
+            "[--:--:--] Oscuridad absoluta. Voces murmurando alrededor de los espirales.\n" +
+            "[--:--:--] Movimiento brusco. Silencio. Dos ojos aparecieron en la negrura.\n" +
+            "[--:--:--] Crujido de huesos. Una voz dio la bienvenida.\n" +
+            "[--:--:--] Elegiste una dificultad y la linterna empezÃ³ a fallar.\n" +
+            "[--:--:--] La pantalla te absorbiÃ³ hasta esta computadora.";
+        }
+        return (
+          "ESTACIÃ“N LOST GIRL OS // " + funInfo.code + "\n\n" +
+          "RESUMEN DE LO QUE PASÃ“ ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
+          escHtml(resumen) + "\n\n" +
+          "--------------------------------------------------\n" +
+          "ESTADO ACTUAL:\n" +
+          (curUser && curUser.name ? "Operador registrado: " + escHtml(curUser.name) + " (Don: " + escHtml(curUser.gift || "-") + ", Sangre: " + escHtml(curUser.bloodType || "-") + ")\n" : "") +
+          "Dificultad: " + lvlName + "\n" +
+          "Frecuencia FUN: " + funVal + " (" + funInfo.status + ")\n" +
+          "Guardados: " + (st.saveCount || 0) + (st.savedAt ? " Â· Ãºltimo: " + st.savedAt : "") + "\n" +
+          "Pistas recolectadas: " + (1 + (st.files || []).length) + "\n" +
+          "Memories: " + (st.memoriesUnlocked ? "abierta" : "cerrada con contraseÃ±a") + "\n\n" +
+          "La seÃ±al estÃ¡ estable... de momento."
+        );
       }
-      showDesktopDialog(
-        "DIAGNÓSTICO DEL SISTEMA // HISTORIAL PREVIO",
-        "ESTACIÓN LOST GIRL OS // " + funInfo.code + "\n\n" +
-        "RESUMEN DE LO QUE PASÓ ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
-        escHtml(resumen) + "\n\n" +
-        "--------------------------------------------------\n" +
-        "ESTADO ACTUAL:\n" +
-        (userReg && userReg.name ? "Operador registrado: " + escHtml(userReg.name) + " (Don: " + escHtml(userReg.gift || "-") + ", Sangre: " + escHtml(userReg.bloodType || "-") + ")\n" : "") +
-        "Dificultad: " + lvlName + "\n" +
-        "Frecuencia FUN: " + funVal + " (" + funInfo.status + ")\n" +
-        "Guardados: " + (st.saveCount || 0) + (st.savedAt ? " · último: " + st.savedAt : "") + "\n" +
-        "Pistas recolectadas: " + (1 + (st.files || []).length) + "\n" +
-        "Memories: " + (st.memoriesUnlocked ? "abierta" : "cerrada con contraseña") + "\n\n" +
-        "La señal está estable... de momento.",
-        "diagnostico"
+
+      const win = makeWin(
+        "diagnostico",
+        "DIAGNÃ“STICO DEL SISTEMA // HISTORIAL PREVIO",
+        '<div class="retro-win-body">' +
+          '<div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">' +
+            '<button type="button" class="retro-shutdown-btn" id="rooBtnRefreshDiag" style="color:#88ff88; border-color:#88ff88;">[ â†» REFRESCAR DIAGNÃ“STICO ]</button>' +
+          '</div>' +
+          '<div class="retro-file-content-view" id="rooDiagContentView" style="display:block; white-space:pre-wrap; margin-top:0;">' +
+            buildDiagText() +
+          '</div>' +
+        '</div>',
+        "min(520px, 92vw)"
       );
+      const btnRef = win.querySelector("#rooBtnRefreshDiag");
+      const viewEl = win.querySelector("#rooDiagContentView");
+      if (btnRef && viewEl) {
+        btnRef.addEventListener("click", () => {
+          playDiskSeekSound();
+          viewEl.innerHTML = buildDiagText();
+        });
+      }
     };
     diagIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["diagnostico"](); });
     canvas.appendChild(diagIcon);
-
     /* ===== ICONOS ANÓMALOS SEGÚN FUN ===== */
     function addAnomalyIcon(cls, imgStyle, label, labelColor, onClick) {
       const ic = document.createElement("div");
@@ -1545,6 +1594,19 @@
     dt.querySelector("#rooDesktopFunChip").addEventListener("click", () => {
       openFunCalibratorModal();
     });
+
+    const reloginBtn = dt.querySelector("#rooDesktopReloginBtn");
+    if (reloginBtn) {
+      reloginBtn.addEventListener("click", () => {
+        stopOldPcHum();
+        clearInterval(whisperTimer);
+        dt.remove();
+        lgLog("Reiniciaste el cuestionario de inicio de sesiÃ³n.");
+        runSoulRegistration(() => {
+          openRetroDesktop();
+        }, true);
+      });
+    }
 
     // Botón de salir / cerrar sesión
     dt.querySelector("#rooDesktopShutdownBtn").addEventListener("click", () => {
@@ -1677,22 +1739,28 @@
     }
 
     WIN_OPENERS["cartel"] = () => {
+      const pool = SRC.missingRandoms || [];
+      const chosenImg = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "";
       makeWin("cartel", "SE_BUSCA_Sujeto05.png",
         '<div class="retro-wanted-wrap">' +
-          '<div class="retro-wanted-poster">' +
-            '<div class="wp-pin"></div>' +
-            '<div class="wp-subject">Sujeto 05: WASD</div>' +
-            '<div class="wp-title">SE BUSCA</div>' +
-            '<div class="wp-photo"><span>?</span></div>' +
-            '<div class="wp-question">¿La has visto?</div>' +
-            '<div class="wp-data">' +
-              '<div>Ultima vez vista: <b>XX/03/20XX</b></div>' +
-              '<div>Lugar de avistamiento: <b>Desconocido</b></div>' +
+          '<div class="retro-missing-flyer">' +
+            '<div class="mf-header">' +
+              '<img src="' + SRC.missingHeader + '" alt="MISSING" class="mf-header-img" draggable="false" />' +
+            '</div>' +
+            '<div class="mf-divider"></div>' +
+            '<div class="mf-photo-frame">' +
+              '<img src="' + chosenImg + '" alt="Sujeto 05: WASD" class="mf-photo-img" draggable="false" />' +
+            '</div>' +
+            '<div class="mf-subject">Sujeto 05: WASD</div>' +
+            '<div class="mf-subtitle">Se busca</div>' +
+            '<div class="mf-question">Â¿La has visto?</div>' +
+            '<div class="mf-details">' +
+              '<div>Ultima vez vista: <strong>XX/03/20XX</strong></div>' +
+              '<div>Lugar de avistamiento : <strong>Desconocido</strong></div>' +
             '</div>' +
           '</div>' +
-        '</div>', "min(360px, 90vw)", "retro-wanted-window");
+        '</div>', "min(380px, 92vw)", "retro-wanted-window");
     };
-
     WIN_OPENERS["notas"] = () => {
       const win = makeWin("notas", "MIS_NOTAS.txt // BLOC DE NOTAS",
         '<div class="retro-notepad">' +
