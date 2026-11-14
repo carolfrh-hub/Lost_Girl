@@ -1,4 +1,4 @@
-﻿@charset "UTF-8";
+@charset "UTF-8";
 
 /* ==========================================================================
    BLOQUE DE ESTILOS #1
@@ -3786,4 +3786,503 @@ body.reduce-motion .lg-foot-led {
   .lg-header-sub { font-size: 12px; letter-spacing: 1px; }
   .hero h1 { font-size: 44px; }
   .lg-foot-status { font-size: 11px; }
+}
+
+
+/* ============================================================
+   MEJORAS DEL ESCRITORIO: VENTANAS ARRASTRABLES, GUARDADO,
+   MENSAJE OCULTO, CARTEL SE BUSCA, BLOC DE NOTAS, PISTAS Y CANDADO
+   ============================================================ */
+.retro-win-titlebar,
+.retro-fun-modal-header,
+.retro-error-titlebar,
+.retro-browser-pathbar {
+  cursor: grab;
+}
+.retro-dragging .retro-win-titlebar,
+.retro-dragging .retro-fun-modal-header,
+.retro-dragging .retro-error-titlebar,
+.retro-dragging .retro-browser-pathbar {
+  cursor: grabbing;
+}
+
+/* Punto de guardado en la esquina superior derecha */
+.retro-save-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 90;
+}
+.retro-save-star {
+  font-size: 32px;
+  color: #ffffff;
+  text-shadow: 0 0 12px #ffffff, 0 0 24px #ffdd66;
+  line-height: 1;
+  margin-bottom: 4px;
+  animation: rooSaveStarSpin 3.5s ease-in-out infinite alternate;
+}
+@keyframes rooSaveStarSpin {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+.retro-save-dirty {
+  display: none;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #ffcc44;
+  text-shadow: 1px 1px 0 #000;
+}
+.retro-save-dirty.on {
+  display: block;
+}
+
+/* Mensaje oculto en Instrucciones.txt ("Debes encontrarla") */
+.retro-whisper {
+  color: #ff2244 !important;
+  text-shadow: 0 0 8px #ff0022 !important;
+}
+.retro-hidden-msg {
+  display: block;
+  margin: 4px 0;
+  color: rgba(255, 45, 70, 0.04);
+  letter-spacing: 3px;
+  transition: color 0.35s, text-shadow 0.35s;
+  animation: rooHiddenPulse 9s infinite;
+}
+.retro-hidden-msg:hover,
+.retro-hidden-msg::selection {
+  color: #ff2244;
+  text-shadow: 0 0 10px #ff0022;
+  background: rgba(255, 0, 34, 0.2);
+}
+@keyframes rooHiddenPulse {
+  0%, 92%, 100% { color: rgba(255, 45, 70, 0.04); text-shadow: none; }
+  94% { color: rgba(255, 45, 70, 0.9); text-shadow: 0 0 8px #ff0022; }
+  95% { color: rgba(255, 45, 70, 0.1); }
+  96% { color: rgba(255, 255, 255, 0.85); text-shadow: 0 0 12px #ff0022; }
+}
+
+/* Cartel de SE BUSCA (Sujeto 05: WASD) */
+.retro-wanted-wrap {
+  padding: 18px;
+  background: #07090d;
+  display: flex;
+  justify-content: center;
+}
+.retro-wanted-poster {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(120, 70, 20, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(90, 40, 10, 0.25), transparent 60%),
+    linear-gradient(180deg, #ecd9b0 0%, #dcc28e 50%, #c9a96e 100%);
+  color: #1c1208;
+  border: 3px double #3a2310;
+  box-shadow: inset 0 0 28px rgba(60, 30, 5, 0.55), 0 8px 22px rgba(0, 0, 0, 0.85);
+  padding: 20px 18px 18px;
+  text-align: center;
+  font-family: 'VT323', 'Courier New', serif;
+  transform: rotate(-0.6deg);
+}
+.retro-wanted-poster .wp-pin {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6666, #7a0000);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  margin: -10px auto 8px;
+}
+.retro-wanted-poster .wp-subject {
+  font-size: 19px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #2b180a;
+  padding-bottom: 4px;
+}
+.retro-wanted-poster .wp-title {
+  font-size: 46px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  line-height: 1;
+  margin: 8px 0;
+  color: #2b1006;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.35);
+  border-bottom: 2px solid #2b180a;
+  padding-bottom: 6px;
+}
+.retro-wanted-poster .wp-photo {
+  width: 150px;
+  height: 150px;
+  margin: 10px auto;
+  background:
+    radial-gradient(circle at 50% 42%, #2a2018 0%, #0e0a07 75%);
+  border: 2px solid #2b180a;
+  box-shadow: inset 0 0 20px #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.retro-wanted-poster .wp-photo::before {
+  content: "";
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #050505;
+  top: 22px;
+  box-shadow: 0 68px 0 26px #050505;
+  opacity: 0.85;
+}
+.retro-wanted-poster .wp-photo span {
+  position: relative;
+  font-size: 64px;
+  color: rgba(236, 217, 176, 0.75);
+  text-shadow: 0 0 12px rgba(255, 40, 40, 0.65);
+}
+.retro-wanted-poster .wp-question {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 6px 0 8px;
+  color: #5a0c0c;
+  letter-spacing: 1px;
+}
+.retro-wanted-poster .wp-data {
+  border-top: 2px solid #2b180a;
+  padding-top: 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Bloc de notas del usuario */
+.retro-notepad {
+  display: flex;
+  flex-direction: column;
+  background: #05070a;
+}
+.retro-notepad-area {
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #05070a;
+  color: #e6edf3;
+  border: none;
+  border-bottom: 1px solid #30363d;
+  padding: 14px;
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+  outline: none;
+}
+.retro-notepad-area:focus {
+  background: #070b10;
+}
+.retro-notepad-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: #9aa4b2;
+  background: #0d1117;
+}
+
+/* Zona para arrastrar archivos en la carpeta Pistas */
+.retro-dropzone {
+  margin-top: 12px;
+  padding: 16px 12px;
+  border: 2px dashed rgba(255, 200, 90, 0.45);
+  background: rgba(255, 190, 70, 0.04);
+  color: #ffd27d;
+  text-align: center;
+  font-size: 17px;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.retro-dropzone.over {
+  border-color: #ffcc44;
+  background: rgba(255, 200, 70, 0.16);
+  transform: scale(1.01);
+}
+.retro-drop-pick {
+  display: inline-block;
+  margin-top: 6px;
+  color: #00ffcc;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.retro-pistas-list .retro-file-item {
+  justify-content: space-between;
+}
+.retro-file-del {
+  background: transparent;
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  color: #ff6666;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 1px 6px;
+}
+.retro-file-del:hover {
+  background: #ff4444;
+  color: #000;
+}
+.retro-drop-view {
+  padding: 12px;
+  background: #05070a;
+  text-align: center;
+  max-height: 380px;
+  overflow: auto;
+}
+.retro-drop-view img {
+  max-width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border: 1px solid #30363d;
+}
+.retro-drop-dl {
+  color: #00ffcc;
+  text-decoration: underline;
+}
+
+/* Candado de contraseña para Memories */
+.retro-lock-body {
+  text-align: center;
+}
+.retro-lock-icon {
+  font-size: 38px;
+  margin-bottom: 4px;
+}
+.retro-lock-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0 8px;
+}
+.retro-lock-input {
+  background: #000;
+  border: 1px solid #ff4444;
+  color: #fff;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  padding: 4px 10px;
+  letter-spacing: 2px;
+  width: 180px;
+  outline: none;
+}
+.retro-lock-input:focus {
+  border-color: #00ffcc;
+  box-shadow: 0 0 8px rgba(0, 255, 204, 0.35);
+}
+.retro-lock-error {
+  min-height: 20px;
+  color: #ff4444;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.retro-lock-hint {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid #ffaa44;
+  color: #ffcf77;
+  font-size: 17px;
+  text-align: left;
+}
+.retro-shake {
+  animation: rooWinShake 0.32s ease;
+}
+@keyframes rooWinShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+
+/* ============================================================
+   REGISTRO INICIAL DE USUARIO (CONNECTED + ALMA SELECTORA)
+   ============================================================ */
+.lg-soul-reg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483646;
+  background-color: #000000;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'VT323', 'Pixel Operator', 'Courier New', monospace;
+  color: #ffffff;
+  user-select: none;
+  overflow: hidden;
+  animation: lgSoulRegFadeIn 0.7s ease-out forwards;
+}
+
+@keyframes lgSoulRegFadeIn {
+  from { opacity: 0; filter: brightness(2); }
+  to   { opacity: 1; filter: brightness(1); }
+}
+
+.lg-soul-reg.lg-soul-reg-out {
+  animation: lgSoulRegFadeOut 0.65s ease-in forwards;
+}
+
+@keyframes lgSoulRegFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; filter: brightness(0); }
+}
+
+.lg-soul-reg.lg-soul-music-cut {
+  background-blend-mode: multiply;
+  filter: contrast(1.35) brightness(0.65);
+}
+
+.lg-soul-reg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+}
+
+.lg-soul-reg-stage {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 92vw);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.lg-soul-reg-text {
+  min-height: 84px;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.25;
+  letter-spacing: 4px;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.75), 2px 2px 0 #000000;
+  margin-bottom: 36px;
+  max-width: 680px;
+}
+
+.lg-soul-center-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+}
+
+.lg-soul-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 14px rgba(255, 30, 30, 0.9));
+  animation: lgSoulFloat 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes lgSoulFloat {
+  0%   { transform: translateY(-6px) scale(0.98); }
+  100% { transform: translateY(6px) scale(1.06); }
+}
+
+.lg-soul-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 240px;
+  padding: 10px 24px;
+}
+
+.lg-soul-opt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(24px, 3.2vw, 32px);
+  letter-spacing: 3px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 4px 12px;
+  transition: color 0.12s, transform 0.12s;
+}
+
+.lg-soul-opt-heart {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.1s, transform 0.1s;
+}
+
+.lg-soul-opt.selected {
+  color: #ffff66;
+  text-shadow: 0 0 10px rgba(255, 255, 120, 0.75), 2px 2px 0 #000;
+  transform: translateX(4px);
+}
+
+.lg-soul-opt.selected .lg-soul-opt-heart {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lg-soul-cursor-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 8px rgba(255, 30, 30, 0.9));
+}
+
+.lg-soul-name-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lg-soul-name-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 2px solid #ffffff;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.lg-soul-name-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffff66;
+  font-family: 'VT323', 'Pixel Operator', monospace;
+  font-size: 34px;
+  letter-spacing: 4px;
+  width: 260px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.lg-soul-hint {
+  margin-top: 18px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.55);
+  align-self: center;
 }

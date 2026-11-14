@@ -25,9 +25,12 @@
       BASE + "Tienes%20que%20encontrarme.mp3",
       BASE + "Vuelve.mp3"
     ],
-    normalAmbient: "Recursos/Sin%20usar/Revisar/Delta%20Rune%20%5BOST%5D%20-%20Man%20(Secret%20Room%20).mp3",
     ojos: BASE + "Ojos%20sin%20pupila.png",
-    sonrisa: BASE + "Sonrisa.png"
+    sonrisa: BASE + "Sonrisa.png",
+    regNormalMusic: "Recursos/Game/Entrada/62.%2013am%20(DELTARUNE%20Chapter%203%2B4%20Soundtrack)%20-%20Toby%20Fox.mp3",
+    regHardMusic: "Recursos/Game/Entrada/%5BDoctor%20Nowhere%5D%20THE%20BOILED%20ONE%20PHENOMENON%20-%20PHEN-228%20final%20message%20with%20subtitles.mp3",
+    regConnectedBg: "Recursos/Game/Entrada/Connected.gif",
+    regAlma: "Recursos/Game/Entrada/Alma.png"
   };
 
   // Tiempos (ms)
@@ -203,6 +206,7 @@
     phase = "eyes";
     gente.pause();
     gente.currentTime = 0;
+    lgLog("Moviste el cursor de golpe; las voces callaron y aparecieron los ojos en la oscuridad.");
 
     // Los espirales desaparecen DE GOLPE, la pantalla queda puramente negra
     const spirals = q("#lgSpirals");
@@ -421,10 +425,6 @@
       heroWin.classList.add("tv-power-off");
     }
 
-    if (normalAmbientAudio) {
-      try { normalAmbientAudio.pause(); } catch (e) {}
-    }
-
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: "auto" });
       if (heroWin) heroWin.classList.remove("tv-power-off");
@@ -524,7 +524,9 @@
         } else {
           // Nivel normal y difícil: animación de zoom inmersivo en TODA la pantalla
           triggerFullscreenDive(() => {
-            openRetroDesktop();
+            runSoulRegistration(() => {
+              openRetroDesktop();
+            });
           });
         }
       });
@@ -693,7 +695,438 @@
     }
   }
 
+  /* ---------- REGISTRO DE HISTORIAL (para Diagnostico.txt) ---------- */
+  const LOG_KEY = "lostGirlSessionLog";
+  function lgGetLog() {
+    try {
+      const raw = sessionStorage.getItem(LOG_KEY) || localStorage.getItem(LOG_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return [];
+  }
+  function lgLog(msg) {
+    try {
+      const list = lgGetLog();
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 8);
+      if (list.length && list[list.length - 1].m === msg) return;
+      list.push({ t, m: msg });
+      while (list.length > 25) list.shift();
+      const s = JSON.stringify(list);
+      sessionStorage.setItem(LOG_KEY, s);
+      localStorage.setItem(LOG_KEY, s);
+    } catch (e) {}
+  }
+
+  /* ---------- ESTADO DEL ESCRITORIO (lo que guarda SavePoint.exe) ---------- */
+  const DESKTOP_SAVE_KEY = "lostGirlDesktopSave";
+  const MAX_DROP_BYTES = 1500000; // ~1.5 MB: archivos más grandes solo guardan su registro
+  let desktopState = null;
+  let desktopDirty = false;
+
+  function loadDesktopState() {
+    if (desktopState) return desktopState;
+    desktopState = { notes: "", files: [], memoriesUnlocked: false, windows: {}, openWindows: [], funVal: null, saveCount: 0, savedAt: null };
+    try {
+      const raw = localStorage.getItem(DESKTOP_SAVE_KEY);
+      if (raw) Object.assign(desktopState, JSON.parse(raw));
+    } catch (e) {}
+    return desktopState;
+  }
+
+  function markDesktopDirty() {
+    desktopDirty = true;
+    const b = document.getElementById("rooSaveDirty");
+    if (b) b.classList.add("on");
+    const np = document.querySelector("#lgRetroDesktop .np-state");
+    if (np) np.textContent = "* Sin guardar — usa SavePoint.exe";
+  }
+
+  function persistDesktopState() {
+    const st = loadDesktopState();
+    st.saveCount = (st.saveCount || 0) + 1;
+    st.savedAt = new Date().toLocaleString();
+    let res = { ok: true };
+    try {
+      localStorage.setItem(DESKTOP_SAVE_KEY, JSON.stringify(st));
+    } catch (e) {
+      // Sin espacio: guardar todo excepto el contenido de los archivos arrastrados
+      try {
+        const lite = Object.assign({}, st, { files: (st.files || []).map(f => Object.assign({}, f, { data: f.kind === "text" ? f.data : null })) });
+        localStorage.setItem(DESKTOP_SAVE_KEY, JSON.stringify(lite));
+        res = { ok: false, error: "Sin espacio suficiente: algunas imágenes/archivos se guardaron solo como registro." };
+      } catch (e2) {
+        res = { ok: false, error: "No se pudo escribir en el almacenamiento del navegador." };
+      }
+    }
+    desktopDirty = false;
+    const b = document.getElementById("rooSaveDirty");
+    if (b) b.classList.remove("on");
+    const np = document.querySelector("#lgRetroDesktop .np-state");
+    if (np) np.textContent = "Guardado";
+    return res;
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
   /* ---------- SIMULADOR DE ESCRITORIO CON CARPETAS (NORMAL Y DIFÍCIL) ---------- */
+  /* ---------- REGISTRO DE USUARIO (CONEXIÓN DE ALMA — SOLO UNA VEZ) ---------- */
+  const REG_STORAGE_KEY = "lostGirlUserRegistration";
+
+  function getUserRegistration() {
+    try {
+      const raw = localStorage.getItem(REG_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name) return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function playTypeBlip() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!pcAudioCtx || pcAudioCtx.state === "closed") pcAudioCtx = new AC();
+      const now = pcAudioCtx.currentTime;
+      const osc = pcAudioCtx.createOscillator();
+      const g = pcAudioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(520 + Math.random() * 60, now);
+      g.gain.setValueAtTime(0.035, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.035);
+      osc.connect(g);
+      g.connect(pcAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } catch (e) {}
+  }
+
+  function playSoulMoveBeep(freq) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!pcAudioCtx || pcAudioCtx.state === "closed") pcAudioCtx = new AC();
+      const now = pcAudioCtx.currentTime;
+      const osc = pcAudioCtx.createOscillator();
+      const g = pcAudioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq || 660, now);
+      g.gain.setValueAtTime(0.055, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(g);
+      g.connect(pcAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    } catch (e) {}
+  }
+
+  function runSoulRegistration(onComplete) {
+    const existing = getUserRegistration();
+    if (existing) {
+      window.lostGirlUser = existing;
+      if (typeof onComplete === "function") onComplete(existing);
+      return;
+    }
+
+    // Ocultar linterna e intro mientras corre el registro
+    const flash = q("#lgFlash");
+    if (flash) flash.style.display = "none";
+    if (root) root.style.display = "none";
+
+    // Música de fondo según dificultad
+    const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase || "normal";
+    const bgSrc = curLvl === "hard" ? SRC.regHardMusic : SRC.regNormalMusic;
+    let bgAudio = null;
+    if (bgSrc) {
+      try {
+        bgAudio = new Audio(bgSrc);
+        bgAudio.loop = true;
+        bgAudio.volume = 0.65;
+        bgAudio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    let reg = document.getElementById("lgSoulRegistration");
+    if (reg) reg.remove();
+
+    reg = document.createElement("div");
+    reg.id = "lgSoulRegistration";
+    reg.className = "lg-soul-reg";
+    reg.style.backgroundImage = 'url("' + SRC.regConnectedBg + '")';
+    reg.innerHTML =
+      '<div class="lg-soul-reg-vignette"></div>' +
+      '<div class="lg-soul-reg-stage">' +
+        '<div class="lg-soul-reg-text" id="lgSoulRegText"></div>' +
+        '<div class="lg-soul-center-wrap" id="lgSoulCenterWrap">' +
+          '<img src="' + SRC.regAlma + '" alt="Alma" class="lg-soul-img" id="lgSoulCenterImg" draggable="false" />' +
+        '</div>' +
+        '<div class="lg-soul-options" id="lgSoulOptions" style="display:none;"></div>' +
+        '<div class="lg-soul-name-wrap" id="lgSoulNameWrap" style="display:none;">' +
+          '<div class="lg-soul-name-row">' +
+            '<img src="' + SRC.regAlma + '" alt="" class="lg-soul-cursor-img" draggable="false" />' +
+            '<input type="text" id="lgSoulNameInput" class="lg-soul-name-input" maxlength="20" autocomplete="off" spellcheck="false" placeholder="..." />' +
+          '</div>' +
+          '<div class="lg-soul-hint">[ PRESIONA ENTER PARA CONFIRMAR ]</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(reg);
+
+    const textEl = reg.querySelector("#lgSoulRegText");
+    const centerWrap = reg.querySelector("#lgSoulCenterWrap");
+    const optionsEl = reg.querySelector("#lgSoulOptions");
+    const nameWrap = reg.querySelector("#lgSoulNameWrap");
+    const nameInput = reg.querySelector("#lgSoulNameInput");
+
+    let active = true;
+    let keyHandler = null;
+
+    function typeLine(str, charMs, cb) {
+      if (!active) return;
+      textEl.textContent = "";
+      let i = 0;
+      function nextChar() {
+        if (!active) return;
+        if (i < str.length) {
+          const ch = str.charAt(i++);
+          textEl.textContent += ch;
+          if (ch !== " ") playTypeBlip();
+          setTimeout(nextChar, charMs);
+        } else if (typeof cb === "function") {
+          cb();
+        }
+      }
+      nextChar();
+    }
+
+    // Secuencia inicial de mensajes
+    const introSequence = [
+      { text: "BIENVENIDO", action: null },
+      { text: "YA ME PRESENTÉ", action: null },
+      { text: "¿SABES QUIEN SOY, NO?", action: null },
+      { text: "ES PAN COMIDO", action: null },
+      { text: "TIENES QUE HACERLO", action: null },
+      {
+        text: "TIENES QUE AYUDAR",
+        before: () => {
+          // La música se detiene de golpe
+          if (bgAudio) {
+            try { bgAudio.pause(); } catch (e) {}
+          }
+          reg.classList.add("lg-soul-music-cut");
+        }
+      },
+      { text: "ESTA VEZ TIENES QUE AYUDAR", action: null }
+    ];
+
+    let stepIdx = 0;
+    function runNextIntroLine() {
+      if (!active) return;
+      if (stepIdx >= introSequence.length) {
+        // La música sigue
+        reg.classList.remove("lg-soul-music-cut");
+        if (bgAudio) {
+          try { bgAudio.play().catch(() => {}); } catch (e) {}
+        }
+        startQuestions();
+        return;
+      }
+      const item = introSequence[stepIdx++];
+      if (typeof item.before === "function") item.before();
+      typeLine(item.text, 78, () => {
+        setTimeout(runNextIntroLine, 2000);
+      });
+    }
+
+    // Cuestionario con el Alma como selector
+    const questions = [
+      {
+        key: "bloodType",
+        q: "¿TU TIPO DE SANGRE FAVORITO?",
+        opts: ["A", "AB", "B", "C", "D"]
+      },
+      {
+        key: "gift",
+        q: "POR FAVOR ELIGE UN REGALO.",
+        opts: ["BONDAD", "MENTE", "AMBICIÓN", "VALENTÍA", "VOZ"]
+      },
+      {
+        key: "honest",
+        q: "¿HAS RESPONDIDO HONESTAMENTE?",
+        opts: ["SÍ", "NO"]
+      },
+      {
+        key: "pain",
+        q: "USTED RECONOCE LA POSIBILIDAD DE DOLOR Y CONVULSIONES.",
+        opts: ["SÍ", "NO"]
+      }
+    ];
+
+    const answers = {};
+    let qIdx = 0;
+    let selIdx = 0;
+    let canSelect = false;
+
+    function renderOptions(opts) {
+      optionsEl.innerHTML = "";
+      opts.forEach((opt, idx) => {
+        const row = document.createElement("div");
+        row.className = "lg-soul-opt" + (idx === selIdx ? " selected" : "");
+        row.dataset.idx = idx;
+        row.innerHTML =
+          '<span class="lg-soul-opt-heart">' +
+            '<img src="' + SRC.regAlma + '" alt="" class="lg-soul-cursor-img" draggable="false" />' +
+          '</span>' +
+          '<span class="lg-soul-opt-label">' + opt + '</span>';
+        row.addEventListener("mouseenter", () => {
+          if (!canSelect || selIdx === idx) return;
+          selIdx = idx;
+          updateOptionSelection();
+          playSoulMoveBeep(620);
+        });
+        row.addEventListener("click", () => {
+          if (!canSelect) return;
+          selIdx = idx;
+          updateOptionSelection();
+          confirmOption();
+        });
+        optionsEl.appendChild(row);
+      });
+      const hint = document.createElement("div");
+      hint.className = "lg-soul-hint";
+      hint.textContent = "[ ↑/↓ MOVER ALMA · ENTER PARA ELEGIR ]";
+      optionsEl.appendChild(hint);
+    }
+
+    function updateOptionSelection() {
+      optionsEl.querySelectorAll(".lg-soul-opt").forEach((el, i) => {
+        if (i === selIdx) el.classList.add("selected");
+        else el.classList.remove("selected");
+      });
+    }
+
+    function confirmOption() {
+      if (!canSelect) return;
+      canSelect = false;
+      playSoulMoveBeep(880);
+      const curQ = questions[qIdx];
+      answers[curQ.key] = curQ.opts[selIdx];
+      qIdx++;
+      optionsEl.style.display = "none";
+      setTimeout(showCurrentQuestion, 350);
+    }
+
+    function showCurrentQuestion() {
+      if (!active) return;
+      if (qIdx >= questions.length) {
+        askUserName();
+        return;
+      }
+      const curQ = questions[qIdx];
+      selIdx = 0;
+      typeLine(curQ.q, 55, () => {
+        if (!active) return;
+        renderOptions(curQ.opts);
+        optionsEl.style.display = "flex";
+        canSelect = true;
+      });
+    }
+
+    function startQuestions() {
+      // Ocultar el alma grande central para que ahora funcione como selector en las respuestas
+      centerWrap.style.display = "none";
+      keyHandler = e => {
+        if (!canSelect) return;
+        const curQ = questions[qIdx];
+        if (!curQ) return;
+        if (e.key === "ArrowDown" || e.key === "Down" || e.key === "s" || e.key === "S" || e.key === "ArrowRight") {
+          e.preventDefault();
+          selIdx = (selIdx + 1) % curQ.opts.length;
+          updateOptionSelection();
+          playSoulMoveBeep(620);
+        } else if (e.key === "ArrowUp" || e.key === "Up" || e.key === "w" || e.key === "W" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          selIdx = (selIdx - 1 + curQ.opts.length) % curQ.opts.length;
+          updateOptionSelection();
+          playSoulMoveBeep(620);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          confirmOption();
+        }
+      };
+      window.addEventListener("keydown", keyHandler);
+      showCurrentQuestion();
+    }
+
+    function askUserName() {
+      if (keyHandler) {
+        window.removeEventListener("keydown", keyHandler);
+        keyHandler = null;
+      }
+      optionsEl.style.display = "none";
+      typeLine("DIME TU NOMBRE", 68, () => {
+        if (!active) return;
+        nameWrap.style.display = "flex";
+        setTimeout(() => nameInput.focus(), 60);
+      });
+
+      function submitName() {
+        const val = (nameInput.value || "").trim();
+        if (!val) {
+          playSpasmClick();
+          nameInput.focus();
+          return;
+        }
+        finishRegistration(val);
+      }
+
+      nameInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitName();
+        } else if (e.key.length === 1) {
+          playTypeBlip();
+        }
+      });
+    }
+
+    function finishRegistration(userName) {
+      active = false;
+      playSoulMoveBeep(960);
+      if (bgAudio) {
+        try {
+          bgAudio.pause();
+          bgAudio.currentTime = 0;
+        } catch (e) {}
+      }
+      const data = {
+        name: userName,
+        bloodType: answers.bloodType || "A",
+        gift: answers.gift || "VOZ",
+        honest: answers.honest || "SÍ",
+        pain: answers.pain || "SÍ",
+        registeredAt: new Date().toLocaleString()
+      };
+      try {
+        localStorage.setItem(REG_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+      window.lostGirlUser = data;
+      lgLog('Completaste el registro inicial como "' + userName + '" (Don: ' + data.gift + ', Sangre: ' + data.bloodType + ').');
+
+      reg.classList.add("lg-soul-reg-out");
+      setTimeout(() => {
+        if (reg) reg.remove();
+        if (typeof onComplete === "function") onComplete(data);
+      }, 650);
+    }
+
+    setTimeout(runNextIntroLine, 600);
+  }
+
   function openRetroDesktop() {
     // 1. Ocultar linterna y elementos de la intro
     const flash = q("#lgFlash");
@@ -803,135 +1236,285 @@
       };
     }
 
+    // Restaurar FUN guardado en el último Punto de Guardado si esta sesión aún no tiene uno
+    const st = loadDesktopState();
+    if (!sessionStorage.getItem("lostGirlFunValueTouched") && st.funVal && st.funVal !== funVal) {
+      funVal = st.funVal;
+      window.lostGirlFun = funVal;
+      try { sessionStorage.setItem("lostGirlFunValue", funVal); } catch (e) {}
+    }
+    try { sessionStorage.setItem("lostGirlFunValueTouched", "1"); } catch (e) {}
     const funInfo = getDesktopFunInfo(funVal);
+    const userReg = getUserRegistration();
 
     let dt = document.getElementById("lgRetroDesktop");
     if (dt) dt.remove();
+    lgLog("Entraste a la computadora vieja (LOST_GIRL_OS, FUN " + funVal + ").");
+
+    const FOLDER_IMG = "Recursos/Game/Folder.png";
+    const iconHtml = (folder, label, extraStyle) =>
+      '<div class="retro-desktop-icon" data-folder="' + folder + '">' +
+        '<img src="' + FOLDER_IMG + '" alt="' + label + '" class="retro-folder-img" draggable="false"' + (extraStyle ? ' style="' + extraStyle + '"' : '') + ' />' +
+        '<span class="retro-folder-label">' + label + '</span>' +
+      '</div>';
 
     dt = document.createElement("div");
     dt.id = "lgRetroDesktop";
     dt.className = "lg-retro-desktop " + funInfo.cssClass;
     dt.innerHTML =
       '<div class="retro-top-bar">' +
-        '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ' + funInfo.code + ' ]</span></div>' +
+        '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ' + funInfo.code + (userReg && userReg.name ? ' // USUARIO: ' + escHtml(userReg.name) : '') + ' ]</span></div>' +
         '<button type="button" class="retro-fun-chip" id="rooDesktopFunChip" title="Calibrar frecuencia FUN">[ FUN: ' + funVal + ' // CALIBRAR ]</button>' +
         '<button type="button" class="retro-shutdown-btn" id="rooDesktopShutdownBtn">⏻ CERRAR SESIÓN</button>' +
       '</div>' +
       '<div class="retro-desktop-canvas" id="rooDesktopCanvas">' +
-        '<div class="retro-desktop-icon" data-folder="question">' +
-          '<img src="Recursos/Game/Folder.png" alt="?" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">?</span>' +
-        '</div>' +
-        '<div class="retro-desktop-icon" data-folder="notes">' +
-          '<img src="Recursos/Game/Folder.png" alt="Notes" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Notes</span>' +
-        '</div>' +
-        '<div class="retro-desktop-icon" data-folder="memories">' +
-          '<img src="Recursos/Game/Folder.png" alt="Memories" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Memories</span>' +
-        '</div>' +
-        '<div class="retro-desktop-icon" data-folder="trash">' +
-          '<img src="Recursos/Game/Folder.png" alt="Trash" class="retro-folder-img" draggable="false" />' +
-          '<span class="retro-folder-label">Trash</span>' +
-        '</div>' +
+        iconHtml("question", "?") +
+        iconHtml("notes", "Notes") +
+        iconHtml("memories", "Memories") +
+        iconHtml("trash", "Trash") +
+        iconHtml("pistas", "Pistas", "filter: sepia(1) saturate(2.5) hue-rotate(-15deg) drop-shadow(2px 2px 0 rgba(0,0,0,.7));") +
       '</div>';
 
     document.body.appendChild(dt);
-
     const canvas = dt.querySelector("#rooDesktopCanvas");
 
-    // Punto de Guardado (SavePoint.exe) en el escritorio para modo Normal y Difícil
+    /* ===== GESTOR DE VENTANAS (múltiples, arrastrables, recordadas al guardar) ===== */
+    let zTop = 300;
+    let cascade = 0;
+    let restoring = false;
+    const WIN_OPENERS = {};
+    const isPersistable = key => !!WIN_OPENERS[key] || key.indexOf("drop:") === 0;
+
+    function trackOpen(key, open) {
+      if (!isPersistable(key)) return;
+      const list = st.openWindows || (st.openWindows = []);
+      const i = list.indexOf(key);
+      if (open && i === -1) list.push(key);
+      if (!open && i !== -1) list.splice(i, 1);
+      if (!restoring) markDesktopDirty();
+    }
+
+    function closeWin(key) {
+      const w = dt.querySelector('[data-win-key="' + key + '"]');
+      if (w) w.remove();
+      trackOpen(key, false);
+    }
+
+    function spawnWin(win, key) {
+      const old = dt.querySelector('[data-win-key="' + key + '"]');
+      if (old) old.remove();
+      win.dataset.winKey = key;
+      const saved = st.windows && st.windows[key];
+      if (saved) {
+        win.style.left = saved.x + "px";
+        win.style.top = saved.y + "px";
+      } else {
+        const off = (cascade++ % 7) * 26;
+        win.style.left = "calc(24% + " + off + "px)";
+        win.style.top = "calc(10% + " + off + "px)";
+      }
+      win.style.zIndex = ++zTop;
+      dt.appendChild(win);
+      win.querySelectorAll(".retro-win-close").forEach(b => b.addEventListener("click", () => closeWin(key)));
+      trackOpen(key, true);
+      return win;
+    }
+
+    function makeWin(key, title, bodyHtml, width, extraClass) {
+      const win = document.createElement("div");
+      win.className = "retro-folder-window" + (extraClass ? " " + extraClass : "");
+      if (width) win.style.width = width;
+      win.innerHTML =
+        '<div class="retro-win-titlebar">' +
+          '<span>[ ' + title + ' ]</span>' +
+          '<button type="button" class="retro-win-close">✕</button>' +
+        '</div>' + bodyHtml;
+      return spawnWin(win, key);
+    }
+
+    // Arrastrar cualquier ventana desde su barra de título
+    dt.addEventListener("pointerdown", e => {
+      const win = e.target.closest(".retro-folder-window, .retro-fun-calibrator-modal, .retro-error-dialog");
+      if (!win || win.parentElement !== dt) return;
+      win.style.zIndex = ++zTop;
+      const handle = e.target.closest(".retro-win-titlebar, .retro-fun-modal-header, .retro-error-titlebar, .retro-browser-pathbar");
+      if (!handle || e.target.closest("button, input, textarea, a")) return;
+      e.preventDefault();
+      const box = dt.getBoundingClientRect();
+      const r = win.getBoundingClientRect();
+      win.style.animation = "none";
+      win.style.transform = "none";
+      win.style.right = "auto";
+      win.style.bottom = "auto";
+      win.style.left = (r.left - box.left) + "px";
+      win.style.top = (r.top - box.top) + "px";
+      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      win.classList.add("retro-dragging");
+      const move = ev => {
+        const x = Math.max(60 - r.width, Math.min(box.width - 60, ev.clientX - box.left - ox));
+        const y = Math.max(0, Math.min(box.height - 32, ev.clientY - box.top - oy));
+        win.style.left = x + "px";
+        win.style.top = y + "px";
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        win.classList.remove("retro-dragging");
+        const key = win.dataset.winKey;
+        if (key) {
+          st.windows = st.windows || {};
+          st.windows[key] = { x: parseInt(win.style.left, 10) || 0, y: parseInt(win.style.top, 10) || 0 };
+          markDesktopDirty();
+        }
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    });
+
+    // Evitar que soltar archivos fuera de Pistas haga que el navegador los abra
+    dt.addEventListener("dragover", e => e.preventDefault());
+    dt.addEventListener("drop", e => e.preventDefault());
+
+    function showDesktopDialog(title, text, key) {
+      return makeWin(key || "dialog", title,
+        '<div class="retro-win-body">' +
+          '<div class="retro-file-content-view" style="display:block; white-space:pre-wrap;">' + text + '</div>' +
+        '</div>', "min(500px, 90vw)");
+    }
+
+    /* ===== PUNTO DE GUARDADO (esquina superior derecha) ===== */
     const savePointIcon = document.createElement("div");
-    savePointIcon.className = "retro-desktop-icon";
+    savePointIcon.className = "retro-desktop-icon retro-save-icon";
     savePointIcon.id = "rooDesktopSaveIcon";
+    savePointIcon.title = "Guardar todo lo que hiciste en esta pantalla";
     savePointIcon.innerHTML =
-      '<div style="font-size:30px;color:#fff;text-shadow:0 0 10px #ffffff;line-height:1;margin-bottom:4px;">✦</div>' +
-      '<span class="retro-folder-label" style="color:#fff;">SavePoint.exe</span>';
+      '<div class="retro-save-star">✦</div>' +
+      '<span class="retro-folder-label" style="color:#fff;">SavePoint.exe</span>' +
+      '<span class="retro-save-dirty' + (desktopDirty ? ' on' : '') + '" id="rooSaveDirty">* cambios sin guardar</span>';
     savePointIcon.addEventListener("click", () => {
       playDiskSeekSound();
       if (window.Sfx && typeof window.Sfx.saveFanfare === "function") window.Sfx.saveFanfare();
+      st.funVal = funVal;
+      let sv = null;
       if (window.SaveEngine && typeof window.SaveEngine.save === "function") {
-        const sv = window.SaveEngine.save();
-        showDesktopDialog(
-          "PUNTO DE GUARDADO // DETERMINACIÓN",
-          "✦ [ARCHIVO GUARDADO CON ÉXITO]\n\n" +
-          "Nivel (LV): " + sv.lv + "\n" +
-          "Guardado #" + sv.saveCount + "\n" +
-          "Fecha/Hora: " + sv.timestamp + "\n\n" +
-          "* Tu Determinación ha sido grabada en el sistema."
-        );
+        try { sv = window.SaveEngine.save(); } catch (e) {}
       }
+      const res = persistDesktopState();
+      lgLog("Guardaste tu progreso en el Punto de Guardado (#" + st.saveCount + ").");
+      showDesktopDialog(
+        "PUNTO DE GUARDADO // DETERMINACIÓN",
+        "✦ [" + (res.ok ? "ARCHIVO GUARDADO CON ÉXITO" : "GUARDADO PARCIAL") + "]\n\n" +
+        (userReg && userReg.name ? "Usuario: " + escHtml(userReg.name) + "\n" : "") +
+        (sv ? "Nivel (LV): " + sv.lv + "\n" : "") +
+        "Guardado #" + st.saveCount + "\n" +
+        "Fecha/Hora: " + st.savedAt + "\n\n" +
+        "Bloc de notas: " + (st.notes || "").length + " caracteres\n" +
+        "Archivos en Pistas: " + (st.files || []).length + "\n" +
+        "Memories: " + (st.memoriesUnlocked ? "DESBLOQUEADA" : "BLOQUEADA") + "\n" +
+        "Ventanas abiertas: " + (st.openWindows || []).length + "\n" +
+        "Frecuencia FUN: " + funVal + "\n" +
+        (res.ok ? "" : "\n⚠ " + res.error + "\n") +
+        "\n* Tu Determinación ha sido grabada en el sistema.",
+        "save-dialog"
+      );
     });
     canvas.appendChild(savePointIcon);
 
-    // Archivo de Instrucciones (siempre en el escritorio)
+    /* ===== INSTRUCCIONES.TXT (siempre parpadea, con mensaje oculto) ===== */
     const instructionsIcon = document.createElement("div");
-    instructionsIcon.className = "retro-desktop-icon" + (funVal <= 20 ? " retro-instructions-blinking" : "");
+    instructionsIcon.className = "retro-desktop-icon retro-instructions-blinking";
     instructionsIcon.innerHTML =
-      '<img src="Recursos/Game/Folder.png" alt="Instrucciones" class="retro-folder-img" style="filter: drop-shadow(0 0 4px #00ffcc);" draggable="false" />' +
-      '<span class="retro-folder-label" style="color:#00ffcc;">Instrucciones.txt</span>';
-    instructionsIcon.addEventListener("click", () => {
-      playDiskSeekSound();
+      '<img src="' + FOLDER_IMG + '" alt="Instrucciones" class="retro-folder-img" style="filter: drop-shadow(0 0 4px #00ffcc);" draggable="false" />' +
+      '<span class="retro-folder-label" style="color:#00ffcc;" data-real="Instrucciones.txt">Instrucciones.txt</span>';
+    const instrLabel = instructionsIcon.querySelector(".retro-folder-label");
+    const whisperTimer = setInterval(() => {
+      if (!document.body.contains(instructionsIcon)) { clearInterval(whisperTimer); return; }
+      instrLabel.textContent = "Debes encontrarla";
+      instrLabel.classList.add("retro-whisper");
+      setTimeout(() => {
+        instrLabel.textContent = instrLabel.dataset.real;
+        instrLabel.classList.remove("retro-whisper");
+      }, 160 + Math.random() * 120);
+    }, 6500 + Math.random() * 3000);
+    WIN_OPENERS["instrucciones"] = () => {
       showDesktopDialog(
         "INSTRUCCIONES.TXT // LOST GIRL OS",
-        "INSTRUCCIONES DE LA ESTACIÓN (LOST GIRL OS):\n\n" +
-        "En los valores fun:\n" +
-        "1 – 20 SEC-01-ROOTS\n" +
-        "El archivo de instrucciones parpadea y también está el archivo de diagnostico donde se muestra un pequeño resumen de lo que pasó antes de llegar a ese punto.\n" +
-        "21 – 35 No tiene nada de momento\n" +
-        "36 – 50 se queda igual\n" +
-        "51 – 65 No tiene nada de moemento\n" +
-        "66 – 78 se queda igual\n" +
-        "79 – 88 se queda igual\n" +
-        "89 – 95 se queda igual\n" +
-        "96 – 100 se queda igual pero el mensaje es \"You are straying from the path.\"\n\n" +
+        "INSTRUCCIONES DE LA ESTACIÓN (LOST GIRL OS):\n" +
+        "Bienvenido. \n" +
+        '<span class="retro-hidden-msg" title="">Debes encontrarla</span>\n' +
         "--------------------------------------------------\n" +
-        "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] en la barra superior para cambiar la frecuencia."
+        "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] en la barra superior para cambiar la frecuencia.",
+        "instrucciones"
       );
-    });
+    };
+    instructionsIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["instrucciones"](); });
     canvas.appendChild(instructionsIcon);
 
-    // Inyectar iconos anómalos según FUN
+    /* ===== DIAGNOSTICO.TXT (resumen de lo que pasó antes de llegar aquí) ===== */
+    const diagIcon = document.createElement("div");
+    diagIcon.className = "retro-desktop-icon";
+    diagIcon.innerHTML =
+      '<img src="' + FOLDER_IMG + '" alt="Diag" class="retro-folder-img" style="filter: hue-rotate(90deg) drop-shadow(2px 2px 0 rgba(0,0,0,.7));" draggable="false" />' +
+      '<span class="retro-folder-label" style="color:#88ff88;">Diagnostico.txt</span>';
+    WIN_OPENERS["diagnostico"] = () => {
+      const log = lgGetLog();
+      const lvl = sessionStorage.getItem("lostGirlDifficulty") || "desconocida";
+      const lvlName = { easy: "EASY", normal: "NORMAL", hard: "HARD" }[lvl] || lvl.toUpperCase();
+      let resumen;
+      if (log.length) {
+        resumen = log.map(e => "[" + e.t + "] " + e.m).join("\n");
+      } else {
+        resumen =
+          "[--:--:--] Oscuridad absoluta. Voces murmurando alrededor de los espirales.\n" +
+          "[--:--:--] Movimiento brusco. Silencio. Dos ojos aparecieron en la negrura.\n" +
+          "[--:--:--] Crujido de huesos. Una voz dio la bienvenida.\n" +
+          "[--:--:--] Elegiste una dificultad y la linterna empezó a fallar.\n" +
+          "[--:--:--] La pantalla te absorbió hasta esta computadora.";
+      }
+      showDesktopDialog(
+        "DIAGNÓSTICO DEL SISTEMA // HISTORIAL PREVIO",
+        "ESTACIÓN LOST GIRL OS // " + funInfo.code + "\n\n" +
+        "RESUMEN DE LO QUE PASÓ ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
+        escHtml(resumen) + "\n\n" +
+        "--------------------------------------------------\n" +
+        "ESTADO ACTUAL:\n" +
+        (userReg && userReg.name ? "Operador registrado: " + escHtml(userReg.name) + " (Don: " + escHtml(userReg.gift || "-") + ", Sangre: " + escHtml(userReg.bloodType || "-") + ")\n" : "") +
+        "Dificultad: " + lvlName + "\n" +
+        "Frecuencia FUN: " + funVal + " (" + funInfo.status + ")\n" +
+        "Guardados: " + (st.saveCount || 0) + (st.savedAt ? " · último: " + st.savedAt : "") + "\n" +
+        "Pistas recolectadas: " + (1 + (st.files || []).length) + "\n" +
+        "Memories: " + (st.memoriesUnlocked ? "abierta" : "cerrada con contraseña") + "\n\n" +
+        "La señal está estable... de momento.",
+        "diagnostico"
+      );
+    };
+    diagIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["diagnostico"](); });
+    canvas.appendChild(diagIcon);
+
+    /* ===== ICONOS ANÓMALOS SEGÚN FUN ===== */
+    function addAnomalyIcon(cls, imgStyle, label, labelColor, onClick) {
+      const ic = document.createElement("div");
+      ic.className = "retro-desktop-icon" + (cls ? " " + cls : "");
+      ic.innerHTML =
+        '<img src="' + FOLDER_IMG + '" alt="" class="retro-folder-img" style="' + imgStyle + '" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:' + labelColor + ';">' + label + '</span>';
+      ic.addEventListener("click", onClick);
+      canvas.appendChild(ic);
+    }
+
     if (funVal >= 96) {
-      // 96 - 100: Void Breach pero mensaje "You are straying from the path."
-      const voidIcon = document.createElement("div");
-      voidIcon.className = "retro-desktop-icon void-anomaly-icon";
-      voidIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Void" class="retro-folder-img" style="filter: invert(1) hue-rotate(180deg);" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#ff2266;">VOID_BREACH.exe</span>';
-      voidIcon.addEventListener("click", () => {
+      addAnomalyIcon("void-anomaly-icon", "filter: invert(1) hue-rotate(180deg);", "VOID_BREACH.exe", "#ff2266", () => {
         playSpasmClick();
-        try {
-          if (SRC.abandonedAudios && SRC.abandonedAudios[0]) {
-            new Audio(SRC.abandonedAudios[0]).play().catch(() => {});
-          }
-        } catch (e) {}
-        showDesktopDialog(
-          "BRECHA CRÍTICA // SECTOR 99",
-          "You are straying from the path."
-        );
+        try { if (SRC.abandonedAudios && SRC.abandonedAudios[0]) new Audio(SRC.abandonedAudios[0]).play().catch(() => {}); } catch (e) {}
+        showDesktopDialog("BRECHA CRÍTICA // SECTOR 99", "You are straying from the path.", "void");
       });
-      canvas.appendChild(voidIcon);
     } else if (funVal >= 89) {
-      // 89 - 95: se queda igual (Gaster / Entry 17)
-      const gasterIcon = document.createElement("div");
-      gasterIcon.className = "retro-desktop-icon gaster-anomaly-icon";
-      gasterIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Gaster" class="retro-folder-img" style="filter: grayscale(1) brightness(1.8);" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#fff;">ENTRY_17.sys</span>';
-      gasterIcon.addEventListener("click", () => {
+      addAnomalyIcon("gaster-anomaly-icon", "filter: grayscale(1) brightness(1.8);", "ENTRY_17.sys", "#fff", () => {
         playDiskSeekSound();
         showGasterDesktopEntry();
       });
-      canvas.appendChild(gasterIcon);
     } else if (funVal >= 79) {
-      // 79 - 88: se queda igual (Night CCTV)
-      const nightIcon = document.createElement("div");
-      nightIcon.className = "retro-desktop-icon";
-      nightIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Cam" class="retro-folder-img" style="filter: sepia(1) hue-rotate(340deg);" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#ffaa44;">CAM_04_NOCHE.rec</span>';
-      nightIcon.addEventListener("click", () => {
+      addAnomalyIcon("", "filter: sepia(1) hue-rotate(340deg);", "CAM_04_NOCHE.rec", "#ffaa44", () => {
         playDiskSeekSound();
         showDesktopDialog(
           "CIRCUITO CERRADO // CÁMARA 04",
@@ -939,67 +1522,24 @@
           "[03:14:18 AM] Distorsión electromagnética de 15.75 kHz.\n" +
           "[03:14:26 AM] Una figura alargada con sonrisa se asoma por el cristal.\n" +
           "[03:14:50 AM] La entidad observa fijamente el lente... ¡APAGA LA PANTALLA!\n" +
-          "[03:15:00 AM] SEÑAL PERDIDA."
+          "[03:15:00 AM] SEÑAL PERDIDA.",
+          "cam04"
         );
       });
-      canvas.appendChild(nightIcon);
     } else if (funVal >= 66) {
-      // 66 - 78: se queda igual (Decrypt)
-      const decryptIcon = document.createElement("div");
-      decryptIcon.className = "retro-desktop-icon";
-      decryptIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Lock" class="retro-folder-img" style="filter: drop-shadow(0 0 6px #00ffcc);" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#00ffcc;">EXPEDIENTE.enc</span>';
-      decryptIcon.addEventListener("click", () => {
+      addAnomalyIcon("", "filter: drop-shadow(0 0 6px #00ffcc);", "EXPEDIENTE.enc", "#00ffcc", () => {
         playDiskSeekSound();
         showDecryptDesktopTool();
       });
-      canvas.appendChild(decryptIcon);
     } else if (funVal >= 51) {
       // 51 - 65: No tiene nada de momento
     } else if (funVal >= 36) {
-      // 36 - 50: se queda igual (Kernel Panic)
-      const panicIcon = document.createElement("div");
-      panicIcon.className = "retro-desktop-icon";
-      panicIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Panic" class="retro-folder-img" style="filter: drop-shadow(0 0 8px #ff2222);" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#ff4444;">KERNEL_PANIC.vbs</span>';
-      panicIcon.addEventListener("click", () => {
+      addAnomalyIcon("", "filter: drop-shadow(0 0 8px #ff2222);", "KERNEL_PANIC.vbs", "#ff4444", () => {
         playSpasmClick();
         triggerDesktopKernelPanic();
       });
-      canvas.appendChild(panicIcon);
-    } else if (funVal >= 21) {
-      // 21 - 35: No tiene nada de momento
-    } else {
-      // 1 - 20: SEC-01-ROOTS archivo de diagnóstico con resumen de lo que pasó antes de llegar a este punto
-      const diagIcon = document.createElement("div");
-      diagIcon.className = "retro-desktop-icon";
-      diagIcon.innerHTML =
-        '<img src="Recursos/Game/Folder.png" alt="Diag" class="retro-folder-img" draggable="false" />' +
-        '<span class="retro-folder-label" style="color:#88ff88;">DIAGNOSTICO.txt</span>';
-      diagIcon.addEventListener("click", () => {
-        playDiskSeekSound();
-        showDesktopDialog(
-          "DIAGNÓSTICO DEL SISTEMA // HISTORIAL PREVIO",
-          "ESTACIÓN LOST GIRL OS // SEC-01-ROOTS\n\n" +
-          "RESUMEN DE SUCESOS ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
-          "1. LA SALA A OSCURAS Y EL ENCUENTRO:\n" +
-          "   Comenzaste en una oscuridad absoluta. Al mover la linterna, una silueta de ojos sin pupila y una sonrisa acechaba en las sombras.\n\n" +
-          "2. EL RUIDO Y LA ADVERTENCIA:\n" +
-          "   Se escucharon crujidos de huesos en la penumbra y ecos distorsionados pidiéndote que buscaras una presencia perdida.\n\n" +
-          "3. LA BIENVENIDA Y LA DETERMINACIÓN:\n" +
-          "   Apareció la ventana de bienvenida de WASD y el punto de guardado de DETERMINACIÓN, ofreciendo la elección de dificultad.\n\n" +
-          "4. LA ELECCIÓN Y LOS ESPASMOS DE LA LUZ:\n" +
-          "   Al elegir dificultad, la linterna comenzó a sufrir fallas violentas, tirando involuntariamente de tu cursor en un forcejeo contra una entidad.\n\n" +
-          "5. EL SALTO INMERSIVO:\n" +
-          "   Al pulsar [ INICIAR ], la pantalla CRT colapsó hacia adentro en una sobrecarga electromagnética, absorbiéndote hacia el escritorio de esta computadora vieja.\n\n" +
-          "ESTADO ACTUAL:\n" +
-          "Sector SEC-01-ROOTS conectado. La señal está estable... de momento."
-        );
-      });
-      canvas.appendChild(diagIcon);
     }
+    // 21 - 35 y 1 - 20: sin anomalías extra (Instrucciones y Diagnóstico ya están siempre)
 
     // Modal de Calibración interactiva de FUN
     dt.querySelector("#rooDesktopFunChip").addEventListener("click", () => {
@@ -1009,6 +1549,7 @@
     // Botón de salir / cerrar sesión
     dt.querySelector("#rooDesktopShutdownBtn").addEventListener("click", () => {
       stopOldPcHum();
+      clearInterval(whisperTimer);
       dt.remove();
       const heroWin = document.getElementById("rooHeroWin") || document.querySelector(".win.hero");
       if (heroWin) {
@@ -1023,7 +1564,7 @@
       }
     });
 
-    // Carpetas del sistema (?, Notes, Memories, Trash)
+    /* ===== CARPETAS DEL SISTEMA (?, Notes, Memories, Trash) ===== */
     const folderContents = {
       notes: {
         title: "NOTES // ARCHIVOS_WASD",
@@ -1058,192 +1599,293 @@
       });
     }
 
-    // Ventana mensaje burla para 200X y 201X
+    function openFolder(fKey) {
+      const data = folderContents[fKey];
+      if (!data) return;
+      const win = makeWin("folder:" + fKey, data.title,
+        '<div class="retro-win-body">' +
+          '<div class="retro-file-list"></div>' +
+          '<div class="retro-file-content-view" style="display:none;"></div>' +
+        '</div>');
+      const list = win.querySelector(".retro-file-list");
+      const contentView = win.querySelector(".retro-file-content-view");
+      data.files.forEach(file => {
+        const item = document.createElement("div");
+        item.className = "retro-file-item";
+        item.innerHTML = '<span>📄 ' + file.name + '</span>';
+        item.addEventListener("click", () => {
+          if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
+            try {
+              const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
+              new Audio(src).play().catch(() => {});
+            } catch (e) {}
+          }
+          playDiskSeekSound();
+          contentView.style.display = "block";
+          contentView.textContent = file.text;
+        });
+        list.appendChild(item);
+      });
+    }
+    WIN_OPENERS["folder:notes"] = () => openFolder("notes");
+    WIN_OPENERS["folder:trash"] = () => openFolder("trash");
+    WIN_OPENERS["folder:memories"] = () => { if (st.memoriesUnlocked) openFolder("memories"); };
+
+    /* ===== MEMORIES: CONTRASEÑA (Bunny) ===== */
+    function openMemoriesLock() {
+      const hint = funVal <= 50 ? "Cuando sienten amenaza huyen" : "Antes de llegar a este punto, ya viste muchos";
+      const win = makeWin("memories-lock", "MEMORIES // ACCESO RESTRINGIDO",
+        '<div class="retro-win-body retro-lock-body">' +
+          '<div class="retro-lock-icon">🔒</div>' +
+          '<p>Esta carpeta está protegida. Introduce la contraseña:</p>' +
+          '<form class="retro-lock-form" autocomplete="off">' +
+            '<input type="password" class="retro-lock-input" maxlength="32" spellcheck="false" />' +
+            '<button type="submit" class="retro-shutdown-btn">[ ABRIR ]</button>' +
+          '</form>' +
+          '<div class="retro-lock-error"></div>' +
+          '<div class="retro-lock-hint">PISTA: "' + hint + '"</div>' +
+        '</div>', "min(420px, 90vw)");
+      const input = win.querySelector(".retro-lock-input");
+      const err = win.querySelector(".retro-lock-error");
+      setTimeout(() => input.focus(), 50);
+      win.querySelector(".retro-lock-form").addEventListener("submit", ev => {
+        ev.preventDefault();
+        if (input.value.trim().toLowerCase() === "bunny") {
+          st.memoriesUnlocked = true;
+          markDesktopDirty();
+          playCrtTurnOnSound();
+          lgLog("Descifraste la contraseña de Memories.");
+          closeWin("memories-lock");
+          openFolder("memories");
+        } else {
+          playSpasmClick();
+          err.textContent = "CONTRASEÑA INCORRECTA";
+          win.classList.remove("retro-shake");
+          void win.offsetWidth;
+          win.classList.add("retro-shake");
+          input.value = "";
+          input.focus();
+        }
+      });
+    }
+
+    /* ===== PISTAS: CARTEL, BLOC DE NOTAS Y ARCHIVOS DEL USUARIO ===== */
+    function fmtSize(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(1) + " MB";
+    }
+
+    WIN_OPENERS["cartel"] = () => {
+      makeWin("cartel", "SE_BUSCA_Sujeto05.png",
+        '<div class="retro-wanted-wrap">' +
+          '<div class="retro-wanted-poster">' +
+            '<div class="wp-pin"></div>' +
+            '<div class="wp-subject">Sujeto 05: WASD</div>' +
+            '<div class="wp-title">SE BUSCA</div>' +
+            '<div class="wp-photo"><span>?</span></div>' +
+            '<div class="wp-question">¿La has visto?</div>' +
+            '<div class="wp-data">' +
+              '<div>Ultima vez vista: <b>XX/03/20XX</b></div>' +
+              '<div>Lugar de avistamiento: <b>Desconocido</b></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>', "min(360px, 90vw)", "retro-wanted-window");
+    };
+
+    WIN_OPENERS["notas"] = () => {
+      const win = makeWin("notas", "MIS_NOTAS.txt // BLOC DE NOTAS",
+        '<div class="retro-notepad">' +
+          '<textarea class="retro-notepad-area" spellcheck="false" placeholder="Escribe aquí lo que vayas descubriendo..."></textarea>' +
+          '<div class="retro-notepad-status"><span class="np-count"></span><span class="np-state"></span></div>' +
+        '</div>', "min(520px, 92vw)");
+      const area = win.querySelector(".retro-notepad-area");
+      const count = win.querySelector(".np-count");
+      const state = win.querySelector(".np-state");
+      area.value = st.notes || "";
+      const refresh = () => {
+        count.textContent = area.value.length + " caracteres";
+        state.textContent = desktopDirty ? "* Sin guardar — usa SavePoint.exe" : "Guardado";
+      };
+      area.addEventListener("input", () => {
+        st.notes = area.value;
+        markDesktopDirty();
+        refresh();
+      });
+      refresh();
+    };
+
+    function openDroppedFile(id) {
+      const f = (st.files || []).find(x => x.id === id);
+      if (!f) { trackOpen("drop:" + id, false); return; }
+      let body;
+      if (f.kind === "image" && f.data) {
+        body = '<div class="retro-drop-view"><img src="' + f.data + '" alt="" /></div>';
+      } else if (f.kind === "text" && f.data != null) {
+        body = '<div class="retro-win-body"><div class="retro-file-content-view" style="display:block;">' + escHtml(f.data) + '</div></div>';
+      } else {
+        body = '<div class="retro-win-body"><div class="retro-file-content-view" style="display:block;">' +
+          "ARCHIVO: " + escHtml(f.name) + "\nTIPO: " + escHtml(f.type || "desconocido") + "\nTAMAÑO: " + fmtSize(f.size) +
+          (f.data ? '\n\n<a class="retro-drop-dl" href="' + f.data + '" download="' + escHtml(f.name) + '">[ DESCARGAR ]</a>'
+                  : "\n\n(Archivo demasiado grande: solo se guardó su registro.)") +
+          '</div></div>';
+      }
+      makeWin("drop:" + id, escHtml(f.name), body, "min(520px, 92vw)");
+    }
+
+    function addFiles(fileList, onDone) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      st.files = st.files || [];
+      let pending = files.length;
+      const finish = () => { if (--pending === 0) { markDesktopDirty(); playDiskSeekSound(); if (onDone) onDone(); } };
+      files.forEach(file => {
+        const isImg = /^image\//.test(file.type);
+        const isTxt = /^text\//.test(file.type) || /\.(txt|md|json|csv|log|html?|css|js)$/i.test(file.name);
+        const entry = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: file.name, type: file.type, size: file.size,
+          kind: isImg ? "image" : (isTxt ? "text" : "other"),
+          data: null, addedAt: new Date().toLocaleString()
+        };
+        st.files.push(entry);
+        lgLog("Añadiste \"" + file.name + "\" a la carpeta Pistas.");
+        if (file.size > MAX_DROP_BYTES) { finish(); return; }
+        const rd = new FileReader();
+        rd.onload = () => { entry.data = rd.result; finish(); };
+        rd.onerror = finish;
+        if (entry.kind === "text") rd.readAsText(file); else rd.readAsDataURL(file);
+      });
+    }
+
+    WIN_OPENERS["pistas"] = () => {
+      const win = makeWin("pistas", "PISTAS // EVIDENCIA_RECOPILADA",
+        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\PISTAS\\</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-file-list retro-pistas-list"></div>' +
+          '<div class="retro-dropzone">⇩ Arrastra aquí archivos de tu computadora para guardarlos como pistas<br>' +
+            '<label class="retro-drop-pick">[ o selecciónalos ]<input type="file" multiple hidden /></label>' +
+          '</div>' +
+        '</div>', "min(520px, 92vw)");
+      const list = win.querySelector(".retro-pistas-list");
+      const zone = win.querySelector(".retro-dropzone");
+
+      function render() {
+        list.innerHTML = "";
+        const fixed = [
+          { label: "🖼 SE_BUSCA_Sujeto05.png", open: WIN_OPENERS["cartel"] },
+          { label: "📝 Mis_notas.txt", open: WIN_OPENERS["notas"] }
+        ];
+        fixed.forEach(fx => {
+          const it = document.createElement("div");
+          it.className = "retro-file-item";
+          it.innerHTML = "<span>" + fx.label + "</span>";
+          it.addEventListener("click", () => { playDiskSeekSound(); fx.open(); });
+          list.appendChild(it);
+        });
+        (st.files || []).forEach(f => {
+          const it = document.createElement("div");
+          it.className = "retro-file-item";
+          const ico = f.kind === "image" ? "🖼" : (f.kind === "text" ? "📄" : "📎");
+          it.innerHTML = "<span>" + ico + " " + escHtml(f.name) + ' <small style="opacity:.55">(' + fmtSize(f.size) + ')</small></span>' +
+            '<button type="button" class="retro-file-del" title="Eliminar">✕</button>';
+          it.addEventListener("click", ev => {
+            if (ev.target.closest(".retro-file-del")) return;
+            playDiskSeekSound();
+            openDroppedFile(f.id);
+          });
+          it.querySelector(".retro-file-del").addEventListener("click", () => {
+            st.files = st.files.filter(x => x.id !== f.id);
+            closeWin("drop:" + f.id);
+            markDesktopDirty();
+            render();
+          });
+          list.appendChild(it);
+        });
+      }
+      render();
+
+      ["dragenter", "dragover"].forEach(evn => zone.addEventListener(evn, e => { e.preventDefault(); zone.classList.add("over"); }));
+      ["dragleave", "drop"].forEach(evn => zone.addEventListener(evn, () => zone.classList.remove("over")));
+      win.addEventListener("drop", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        zone.classList.remove("over");
+        addFiles(e.dataTransfer && e.dataTransfer.files, render);
+      });
+      win.querySelector('input[type="file"]').addEventListener("change", e => {
+        addFiles(e.target.files, render);
+        e.target.value = "";
+      });
+    };
+
+    // Soltar archivos directamente sobre el icono de Pistas
+    const pistasIcon = dt.querySelector('.retro-desktop-icon[data-folder="pistas"]');
+    pistasIcon.addEventListener("dragover", e => { e.preventDefault(); pistasIcon.classList.add("selected"); });
+    pistasIcon.addEventListener("dragleave", () => pistasIcon.classList.remove("selected"));
+    pistasIcon.addEventListener("drop", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      addFiles(e.dataTransfer && e.dataTransfer.files, () => WIN_OPENERS["pistas"]());
+    });
+
+    // Navegador especial para la carpeta "?" con las subcarpetas 200X, 201X, 202X
     function showSmirkDialog(timeline) {
       playSpasmClick();
-      let prevSmirk = dt.querySelector(".retro-smirk-dialog");
-      if (prevSmirk) prevSmirk.remove();
-
-      const smirkWin = document.createElement("div");
-      smirkWin.className = "retro-folder-window retro-smirk-dialog";
-      smirkWin.style.width = "min(460px, 90vw)";
-      smirkWin.style.left = "calc(50% - 230px)";
-      smirkWin.style.top = "calc(50% - 90px)";
-      smirkWin.style.zIndex = "300";
-      smirkWin.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ ' + timeline + ' // ACCESS DENIED ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
+      const smirkWin = makeWin("smirk", timeline + " // ACCESS DENIED",
         '<div class="retro-win-body">' +
-          '<div class="retro-smirk-message">' +
-            '"Did you think it was going to be that easy? :)"' +
-          '</div>' +
+          '<div class="retro-smirk-message">"Did you think it was going to be that easy? :)"</div>' +
           '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
             '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ENTENDIDO ]</button>' +
           '</div>' +
-        '</div>';
-
-      smirkWin.querySelectorAll(".retro-win-close, #rooBtnSmirkClose").forEach(b => {
-        b.addEventListener("click", () => smirkWin.remove());
-      });
-      dt.appendChild(smirkWin);
+        '</div>', "min(460px, 90vw)", "retro-smirk-dialog");
+      smirkWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
     }
 
-    // Navegador especial para la carpeta "?" con las subcarpetas 200X, 201X, 202X
-    function openQuestionBrowser() {
-      let prevWin = dt.querySelector(".retro-folder-window");
-      if (prevWin) prevWin.remove();
-
-      const win = document.createElement("div");
-      win.className = "retro-folder-window";
-      win.style.width = "min(560px, 92vw)";
-      win.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ NAVEGADOR // ? // DIRECTORIO TEMPORAL ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
-        '<div class="retro-browser-pathbar">' +
-          '<span>UBICACIÓN:</span> C:\\ROOT\\?\\TIMELINES\\' +
-        '</div>' +
+    WIN_OPENERS["question"] = () => {
+      const sub = t => '<div class="retro-subfolder-item" data-timeline="' + t + '">' +
+        '<img src="' + FOLDER_IMG + '" alt="' + t + '" class="retro-subfolder-img" draggable="false" />' +
+        '<span class="retro-subfolder-label">' + t + '</span></div>';
+      const win = makeWin("question", "NAVEGADOR // ? // DIRECTORIO TEMPORAL",
+        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\?\\TIMELINES\\</div>' +
         '<div class="retro-win-body">' +
-          '<div class="retro-subfolder-grid">' +
-            '<div class="retro-subfolder-item" data-timeline="200X">' +
-              '<img src="Recursos/Game/Folder.png" alt="200X" class="retro-subfolder-img" draggable="false" />' +
-              '<span class="retro-subfolder-label">200X</span>' +
-            '</div>' +
-            '<div class="retro-subfolder-item" data-timeline="201X">' +
-              '<img src="Recursos/Game/Folder.png" alt="201X" class="retro-subfolder-img" draggable="false" />' +
-              '<span class="retro-subfolder-label">201X</span>' +
-            '</div>' +
-            '<div class="retro-subfolder-item" data-timeline="202X">' +
-              '<img src="Recursos/Game/Folder.png" alt="202X" class="retro-subfolder-img" draggable="false" />' +
-              '<span class="retro-subfolder-label">202X</span>' +
-            '</div>' +
-          '</div>' +
-          '<div id="roo202xView" class="retro-file-content-view" style="display:none; margin:12px; border-color:#00ffcc; color:#00ffcc;"></div>' +
-        '</div>';
+          '<div class="retro-subfolder-grid">' + sub("200X") + sub("201X") + sub("202X") + '</div>' +
+          '<div class="roo202xView retro-file-content-view" style="display:none; margin:12px; border-color:#00ffcc; color:#00ffcc;"></div>' +
+        '</div>', "min(560px, 92vw)");
 
-      // Clics en 200X y 201X
       win.querySelectorAll('.retro-subfolder-item[data-timeline="200X"], .retro-subfolder-item[data-timeline="201X"]').forEach(item => {
-        item.addEventListener("click", () => {
-          showSmirkDialog(item.dataset.timeline);
-        });
+        item.addEventListener("click", () => showSmirkDialog(item.dataset.timeline));
       });
-
-      // Clic en 202X
-      const item202x = win.querySelector('.retro-subfolder-item[data-timeline="202X"]');
-      if (item202x) {
-        item202x.addEventListener("click", () => {
-          playDiskSeekSound();
-          const view = win.querySelector("#roo202xView");
-          view.style.display = "block";
-          view.textContent =
-            "LÍNEA TEMPORAL 202X [ PRESENTE CONECTADO ]:\n\n" +
-            "El blog ha sido abierto en el presente.\n" +
-            "La pantalla responde a tus clics.\n" +
-            "Sientes que cada segundo que pasas aquí, la distancia entre el juego y la realidad se reduce.\n\n" +
-            "* 'You have to be stronger to be able to find her.'";
-        });
-      }
-
-      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
-      dt.appendChild(win);
-    }
+      win.querySelector('.retro-subfolder-item[data-timeline="202X"]').addEventListener("click", () => {
+        playDiskSeekSound();
+        const view = win.querySelector(".roo202xView");
+        view.style.display = "block";
+        view.textContent =
+          "LÍNEA TEMPORAL 202X [ PRESENTE CONECTADO ]:\n\n" +
+          "El blog ha sido abierto en el presente.\n" +
+          "La pantalla responde a tus clics.\n" +
+          "Sientes que cada segundo que pasas aquí, la distancia entre el juego y la realidad se reduce.\n\n" +
+          "* 'You have to be stronger to be able to find her.'";
+      });
+    };
 
     dt.querySelectorAll(".retro-desktop-icon[data-folder]").forEach(icon => {
       icon.addEventListener("click", () => {
         playFolderOpenSound();
         dt.querySelectorAll(".retro-desktop-icon").forEach(i => i.classList.remove("selected"));
         icon.classList.add("selected");
-
         const fKey = icon.dataset.folder;
-        if (fKey === "question") {
-          openQuestionBrowser();
-          return;
-        }
-
-        const data = folderContents[fKey];
-        if (!data) return;
-
-        let prevWin = dt.querySelector(".retro-folder-window");
-        if (prevWin) prevWin.remove();
-
-        const win = document.createElement("div");
-        win.className = "retro-folder-window";
-        win.innerHTML =
-          '<div class="retro-win-titlebar">' +
-            '<span>[ ' + data.title + ' ]</span>' +
-            '<button type="button" class="retro-win-close">✕</button>' +
-          '</div>' +
-          '<div class="retro-win-body">' +
-            '<div class="retro-file-list"></div>' +
-            '<div class="retro-file-content-view" style="display:none;"></div>' +
-          '</div>';
-
-        const list = win.querySelector(".retro-file-list");
-        const contentView = win.querySelector(".retro-file-content-view");
-
-        data.files.forEach(file => {
-          const item = document.createElement("div");
-          item.className = "retro-file-item";
-          item.innerHTML = '<span>📄 ' + file.name + '</span>';
-          item.addEventListener("click", () => {
-            if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
-              try {
-                const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
-                new Audio(src).play().catch(() => {});
-              } catch (e) {}
-            }
-            playDiskSeekSound();
-            contentView.style.display = "block";
-            contentView.textContent = file.text;
-          });
-          list.appendChild(item);
-        });
-
-        win.querySelector(".retro-win-close").addEventListener("click", () => {
-          win.remove();
-        });
-
-        dt.appendChild(win);
+        if (fKey === "question") WIN_OPENERS["question"]();
+        else if (fKey === "pistas") WIN_OPENERS["pistas"]();
+        else if (fKey === "memories") { if (st.memoriesUnlocked) openFolder("memories"); else openMemoriesLock(); }
+        else openFolder(fKey);
       });
     });
 
-    // Diálogos y utilidades del escritorio
-    function showDesktopDialog(title, text) {
-      let prev = dt.querySelector(".retro-folder-window");
-      if (prev) prev.remove();
-
-      const win = document.createElement("div");
-      win.className = "retro-folder-window";
-      win.style.width = "min(500px, 90vw)";
-      win.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ ' + title + ' ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
-        '<div class="retro-win-body">' +
-          '<div class="retro-file-content-view" style="display:block; white-space:pre-wrap;">' + text + '</div>' +
-        '</div>';
-      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
-      dt.appendChild(win);
-    }
-
     function showGasterDesktopEntry() {
-      let prev = dt.querySelector(".retro-folder-window");
-      if (prev) prev.remove();
-
-      const win = document.createElement("div");
-      win.className = "retro-folder-window";
-      win.style.width = "min(560px, 92vw)";
-      win.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ ENTRY_NUMBER_SEVENTEEN // SECTOR 666 ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
+      const win = makeWin("gaster", "ENTRY_NUMBER_SEVENTEEN // SECTOR 666",
         '<div class="retro-win-body">' +
-          '<div id="rooGasterContent" class="wingdings-font" style="margin-bottom:12px; font-size:18px; line-height:1.5;">' +
+          '<div class="rooGasterContent wingdings-font" style="margin-bottom:12px; font-size:18px; line-height:1.5;">' +
             'ENTRY NUMBER SEVENTEEN\n' +
             'DARK DARKER YET DARKER\n' +
             'THE DARKNESS KEEPS GROWING\n' +
@@ -1252,11 +1894,11 @@
             'THIS NEXT EXPERIMENT SEEMS VERY VERY INTERESTING\n' +
             'WHAT DO YOU TWO THINK?' +
           '</div>' +
-          '<button type="button" id="rooBtnTranslateGaster" class="retro-shutdown-btn" style="color:#fff; border-color:#fff;">[ TRADUCIR ENTRADA ]</button>' +
-        '</div>';
+          '<button type="button" class="retro-shutdown-btn rooBtnTranslateGaster" style="color:#fff; border-color:#fff;">[ TRADUCIR ENTRADA ]</button>' +
+        '</div>', "min(560px, 92vw)");
 
-      const btnTr = win.querySelector("#rooBtnTranslateGaster");
-      const txt = win.querySelector("#rooGasterContent");
+      const btnTr = win.querySelector(".rooBtnTranslateGaster");
+      const txt = win.querySelector(".rooGasterContent");
       btnTr.addEventListener("click", () => {
         playSpasmClick();
         txt.classList.remove("wingdings-font");
@@ -1272,31 +1914,18 @@
           "¿QUÉ OPINAN USTEDES DOS?";
         btnTr.style.display = "none";
       });
-
-      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
-      dt.appendChild(win);
     }
 
     function showDecryptDesktopTool() {
-      let prev = dt.querySelector(".retro-folder-window");
-      if (prev) prev.remove();
-
-      const win = document.createElement("div");
-      win.className = "retro-folder-window";
-      win.innerHTML =
-        '<div class="retro-win-titlebar">' +
-          '<span>[ DESENCRIPTADOR ANALÓGICO // WASD ]</span>' +
-          '<button type="button" class="retro-win-close">✕</button>' +
-        '</div>' +
+      const win = makeWin("decrypt", "DESENCRIPTADOR ANALÓGICO // WASD",
         '<div class="retro-win-body">' +
           '<p style="color:#00ffcc;">ARCHIVO: expediente_clasificado.enc (BLOQUEADO)</p>' +
-          '<button type="button" id="rooBtnRunDecrypt" class="retro-shutdown-btn" style="color:#00ffcc; border-color:#00ffcc; margin:10px 0;">[ EJECUTAR FUERZA BRUTA ]</button>' +
-          '<div id="rooDecryptOutput" class="retro-file-content-view" style="display:none; color:#00ffcc; border-color:#00ffcc;"></div>' +
-        '</div>';
+          '<button type="button" class="retro-shutdown-btn rooBtnRunDecrypt" style="color:#00ffcc; border-color:#00ffcc; margin:10px 0;">[ EJECUTAR FUERZA BRUTA ]</button>' +
+          '<div class="rooDecryptOutput retro-file-content-view" style="display:none; color:#00ffcc; border-color:#00ffcc;"></div>' +
+        '</div>');
 
-      const btn = win.querySelector("#rooBtnRunDecrypt");
-      const out = win.querySelector("#rooDecryptOutput");
-
+      const btn = win.querySelector(".rooBtnRunDecrypt");
+      const out = win.querySelector(".rooDecryptOutput");
       btn.addEventListener("click", () => {
         btn.disabled = true;
         btn.textContent = "DESENCRIPTANDO...";
@@ -1317,9 +1946,6 @@
           }
         }, 320);
       });
-
-      win.querySelector(".retro-win-close").addEventListener("click", () => win.remove());
-      dt.appendChild(win);
     }
 
     function triggerDesktopKernelPanic() {
@@ -1330,6 +1956,7 @@
           err.className = "retro-error-dialog";
           err.style.left = (150 + i * 40) + "px";
           err.style.top = (120 + i * 45) + "px";
+          err.style.zIndex = ++zTop;
           err.innerHTML =
             '<div class="retro-error-titlebar">' +
               '<span>ERROR FATAL // EXCEPCIÓN 0x00' + (i + 4) + 'F</span>' +
@@ -1351,6 +1978,16 @@
         }, i * 200);
       }
     }
+
+    /* ===== RESTAURAR VENTANAS ABIERTAS DEL ÚLTIMO ESTADO ===== */
+    restoring = true;
+    (st.openWindows || []).slice().forEach(key => {
+      try {
+        if (key.indexOf("drop:") === 0) openDroppedFile(key.slice(5));
+        else if (WIN_OPENERS[key]) WIN_OPENERS[key]();
+      } catch (e) {}
+    });
+    restoring = false;
 
     function openFunCalibratorModal() {
       let prevModal = dt.querySelector(".retro-fun-calibrator-modal");
@@ -1390,6 +2027,7 @@
         v = Math.max(1, Math.min(100, parseInt(v, 10) || 1));
         try { sessionStorage.setItem("lostGirlFunValue", v); } catch (e) {}
         window.lostGirlFun = v;
+        if (v !== funVal) { lgLog("Calibraste la frecuencia FUN de " + funVal + " a " + v + "."); markDesktopDirty(); }
         playCrtTurnOnSound();
         modal.remove();
         openRetroDesktop();
@@ -1406,6 +2044,7 @@
         applyNewVal(inp.value);
       });
 
+      modal.style.zIndex = ++zTop;
       dt.appendChild(modal);
     }
   }
@@ -1413,7 +2052,7 @@
   /* --- MODO EASY --- */
   function chooseEasy() {
     phase = "done";
-    try { sessionStorage.setItem("lostGirlDifficulty", "easy"); } catch (err) {}
+    try { sessionStorage.setItem("lostGirlDifficulty", "easy"); } catch (err) {} lgLog("Elegiste la dificultad EASY.");
     playCoward();
     showHeroModePanel("easy");
     root.classList.add("lg-chosen", "lg-leaving");
@@ -1446,7 +2085,6 @@
     if (level === "easy") {
       document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
       showHeroModePanel("easy");
-      if (normalAmbientAudio) { normalAmbientAudio.pause(); }
       root.style.display = "none";
       root.classList.remove("lg-normal-mode", "lg-hard-mode");
       window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "easy" } }));
@@ -1459,21 +2097,12 @@
       updateFlash();
       const fl = q("#lgFlash");
       if (fl) fl.classList.add("on");
-      try {
-        if (!normalAmbientAudio) {
-          normalAmbientAudio = new Audio(SRC.normalAmbient);
-          normalAmbientAudio.loop = true;
-          normalAmbientAudio.volume = 0.32;
-        }
-        normalAmbientAudio.play().catch(() => {});
-      } catch (e) {}
       triggerTvPowerOn();
       showHeroModePanel("normal");
       initShadowEyes();
       initFlashlightFlicker();
       window.dispatchEvent(new CustomEvent("lostgirl:intro-done", { detail: { level: "normal" } }));
     } else if (level === "hard") {
-      if (normalAmbientAudio) { normalAmbientAudio.pause(); }
       root.style.display = "block";
       root.classList.remove("lg-normal-mode", "lg-leaving");
       root.classList.add("lg-chosen", "lg-hard-mode");
@@ -1496,23 +2125,15 @@
   };
 
   /* --- MODO NORMAL --- */
-  let normalAmbientAudio = null;
   function chooseNormal() {
     phase = "normal";
-    try { sessionStorage.setItem("lostGirlDifficulty", "normal"); } catch (err) {}
+    try { sessionStorage.setItem("lostGirlDifficulty", "normal"); } catch (err) {} lgLog("Elegiste la dificultad NORMAL. La linterna quedó a medio brillo y los ojos comenzaron a huir de la luz.");
     document.body.classList.remove("lg-hard-blackout", "lg-hide-welcome");
     root.classList.add("lg-chosen", "lg-normal-mode");
     document.documentElement.classList.remove("lg-intro-active");
 
     flashR = FLASHLIGHT_NORMAL_R;
     updateFlash();
-
-    try {
-      normalAmbientAudio = new Audio(SRC.normalAmbient);
-      normalAmbientAudio.loop = true;
-      normalAmbientAudio.volume = 0.32;
-      normalAmbientAudio.play().catch(() => {});
-    } catch (e) {}
 
     triggerTvPowerOn();
     showHeroModePanel("normal");
@@ -1526,7 +2147,7 @@
   /* --- MODO HARD --- */
   function chooseHard() {
     phase = "hard";
-    try { sessionStorage.setItem("lostGirlDifficulty", "hard"); } catch (err) {}
+    try { sessionStorage.setItem("lostGirlDifficulty", "hard"); } catch (err) {} lgLog("Elegiste la dificultad HARD. La sonrisa apareció debajo de los ojos.");
     root.classList.add("lg-chosen");
 
     const smile = q("#lgSmile");

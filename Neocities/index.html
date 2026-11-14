@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%23000000%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M3%202h3v1H3zM9%202h3v1H9zM2%203h5v1H2zM9%203h5v1H9zM1%204h14v1H1zM1%205h14v1H1zM1%206h14v1H1zM1%207h14v1H1zM2%208h12v1H2zM3%209h10v1H3zM4%2010h8v1H4zM5%2011h6v1H5zM6%2012h4v1H6zM7%2013h2v1H7z%27/%3E%3C/svg%3E" />
+<link rel="manifest" href="manifest.json" />
+<title>☹︎⚐︎💧︎❄︎ ☝︎✋︎☼︎☹︎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.cdnfonts.com" />
+<link rel="dns-prefetch" href="https://lostgirl-wasd.blogspot.com" />
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+<link href="https://fonts.cdnfonts.com/css/pixel-operator" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="src/intro.css" /><script src="src/intro.js"></script>
+
+</head>
+<body>
+
+  <!-- CRT POWER ON ANIMATION -->
+  <div class="crt-power-overlay" id="rooCrtPowerOverlay" aria-hidden="true"></div>
+
+  <!-- SVG FILTRO DE TRAZO TORPE / HAND-DRAWN BORDER EFFECT -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="rooHandDrawnBorder" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="3" result="noise" seed="1">
+          <animate attributeName="seed" values="1;4;8;15;3;9;2" dur="0.65s" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+<div class="content">
+
+  <!-- ================= CABECERA HERO (SOLO TÍTULO DEL BLOG ARRIBA) ================= -->
+  <header class="Header" id="header">
+    <div id="header-inner">
+      <div class="titlewrapper">
+        <h1 class="title">
+          <a href="https://lostgirl-wasd.blogspot.com/" class="lg-glitch-title" data-text="LOST GIRL">LOST GIRL</a>
+        </h1>
+        <p class="lg-header-sub" aria-hidden="true"><span class="lg-prompt">C:\LOST_GIRL&gt;</span> conexión establecida... no estás sol@<span class="lg-cursor">_</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENEDOR PRINCIPAL (SE VE AL DESPLAZAR ABAJO) ================= -->
+  <div class="frame">
+    <!-- TRAZO TORPE / SKETCHY HAND-DRAWN TERMINAL BORDER -->
+    <div class="frame-sketchy-border" aria-hidden="true"></div>
+
+    <!-- ================= COLUMNAS ================= -->
+    <div class="columns">
+      <!-- ---------- CONTENIDO CENTRAL ---------- -->
+      <main class="col" id="main">
+        <section class="win hero" id="rooHeroWin">
+          <div class="win-bar"><span class="ico">♥</span><span class="title"><span class="lg-path">C:\LOST_GIRL\</span>bienvenida.exe</span><span class="btns"><b>_</b><b>□</b><b>x</b></span></div>
+          <div class="win-body" style="text-align:center">
+            <!-- CONTENIDO DE BIENVENIDA (SOLO VISIBLE EN MODO FÁCIL O AL DAR CLIC EN ENTRADAS) -->
+            <div class="hero-welcome-content" id="rooHeroWelcomeContent">
+              <h1>¡Bienvenid@!</h1>
+              <p style="margin:10px 0 0">Hola soy WASD, estoy intentando crear algo nuevo. De momento estamos en remodelaciones pero puedes explorar lo que hay. Cuando esté finalizado habrá un nuevo anuncio.</p>
+              <div class="warn" id="rooBlogTagsContainer">
+                <a href="https://lostgirl-wasd.blogspot.com/" class="roo-blog-tag"><span>Home</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Carograf%C3%ADa" class="roo-blog-tag"><span>Carografías</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/CaroInvocaci%C3%B3n" class="roo-blog-tag"><span>CaroInvocaciones</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/CaroTeor%C3%ADa" class="roo-blog-tag"><span>CaroTeorías</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Michgajero" class="roo-blog-tag"><span>Michgajero</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Copy" class="roo-blog-tag"><span>No soy creativa</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Fanfic" class="roo-blog-tag"><span>Fanfic</span></a>
+                <a href="https://lostgirl-wasd.blogspot.com/search/label/Yo%20merengues" class="roo-blog-tag"><span>Yo merengues</span></a>
+              </div>
+            </div>
+
+            <!-- PANEL DE ACCIONES DEL CONTENEDOR (NORMAL Y DIFÍCIL: CAÍDAS, FLOTANDO Y CON BRILLO NEÓN) -->
+            <div class="hero-mode-panel" id="rooHeroModePanel" style="display: none;">
+              <div class="hero-mode-menu" id="rooHeroModeMenu">
+                <button type="button" class="hero-mode-btn hero-btn-back" id="rooBtnBack" title="Regresar a selección de dificultad">&lt; Regresar</button>
+                <button type="button" class="hero-mode-btn hero-btn-start" id="rooBtnStart" title="Iniciar">[ INICIAR ]</button>
+                <button type="button" class="hero-mode-btn hero-btn-read" id="rooBtnRead" title="Leer entradas del blog">Leer entradas &gt;</button>
+                <button type="button" class="hero-mode-btn hero-btn-config" id="rooBtnConfig" title="Configuración del sistema">[ Configuración ]</button>
+              </div>
+            </div>
+        </section>
+
+
+
+      </main>
+    </div>
+
+    <footer class="foot-main">
+      <div class="lg-foot-status" aria-hidden="true">
+        <span class="lg-foot-led"></span>
+        <span>SYS&gt; sesión activa</span>
+        <span class="lg-foot-sep">//</span>
+        <span class="lg-foot-warn">no apagues el monitor</span>
+        <span class="lg-foot-sep">//</span>
+        <span>alguien más está leyendo esto</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================
+     LOST GIRL — LEVE EFECTO DE ESTÁTICA CRT / TV INTERFERENCE
+     ============================================================ -->
+<canvas id="rooStaticCanvas" class="roo-static-overlay" aria-hidden="true"></canvas>
+<div class="roo-static-bands" aria-hidden="true"></div>
+<div class="lg-vignette" aria-hidden="true"></div>
+
+<!-- WIDGET DE MASCOTA NEKO (GATITO CAMINANTE) -->
+<div id="roo-event-neko" class="roo-special-event">
+  <script>NekoType="marmalade"</script>
+  <h1 id="nl"><script defer src="https://webneko.net/n20171213.js"></script><a href="https://webneko.net"></a></h1>
+</div>
+
+<!-- ========================================================== -->
+<!-- SISTEMA DE EVENTOS ESPECIALES Y ROTATIVOS (ACTUALIZADO)     -->
+<!-- ========================================================== -->
+
+<!-- CONTENEDOR SCREENSAVER INTERACTIVO (REBOTANTE) -->
+<div id="roo-bouncing-system" class="roo-special-event" style="display: none !important;">
+  <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" id="rooBouncerLink" class="roo-bouncer-link">
+    <!-- Burbuja de diálogo retro -->
+    <div id="rooBouncerText" class="roo-bouncer-bubble">[ CLICKEAME ]</div>
+    <!-- Imagen del Sprite -->
+    <img id="rooBouncerSprite" src="img/eventos/mike-bailando.gif" onerror="if(this.src.indexOf('Mike bailando.gif')===-1)this.src='https://i.imgur.com/I279igH.gif';" alt="Bouncing Sprite" class="roo-bouncer-sprite" />
+  </a>
+</div>
+
+<!-- ========== CAPTCHA TROLL (DISCRETO Y EN ESQUINA) ========== -->
+<div id="roo-event-captcha" class="roo-special-event" style="display: none !important;">
+  <div id="roo-troll-captcha" class="roo-captcha-overlay">
+    <div class="roo-captcha-box">
+      <div class="roo-captcha-left">
+        <div id="roo-captcha-check" class="roo-captcha-checkbox"></div>
+        <span class="roo-captcha-text">No soy un robot</span>
+      </div>
+      <div class="roo-captcha-right">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/RecaptchaLogo.svg" alt="recaptcha" class="roo-captcha-logo" />
+        <span class="roo-captcha-logo-text">reCAPTCHA</span>
+      </div>
+    </div>
+  </div>
+  <div id="roo-mobile-glitch-box" class="roo-mobile-glitch-container" style="display: none;">
+    <img src="img/eventos/friend-asomandose.gif" onerror="if(this.src.indexOf('Friend asomandose.gif')===-1)this.src='https://i.imgur.com/k9Ka56h.gif';" alt="System Error" class="roo-troll-egg" />
+    <div class="roo-glitch-warn-text">[ MEMORY_OVERFLOW.EXE ]</div>
+  </div>
+</div>
+
+<!-- ========== GASTER (ESQUINA) ========== -->
+<div id="roo-event-gaster" class="roo-special-event" style="display: none !important;">
+  <div class="roo-floating-corner-widget">
+    <button type="button" class="roo-close-x" aria-label="Cerrar">✕</button>
+    <div class="roo-gaster-widget">
+      <div class="roo-gaster-title">[ GASTER PROBABILITY ]</div>
+      <div class="roo-gaster-screen">
+        <img id="gasterImage" class="roo-gaster-image" src="img/eventos/gatito-asustado.gif" onerror="if(this.src.indexOf('Gatito asustado.gif')===-1)this.src='https://i.imgur.com/7sFxv2L.gif';" alt="Gaster" />
+      </div>
+      <div class="roo-gaster-bar"><div id="gasterFill"></div></div>
+      <div id="gasterText"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== NIGHT LOG ========== -->
+<div id="roo-event-night" class="roo-special-event" style="display: none !important;">
+  <div class="roo-floating-corner-widget">
+    <button type="button" class="roo-close-x" aria-label="Cerrar">✕</button>
+    <div class="roo-night-widget">
+      <div class="roo-night-title">[ NIGHT.LOG ]</div>
+      <div class="roo-night-screen"><img id="nightImage" class="roo-night-image" src="img/eventos/foto-undertale.jpeg" onerror="if(this.src.indexOf('Foto undertale.jpg')===-1)this.src='https://i.imgur.com/D4qn3aw.jpeg';" alt="Status Image" /></div>
+      <div id="nightText" class="roo-night-text">Cargando registro...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== EVENTO ULTRA RARO: MENSAJES DEL VOID ========== -->
+<div id="roo-event-void-messages" class="roo-special-event" style="display: none !important;">
+  <div class="roo-floating-corner-widget" style="width: 240px;">
+    <button type="button" class="roo-close-x" aria-label="Cerrar" onclick="document.getElementById('roo-event-void-messages').style.display='none';">✕</button>
+    <div class="roo-void-widget">
+      <div class="roo-void-title">[ SYSTEM_ANOMALY // VOID ]</div>
+      <div id="voidMessageContainer" class="roo-void-screen"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DECRYPT -> CAPTCHA DE IMÁGENES (MINIATURA DISCRETA) ========== -->
+<div id="roo-event-decrypt" class="roo-special-event" style="display: none !important;">
+  <div class="roo-floating-corner-widget" id="rooDecryptWrapper">
+    <button type="button" class="roo-close-x" aria-label="Cerrar" onclick="document.getElementById('roo-event-decrypt').style.display='none';">✕</button>
+    <div class="roo-rc-window">
+      <div class="roo-rc-head">
+        <div class="roo-rc-small">Busca a:</div>
+        <div class="roo-rc-target">໒꒰ྀིっ˕ -｡꒱ྀི১</div>
+      </div>
+      <div class="roo-rc-grid" id="rooDecGrid">
+        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="img/eventos/conejo-con-cuchillo.jpg" onerror="this.src='https://i.imgur.com/TRRwPPy.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="img/eventos/gato-asustado-2.jpg" onerror="this.src='https://i.imgur.com/je1P76v.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="img/eventos/conejos-mensos.jpg" onerror="this.src='https://i.imgur.com/DcAnpXH.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="img/eventos/nooooo.jpeg" onerror="this.src='https://i.imgur.com/ZcoSsxC.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/IHfakoI.jpeg" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/5ED1Ygz.jpeg" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/ASUL8Ny.jpeg" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/EKAYsJx.jpeg" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/qCgLumQ.jpeg" alt="" /></div>
+      </div>
+      <div class="roo-rc-foot">
+        <button type="button" class="roo-rc-verify" id="rooDecVerify">VERIFICAR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== EXPEDIENTE REVELADO (GRANDE Y CENTRADO) ========== -->
+<div id="rooDecryptModal" class="roo-archive-popup" style="display: none !important;">
+  <div class="roo-glitch-window">
+    <div class="roo-archive-bar">
+      <span>SYSTEM.LOG</span>
+      <button type="button" id="rooCloseDecryptBtn" class="roo-archive-close">✕</button>
+    </div>
+    <div class="roo-archive-scroll-area">
+      <h2 class="roo-glitch-title">[ EXPEDIENTE REVELADO ]</h2>
+      <div class="roo-dynamic-message-area">
+        <p style="font-size: 14px; text-align: center; font-weight: bold; color: #ffffff; margin: 10px 0 15px 0;">"Podemos bailar"</p>
+        <p style="color: #d5d5d5; font-size: 11px;">Se desconoce quién, cuándo, dónde se fundó el departamento, pero su propósito es detener a Black Hat Organization y frenar su villanía a cualquier costo...</p>
+        <div style="margin: 15px 0; padding: 10px; background: #000000; border-radius: 6px; border: 1px dashed rgba(255, 255, 255, 0.4);">
+          <a href="https://www.podemosbailar.com/" target="_blank" rel="noopener" style="display:block; margin-bottom:6px; color:#ffffff;text-decoration:underline;">🔗 podemosbailar.com</a>
+          <a href="https://blackhatorg.com/" target="_blank" rel="noopener" style="display:block; color:#ffffff;text-decoration:underline;">🔗 blackhatorg.com</a>
+        </div>
+      </div>
+      <div class="roo-archive-image-dock"><img src="https://i.imgur.com/eVdnOvn.jpeg" alt="Archivo Desencriptado" /></div>
+      <div class="roo-archive-end-tag">— Fin del archivo —</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- HUD + PERSONAJE (DETRÁS DEL BANNER) + MENÚ + REPRODUCTOR      -->
+<!-- ============================================================ -->
+
+<!-- El script mueve este bloque al fondo de la página (detrás del contenido y del banner) -->
+<div id="rooHud" class="roo-hud active roo-ready">
+  <div class="roo-hud-row">
+    <!-- Círculos: caen dispersos como si Jack los escupiera/tirara -->
+    <div class="roo-sub-menu" id="rooSubMenu">
+      <button type="button" class="roo-hud-btn" id="rooScrollTopBtn" style="--i:0; --tx:-26px; --ty:-32px; --rot:-21deg;" title="Ir al inicio de la página" aria-label="Ir al inicio de la página">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></path></svg>
+      </button>
+      <button type="button" class="roo-hud-btn" id="rooLatestBtn" style="--i:1; --tx:-4px; --ty:-2px; --rot:18deg;" title="Última entrada del blog" aria-label="Última entrada del blog">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></path></svg>
+      </button>
+      <button type="button" class="roo-hud-btn" id="rooMusicToggleBtn" style="--i:2; --tx:-38px; --ty:14px; --rot:-14deg;" title="Control de audio" aria-label="Control de audio">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></path></svg>
+      </button>
+          
+    </div>
+
+    <!-- Personaje (recortado en el borde del contenedor para verse detrás del marco) -->
+    <div class="roo-trigger-clip">
+      <div class="roo-main-trigger" id="rooMainTrigger" role="button" tabindex="0" aria-label="Menú del sistema" aria-expanded="true">
+        <img src="img/jack.png" alt="Jack" loading="eager" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación: botones estilo etiquetas debajo del personaje -->
+  <nav class="roo-nav-container" aria-label="Navegación principal">
+    <ul class="roo-navbar" id="rooNavbar">
+      <li style="--i:0"><a href="#header" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span class="roo-nav-label">Home</span></a></li>
+      <li style="--i:1" class="roo-nav-fun-item"><a href="javascript:void(0)" id="rooFunBadge" title="Valor Fun actual de tu sesión"><span class="roo-nav-label">FUN: <span id="rooFunBadgeVal">--</span></span></a></li>
+      <li style="--i:2"><a href="javascript:void(0)" id="rooTerminalNavLink" title="Terminal CLI"><span class="roo-nav-label">&gt;_ Terminal</span></a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Ventana modal estilo terminal -->
+<div id="rooHudModal" class="roo-hud-modal" style="display: none;">
+  <div class="roo-hud-window">
+    <div class="roo-hud-bar">
+      <span id="rooHudTitle">[ ÚLTIMO ARCHIVO ]</span>
+      <button type="button" id="rooHudClose" class="roo-hud-close">✕</button>
+    </div>
+    <div class="roo-hud-content" id="rooHudContent">Buscando registro en los servidores...</div>
+  </div>
+</div>
+
+
+
+<!-- ======================================================== -->
+<!-- MODALES: SEGUIDORES DE GASTER (REGISTRO & EXPEDIENTES) -->
+<!-- ======================================================== -->
+<!-- Modal 1: Inscribir Alma -->
+<div id="rooFollowerEnrollModal" class="vp-survey-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="vp-survey-window">
+    <div class="vp-survey-titlebar">
+      <span class="vp-survey-title-text">[ SEGUIDORES DE GASTER // INSCRIPCIÓN ]</span>
+      <span class="vp-survey-status-dot">●</span>
+      <button type="button" id="rooFollowerEnrollClose" class="vp-survey-close-btn">✕</button>
+    </div>
+    <div class="vp-survey-crt">
+      <div class="vp-survey-alert">
+        ENTRY NUMBER 17 // ¿HAS CONSIDERADO DEJAR TU MARCA EN EL ABISMO?
+      </div>
+      <p class="vp-survey-desc">
+        Inscribe tu firma entre los seguidores que escuchan la frecuencia. Tu nombre quedará grabado en este terminal.
+      </p>
+
+      <form id="rooFollowerEnrollForm" class="vp-survey-form" onsubmit="return false;">
+        <div class="vp-survey-row">
+          <label for="rooFollowerNameInput">TU NOMBRE O ALIAS:</label>
+          <input type="text" id="rooFollowerNameInput" class="vp-survey-input" maxlength="20" placeholder="ej. Viajero del Vacío" required />
+        </div>
+
+        <div class="vp-survey-row">
+          <label>SELECCIONA EL SÍMBOLO DE TU VASIJA:</label>
+          <div class="roo-vessel-picker" id="rooVesselPicker">
+            <button type="button" class="roo-vessel-btn selected" data-icon="⚪">⚪</button>
+            <button type="button" class="roo-vessel-btn" data-icon="👁">👁</button>
+            <button type="button" class="roo-vessel-btn" data-icon="💀">💀</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🖤">🖤</button>
+            <button type="button" class="roo-vessel-btn" data-icon="✦">✦</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🩸">🩸</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🕯">🕯</button>
+            <button type="button" class="roo-vessel-btn" data-icon="🕆">🕆</button>
+          </div>
+        </div>
+
+        <div class="vp-survey-row">
+          <label for="rooFollowerMsgInput">TRANSMISIÓN O MENSAJE CORTO:</label>
+          <input type="text" id="rooFollowerMsgInput" class="vp-survey-input" maxlength="50" placeholder="ej. 'No confíes en las sombras.'" />
+        </div>
+
+        <div class="vp-survey-buttons">
+          <button type="button" id="rooFollowerSubmitBtn" class="vp-survey-btn-submit">
+            ✦ GRABAR ALMA EN EL ABISMO ✦
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Expediente Completo de Seguidores -->
+<div id="rooFollowersArchiveModal" class="vp-survey-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="vp-survey-window wide">
+    <div class="vp-survey-titlebar">
+      <span class="vp-survey-title-text">[ ARCHIVO CLASIFICADO: EXPEDIENTES DE GASTER ]</span>
+      <span class="vp-survey-status-dot">●</span>
+      <button type="button" id="rooFollowersArchiveClose" class="vp-survey-close-btn">✕</button>
+    </div>
+    <div class="vp-survey-crt">
+      <div class="vp-survey-alert">
+        REGISTRO DE SUJETOS Y ANOMALÍAS ENCONTRADAS A TRAVÉS DEL TIEMPO Y ESPACIO:
+      </div>
+      <div id="rooFollowersArchiveList" class="roo-followers-archive-list">
+        <!-- Renderizado dinámico -->
+      </div>
+      <div class="vp-survey-buttons" style="margin-top:12px;">
+        <a href="https://www.blogger.com/follow.g?view=FOLLOW&blogID=6034208120033326559" target="_blank" rel="noopener" class="vp-survey-btn-submit" style="text-align:center;text-decoration:none;">
+          SEGUIR ESTE BLOG EN BLOGGER OFICIAL
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPRODUCTOR DE MÚSICA — LOST GIRL EDITION -->
+<div id="rooMusicWidgetContainer" class="roo-music-hidden">
+  <div id="musicplayer">
+    <div class="roo-music-inline-tag">🎧ྀི Así suena el blog</div>
+    <table class="controls">
+      <tr>
+        <td><div class="prev-track" onclick="prevTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/back.png" /></div></td>
+        <td><div class="playpause-track" onclick="playpauseTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/play.png" /></div></td>
+        <td><div class="next-track" onclick="nextTrack()"><img class="ctrlimg" src="https://file.garden/Zztv0a9yEhr5pmEq/next.png" /></div></td>
+      </tr>
+    </table>
+    <div class="songtitle-wrapper"><marquee scrollamount="6" class="songtitle"></marquee></div>
+    <div class="seeking">
+      <div class="current-time">00:00</div>
+      <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()" />
+      <div class="total-duration">0:00</div>
+    </div>
+    <div class="slider_container">
+      <span>🔊</span>
+      <input type="range" min="0" max="100" value="10" class="volume_slider" onchange="setVolume()" />
+    </div>
+    <audio id="music" src="" loop preload="none"></audio>
+  </div>
+</div>
+
+<!-- ============================================================
+     ESTILOS UNIFICADOS DE TODOS LOS WIDGETS NUEVOS Y HUD
+     ============================================================ -->
+
+
+
+<!-- ============================================================ -->
+<!-- TERMINAL INTERACTIVA DE COMANDOS (CLI // terminal.exe)       -->
+<!-- ============================================================ -->
+
+<!-- ============================================================ -->
+<!-- MODAL DE CONFIGURACIÓN RETRO DEL SISTEMA                     -->
+<!-- ============================================================ -->
+<div id="rooConfigModal" class="roo-config-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="rooConfigTitle">
+  <div class="roo-config-window">
+    <div class="roo-config-bar">
+      <span class="roo-config-title" id="rooConfigTitle">[ CONFIGURACIÓN DEL SISTEMA // LOST GIRL ]</span>
+      <button type="button" id="rooConfigClose" class="roo-config-close" aria-label="Cerrar configuración">✕</button>
+    </div>
+    <div class="roo-config-body">
+      <p class="roo-config-desc">Personaliza los parámetros de visualización, audio y consola:</p>
+      <div class="roo-config-options">
+        <div class="roo-config-row">
+          <span class="roo-config-label">FÓSFORO DEL MONITOR:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootPaletteBtn" title="Cambiar fósforo de monitor">[ PALETA: B&amp;W ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">AUDIO SINTETIZADO 8-BITS:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootSfxBtn" title="Efectos de sonido 8-bits">[ SFX: ON ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">ACCESIBILIDAD / MOVIMIENTO:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootMotionBtn" title="Reducir movimiento">[ MOVIMIENTO: ON ]</button>
+        </div>
+        <div class="roo-config-row">
+          <span class="roo-config-label">CONSOLA / TERMINAL CLI:</span>
+          <button type="button" class="roo-foot-pill" id="rooFootTermBtn" title="Abrir terminal CLI">[ &gt;_ TERMINAL ]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="rooTerminalModal" class="roo-terminal-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="rooTerminalTitle">
+  <div class="roo-terminal-window">
+    <div class="roo-terminal-bar">
+      <span class="roo-terminal-title" id="rooTerminalTitle">[ TERMINAL.EXE // LOST GIRL ROOT CLI ]</span>
+      <span class="roo-terminal-status-dot">●</span>
+      <button type="button" id="rooTerminalSaveBtn" class="roo-terminal-save-btn" title="Guardar punto de Determinación">[ ✦ GUARDAR ]</button>
+      <button type="button" id="rooTerminalClose" class="roo-terminal-close" aria-label="Cerrar terminal">✕</button>
+    </div>
+    <div class="roo-terminal-output" id="rooTerminalOutput" role="log" aria-live="polite">
+      <div class="roo-term-line">LOST GIRL SYSTEM v3.33 [ESTADO: ONLINE]</div>
+      <div class="roo-term-line">Escribe <strong style="color:var(--text,#fff)">help</strong> para consultar los comandos disponibles. (Pulsa ESC o escribe "exit" para salir).</div>
+    </div>
+    <div class="roo-terminal-input-row">
+      <span class="roo-term-prompt">&gt;</span>
+      <input type="text" id="rooTerminalInput" class="roo-terminal-input" autocomplete="off" spellcheck="false" placeholder="escribe un comando..." aria-label="Línea de comando" />
+    </div>
+  </div>
+</div>
+
+<script defer src="src/script.js"></script>
+
+</body>
+</html>
+  <!--
+⠀⠀⠀⠀⠀⠀  ⠀⠀⠀⠀⠀⠀⣾⡳⣼⣆⠀⠀⢹⡄⠹⣷⣄⢠⠇⠻⣷⣶⢀⣸⣿⡾⡏⠀⠰⣿⣰⠏⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⣀⣀⣀⡹⣟⡪⢟⣷⠦⠬⣿⣦⣌⡙⠿⡆⠻⡌⠿⣦⣿⣿⣿⣿⣦⣿⡿⠟⠚⠉⠀⠉⠳⣄⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡀⢀⣼⣟⠛⠛⠙⠛⠉⠻⢶⣮⢿⣯⡙⢶⡌⠲⢤⡑⠀⠈⠛⠟⢿⣿⠛⣿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣆⠀⠀⠀
+⠀⠀⠀⠀⠀⡸⠯⣙⠛⢉⣉⣙⣿⣿⡳⢶⣦⣝⢿⣆⠉⠻⣄⠈⢆⢵⡈⠀⠀⢰⡆⠀⣼⠓⠀⠀⠀   Nah    ⠈⣷⠀⠀
+⠀⠀⠀⠖⠉⠻⣟⡿⣿⣭⢽⣽⣶⣈⢛⣾⣿⣧⠀⠙⠓⠀⠑⢦⡀⠹⣧⢂⠀⣿⡇⢀⣿⠺⠇⠀    I'd⠀     ⣿⠀⠀
+⠀⠀⠀⠀⠐⠈⠉⢛⣿⣿⣶⣤⣈⠉⣰⣗⡈⢛⣇⠀⣵⡀⠀⠘⣿⡄⢻⣤⠀⢻⡇⣼⣧⣿⡄⠀⠀   Code    ⠀⡿⠀⠀
+⠀⠀⠀⠀⠀⣠⣾⣿⢍⡉⠛⠻⣷⡆⠨⣿⣭⣤⣍⠀⢹⣷⡀⠀⠹⣿⡄⠈⠀⢿⠁⣿⣿⠏            ⠀⠀⠀⣇⠀⠀
+⠀⣿⣇⣠⣾⣿⣛⣲⣿⠛⠀⠀⢀⣸⣿⣿⣟⣮⡻⣷⣤⡙⢟⡀⠀⠙⢧⠀⠀⠎⠀⠉⠁⠰⣿⠀⠀         ⠀⢀⡿⠀⠀
+⠀⠈⢻⣿⣿⣽⣿⣿⣿⣴⡏⠚⢛⣈⣍⠛⠛⠿⢦⣌⢙⠻⡆⠁⠀⠀⠀⣴⣦⠀⠀⠀⠐⢳⢻⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠮⠀⠀⠀
+⠀⠀⠈⠙⣿⣧⣶⣿⠿⣧⣴⣿⢻⡉⠀⢀⣠⣴⣾⡟⠿⠃⠁⣠⣤⡶⣾⡟⠅⠀⣀⡄⠀⣾⢸⣿⣏⢻⢶⣦⣤⣤⣄⢶⣾⣿⣡⣤⡄⠀
+⠀⠀⣠⣞⣋⣿⣿⣾⣿⡿⡛⣹⡟⣤⢰⡿⠟⠉⣀⣀⣤⣤⡠⠙⢁⣾⡿⠂⠀⣿⠟⣁⠀⣹⠀⣹⣿⡟⣼⣿⣿⣌⣿⣞⣿⣿⠁⠀⠀⠀
+⠀⢠⡿⢛⢟⣿⣿⣿⣿⣿⣿⡟⣼⣿⣟⢓⠛⣿⣏⣿⣵⣗⣵⣴⣿⢟⡵⣣⣼⣿⢟⣵⣶⢻⣶⣿⠀⠀⣈⢻⣿⣿⣿⢿⣾⢿⣧⠀⠀⠀
+⠀⠘⠃⢸⣿⡾⣿⣿⣿⣿⣯⣿⣿⣿⣶⣿⣿⣟⣾⡿⣫⣿⣿⣿⣽⣿⣿⣿⣿⢫⣾⣿⣿⣿⣿⣿⣴⡆⣻⣿⡏⣿⢻⣧⣿⡿⣿⡆⠀⠀
+⠀⠀⠀⠜⣿⣾⢿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣭⣿⣖⣿⢿⣿⡿⣿⣿⣿⡿⢡⢯⣿⣿⣿⣿⣿⣿⣿⣧⡿⣾⣷⣿⣿⢿⣿⡇⠉⠁⠀⠀
+⠀⠀⠀⠀⣿⣥⣾⣿⣿⣿⣿⣿⣿⣿⡇⣭⣿⣿⣿⣿⠃⠞⠟⣸⣿⠏⣸⣧⣀⠿⢿⣿⣿⣟⣿⣿⣿⣿⣽⣿⢿⣿⣿⣿⣿⠁⠀⠀⠀⠀
+⠀⠀⠀⠈⠛⣹⣿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣟⣿⣿⡿⢶⣦⣄⣿⠏⠀⣿⣟⣿⣶⠾⣿⣟⣋⣛⣿⣿⣿⣿⡇⣻⣿⣿⣿⡏⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠟⠛⠫⣿⣿⣿⣿⣿⡿⣧⠛⣿⠛⣿⣿⣿⣷⡌⠹⡟⠀⠀⠉⡟⠋⢠⣾⣿⣿⣿⡟⣿⣿⣿⣿⢀⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠘⠋⣾⣷⣿⣿⣧⠙⠀⠙⢣⠝⠛⠋⣽⣷⢦⠇⠀⠀⠘⠁⣤⣾⣿⠝⠛⠉⠘⢻⣿⣿⢿⣼⣷⡟⢻⣷⠉⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠐⠟⢻⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠈⠛⠀⠀⠀⠀⠀⣾⠟⠀⢸⣷⣿⡇⠀⠛⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠁⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⡧⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀ ⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⢻⡿⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠲⣄⠀⡄⠆⠀⠀⠀⠀⠀⠀⠀⠀⣼⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⣀⠀⠀⣠⣾⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⢻⣆⠀⠛⠁⠶⣶⣶⣶⣶⣶⣶⡶⠆⠘⠋⣠⡾⢫⣾⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠛⠀⠙⣷⡀⠀⠀⠙⠛⠛⠛⠛⠋⠁⠀⢀⣴⠋⠀⣾⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣿⣰⣦⡀⠸⣿⣦⡀⠀⠀⠀⠀⠀⠀⢀⣴⡟⠁⠀⠐⢻⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣾⣿⣿⣿⡄⢺⣿⡄⠹⣿⠻⢦⣤⣤⣤⣤⣶⣿⡟⢀⣀⠀⠀⢸⣿⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢀⣠⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣮⣿⣿⡀⠹⡷⣦⣀⡀⡀⢸⣿⠏⢠⣾⣿⠀⠀⣾⣿⣿⣿⣿⣶⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀
+⣀⣤⣴⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠘⣷⣻⡟⠀⡼⠁⣴⣿⣿⣯⣥⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⠀⠀⠀⠀
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣯⣿⣤⣤⣤⣬⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣄
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+-->

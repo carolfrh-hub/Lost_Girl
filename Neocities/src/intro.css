@@ -1,0 +1,480 @@
+/* ============================================================
+   LOST GIRL — INTRO: PANTALLA NEGRA + ESPIRALES + OJOS + SONRISA + DIFICULTAD + LINTERNA
+   ============================================================ */
+html.lg-intro-active,
+html.lg-intro-active body {
+  overflow: hidden !important;
+}
+
+#lgIntro {
+  /* Tamaño de los ojos (ancho). Alto = ancho * 694/1152 */
+  --ew: min(38vw, 300px);
+  /* Brillo extra de las imágenes de Ojos y Sonrisa */
+  --face-brightness: 1.7;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: transparent;
+  cursor: var(--cursor-default, default);
+}
+
+/* Modo Normal y Hard: el blog queda completamente interactivo debajo */
+#lgIntro.lg-normal-mode,
+#lgIntro.lg-hard-mode {
+  pointer-events: none;
+}
+
+/* Capa 0: fondo negro sólido */
+.lg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transition: opacity 0.5s ease;
+}
+#lgIntro.lg-leaving .lg-backdrop,
+#lgIntro.lg-normal-mode .lg-backdrop,
+#lgIntro.lg-hard-mode .lg-backdrop {
+  opacity: 0;
+}
+
+/* ============================================================
+   ESPIRALES EN PANTALLA NEGRA CON TRAZO TORPE
+   ============================================================ */
+.lg-spirals-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  filter: url(#rooHandDrawnBorder);
+}
+.lg-spirals-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lg-spirals-wrap path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Botón para saltar la fase de círculos con trazos torpes */
+.lg-skip-btn {
+  position: absolute;
+  top: clamp(16px, 3vh, 26px);
+  right: clamp(16px, 3vw, 30px);
+  z-index: 20;
+  font-family: "VT323", monospace;
+  font-size: clamp(18px, 2.2vw, 24px);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  padding: 6px 18px;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  transition: color 0.2s, text-shadow 0.2s, background 0.2s, transform 0.15s ease;
+}
+
+.lg-skip-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.7);
+  filter: url(#rooHandDrawnBorder);
+  pointer-events: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.lg-skip-btn:hover,
+.lg-skip-btn:focus-visible {
+  outline: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+.lg-skip-btn:hover::before,
+.lg-skip-btn:focus-visible::before {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lg-skip-btn:active {
+  transform: translateY(1px);
+}
+
+/* Aviso casi invisible (solo si el navegador bloquea el audio inicial) */
+.lg-intro-hint {
+  position: absolute;
+  bottom: 8vh;
+  left: 0; right: 0;
+  z-index: 5;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.lg-intro-hint.show { opacity: 1; animation: lgHintPulse 3s ease-in-out infinite; }
+@keyframes lgHintPulse { 50% { color: rgba(255, 255, 255, 0.06); } }
+
+/* ---------- Capa 3: Rostro (encima de la linterna para verse siempre) ---------- */
+.lg-eyes,
+.lg-smile {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  user-select: none;
+  pointer-events: none;
+}
+.lg-eyes.show,
+.lg-smile.show { display: block; }
+
+.lg-eyes img,
+.lg-smile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-user-drag: none;
+  mix-blend-mode: screen; /* el fondo negro de la imagen no tapa nada */
+  filter: brightness(var(--face-brightness)) contrast(1.1);
+  opacity: 0;
+}
+
+/* Ojos: centrados, a 1/4 del alto de la pantalla */
+.lg-eyes {
+  width: var(--ew);
+  aspect-ratio: 1152 / 694;
+  left: calc(50% - var(--ew) / 2);
+  top: calc(25% - var(--ew) * 0.3012);
+}
+.lg-eyes img { transition: opacity 8s ease-in; }
+.lg-eyes.visible img { opacity: 1; }
+
+/* Sonrisa: justo debajo de los ojos */
+.lg-smile {
+  --sw: calc(var(--ew) * 1.15);
+  width: var(--sw);
+  aspect-ratio: 1152 / 970;
+  left: calc(50% - var(--sw) / 2);
+  top: calc(25% + var(--ew) * 0.08);
+}
+.lg-smile img { transition: opacity 1.4s ease-out; }
+.lg-smile.visible img { opacity: 1; }
+
+/* Pupila: punto blanco pequeño y muy brillante */
+.lg-pupil {
+  position: absolute;
+  width: 2.4%;
+  min-width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 2px 1px #fff,
+    0 0 6px 2px rgba(255, 255, 255, 0.95),
+    0 0 14px 4px rgba(255, 255, 255, 0.55),
+    0 0 28px 8px rgba(255, 255, 255, 0.22);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 8s ease-in;
+}
+.lg-eyes.visible .lg-pupil { opacity: 1; }
+.lg-pupil-l { left: 26.65%; top: 56.9%; }
+.lg-pupil-r { left: 69.1%;  top: 57.5%; }
+
+/* ---------- Capa 1: Botones de dificultad (abajo) ---------- */
+.lg-levels {
+  position: absolute;
+  z-index: 1;
+  left: 0; right: 0;
+  bottom: 11vh;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 3s ease, visibility 0s linear 3s;
+}
+.lg-levels.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 3s ease, visibility 0s;
+}
+.lg-level-btn {
+  position: relative;
+  font-family: "VT323", monospace;
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e9e6df;
+  background: transparent;
+  border: none;
+  padding: 8px 26px;
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+/* Trazo torpe: borde animado con el filtro SVG #rooHandDrawnBorder */
+.lg-level-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  filter: url(#rooHandDrawnBorder);
+  pointer-events: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.lg-level-btn:hover,
+.lg-level-btn:focus-visible {
+  outline: none;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+.lg-level-btn:hover::before,
+.lg-level-btn:focus-visible::before {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.lg-level-btn.denied { animation: lgDenied 0.35s steps(2) 1; }
+@keyframes lgDenied {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- Capa 2: Linterna ---------- */
+.lg-flashlight {
+  --x: 50vw;
+  --y: 50vh;
+  --r: 150px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.80) 75%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+.lg-flashlight.on { opacity: 1; }
+
+/* Linterna en modo NORMAL: brillo intermedio (ni tan libre como fácil ni tan cerrado como difícil) */
+#lgIntro.lg-normal-mode .lg-flashlight {
+  --r: 290px;
+  background: radial-gradient(
+    circle var(--r, 290px) at var(--x) var(--y),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.16) 42%,
+    rgba(0, 0, 0, 0.45) 70%,
+    rgba(0, 0, 0, 0.70) 100%
+  ) !important;
+}
+
+/* Fallo / Flicker de la linterna */
+.lg-flashlight.flicker-off {
+  opacity: 0.03 !important;
+  transition: opacity 0.04s ease !important;
+}
+.lg-flashlight.flicker-dim {
+  opacity: 0.28 !important;
+  transition: opacity 0.04s ease !important;
+}
+
+/* Inactividad en Modo Difícil: la oscuridad devora la pantalla */
+#lgIntro.lg-afk .lg-flashlight {
+  --r: 25px !important;
+  opacity: 0.98 !important;
+  background: radial-gradient(
+    circle 25px at var(--x) var(--y),
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.98) 100%
+  ) !important;
+  transition: --r 3.5s ease, opacity 2.5s ease !important;
+}
+
+/* ============================================================
+   SOMBRAS QUE HUYEN DE LA LUZ (OJOS EN LA OSCURIDAD)
+   ============================================================ */
+.lg-shadow-eyes {
+  position: absolute;
+  z-index: 2;
+  width: min(22vw, 150px);
+  aspect-ratio: 1152 / 694;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  user-select: none;
+}
+.lg-shadow-eyes img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mix-blend-mode: screen;
+  filter: brightness(1.25) contrast(1.1);
+}
+.lg-shadow-eyes.visible {
+  opacity: 0.65;
+}
+.lg-shadow-eyes.flee {
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) scale(0.7) !important;
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out !important;
+}
+
+/* Botones se apagan al elegir; rostro se apaga al mostrar el blog */
+#lgIntro.lg-chosen .lg-levels {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.8s ease !important;
+}
+#lgIntro.lg-leaving .lg-eyes img,
+#lgIntro.lg-leaving .lg-pupil,
+#lgIntro.lg-leaving .lg-smile img,
+#lgIntro.lg-normal-mode .lg-eyes img,
+#lgIntro.lg-normal-mode .lg-pupil,
+#lgIntro.lg-normal-mode .lg-smile img,
+#lgIntro.lg-hard-mode .lg-eyes img,
+#lgIntro.lg-hard-mode .lg-pupil,
+#lgIntro.lg-hard-mode .lg-smile img {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease !important;
+}
+
+/* ============================================================
+   NIVEL DIFÍCIL: PROMPT TERMINAL "READY?" Y PANTALLA EN NEGRO
+   ============================================================ */
+.lg-ready-box {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2147483015;
+  background: #000;
+  border: 2px solid #fff;
+  padding: 24px 36px;
+  font-family: 'Pixel Operator', 'VT323', monospace;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto !important;
+  user-select: none;
+  filter: url(#rooHandDrawnBorder);
+}
+.lg-ready-title {
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+.lg-ready-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #060606;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 8px 16px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+.lg-ready-arrow {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+.lg-ready-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 24px;
+  width: 140px;
+  caret-color: #fff;
+}
+
+/* Pantalla en negro manteniendo la linterna */
+body.lg-hard-blackout .content,
+body.lg-hard-blackout .frame,
+body.lg-hard-blackout header {
+  visibility: hidden !important;
+}
+body.lg-hard-blackout {
+  background: #000 !important;
+}
+
+/* Ocultar bienvenida en modo difícil */
+/* bienvenida se mantiene visible */
+
+/* Animaciones para Even Easier y Screamers */
+@keyframes lgPopIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes lgShake {
+  0% { transform: scale(1) translate(-3px, -2px); }
+  50% { transform: scale(1.05) translate(3px, 2px); }
+  100% { transform: scale(1.02) translate(-3px, 3px); }
+}
+
+
+/* Transición rápida al saltar directamente a niveles */
+.lg-eyes.lg-instant img,
+.lg-eyes.lg-instant .lg-pupil {
+  transition: opacity 0.4s ease-in !important;
+  opacity: 1 !important;
+}
+.lg-levels.lg-instant {
+  transition: opacity 0.4s ease, visibility 0s !important;
+}
+.lg-flashlight.lg-instant {
+  transition: opacity 0.4s ease !important;
+}
+
+/* Cursor fantasma analógico durante parpadeo / espasmo de linterna */
+.lg-ghost-cursor {
+  position: fixed;
+  width: 20px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2147483020;
+  display: none;
+  opacity: 0;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 0 8px #ff2222) drop-shadow(-2px 0 2px #00ffff);
+  transition: opacity 0.12s ease-out;
+}
+.lg-ghost-cursor.active {
+  display: block;
+  opacity: 1;
+  animation: lgGhostTwitch 0.07s infinite alternate;
+}
+.lg-ghost-cursor svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4px #ff0000);
+}
+@keyframes lgGhostTwitch {
+  0% { transform: translate(-2px, -2px) skewX(-4deg); opacity: 0.95; }
+  100% { transform: translate(3px, 1px) skewX(5deg); opacity: 0.7; filter: drop-shadow(2px 0 8px #ff0033) drop-shadow(-2px 0 4px #00e5ff); }
+}
