@@ -3816,10 +3816,8 @@ body.reduce-motion .lg-foot-led {
 .retro-save-star {
   font-size: 32px;
   color: #ffffff;
-  text-shadow: 0 0 12px #ffffff, 0 0 24px #ffdd66;
   line-height: 1;
   margin-bottom: 4px;
-  animation: rooSaveStarSpin 3.5s ease-in-out infinite alternate;
 }
 @keyframes rooSaveStarSpin {
   0% { transform: scale(0.95); opacity: 0.85; }
@@ -4399,4 +4397,91 @@ body.reduce-motion .lg-foot-led {
   background: #ffffff;
   color: #000000;
   border-color: #ffffff;
+}
+
+
+/* ============================================================
+   COLUMNAS DEL ESCRITORIO, ICONOS NOTEPAD Y REPRODUCTOR DE VIDEO
+   ============================================================ */
+.retro-desktop-canvas {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.retro-desktop-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+.retro-file-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.retro-file-notepad-ico {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+}
+
+.retro-file-ico {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.retro-video-body {
+  background: #000000;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.retro-video-player {
+  width: 100%;
+  max-height: 70vh;
+  background: #000000;
+  display: block;
+  outline: none;
+}
+
+/* Asegurar que solo el icono activo con .retro-instructions-blinking tenga brillo/parpadeo */
+.retro-desktop-icon.void-anomaly-icon {
+  animation: none !important;
+}
+
+
+/* ============================================================
+   DOCK DE RESET Y GUARDADO (ESQUINA SUPERIOR DERECHA)
+   ============================================================ */
+.retro-save-reset-dock {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.retro-reset-symbol {
+  font-size: 32px;
+  color: #ff6666;
+  line-height: 1;
+  margin-bottom: 4px;
 }

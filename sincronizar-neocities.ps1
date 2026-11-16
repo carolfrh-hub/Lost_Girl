@@ -1,4 +1,4 @@
-<#
+﻿<#
   SINCRONIZAR NEOCITIES
   ---------------------
   Genera/actualiza la carpeta "Neocities/" a partir de la version de desarrollo
@@ -44,6 +44,9 @@ $IMAGES = [ordered]@{
   'Recursos\Bienvenida\Screamer_1.jpg'                      = 'img\screamer-1.jpg'
   'Recursos\Bienvenida\Screamer_2.jpg'                      = 'img\screamer-2.jpg'
   'Recursos\Game\Folder.png'                                = 'img\folder.png'
+  'Recursos\Game\Notepad.png'                               = 'img\notepad.png'
+  'Recursos\Game\Imagen.png'                                = 'img\imagen.png'
+  'Recursos\Game\Video.png'                                 = 'img\video.png'
   'Recursos\Game\Entrada\Connected.gif'                     = 'img\connected.gif'
   'Recursos\Game\Entrada\Alma.png'                          = 'img\alma.png'
   'Recursos\Game\Pistas\Missing.jpg'                        = 'img\missing.jpg'
@@ -51,6 +54,7 @@ $IMAGES = [ordered]@{
   'Recursos\Game\Pistas\random_2.jpg'                       = 'img\random_2.jpg'
   'Recursos\Game\Pistas\random_3.jpg'                       = 'img\random_3.jpg'
   'Recursos\Game\Pistas\random_4.jpg'                       = 'img\random_4.jpg'
+  'Recursos\Game\Signo de interrogación\202X\lost.jpg'      = 'img\lost.jpg'
   'Recursos\Menu y terminal\Jack.png'                       = 'img\jack.png'
   'Recursos\Eventos especiales\Mike bailando.gif'           = 'img\eventos\mike-bailando.gif'
   'Recursos\Eventos especiales\Mike bailando 2.gif'         = 'img\eventos\mike-bailando-2.gif'
@@ -112,6 +116,9 @@ $REPLACE = @{
     'Recursos/Bienvenida/Screamer_1.jpg'     = 'img/screamer-1.jpg'
     'Recursos/Bienvenida/Screamer_2.jpg'     = 'img/screamer-2.jpg'
     'Recursos/Game/Folder.png'               = 'img/folder.png'
+    'Recursos/Game/Notepad.png'              = 'img/notepad.png'
+    'Recursos/Game/Imagen.png'               = 'img/imagen.png'
+    'Recursos/Game/Video.png'                = 'img/video.png'
     'Recursos/Game/Entrada/Connected.gif'    = 'img/connected.gif'
     'Recursos/Game/Entrada/Alma.png'         = 'img/alma.png'
     'Recursos/Game/Pistas/Missing.jpg'       = 'img/missing.jpg'
@@ -119,6 +126,21 @@ $REPLACE = @{
     'Recursos/Game/Pistas/random_2.jpg'      = 'img/random_2.jpg'
     'Recursos/Game/Pistas/random_3.jpg'      = 'img/random_3.jpg'
     'Recursos/Game/Pistas/random_4.jpg'      = 'img/random_4.jpg'
+    'Recursos/Game/Open-close.mp3'           = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/200X/latest_record.mp4'       = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/200X/unknown_1.mp4'           = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/201X/first_occurrence.mp4'    = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/201X/occurrence_1.mp4'        = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/201X/occurrence_2.mp4'        = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/202X/hallucination_.mp4'      = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/202X/hallucination_1.mp4'     = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/202X/hallucination_2.mp4'     = ''
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/202X/lost.jpg'                = 'img/lost.jpg'
+    'Recursos/Game/Signo%20de%20interrogaci%C3%B3n/202X/selfperception_1.mp4'    = ''
+    'Recursos/Game/Memories/Normal/Lost_sideA.mp4'                               = ''
+    'Recursos/Game/Memories/Dif%C3%ADcil/Her.mov'                                = ''
+    'Recursos/Game/Memories/Dif%C3%ADcil/Lost_sideB.mp4'                         = ''
+    'Recursos/Game/Wasd/hideandseek.mov'                                         = ''
     'Recursos/Game/Entrada/62.%2013am%20(DELTARUNE%20Chapter%203%2B4%20Soundtrack)%20-%20Toby%20Fox.mp3' = ''
     'Recursos/Game/Entrada/%5BDoctor%20Nowhere%5D%20THE%20BOILED%20ONE%20PHENOMENON%20-%20PHEN-228%20final%20message%20with%20subtitles.mp3' = ''
   }

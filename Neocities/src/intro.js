@@ -37,8 +37,34 @@
       "img/random_2.jpg",
       "img/random_3.jpg",
       "img/random_4.jpg"
-    ]
-  };
+    ],
+    folderImg: "img/folder.png",
+    notepadImg: "img/notepad.png",
+    imagenImg: "img/imagen.png",
+    videoImg: "img/video.png",
+    openCloseSound: "",
+    files200X: [
+      "",
+      ""
+    ],
+    files201X: [
+      "",
+      "",
+      ""
+    ],
+    files202X: [
+      "",
+      "",
+      "",
+      "img/lost.jpg",
+      ""
+    ],
+    memNormalVideo: "",
+    memHardVideos: [
+      "",
+      ""
+    ],
+    wasdVideo: ""  };
 
   // Tiempos (ms)
   const SILENCE_AFTER_BONES = 3000;
@@ -733,7 +759,7 @@
 
   function loadDesktopState() {
     if (desktopState) return desktopState;
-    desktopState = { notes: "", files: [], memoriesUnlocked: false, windows: {}, openWindows: [], funVal: null, saveCount: 0, savedAt: null };
+    desktopState = { notes: "", files: [], memoriesUnlocked: false, opened200X: false, opened201X: false, opened202X: false, unlocked200X: false, unlocked201X: false, unlocked202X: false, viewedTimelineFiles: { "200X": [], "201X": [], "202X": [] }, instructionsOpenedOnce: false, cluesOpenedAfterInstr: false, notesFirstOpenedShown: false, sightingBosque: false, wasdUnlocked: false, windows: {}, openWindows: [], funVal: null, saveCount: 0, savedAt: null };
     try {
       const raw = localStorage.getItem(DESKTOP_SAVE_KEY);
       if (raw) Object.assign(desktopState, JSON.parse(raw));
@@ -1274,10 +1300,14 @@
     if (dt) dt.remove();
     lgLog("Entraste a la computadora vieja (LOST_GIRL_OS, FUN " + funVal + ").");
 
-    const FOLDER_IMG = "img/folder.png";
-    const iconHtml = (folder, label, extraStyle) =>
+    const FOLDER_IMG = SRC.folderImg || "img/folder.png";
+    const NOTEPAD_IMG = SRC.notepadImg || "img/notepad.png";
+    const IMAGEN_IMG = SRC.imagenImg || "img/imagen.png";
+    const VIDEO_IMG = SRC.videoImg || "img/video.png";
+
+    const iconHtml = (folder, label, extraStyle, customImg) =>
       '<div class="retro-desktop-icon" data-folder="' + folder + '">' +
-        '<img src="' + FOLDER_IMG + '" alt="' + label + '" class="retro-folder-img" draggable="false"' + (extraStyle ? ' style="' + extraStyle + '"' : '') + ' />' +
+        '<img src="' + (customImg || FOLDER_IMG) + '" alt="' + label + '" class="retro-folder-img" draggable="false"' + (extraStyle ? ' style="' + extraStyle + '"' : '') + ' />' +
         '<span class="retro-folder-label">' + label + '</span>' +
       '</div>';
 
@@ -1288,26 +1318,45 @@
       '<div class="retro-top-bar">' +
         '<div class="retro-top-title"><span>[ LOST_GIRL_OS // ' + funInfo.code + (userReg && userReg.name ? ' // USUARIO: ' + escHtml(userReg.name) : '') + ' ]</span></div>' +
         '<button type="button" class="retro-fun-chip" id="rooDesktopFunChip" title="Calibrar frecuencia FUN">[ FUN: ' + funVal + ' // CALIBRAR ]</button>' +
-        '<button type="button" class="retro-shutdown-btn" id="rooDesktopReloginBtn" title="Repetir preguntas de inicio de sesiÃ³n">â†» REPETIR INICIO DE SESIÃ“N</button>' +
+        '<button type="button" class="retro-shutdown-btn" id="rooDesktopReloginBtn" title="Repetir preguntas de inicio de sesión">↻ REPETIR INICIO DE SESIÓN</button>' +
         '<button type="button" class="retro-shutdown-btn" id="rooDesktopShutdownBtn">⏻ CERRAR SESIÓN</button>' +
       '</div>' +
       '<div class="retro-desktop-canvas" id="rooDesktopCanvas">' +
-        iconHtml("question", "?") +
-        iconHtml("notes", "Notes") +
-        iconHtml("memories", "Memories") +
-        iconHtml("trash", "Trash") +
-        iconHtml("pistas", "Pistas", "filter: sepia(1) saturate(2.5) hue-rotate(-15deg) drop-shadow(2px 2px 0 rgba(0,0,0,.7));") +
+        '<div class="retro-desktop-col" id="rooDesktopCol1">' +
+          iconHtml("notes", "Notes") +
+          iconHtml("memories", "Memories") +
+          iconHtml("question", "?") +
+          iconHtml("trash", "Trash") +
+        '</div>' +
+        '<div class="retro-desktop-col" id="rooDesktopCol2">' +
+          iconHtml("pistas", "Clues") +
+        '</div>' +
+        '<div class="retro-desktop-col" id="rooDesktopCol3"></div>' +
       '</div>';
 
     document.body.appendChild(dt);
     const canvas = dt.querySelector("#rooDesktopCanvas");
+    const col1 = dt.querySelector("#rooDesktopCol1");
+    const col2 = dt.querySelector("#rooDesktopCol2");
+    const col3 = dt.querySelector("#rooDesktopCol3");
+
+    /* ===== SONIDO DE DESBLOQUEO (Open-close.mp3) ===== */
+    function playOpenCloseSound() {
+      try {
+        if (SRC.openCloseSound) {
+          const a = new Audio(SRC.openCloseSound);
+          a.volume = 0.85;
+          a.play().catch(() => {});
+        }
+      } catch (e) {}
+    }
 
     /* ===== GESTOR DE VENTANAS (múltiples, arrastrables, recordadas al guardar) ===== */
     let zTop = 300;
     let cascade = 0;
     let restoring = false;
     const WIN_OPENERS = {};
-    const isPersistable = key => !!WIN_OPENERS[key] || key.indexOf("drop:") === 0;
+    const isPersistable = key => !!WIN_OPENERS[key] || key.indexOf("drop:") === 0 || key.indexOf("vid:") === 0 || key.indexOf("img:") === 0;
 
     function trackOpen(key, open) {
       if (!isPersistable(key)) return;
@@ -1320,13 +1369,19 @@
 
     function closeWin(key) {
       const w = dt.querySelector('[data-win-key="' + key + '"]');
-      if (w) w.remove();
+      if (w) {
+        w.querySelectorAll("video, audio").forEach(m => { try { m.pause(); } catch (e) {} });
+        w.remove();
+      }
       trackOpen(key, false);
     }
 
     function spawnWin(win, key) {
       const old = dt.querySelector('[data-win-key="' + key + '"]');
-      if (old) old.remove();
+      if (old) {
+        old.querySelectorAll("video, audio").forEach(m => { try { m.pause(); } catch (e) {} });
+        old.remove();
+      }
       win.dataset.winKey = key;
       const saved = st.windows && st.windows[key];
       if (saved) {
@@ -1354,6 +1409,37 @@
           '<button type="button" class="retro-win-close">✕</button>' +
         '</div>' + bodyHtml;
       return spawnWin(win, key);
+    }
+
+    // Reproductor de video dentro de una ventana retro
+    function openVideoWin(key, title, src, onEnded) {
+      playDiskSeekSound();
+      const win = makeWin(
+        "vid:" + key,
+        title,
+        '<div class="retro-video-body">' +
+          '<video src="' + src + '" controls autoplay playsinline class="retro-video-player"></video>' +
+        '</div>',
+        "min(460px, 92vw)"
+      );
+      if (typeof onEnded === "function") {
+        const vidEl = win.querySelector("video");
+        if (vidEl) vidEl.addEventListener("ended", onEnded, { once: true });
+      }
+      return win;
+    }
+
+    // Visor de imagen dentro de una ventana retro
+    function openImageWin(key, title, src) {
+      playDiskSeekSound();
+      return makeWin(
+        "img:" + key,
+        title,
+        '<div class="retro-drop-view">' +
+          '<img src="' + src + '" alt="' + escHtml(title) + '" />' +
+        '</div>',
+        "min(460px, 92vw)"
+      );
     }
 
     // Arrastrar cualquier ventana desde su barra de título
@@ -1395,7 +1481,7 @@
       window.addEventListener("pointerup", up);
     });
 
-    // Evitar que soltar archivos fuera de Pistas haga que el navegador los abra
+    // Evitar que soltar archivos fuera de Clues haga que el navegador los abra
     dt.addEventListener("dragover", e => e.preventDefault());
     dt.addEventListener("drop", e => e.preventDefault());
 
@@ -1406,9 +1492,47 @@
         '</div>', "min(500px, 90vw)");
     }
 
-    /* ===== PUNTO DE GUARDADO (esquina superior derecha) ===== */
+    /* ===== PUNTO DE GUARDADO Y BOTÓN DE RESET (esquina superior derecha) ===== */
+    const saveResetDock = document.createElement("div");
+    saveResetDock.className = "retro-save-reset-dock";
+
+    const resetPointIcon = document.createElement("div");
+    resetPointIcon.className = "retro-desktop-icon";
+    resetPointIcon.id = "rooDesktopResetIcon";
+    resetPointIcon.title = "Reiniciar todo el progreso de esta computadora";
+    resetPointIcon.innerHTML =
+      '<div class="retro-reset-symbol">↺</div>' +
+      '<span class="retro-folder-label" style="color:#ff6666;">Reset.exe</span>';
+    resetPointIcon.addEventListener("click", () => {
+      playSpasmClick();
+      const rWin = makeWin(
+        "reset-confirm",
+        "RESET.EXE // REINICIAR PROGRESO",
+        '<div class="retro-win-body" style="text-align:center;">' +
+          '<p>¿Deseas reiniciar todo tu progreso en esta computadora?<br><small style="color:#aaa;">(Se borrarán notas, pistas, desbloqueos y archivos guardados)</small></p>' +
+          '<div style="display:flex; justify-content:center; gap:14px; margin-top:14px;">' +
+            '<button type="button" class="retro-shutdown-btn" id="rooBtnConfirmReset" style="color:#ff4444; border-color:#ff4444;">[ SÍ, REINICIAR ]</button>' +
+            '<button type="button" class="retro-shutdown-btn" id="rooBtnCancelReset" style="color:#ccc; border-color:#ccc;">[ CANCELAR ]</button>' +
+          '</div>' +
+        '</div>',
+        "min(420px, 90vw)"
+      );
+      rWin.querySelector("#rooBtnCancelReset").addEventListener("click", () => closeWin("reset-confirm"));
+      rWin.querySelector("#rooBtnConfirmReset").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(DESKTOP_SAVE_KEY);
+          localStorage.removeItem(LOG_KEY);
+          sessionStorage.removeItem(LOG_KEY);
+        } catch (e) {}
+        desktopState = null;
+        desktopDirty = false;
+        playCrtTurnOnSound();
+        openRetroDesktop();
+      });
+    });
+
     const savePointIcon = document.createElement("div");
-    savePointIcon.className = "retro-desktop-icon retro-save-icon";
+    savePointIcon.className = "retro-desktop-icon";
     savePointIcon.id = "rooDesktopSaveIcon";
     savePointIcon.title = "Guardar todo lo que hiciste en esta pantalla";
     savePointIcon.innerHTML =
@@ -1433,7 +1557,7 @@
         "Guardado #" + st.saveCount + "\n" +
         "Fecha/Hora: " + st.savedAt + "\n\n" +
         "Bloc de notas: " + (st.notes || "").length + " caracteres\n" +
-        "Archivos en Pistas: " + (st.files || []).length + "\n" +
+        "Archivos en Clues: " + (st.files || []).length + "\n" +
         "Memories: " + (st.memoriesUnlocked ? "DESBLOQUEADA" : "BLOQUEADA") + "\n" +
         "Ventanas abiertas: " + (st.openWindows || []).length + "\n" +
         "Frecuencia FUN: " + funVal + "\n" +
@@ -1442,14 +1566,17 @@
         "save-dialog"
       );
     });
-    canvas.appendChild(savePointIcon);
 
-    /* ===== INSTRUCCIONES.TXT (siempre parpadea, con mensaje oculto) ===== */
+    saveResetDock.appendChild(resetPointIcon);
+    saveResetDock.appendChild(savePointIcon);
+    canvas.appendChild(saveResetDock);
+
+    /* ===== INSTRUCTIONS (segunda columna, icono Notepad) ===== */
     const instructionsIcon = document.createElement("div");
-    instructionsIcon.className = "retro-desktop-icon retro-instructions-blinking";
+    instructionsIcon.className = "retro-desktop-icon";
     instructionsIcon.innerHTML =
-      '<img src="' + FOLDER_IMG + '" alt="Instrucciones" class="retro-folder-img" style="filter: drop-shadow(0 0 4px #00ffcc);" draggable="false" />' +
-      '<span class="retro-folder-label" style="color:#00ffcc;" data-real="Instrucciones.txt">Instrucciones.txt</span>';
+      '<img src="' + NOTEPAD_IMG + '" alt="Instructions" class="retro-folder-img" draggable="false" />' +
+      '<span class="retro-folder-label" data-real="Instructions">Instructions</span>';
     const instrLabel = instructionsIcon.querySelector(".retro-folder-label");
     const whisperTimer = setInterval(() => {
       if (!document.body.contains(instructionsIcon)) { clearInterval(whisperTimer); return; }
@@ -1460,29 +1587,56 @@
         instrLabel.classList.remove("retro-whisper");
       }, 160 + Math.random() * 120);
     }, 6500 + Math.random() * 3000);
+
+    const pistasIcon = dt.querySelector('.retro-desktop-icon[data-folder="pistas"]');
+
+    // Control de brillo:
+    // 1. Al inicio solo brilla Instructions.
+    // 2. Al abrir Instructions por primera vez, solo brilla Clues.
+    // 3. Al abrir Clues después, ya no brilla nada.
+    function updateDesktopGlowState() {
+      instructionsIcon.classList.remove("retro-instructions-blinking");
+      if (pistasIcon) pistasIcon.classList.remove("retro-instructions-blinking");
+      if (!st.instructionsOpenedOnce) {
+        instructionsIcon.classList.add("retro-instructions-blinking");
+      } else if (!st.cluesOpenedAfterInstr) {
+        if (pistasIcon) pistasIcon.classList.add("retro-instructions-blinking");
+      }
+    }
+    updateDesktopGlowState();
+
     WIN_OPENERS["instrucciones"] = () => {
+      if (!restoring && !st.instructionsOpenedOnce) {
+        st.instructionsOpenedOnce = true;
+        markDesktopDirty();
+        updateDesktopGlowState();
+      }
       const curUser = getUserRegistration();
       const uName = (curUser && curUser.name) ? escHtml(curUser.name) : "operador";
+      const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase || "normal";
+      const normalClueLine = curLvl === "normal" ? "\nPista: Acompleta el cartel de se busca\n" : "";
       showDesktopDialog(
-        "INSTRUCCIONES.TXT // LOST GIRL OS",
-        "INSTRUCCIONES DE LA ESTACIÃ“N (LOST GIRL OS):\n" +
+        "INSTRUCTIONS // LOST GIRL OS",
+        "INSTRUCCIONES DE LA ESTACIÓN (LOST GIRL OS):\n" +
         "Bienvenido, " + uName + ".\n" +
-        "Computadora encontrada, recopila informaciÃ³n relevante antes de desechar el equipo.\n" +
+        "Computadora encontrada, recopila información relevante antes de desechar el equipo.\n" +
         "Revisa el diagnostico proporcionado. \n" +
-        '<span class="retro-hidden-msg" title="">Debes encontrarla. Ella sigue ahÃ­.</span>\n' +
+        '<span class="retro-hidden-msg" title="">Debes encontrarla. Ella sigue ahí.</span>\n' +
+        normalClueLine +
         "--------------------------------------------------\n" +
         "Haz clic en el chip [ FUN: " + funVal + " // CALIBRAR ] en la barra superior para cambiar la frecuencia.",
         "instrucciones"
       );
     };
     instructionsIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["instrucciones"](); });
-    canvas.appendChild(instructionsIcon);
-    /* ===== DIAGNOSTICO.TXT (resumen de lo que pasó antes de llegar aquí) ===== */
+    col2.appendChild(instructionsIcon);
+
+    /* ===== DIAGNOSIS (segunda columna, icono Notepad, con botón de refrescar) ===== */
     const diagIcon = document.createElement("div");
     diagIcon.className = "retro-desktop-icon";
     diagIcon.innerHTML =
-      '<img src="' + FOLDER_IMG + '" alt="Diag" class="retro-folder-img" style="filter: hue-rotate(90deg) drop-shadow(2px 2px 0 rgba(0,0,0,.7));" draggable="false" />' +
-      '<span class="retro-folder-label" style="color:#88ff88;">Diagnostico.txt</span>';
+      '<img src="' + NOTEPAD_IMG + '" alt="Diagnosis" class="retro-folder-img" draggable="false" />' +
+      '<span class="retro-folder-label">Diagnosis</span>';
     WIN_OPENERS["diagnostico"] = () => {
       function buildDiagText() {
         const log = lgGetLog();
@@ -1497,31 +1651,32 @@
             "[--:--:--] Oscuridad absoluta. Voces murmurando alrededor de los espirales.\n" +
             "[--:--:--] Movimiento brusco. Silencio. Dos ojos aparecieron en la negrura.\n" +
             "[--:--:--] Crujido de huesos. Una voz dio la bienvenida.\n" +
-            "[--:--:--] Elegiste una dificultad y la linterna empezÃ³ a fallar.\n" +
-            "[--:--:--] La pantalla te absorbiÃ³ hasta esta computadora.";
+            "[--:--:--] Elegiste una dificultad y la linterna empezó a fallar.\n" +
+            "[--:--:--] La pantalla te absorbió hasta esta computadora.";
         }
         return (
-          "ESTACIÃ“N LOST GIRL OS // " + funInfo.code + "\n\n" +
-          "RESUMEN DE LO QUE PASÃ“ ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
+          "ESTACIÓN LOST GIRL OS // " + funInfo.code + "\n\n" +
+          "RESUMEN DE LO QUE PASÓ ANTES DE LLEGAR A ESTE PUNTO:\n\n" +
           escHtml(resumen) + "\n\n" +
           "--------------------------------------------------\n" +
           "ESTADO ACTUAL:\n" +
           (curUser && curUser.name ? "Operador registrado: " + escHtml(curUser.name) + " (Don: " + escHtml(curUser.gift || "-") + ", Sangre: " + escHtml(curUser.bloodType || "-") + ")\n" : "") +
           "Dificultad: " + lvlName + "\n" +
           "Frecuencia FUN: " + funVal + " (" + funInfo.status + ")\n" +
-          "Guardados: " + (st.saveCount || 0) + (st.savedAt ? " Â· Ãºltimo: " + st.savedAt : "") + "\n" +
+          "Lugar de avistamiento: " + (st.sightingBosque ? "Bosque" : "Desconocido") + "\n" +
+          "Guardados: " + (st.saveCount || 0) + (st.savedAt ? " · último: " + st.savedAt : "") + "\n" +
           "Pistas recolectadas: " + (1 + (st.files || []).length) + "\n" +
-          "Memories: " + (st.memoriesUnlocked ? "abierta" : "cerrada con contraseÃ±a") + "\n\n" +
-          "La seÃ±al estÃ¡ estable... de momento."
+          "Memories: " + (st.memoriesUnlocked ? "abierta" : "cerrada con contraseña") + "\n\n" +
+          "La señal está estable... de momento."
         );
       }
 
       const win = makeWin(
         "diagnostico",
-        "DIAGNÃ“STICO DEL SISTEMA // HISTORIAL PREVIO",
+        "DIAGNOSIS // HISTORIAL PREVIO",
         '<div class="retro-win-body">' +
           '<div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">' +
-            '<button type="button" class="retro-shutdown-btn" id="rooBtnRefreshDiag" style="color:#88ff88; border-color:#88ff88;">[ â†» REFRESCAR DIAGNÃ“STICO ]</button>' +
+            '<button type="button" class="retro-shutdown-btn" id="rooBtnRefreshDiag" style="color:#88ff88; border-color:#88ff88;">[ ↻ REFRESCAR DIAGNÓSTICO ]</button>' +
           '</div>' +
           '<div class="retro-file-content-view" id="rooDiagContentView" style="display:block; white-space:pre-wrap; margin-top:0;">' +
             buildDiagText() +
@@ -1539,16 +1694,17 @@
       }
     };
     diagIcon.addEventListener("click", () => { playDiskSeekSound(); WIN_OPENERS["diagnostico"](); });
-    canvas.appendChild(diagIcon);
-    /* ===== ICONOS ANÓMALOS SEGÚN FUN ===== */
-    function addAnomalyIcon(cls, imgStyle, label, labelColor, onClick) {
+    col2.appendChild(diagIcon);
+
+    /* ===== ICONOS ANÓMALOS SEGÚN FUN (tercera columna, sin brillo) ===== */
+    function addAnomalyIcon(cls, imgStyle, label, labelColor, onClick, useNotepad) {
       const ic = document.createElement("div");
       ic.className = "retro-desktop-icon" + (cls ? " " + cls : "");
       ic.innerHTML =
-        '<img src="' + FOLDER_IMG + '" alt="" class="retro-folder-img" style="' + imgStyle + '" draggable="false" />' +
+        '<img src="' + (useNotepad ? NOTEPAD_IMG : FOLDER_IMG) + '" alt="" class="retro-folder-img" style="' + imgStyle + '" draggable="false" />' +
         '<span class="retro-folder-label" style="color:' + labelColor + ';">' + label + '</span>';
       ic.addEventListener("click", onClick);
-      canvas.appendChild(ic);
+      col3.appendChild(ic);
     }
 
     if (funVal >= 96) {
@@ -1558,10 +1714,10 @@
         showDesktopDialog("BRECHA CRÍTICA // SECTOR 99", "You are straying from the path.", "void");
       });
     } else if (funVal >= 89) {
-      addAnomalyIcon("gaster-anomaly-icon", "filter: grayscale(1) brightness(1.8);", "ENTRY_17.sys", "#fff", () => {
+      addAnomalyIcon("gaster-anomaly-icon", "filter: grayscale(1);", "ENTRY_17.sys", "#fff", () => {
         playDiskSeekSound();
         showGasterDesktopEntry();
-      });
+      }, true);
     } else if (funVal >= 79) {
       addAnomalyIcon("", "filter: sepia(1) hue-rotate(340deg);", "CAM_04_NOCHE.rec", "#ffaa44", () => {
         playDiskSeekSound();
@@ -1574,21 +1730,20 @@
           "[03:15:00 AM] SEÑAL PERDIDA.",
           "cam04"
         );
-      });
+      }, true);
     } else if (funVal >= 66) {
-      addAnomalyIcon("", "filter: drop-shadow(0 0 6px #00ffcc);", "EXPEDIENTE.enc", "#00ffcc", () => {
+      addAnomalyIcon("", "", "EXPEDIENTE.enc", "#00ffcc", () => {
         playDiskSeekSound();
         showDecryptDesktopTool();
-      });
+      }, true);
     } else if (funVal >= 51) {
       // 51 - 65: No tiene nada de momento
     } else if (funVal >= 36) {
-      addAnomalyIcon("", "filter: drop-shadow(0 0 8px #ff2222);", "KERNEL_PANIC.vbs", "#ff4444", () => {
+      addAnomalyIcon("", "", "KERNEL_PANIC.vbs", "#ff4444", () => {
         playSpasmClick();
         triggerDesktopKernelPanic();
       });
     }
-    // 21 - 35 y 1 - 20: sin anomalías extra (Instrucciones y Diagnóstico ya están siempre)
 
     // Modal de Calibración interactiva de FUN
     dt.querySelector("#rooDesktopFunChip").addEventListener("click", () => {
@@ -1601,7 +1756,7 @@
         stopOldPcHum();
         clearInterval(whisperTimer);
         dt.remove();
-        lgLog("Reiniciaste el cuestionario de inicio de sesiÃ³n.");
+        lgLog("Reiniciaste el cuestionario de inicio de sesión.");
         runSoulRegistration(() => {
           openRetroDesktop();
         }, true);
@@ -1626,44 +1781,228 @@
       }
     });
 
-    /* ===== CARPETAS DEL SISTEMA (?, Notes, Memories, Trash) ===== */
+    /* ===== ARCHIVOS DE LAS SUBCARPETAS DE "?" (200X, 201X, 202X) ===== */
+    const timelineData = {
+      "200X": [
+        { name: "latest_record.mp4", video: SRC.files200X && SRC.files200X[0] },
+        { name: "unknown_1.mp4", video: SRC.files200X && SRC.files200X[1] }
+      ],
+      "201X": [
+        { name: "first_occurrence.mp4", video: SRC.files201X && SRC.files201X[0] },
+        { name: "occurrence_1.mp4", video: SRC.files201X && SRC.files201X[1] },
+        { name: "occurrence_2.mp4", video: SRC.files201X && SRC.files201X[2] }
+      ],
+      "202X": [
+        { name: "hallucination_.mp4", video: SRC.files202X && SRC.files202X[0] },
+        { name: "hallucination_1.mp4", video: SRC.files202X && SRC.files202X[1] },
+        { name: "hallucination_2.mp4", video: SRC.files202X && SRC.files202X[2] },
+        { name: "lost.jpg", image: SRC.files202X && SRC.files202X[3] },
+        { name: "selfperception_1.mp4", video: SRC.files202X && SRC.files202X[4] }
+      ]
+    };
+
+    function hasViewedAllInTimeline(tl) {
+      const list = timelineData[tl] || [];
+      const viewed = (st.viewedTimelineFiles && st.viewedTimelineFiles[tl]) || [];
+      return list.length > 0 && list.every(f => viewed.indexOf(f.name) !== -1);
+    }
+
+    function markTimelineFileViewed(tl, fileName) {
+      st.viewedTimelineFiles = st.viewedTimelineFiles || { "200X": [], "201X": [], "202X": [] };
+      const arr = st.viewedTimelineFiles[tl] || (st.viewedTimelineFiles[tl] = []);
+      if (arr.indexOf(fileName) === -1) {
+        arr.push(fileName);
+        markDesktopDirty();
+      }
+    }
+
+    /* ===== ICONO DE TIPO DE ARCHIVO (Imagen.png, Video.png, Notepad.png) ===== */
+    function fileIconHtml(file) {
+      if (file.isFolder) return '<img src="' + FOLDER_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />';
+      if (file.video) return '<img src="' + VIDEO_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />';
+      if (file.image) return '<img src="' + IMAGEN_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />';
+      return '<img src="' + NOTEPAD_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />';
+    }
+
+    /* ===== CARPETA WASD (aparece al abrir Trash teniendo todos los archivos) ===== */
+    function ensureWasdDesktopIcon() {
+      if (!st.wasdUnlocked) return;
+      if (dt.querySelector('.retro-desktop-icon[data-folder="wasd"]')) return;
+      const wIcon = document.createElement("div");
+      wIcon.className = "retro-desktop-icon";
+      wIcon.dataset.folder = "wasd";
+      wIcon.innerHTML =
+        '<img src="' + FOLDER_IMG + '" alt="WASD" class="retro-folder-img" draggable="false" />' +
+        '<span class="retro-folder-label" style="color:#ff4444;">WASD</span>';
+      wIcon.addEventListener("click", () => {
+        playFolderOpenSound();
+        dt.querySelectorAll(".retro-desktop-icon").forEach(i => i.classList.remove("selected"));
+        wIcon.classList.add("selected");
+        WIN_OPENERS["folder:wasd"]();
+      });
+      col2.appendChild(wIcon);
+    }
+
+    WIN_OPENERS["folder:wasd"] = () => {
+      const files = [
+        { name: "hideandseek.mov", video: SRC.wasdVideo }
+      ];
+      const win = makeWin(
+        "folder:wasd",
+        "WASD // DIRECTORIO OCULTO",
+        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\WASD\\</div>' +
+        '<div class="retro-win-body">' +
+          '<div class="retro-file-list"></div>' +
+        '</div>',
+        "min(500px, 92vw)"
+      );
+      const list = win.querySelector(".retro-file-list");
+      files.forEach(file => {
+        const it = document.createElement("div");
+        it.className = "retro-file-item";
+        it.innerHTML = '<span class="retro-file-row">' + fileIconHtml(file) + '<span>' + escHtml(file.name) + '</span></span>';
+        it.addEventListener("click", () => {
+          openVideoWin(file.name, "WASD // " + file.name, file.video);
+        });
+        list.appendChild(it);
+      });
+    };
+
+    ensureWasdDesktopIcon();
+
+    /* ===== CARPETAS DEL SISTEMA (Notes, Memories, Trash) ===== */
+    const curDifficulty = sessionStorage.getItem("lostGirlDifficulty") || phase || "normal";
+    const memoriesVideoFiles = curDifficulty === "hard"
+      ? [
+          { name: "Her.mov", video: SRC.memHardVideos && SRC.memHardVideos[0] },
+          { name: "Lost_sideB.mp4", video: SRC.memHardVideos && SRC.memHardVideos[1], unlocksSighting: true }
+        ]
+      : [
+          { name: "Lost_sideA.mp4", video: SRC.memNormalVideo, unlocksSighting: true }
+        ];
+
+    function buildTrashFiles() {
+      const files = [
+        {
+          name: "Personas.txt",
+          isDoc: true,
+          text: "Personas : Todos se fueron"
+        }
+      ];
+      if (st.opened200X) {
+        files.push({
+          name: "Lenny.txt",
+          isDoc: true,
+          text: 'Lenny: "Mi hermano, solía ser comprensivo, el sabía que nunca existió. Solo me podía comunicar conél mediante hojas, escuchaba su voz pero no entendía mis respuestas ni por voz ni por mi cabeza, mi único método de comunicación era por escrito. Se despidió y no lo volví a ver."'
+        });
+      }
+      if (st.opened201X) {
+        files.push({
+          name: "Luz.txt",
+          isDoc: true,
+          text: 'Luz: "Llegó poco después de Lenny, dando consuelo. Durante todo el tiempo siempre fue buena, un día solo se fue y no regresó."'
+        });
+        files.push({
+          name: "Marina.txt",
+          isDoc: true,
+          text: 'Marina: "Solia ser la dualidad de Luz, después de su partida cambió, siguió siendo burlona pero en momentos intentaba hacerme entrar en razón. Duró demasiado tiempo conmigo. Es la  única que puede manejar a otras alucinaciones, un día solo se fue y no regresó."'
+        });
+      }
+      if (st.opened202X) {
+        files.push({
+          name: "???.txt",
+          isDoc: true,
+          text: '???: "Identidad no reconocida. Solo habló una vez"'
+        });
+        files.push({
+          name: "Sin_nombre.txt",
+          isDoc: true,
+          text: 'Sin nombre: "Comenzó siendo excesivamente comprensiva, actualmente es la más agresiva."'
+        });
+      }
+      if (funVal >= 96) {
+        files.push({
+          name: "EL_ABISMO_TE_OBSERVA.dat",
+          isDoc: true,
+          text: "You are straying from the path."
+        });
+      }
+      if (st.wasdUnlocked) {
+        files.push({
+          name: "WASD",
+          isFolder: true,
+          openFolderFn: WIN_OPENERS["folder:wasd"]
+        });
+      }
+      return files;
+    }
+
     const folderContents = {
       notes: {
         title: "NOTES // ARCHIVOS_WASD",
         files: [
-          { name: "bitacora_desarrollo.txt", text: "WASD - NOTA INTERNA:\n'Estaba intentando hacer un blog normal con HTML y CSS retro. Pero los archivos comenzaron a modificarse solos. Hay carpetas en el servidor que no reconozco.'" },
-          { name: "recordatorio.txt", text: "NO APAGUES EL MONITOR MIENTRAS LA LUZ BLANCA SIGA PARPADEANDO." },
-          { name: "coordenadas.dat", text: "FRECUENCIAS CAPTADAS:\nCH 01: 54 MHz (Realidad)\nCH 02: 88 MHz (Man Room)\nCH 03: 666 MHz (Sin retorno)" }
+          {
+            name: "Recordatorio.txt",
+            isDoc: true,
+            text: '"Quédate viendo a las alucinaciones, si son demasiado raras no son reales."'
+          },
+          {
+            name: "Coordenadas.txt",
+            isDoc: true,
+            text: "Ya ni si quiera puedo recordar los lugares que  antes solía conocer. Todo comienza a perder sentido."
+          },
+          {
+            name: "Nota_1.txt",
+            isDoc: true,
+            noteKey: "nota1",
+            text:
+              '"Después de todo lo ocurrido no quiero llamar mucho la atención, comencé a ver esto, sé que no es real porque al parecer nadie más puede ver lo raro que es.\n' +
+              'Mientras lo pueda manejar supongo que está bien."'
+          },
+          {
+            name: "Nota_2.txt",
+            isDoc: true,
+            noteKey: "nota2",
+            text:
+              '"Aprendí que no son reales pero sigue dando miedo de todas formas. \n' +
+              '¿Miedo de qué? No  puedo temer a algo que ni siquiera puedo describir.\n' +
+              '¿Si no tiene forma puede existir o existe porque yo misma le doy forma?\n' +
+              'La  gente solo lidia conmigo.\n"'
+          },
+          {
+            name: "Nota_3.txt",
+            isDoc: true,
+            noteKey: "nota3",
+            text: '"A este punto  ya todo es normal, pero esa cosa sigue ahí, cada vez la realidad se distorciona más."'
+          }
         ]
       },
       memories: {
         title: "MEMORIES // RECUERDOS_RECUPERADOS",
-        files: [
-          { name: "Cinta_FindMe.wav", text: "REPRODUCIENDO CINTA DE AUDIO...\n* 'Please find me... I see you.'\n(Voz susurrada en el canal izquierdo)" },
-          { name: "Registro_Preacher.mp3", text: "TRANSMISIÓN INTERCEPTADA:\n* 'Coward... You have to be stronger.'" },
-          { name: "Foto_Undertale.jpg", text: "REGISTRO EN LA NIEVE:\n'La luz blanca te llena de determinación'" },
-          { name: "Friend_Asomandose.png", text: "ARCHIVO GRÁFICO #082\n[ Se observa una entidad de ojos alargados asomándose detrás del marco de la terminal ]" }
-        ]
+        files: memoriesVideoFiles
       },
       trash: {
         title: "TRASH // BASURERO",
-        files: [
-          { name: "Gaster_Fragment.sys", text: "ENTRY NUMBER SEVENTEEN\nDARK DARKER YET DARKER\nTHE DARKNESS KEEPS GROWING\nTHE SHADOWS CUTTING DEEPER\nPHOTON READINGS NEGATIVE" },
-          { name: "No_Mires.tmp", text: "ELLA TE ESTÁ BUSCANDO AHORA." }
-        ]
+        getFiles: buildTrashFiles
       }
     };
-
-    if (funVal >= 96) {
-      folderContents.trash.files.push({
-        name: "EL_ABISMO_TE_OBSERVA.dat",
-        text: "You are straying from the path."
-      });
-    }
 
     function openFolder(fKey) {
       const data = folderContents[fKey];
       if (!data) return;
+
+      // Al abrir Trash: si ya se tienen todos los archivos (opened200X, opened201X y opened202X),
+      // suena el sonido de desbloqueo y aparece la carpeta llamada WASD
+      if (fKey === "trash" && st.opened200X && st.opened201X && st.opened202X && !st.wasdUnlocked) {
+        st.wasdUnlocked = true;
+        markDesktopDirty();
+        if (!restoring) playOpenCloseSound();
+        lgLog("Reuniste todos los registros en Trash y se desbloqueó la carpeta WASD.");
+        ensureWasdDesktopIcon();
+      }
+
+      const filesList = typeof data.getFiles === "function" ? data.getFiles() : (data.files || []);
+
       const win = makeWin("folder:" + fKey, data.title,
         '<div class="retro-win-body">' +
           '<div class="retro-file-list"></div>' +
@@ -1671,20 +2010,97 @@
         '</div>');
       const list = win.querySelector(".retro-file-list");
       const contentView = win.querySelector(".retro-file-content-view");
-      data.files.forEach(file => {
+
+      // En el nivel normal cuando se abre Notes por primera vez, mostrar aviso
+      if (fKey === "notes" && !restoring && !st.notesFirstOpenedShown) {
+        st.notesFirstOpenedShown = true;
+        markDesktopDirty();
+        const curLvl = sessionStorage.getItem("lostGirlDifficulty") || phase || "normal";
+        if (curLvl === "normal") {
+          showDesktopDialog(
+            "NOTES // AVISO DEL SISTEMA",
+            "Estas notas fueron lo último que escribió, revisa  los documentos para poder responder la pregunta ¿Dónde fue vista por última vez?",
+            "notes-first-msg"
+          );
+        }
+      }
+
+      filesList.forEach(file => {
         const item = document.createElement("div");
         item.className = "retro-file-item";
-        item.innerHTML = '<span>📄 ' + file.name + '</span>';
+        item.innerHTML = '<span class="retro-file-row">' + fileIconHtml(file) + '<span>' + escHtml(file.name) + '</span></span>';
         item.addEventListener("click", () => {
-          if (file.name.includes("FindMe") || file.name.includes("Preacher")) {
-            try {
-              const src = file.name.includes("FindMe") ? SRC.findAudios[0] : SRC.cowardPreacher;
-              new Audio(src).play().catch(() => {});
-            } catch (e) {}
+          if (file.isFolder && typeof file.openFolderFn === "function") {
+            playFolderOpenSound();
+            file.openFolderFn();
+            return;
           }
+          if (file.video) {
+            openVideoWin(file.name, file.name, file.video, () => {
+              if (file.unlocksSighting && !st.sightingBosque) {
+                st.sightingBosque = true;
+                markDesktopDirty();
+                playOpenCloseSound();
+                lgLog("Terminaste de ver " + file.name + "; el lugar de avistamiento en el cartel cambió a Bosque.");
+                const openPosterLoc = dt.querySelector("#rooWantedLocationVal");
+                if (openPosterLoc) openPosterLoc.textContent = "Bosque";
+              }
+            });
+            return;
+          }
+          if (file.image) {
+            openImageWin(file.name, file.name, file.image);
+            return;
+          }
+
+          // Reglas de desbloqueo y bloqueo de Nota_1, Nota_2 y Nota_3
+          if (file.noteKey === "nota2") {
+            if (!st.unlocked200X || !hasViewedAllInTimeline("200X")) {
+              playSpasmClick();
+              contentView.style.display = "block";
+              contentView.textContent = "[ ARCHIVO BLOQUEADO ]\nDebes desbloquear la carpeta 200X (leyendo Nota_1) y observar todo lo que hay dentro de 200X antes de poder abrir Nota_2.";
+              return;
+            }
+          }
+          if (file.noteKey === "nota3") {
+            if (!st.unlocked201X || !hasViewedAllInTimeline("201X")) {
+              playSpasmClick();
+              contentView.style.display = "block";
+              contentView.textContent = "[ ARCHIVO BLOQUEADO ]\nDebes desbloquear la carpeta 201X (leyendo Nota_2) y observar todo lo que hay dentro de 201X antes de poder abrir Nota_3.";
+              return;
+            }
+          }
+
           playDiskSeekSound();
+          let extraNotice = "";
+          if (file.noteKey === "nota1") {
+            if (!st.unlocked200X) {
+              st.unlocked200X = true;
+              markDesktopDirty();
+              playOpenCloseSound();
+              lgLog("Leíste Nota_1 y se desbloqueó la carpeta 200X.");
+              extraNotice = "\n\n[ SISTEMA: Se ha desbloqueado la carpeta 200X en '?' ]";
+            }
+          } else if (file.noteKey === "nota2") {
+            if (!st.unlocked201X) {
+              st.unlocked201X = true;
+              markDesktopDirty();
+              playOpenCloseSound();
+              lgLog("Leíste Nota_2 y se desbloqueó la carpeta 201X.");
+              extraNotice = "\n\n[ SISTEMA: Se ha desbloqueado la carpeta 201X en '?' ]";
+            }
+          } else if (file.noteKey === "nota3") {
+            if (!st.unlocked202X) {
+              st.unlocked202X = true;
+              markDesktopDirty();
+              playOpenCloseSound();
+              lgLog("Leíste Nota_3 y se desbloqueó la carpeta 202X.");
+              extraNotice = "\n\n[ SISTEMA: Se ha desbloqueado la carpeta 202X en '?' ]";
+            }
+          }
+
           contentView.style.display = "block";
-          contentView.textContent = file.text;
+          contentView.textContent = file.text + extraNotice;
         });
         list.appendChild(item);
       });
@@ -1693,9 +2109,9 @@
     WIN_OPENERS["folder:trash"] = () => openFolder("trash");
     WIN_OPENERS["folder:memories"] = () => { if (st.memoriesUnlocked) openFolder("memories"); };
 
-    /* ===== MEMORIES: CONTRASEÑA (Bunny) ===== */
+    /* ===== MEMORIES: CONTRASEÑA (Bunny) — Pista: Lost.jpg y 202X ===== */
     function openMemoriesLock() {
-      const hint = funVal <= 50 ? "Cuando sienten amenaza huyen" : "Antes de llegar a este punto, ya viste muchos";
+      const hint = "Lost.jpg y 202X";
       const win = makeWin("memories-lock", "MEMORIES // ACCESO RESTRINGIDO",
         '<div class="retro-win-body retro-lock-body">' +
           '<div class="retro-lock-icon">🔒</div>' +
@@ -1713,9 +2129,11 @@
       win.querySelector(".retro-lock-form").addEventListener("submit", ev => {
         ev.preventDefault();
         if (input.value.trim().toLowerCase() === "bunny") {
-          st.memoriesUnlocked = true;
+          if (!st.memoriesUnlocked) {
+            st.memoriesUnlocked = true;
+            playOpenCloseSound();
+          }
           markDesktopDirty();
-          playCrtTurnOnSound();
           lgLog("Descifraste la contraseña de Memories.");
           closeWin("memories-lock");
           openFolder("memories");
@@ -1731,7 +2149,7 @@
       });
     }
 
-    /* ===== PISTAS: CARTEL, BLOC DE NOTAS Y ARCHIVOS DEL USUARIO ===== */
+    /* ===== CLUES: CARTEL, BLOC DE NOTAS Y ARCHIVOS DEL USUARIO ===== */
     function fmtSize(b) {
       if (b < 1024) return b + " B";
       if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
@@ -1741,6 +2159,7 @@
     WIN_OPENERS["cartel"] = () => {
       const pool = SRC.missingRandoms || [];
       const chosenImg = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "";
+      const locText = st.sightingBosque ? "Bosque" : "Desconocido";
       makeWin("cartel", "SE_BUSCA_Sujeto05.png",
         '<div class="retro-wanted-wrap">' +
           '<div class="retro-missing-flyer">' +
@@ -1753,14 +2172,15 @@
             '</div>' +
             '<div class="mf-subject">Sujeto 05: WASD</div>' +
             '<div class="mf-subtitle">Se busca</div>' +
-            '<div class="mf-question">Â¿La has visto?</div>' +
+            '<div class="mf-question">¿La has visto?</div>' +
             '<div class="mf-details">' +
               '<div>Ultima vez vista: <strong>XX/03/20XX</strong></div>' +
-              '<div>Lugar de avistamiento : <strong>Desconocido</strong></div>' +
+              '<div>Lugar de avistamiento : <strong id="rooWantedLocationVal">' + locText + '</strong></div>' +
             '</div>' +
           '</div>' +
         '</div>', "min(380px, 92vw)", "retro-wanted-window");
     };
+
     WIN_OPENERS["notas"] = () => {
       const win = makeWin("notas", "MIS_NOTAS.txt // BLOC DE NOTAS",
         '<div class="retro-notepad">' +
@@ -1789,6 +2209,8 @@
       let body;
       if (f.kind === "image" && f.data) {
         body = '<div class="retro-drop-view"><img src="' + f.data + '" alt="" /></div>';
+      } else if (f.kind === "visited-video" && f.data) {
+        body = '<div class="retro-video-body"><video src="' + f.data + '" controls autoplay playsinline class="retro-video-player"></video></div>';
       } else if (f.kind === "text" && f.data != null) {
         body = '<div class="retro-win-body"><div class="retro-file-content-view" style="display:block;">' + escHtml(f.data) + '</div></div>';
       } else {
@@ -1808,16 +2230,17 @@
       let pending = files.length;
       const finish = () => { if (--pending === 0) { markDesktopDirty(); playDiskSeekSound(); if (onDone) onDone(); } };
       files.forEach(file => {
-        const isImg = /^image\//.test(file.type);
+        const isImg = /^image\//.test(file.type) || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name);
+        const isVid = /^video\//.test(file.type) || /\.(mp4|mov|webm|ogg|avi|mkv)$/i.test(file.name);
         const isTxt = /^text\//.test(file.type) || /\.(txt|md|json|csv|log|html?|css|js)$/i.test(file.name);
         const entry = {
           id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           name: file.name, type: file.type, size: file.size,
-          kind: isImg ? "image" : (isTxt ? "text" : "other"),
+          kind: isImg ? "image" : (isVid ? "visited-video" : (isTxt ? "text" : "other")),
           data: null, addedAt: new Date().toLocaleString()
         };
         st.files.push(entry);
-        lgLog("Añadiste \"" + file.name + "\" a la carpeta Pistas.");
+        lgLog("Añadiste \"" + file.name + "\" a la carpeta Clues.");
         if (file.size > MAX_DROP_BYTES) { finish(); return; }
         const rd = new FileReader();
         rd.onload = () => { entry.data = rd.result; finish(); };
@@ -1827,8 +2250,13 @@
     }
 
     WIN_OPENERS["pistas"] = () => {
-      const win = makeWin("pistas", "PISTAS // EVIDENCIA_RECOPILADA",
-        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\PISTAS\\</div>' +
+      if (!restoring && st.instructionsOpenedOnce && !st.cluesOpenedAfterInstr) {
+        st.cluesOpenedAfterInstr = true;
+        markDesktopDirty();
+        updateDesktopGlowState();
+      }
+      const win = makeWin("pistas", "CLUES // EVIDENCIA_RECOPILADA",
+        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\CLUES\\</div>' +
         '<div class="retro-win-body">' +
           '<div class="retro-file-list retro-pistas-list"></div>' +
           '<div class="retro-dropzone">⇩ Arrastra aquí archivos de tu computadora para guardarlos como pistas<br>' +
@@ -1841,21 +2269,25 @@
       function render() {
         list.innerHTML = "";
         const fixed = [
-          { label: "🖼 SE_BUSCA_Sujeto05.png", open: WIN_OPENERS["cartel"] },
-          { label: "📝 Mis_notas.txt", open: WIN_OPENERS["notas"] }
+          { label: '<span class="retro-file-row"><img src="' + IMAGEN_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" /><span>SE_BUSCA_Sujeto05.png</span></span>', open: WIN_OPENERS["cartel"] },
+          { label: '<span class="retro-file-row"><img src="' + NOTEPAD_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" /><span>Mis_notas.txt</span></span>', open: WIN_OPENERS["notas"] }
         ];
         fixed.forEach(fx => {
           const it = document.createElement("div");
           it.className = "retro-file-item";
-          it.innerHTML = "<span>" + fx.label + "</span>";
+          it.innerHTML = fx.label;
           it.addEventListener("click", () => { playDiskSeekSound(); fx.open(); });
           list.appendChild(it);
         });
         (st.files || []).forEach(f => {
           const it = document.createElement("div");
           it.className = "retro-file-item";
-          const ico = f.kind === "image" ? "🖼" : (f.kind === "text" ? "📄" : "📎");
-          it.innerHTML = "<span>" + ico + " " + escHtml(f.name) + ' <small style="opacity:.55">(' + fmtSize(f.size) + ')</small></span>' +
+          const ico = f.kind === "image"
+            ? '<img src="' + IMAGEN_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />'
+            : (f.kind === "visited-video"
+                ? '<img src="' + VIDEO_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />'
+                : '<img src="' + NOTEPAD_IMG + '" alt="" class="retro-file-notepad-ico" draggable="false" />');
+          it.innerHTML = '<span class="retro-file-row">' + ico + '<span>' + escHtml(f.name) + ' <small style="opacity:.55">(' + fmtSize(f.size) + ')</small></span></span>' +
             '<button type="button" class="retro-file-del" title="Eliminar">✕</button>';
           it.addEventListener("click", ev => {
             if (ev.target.closest(".retro-file-del")) return;
@@ -1887,8 +2319,7 @@
       });
     };
 
-    // Soltar archivos directamente sobre el icono de Pistas
-    const pistasIcon = dt.querySelector('.retro-desktop-icon[data-folder="pistas"]');
+    // Soltar archivos directamente sobre el icono de Clues
     pistasIcon.addEventListener("dragover", e => { e.preventDefault(); pistasIcon.classList.add("selected"); });
     pistasIcon.addEventListener("dragleave", () => pistasIcon.classList.remove("selected"));
     pistasIcon.addEventListener("drop", e => {
@@ -1897,43 +2328,126 @@
       addFiles(e.dataTransfer && e.dataTransfer.files, () => WIN_OPENERS["pistas"]());
     });
 
-    // Navegador especial para la carpeta "?" con las subcarpetas 200X, 201X, 202X
-    function showSmirkDialog(timeline) {
-      playSpasmClick();
-      const smirkWin = makeWin("smirk", timeline + " // ACCESS DENIED",
+    /* ===== NAVEGADOR DE "?" (200X, 201X y 202X) ===== */
+    function openTimelineFolder(tl) {
+      playFolderOpenSound();
+      if (tl === "200X") {
+        if (!st.opened200X) {
+          st.opened200X = true;
+          markDesktopDirty();
+          if (!restoring) playOpenCloseSound();
+          lgLog("Abriste 200X por primera vez; apareció Lenny en Trash.");
+        }
+      }
+      if (tl === "201X") {
+        if (!st.opened201X) {
+          st.opened201X = true;
+          markDesktopDirty();
+          if (!restoring) playOpenCloseSound();
+          lgLog("Abriste 201X por primera vez; aparecieron Luz y Marina en Trash.");
+        }
+      }
+      if (tl === "202X") {
+        if (!st.opened202X) {
+          st.opened202X = true;
+          markDesktopDirty();
+          if (!restoring) playOpenCloseSound();
+          lgLog("Abriste 202X por primera vez; aparecieron ??? y Sin nombre en Trash.");
+        }
+      }
+
+      const files = timelineData[tl] || [];
+      const win = makeWin(
+        "timeline:" + tl,
+        "DIRECTORIO TEMPORAL // " + tl,
+        '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\?\\TIMELINES\\' + tl + '\\</div>' +
         '<div class="retro-win-body">' +
-          '<div class="retro-smirk-message">"Did you think it was going to be that easy? :)"</div>' +
+          '<div class="retro-file-list"></div>' +
+          '<div class="retro-file-content-view" style="display:none;"></div>' +
+        '</div>',
+        "min(520px, 92vw)"
+      );
+      const list = win.querySelector(".retro-file-list");
+      const contentView = win.querySelector(".retro-file-content-view");
+      files.forEach(file => {
+        const it = document.createElement("div");
+        it.className = "retro-file-item";
+        const viewed = ((st.viewedTimelineFiles && st.viewedTimelineFiles[tl]) || []).indexOf(file.name) !== -1;
+        it.innerHTML = '<span class="retro-file-row">' + fileIconHtml(file) + '<span>' + escHtml(file.name) + '</span></span>' +
+          '<span class="retro-file-seen" style="font-size:14px;color:#88ff88;opacity:' + (viewed ? '0.9' : '0') + ';">✓ visto</span>';
+        it.addEventListener("click", () => {
+          markTimelineFileViewed(tl, file.name);
+          const badge = it.querySelector(".retro-file-seen");
+          if (badge) badge.style.opacity = "0.9";
+          if (file.video) {
+            openVideoWin(file.name, tl + " // " + file.name, file.video);
+          } else if (file.image) {
+            openImageWin(file.name, tl + " // " + file.name, file.image);
+          } else {
+            playDiskSeekSound();
+            contentView.style.display = "block";
+            contentView.textContent = file.text || "";
+          }
+        });
+        list.appendChild(it);
+      });
+    }
+    WIN_OPENERS["timeline:200X"] = () => { if (st.unlocked200X) openTimelineFolder("200X"); };
+    WIN_OPENERS["timeline:201X"] = () => { if (st.unlocked201X) openTimelineFolder("201X"); };
+    WIN_OPENERS["timeline:202X"] = () => { if (st.unlocked202X && st.opened200X && st.opened201X) openTimelineFolder("202X"); };
+
+    function showTimelineLockedDialog(tl, reason) {
+      playSpasmClick();
+      const lockWin = makeWin(
+        "smirk",
+        tl + " // CARPETA BLOQUEADA",
+        '<div class="retro-win-body">' +
+          '<div class="retro-smirk-message" style="font-size:20px;">' +
+            'ACCESO DENEGADO A LA CARPETA ' + tl + '.<br><br>' +
+            '<span style="color:#ffcc44; font-size:18px;">' + reason + '</span>' +
+          '</div>' +
           '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
             '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ENTENDIDO ]</button>' +
           '</div>' +
-        '</div>', "min(460px, 90vw)", "retro-smirk-dialog");
-      smirkWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
+        '</div>',
+        "min(460px, 90vw)",
+        "retro-smirk-dialog"
+      );
+      lockWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
     }
 
     WIN_OPENERS["question"] = () => {
-      const sub = t => '<div class="retro-subfolder-item" data-timeline="' + t + '">' +
-        '<img src="' + FOLDER_IMG + '" alt="' + t + '" class="retro-subfolder-img" draggable="false" />' +
-        '<span class="retro-subfolder-label">' + t + '</span></div>';
+      const sub = (t, unlocked) =>
+        '<div class="retro-subfolder-item" data-timeline="' + t + '" style="opacity:' + (unlocked ? '1' : '0.55') + ';">' +
+          '<img src="' + FOLDER_IMG + '" alt="' + t + '" class="retro-subfolder-img" draggable="false" />' +
+          '<span class="retro-subfolder-label">' + (unlocked ? t : '🔒 ' + t) + '</span>' +
+        '</div>';
       const win = makeWin("question", "NAVEGADOR // ? // DIRECTORIO TEMPORAL",
         '<div class="retro-browser-pathbar"><span>UBICACIÓN:</span> C:\\ROOT\\?\\TIMELINES\\</div>' +
         '<div class="retro-win-body">' +
-          '<div class="retro-subfolder-grid">' + sub("200X") + sub("201X") + sub("202X") + '</div>' +
-          '<div class="roo202xView retro-file-content-view" style="display:none; margin:12px; border-color:#00ffcc; color:#00ffcc;"></div>' +
+          '<div class="retro-subfolder-grid">' +
+            sub("200X", !!st.unlocked200X) +
+            sub("201X", !!st.unlocked201X) +
+            sub("202X", !!(st.unlocked202X && st.opened200X && st.opened201X)) +
+          '</div>' +
         '</div>', "min(560px, 92vw)");
 
-      win.querySelectorAll('.retro-subfolder-item[data-timeline="200X"], .retro-subfolder-item[data-timeline="201X"]').forEach(item => {
-        item.addEventListener("click", () => showSmirkDialog(item.dataset.timeline));
+      win.querySelector('.retro-subfolder-item[data-timeline="200X"]').addEventListener("click", () => {
+        if (st.unlocked200X) openTimelineFolder("200X");
+        else showTimelineLockedDialog("200X", "Lee Nota_1 en la carpeta Notes para desbloquear 200X.");
+      });
+      win.querySelector('.retro-subfolder-item[data-timeline="201X"]').addEventListener("click", () => {
+        if (st.unlocked201X) openTimelineFolder("201X");
+        else showTimelineLockedDialog("201X", "Observa todo lo que hay en 200X y lee Nota_2 en Notes para desbloquear 201X.");
       });
       win.querySelector('.retro-subfolder-item[data-timeline="202X"]').addEventListener("click", () => {
-        playDiskSeekSound();
-        const view = win.querySelector(".roo202xView");
-        view.style.display = "block";
-        view.textContent =
-          "LÍNEA TEMPORAL 202X [ PRESENTE CONECTADO ]:\n\n" +
-          "El blog ha sido abierto en el presente.\n" +
-          "La pantalla responde a tus clics.\n" +
-          "Sientes que cada segundo que pasas aquí, la distancia entre el juego y la realidad se reduce.\n\n" +
-          "* 'You have to be stronger to be able to find her.'";
+        if (!st.unlocked202X) {
+          showTimelineLockedDialog("202X", "Observa todo lo que hay en 201X y lee Nota_3 en Notes para desbloquear 202X.");
+        } else if (!st.opened200X || !st.opened201X) {
+          showTimelineLockedDialog("202X", "Debes haber abierto al menos una vez 200X y 201X.");
+        } else {
+          openTimelineFolder("202X");
+        }
       });
     };
 
@@ -1945,6 +2459,7 @@
         const fKey = icon.dataset.folder;
         if (fKey === "question") WIN_OPENERS["question"]();
         else if (fKey === "pistas") WIN_OPENERS["pistas"]();
+        else if (fKey === "wasd") WIN_OPENERS["folder:wasd"]();
         else if (fKey === "memories") { if (st.memoriesUnlocked) openFolder("memories"); else openMemoriesLock(); }
         else openFolder(fKey);
       });
