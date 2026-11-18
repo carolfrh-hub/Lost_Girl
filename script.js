@@ -216,7 +216,7 @@
       link.onclick = function() {
         if (hasBeenClicked) return;
         hasBeenClicked = true;
-        sprite.src = "Recursos/Principal/Eventos especiales/Mike bailando 2.gif";
+        sprite.src = "Recursos/Eventos especiales/Mike bailando 2.gif";
         sprite.onerror = function() { this.src = "https://i.imgur.com/rxbIYsB.gif"; };
         bubbleText.textContent = "[ DETECTADO ]";
         bubbleText.classList.add("roo-captured");
@@ -252,7 +252,7 @@
         const prob = rand(0, 100);
         const msg = prob <= 30 ? "Sombras formándose." : (prob <= 85 ? "Photon readings: negative." : "⚠ ENTRY 17 ⚠");
         if (prob > 85 && gasterImg) {
-          gasterImg.src = "Recursos/Principal/Eventos especiales/Gaster.gif";
+          gasterImg.src = "Recursos/Eventos especiales/Gaster.gif";
           gasterImg.onerror = function() { this.src = "https://i.imgur.com/HCtteSh.gif"; };
           gasterImg.classList.add("glitchAlert");
         }
@@ -266,11 +266,11 @@
       if (nightImg && nightTxt) {
         const h = new Date().getHours();
         if (h >= 6 && h < 20) {
-          nightImg.src = "Recursos/Principal/Eventos especiales/Foto undertale.jpg";
+          nightImg.src = "Recursos/Eventos especiales/Foto undertale.jpg";
           nightImg.onerror = function() { this.src = "https://i.imgur.com/D4qn3aw.jpeg"; };
           nightTxt.innerHTML = "☀ DAYTIME";
         } else {
-          nightImg.src = "Recursos/Principal/Eventos especiales/Nocturno.gif";
+          nightImg.src = "Recursos/Eventos especiales/Nocturno.gif";
           nightImg.onerror = function() { this.src = "https://i.imgur.com/kkPsFPk.gif"; };
           nightTxt.innerHTML = "🌙 NIGHTTIME";
         }
