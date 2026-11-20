@@ -378,45 +378,7 @@
 
         /* ===== COLUMNA DERECHA ===== */
         '<aside class="lg-portal-right">' +
-          /* Chatbox / Guestbook */
-          '<div class="lg-pbox">' +
-            '<div class="lg-pbox-head"><span>chatbox</span></div>' +
-            '<div class="lg-pbox-body">' +
-              '<div class="lg-chat-messages" id="lgChatMessages"></div>' +
-              '<form class="lg-chat-form" id="lgChatForm">' +
-                '<input type="text" id="lgChatName" class="lg-chat-input" maxlength="18" placeholder="nombre" required />' +
-                '<div style="display:flex; gap:5px;">' +
-                  '<input type="text" id="lgChatMsg" class="lg-chat-input" maxlength="120" placeholder="mensaje..." required />' +
-                  '<button type="submit" class="lg-portal-btn" style="padding:3px 9px;">&gt;</button>' +
-                '</div>' +
-              '</form>' +
-            '</div>' +
-          '</div>' +
-
-          /* Updates */
-          '<div class="lg-pbox">' +
-            '<div class="lg-pbox-head"><span>updates</span></div>' +
-            '<div class="lg-pbox-body">' +
-              '<ul class="lg-updates-list">' +
-                '<li><span class="lg-updates-date">nov. 20:</span> nuevo diseño de 3 columnas para el apartado de entradas + sincronización con Blogger.</li>' +
-                '<li><span class="lg-updates-date">nov. 18:</span> rediseño 1-bit pixel horror aplicado a todo el sitio.</li>' +
-                '<li><span class="lg-updates-date">nov. 10:</span> añadido escritorio retro analógico y sistema FUN independiente.</li>' +
-              '</ul>' +
-            '</div>' +
-          '</div>' +
-
-          /* Recently Played / Música */
-          '<div class="lg-pbox">' +
-            '<div class="lg-pbox-head"><span>recently played</span></div>' +
-            '<div class="lg-pbox-body">' +
-              '<div class="lg-music-track-list">' +
-                '<div class="lg-music-track-row"><span class="lg-track-ico">♪</span><div><span class="lg-track-name">Man (Secret Room)</span><span class="lg-track-artist">Deltarune OST</span></div></div>' +
-                '<div class="lg-music-track-row"><span class="lg-track-ico">♪</span><div><span class="lg-track-name">Lost Girl</span><span class="lg-track-artist">Toby Fox</span></div></div>' +
-                '<div class="lg-music-track-row"><span class="lg-track-ico">♪</span><div><span class="lg-track-name">15.75 kHz CRT Hum</span><span class="lg-track-artist">Signal Broadcast</span></div></div>' +
-              '</div>' +
-              '<button type="button" class="lg-side-btn" id="lgPortalMusicToggle">🎧 Abrir / Cerrar Reproductor</button>' +
-            '</div>' +
-          '</div>' +
+          '<div id="lgRightWidgetsHost"></div>' +
         '</aside>' +
       '</div>';
 
@@ -433,6 +395,12 @@
         const feedEl = portal.querySelector("#lgEntriesList");
         if (feedEl) feedEl.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    }
+
+    /* Montar los 28 widgets exactos en la sidebar derecha */
+    const rightHost = portal.querySelector("#lgRightWidgetsHost");
+    if (rightHost && typeof window.mountLostGirlRightWidgets === "function") {
+      window.mountLostGirlRightWidgets(rightHost);
     }
 
     /* Montar extras del portal: Neko, Cámara de vigilancia, Marquesina e Inicio */
@@ -467,10 +435,13 @@
 
     /* Eventos del Portal */
     portal.querySelector("#lgPortalBackBtn").addEventListener("click", closeLostGirlEntries);
-    portal.querySelector("#lgPortalMusicToggle").addEventListener("click", () => {
-      const btn = document.getElementById("rooMusicToggleBtn");
-      if (btn) btn.click();
-    });
+    const portalMusicBtn = portal.querySelector("#lgPortalMusicToggle");
+    if (portalMusicBtn) {
+      portalMusicBtn.addEventListener("click", () => {
+        const btn = document.getElementById("rooMusicToggleBtn");
+        if (btn) btn.click();
+      });
+    }
 
     // Filtros de categoría
     portal.querySelectorAll("#lgPortalCatNav .lg-side-btn").forEach(btn => {
@@ -502,23 +473,26 @@
       });
     }
 
-    // Chatbox
-    renderGuestbook();
-    portal.querySelector("#lgChatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameEl = portal.querySelector("#lgChatName");
-      const msgEl = portal.querySelector("#lgChatMsg");
-      const name = (nameEl.value || "").trim();
-      const msg = (msgEl.value || "").trim();
-      if (!name || !msg) return;
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-      const list = getGuestbook();
-      list.push({ name, time, msg });
-      saveGuestbook(list);
-      msgEl.value = "";
+    // Chatbox (si existe)
+    const chatForm = portal.querySelector("#lgChatForm");
+    if (chatForm) {
       renderGuestbook();
-    });
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = portal.querySelector("#lgChatName");
+        const msgEl = portal.querySelector("#lgChatMsg");
+        const name = (nameEl.value || "").trim();
+        const msg = (msgEl.value || "").trim();
+        if (!name || !msg) return;
+        const now = new Date();
+        const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const list = getGuestbook();
+        list.push({ name, time, msg });
+        saveGuestbook(list);
+        msgEl.value = "";
+        renderGuestbook();
+      });
+    }
 
     // Botones Admin
     portal.querySelector("#lgAdminWriteBtn").addEventListener("click", () => openPostEditor(null));
