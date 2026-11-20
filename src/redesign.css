@@ -554,3 +554,186 @@ body.reduce-motion header.Header::before { opacity: 0 !important; }
 [data-palette="paper"] .win-bar .title,
 [data-palette="paper"] .win-bar .ico,
 [data-palette="paper"] .win-bar .btns { background: var(--bg, #e8e2d4) !important; }
+
+
+/* ==========================================================================
+   REDISEÑO UNIFICADO — JACK HUD & DETALLES ATMOSFÉRICOS 1-BIT
+   ========================================================================== */
+#rooHud .roo-hud-btn {
+  border-radius: 0 !important;
+  border: 2px solid var(--ink) !important;
+  background: #000 !important;
+  color: var(--ink) !important;
+  box-shadow: 3px 3px 0 #444 !important;
+}
+#rooHud .roo-hud-btn:hover,
+#rooHud .roo-hud-btn:focus-visible {
+  background: var(--ink) !important;
+  color: #000 !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
+}
+#rooHud .roo-navbar a,
+#rooHud .roo-navbar a:link,
+#rooHud .roo-navbar a:visited {
+  border-radius: 0 !important;
+  border: 2px solid var(--ink) !important;
+  background: #000 !important;
+  color: var(--ink) !important;
+  box-shadow: 4px 4px 0 #3a3a3a !important;
+  letter-spacing: 1.5px;
+}
+#rooHud .roo-navbar a:hover,
+#rooHud .roo-navbar a:focus-visible,
+#rooHud .roo-navbar a.roo-active {
+  background: var(--ink) !important;
+  color: #000 !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+
+/* ==========================================================================
+   MOTOR DE TERROR PSICOLÓGICO — OVERLAYS Y ANIMACIONES
+   ========================================================================== */
+
+/* 1. Micro-flash de interferencia al regresar a la pestaña */
+.lg-return-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.22) 0px 2px,
+      rgba(0, 0, 0, 0.85) 2px 6px,
+      transparent 6px 14px
+    );
+  mix-blend-mode: difference;
+  animation: lgReturnTear 0.16s steps(2) forwards;
+}
+@keyframes lgReturnTear {
+  0%   { opacity: 0.95; transform: translateX(-6px); }
+  50%  { opacity: 0.7; transform: translateX(8px); }
+  100% { opacity: 0; transform: none; }
+}
+.lg-return-eyes {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  box-shadow:
+    -36px 0 0 0 currentColor, -30px 0 0 0 currentColor, -24px 0 0 0 currentColor,
+    24px 0 0 0 currentColor, 30px 0 0 0 currentColor, 36px 0 0 0 currentColor,
+    -30px 6px 0 0 currentColor, 30px 6px 0 0 currentColor;
+}
+
+/* 2. Acecho por inactividad (AFK Stalking) */
+.lg-afk-stalk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.94) 72%, #000 100%);
+  transition: opacity 7s ease-in;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lg-afk-stalk-overlay.active {
+  opacity: 1;
+}
+.lg-afk-eyes {
+  width: 6px;
+  height: 6px;
+  color: #fff;
+  margin-bottom: 42px;
+  box-shadow:
+    -34px 0 0 0 currentColor, -28px 0 0 0 currentColor, -22px 0 0 0 currentColor,
+    22px 0 0 0 currentColor, 28px 0 0 0 currentColor, 34px 0 0 0 currentColor,
+    -28px 6px 0 0 currentColor, 28px 6px 0 0 currentColor;
+  transform: scale(0.7);
+  transition: transform 9s ease-in;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+}
+.lg-afk-stalk-overlay.active .lg-afk-eyes {
+  transform: scale(1.65);
+}
+.lg-afk-whisper {
+  font-family: var(--mono), 'VT323', monospace;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: lowercase;
+}
+
+/* 3. Gaslighting de interfaz (micro-temblor al mutar texto) */
+.lg-gaslight-glitch {
+  display: inline-block;
+  color: #ff3333 !important;
+  text-shadow: -2px 0 #fff, 2px 0 #ff0033 !important;
+  animation: lgGaslightJitter 0.14s steps(2) infinite;
+}
+@keyframes lgGaslightJitter {
+  0%   { transform: translate(-1px, 0); }
+  50%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 1px); }
+}
+
+/* 4. Insistencia en la carpeta "?" (sacudida, desaparición de iconos y apagón) */
+.retro-screen-shake {
+  animation: lgDesktopShake 0.12s steps(2) 6 !important;
+}
+@keyframes lgDesktopShake {
+  0%   { transform: translate(-8px, 4px); }
+  25%  { transform: translate(8px, -6px); }
+  50%  { transform: translate(-6px, -4px); }
+  75%  { transform: translate(6px, 6px); }
+  100% { transform: none; }
+}
+.retro-icons-vanish .retro-desktop-icon {
+  opacity: 0.06 !important;
+  filter: blur(2px) grayscale(1) !important;
+  transition: opacity 0.15s, filter 0.15s;
+}
+
+.lg-analog-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.12) 0px 2px,
+      #000 2px 5px
+    );
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lgAnalogFlicker 0.14s steps(2) infinite;
+}
+@keyframes lgAnalogFlicker {
+  0%   { filter: contrast(2) brightness(0.9); }
+  50%  { filter: invert(1) contrast(3); }
+  100% { filter: contrast(1.8) brightness(0.6); }
+}
+.lg-analog-blackout-text {
+  font-family: 'VT323', var(--mono), monospace;
+  font-size: 46px;
+  letter-spacing: 10px;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  padding: 10px 26px;
+  background: #000;
+}
+
+body.reduce-motion .lg-afk-stalk-overlay,
+body.reduce-motion .lg-return-flash,
+body.reduce-motion .lg-analog-blackout {
+  animation: none !important;
+  transition: none !important;
+}
