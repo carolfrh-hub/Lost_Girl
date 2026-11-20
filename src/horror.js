@@ -152,56 +152,8 @@
   });
 
   /* ==========================================================================
-     2. TERROR POR INACTIVIDAD (AFK STALKING)
+     2. INACTIVIDAD — REEMPLAZADA POR WIDGET "PANTALLA DE INACTIVIDAD"
      ========================================================================== */
-  const AFK_DELAY_MS = 32000; // 32 segundos sin actividad
-  let afkTimeout = null;
-  let afkActive = false;
-
-  function ensureAfkOverlay() {
-    let el = document.getElementById("lgAfkStalkOverlay");
-    if (!el && document.body) {
-      el = document.createElement("div");
-      el.id = "lgAfkStalkOverlay";
-      el.className = "lg-afk-stalk-overlay";
-      el.setAttribute("aria-hidden", "true");
-      el.innerHTML =
-        '<div class="lg-afk-eyes"></div>' +
-        '<div class="lg-afk-whisper">¿sigues despierto?</div>';
-      document.body.appendChild(el);
-    }
-    return el;
-  }
-
-  function startAfkStalk() {
-    if (isReducedMotion()) return;
-    // No interferir si estamos en la intro activa o pantalla de escape easy
-    if (document.documentElement.classList.contains("lg-intro-active")) return;
-    if (document.getElementById("lgEasyEscapeScreen")) return;
-
-    afkActive = true;
-    const overlay = ensureAfkOverlay();
-    if (overlay) {
-      overlay.classList.add("active");
-    }
-    startAfkBreath();
-  }
-
-  function resetAfkTimer() {
-    if (afkActive) {
-      afkActive = false;
-      const overlay = document.getElementById("lgAfkStalkOverlay");
-      if (overlay) overlay.classList.remove("active");
-      stopAfkBreath();
-      playStaticSnap(0.07, 0.045);
-    }
-    clearTimeout(afkTimeout);
-    afkTimeout = setTimeout(startAfkStalk, AFK_DELAY_MS);
-  }
-
-  ["mousemove", "keydown", "mousedown", "touchstart", "scroll"].forEach(evt => {
-    window.addEventListener(evt, resetAfkTimer, { passive: true });
-  });
 
   /* ==========================================================================
      3. GASLIGHTING DE INTERFAZ (MUTACIONES SUTILES EN BLOG Y ESCRITORIO)
@@ -376,7 +328,6 @@
   // Inicializar al cargar el DOM
   document.addEventListener("DOMContentLoaded", () => {
     printConsoleSecrets();
-    resetAfkTimer();
     scheduleGaslight();
   });
 })();
