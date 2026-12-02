@@ -976,100 +976,74 @@ letter-spacing:1px;
 
 
     /* ==========================================================================
-       MENÚ ESTILO JACK (index.html) + HUD 1-BIT
+       MENÚ DE JACK EN BLOGGER (HTML57: #rooTopLeftContainer) — ESTILO index.html
+       (La barra lateral HTML19 / .roo-navbar se mantiene intacta)
        ========================================================================== */
-    .roo-nav-container {
-      left: 14px !important;
+    #rooTopLeftContainer .roo-sub-menu {
+      gap: 7px !important;
+      padding-top: 4px !important;
     }
-    .roo-navbar {
-      gap: 8px !important;
-      align-items: flex-start !important;
+    #rooTopLeftContainer .roo-hud-btn {
+      width: 34px !important;
+      height: 34px !important;
+      transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg));
     }
-    .roo-navbar li {
-      list-style: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    #rooTopLeftContainer .roo-hud-btn:nth-child(1) { --i: 0; --tx: 0px;  --ty: 0px;  --rot: -6deg; }
+    #rooTopLeftContainer .roo-hud-btn:nth-child(2) { --i: 1; --tx: 7px;  --ty: 2px;  --rot: 5deg; }
+    #rooTopLeftContainer .roo-hud-btn:nth-child(3) { --i: 2; --tx: -3px; --ty: 4px;  --rot: -4deg; }
+    #rooTopLeftContainer .roo-hud-btn:nth-child(4) { --i: 3; --tx: 5px;  --ty: 6px;  --rot: 6deg; }
+
+    #rooTopLeftContainer:hover .roo-hud-btn,
+    #rooTopLeftContainer.active .roo-hud-btn {
+      animation: lgJackSpitFall 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) backwards, lgJackBtnGlitch 6.5s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 50ms), 0.5s;
     }
-    .roo-navbar li a,
-    .roo-navbar li a:link,
-    .roo-navbar li a:visited,
-    .roo-navbar .roo-theme-btn {
-      position: relative !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      width: auto !important;
-      height: auto !important;
-      margin: 0 !important;
-      padding: 4px 12px !important;
-      font-family: var(--lg-font) !important;
-      font-size: 15px !important;
-      line-height: 1.2 !important;
-      letter-spacing: 1.5px !important;
-      background: #000000 !important;
-      color: var(--lg-text, #ffffff) !important;
-      border: 2px solid var(--lg-accent, #ffffff) !important;
-      border-radius: var(--lg-radius-sm, 0px) !important;
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.25) !important;
-      text-decoration: none !important;
-      white-space: nowrap !important;
-      cursor: pointer !important;
-      transform: rotate(-2deg) !important;
-      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+    @keyframes lgJackSpitFall {
+      0% {
+        opacity: 0;
+        transform: translate(-48px, -34px) scale(0.15) rotate(-180deg);
+      }
+      38% {
+        opacity: 1;
+        transform: translate(calc(var(--tx, 0px) * 0.55), calc(var(--ty, 0px) - 20px)) scale(1.12) rotate(calc(var(--rot, 0deg) * -0.9));
+      }
+      74% {
+        opacity: 1;
+        transform: translate(var(--tx, 0px), calc(var(--ty, 0px) + 8px)) scale(0.92) rotate(calc(var(--rot, 0deg) * 1.25));
+      }
+      100% {
+        opacity: 1;
+        transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1) rotate(var(--rot, 0deg));
+      }
     }
-    .roo-navbar li:nth-child(2n) a,
-    .roo-navbar li:nth-child(2n) .roo-theme-btn {
-      transform: rotate(2deg) !important;
-    }
-    .roo-navbar li a img,
-    .roo-navbar .roo-theme-icon {
-      display: none !important;
-    }
-    .roo-navbar .roo-nav-label {
-      display: inline !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      color: inherit !important;
-      font-family: inherit !important;
-      font-size: inherit !important;
-      font-weight: normal !important;
-      text-shadow: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-    .roo-navbar li a:hover,
-    .roo-navbar li a:focus-visible,
-    .roo-navbar li a.roo-active,
-    .roo-navbar .roo-theme-btn:hover,
-    .roo-navbar .roo-theme-btn:focus-visible {
-      background: var(--lg-accent, #ffffff) !important;
-      color: #000000 !important;
-      box-shadow: 2px 2px 0 var(--lg-accent, #ffffff) !important;
-      transform: rotate(0deg) translate(2px, 2px) !important;
-    }
-    .roo-nav-theme-item {
-      margin-top: 6px !important;
-      padding-top: 8px !important;
-      border-top: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.45) !important;
-    }
-    @media (max-width: 768px) {
-      .roo-navbar .roo-nav-label { display: inline !important; font-size: 12px !important; }
-      .roo-navbar li a, .roo-navbar .roo-theme-btn { padding: 3px 8px !important; }
+    @keyframes lgJackBtnGlitch {
+      0%, 88%, 100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)); }
+      90% { transform: translate(calc(var(--tx, 0px) - 2px), calc(var(--ty, 0px) + 2px)) rotate(calc(var(--rot, 0deg) + 6deg)); }
+      93% { transform: translate(calc(var(--tx, 0px) + 2px), calc(var(--ty, 0px) - 2px)) rotate(calc(var(--rot, 0deg) - 6deg)); }
+      96% { transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)); }
     }
 
-    /* Botones HUD del menú de Jack (HTML57) en modo Pixel */
-    html[data-theme="pixel"] .roo-hud-btn {
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn {
       border-radius: 0 !important;
       border: 2px solid #ffffff !important;
       background: #000000 !important;
       color: #ffffff !important;
       box-shadow: 3px 3px 0 #444444 !important;
     }
-    html[data-theme="pixel"] .roo-hud-btn:hover,
-    html[data-theme="pixel"] .roo-hud-btn:focus-visible {
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn svg {
+      fill: #ffffff !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:hover,
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:focus-visible {
       background: #ffffff !important;
       color: #000000 !important;
+      border-color: #ffffff !important;
       box-shadow: 1px 1px 0 #ffffff !important;
+      transform: translate(calc(var(--tx, 0px) + 2px), calc(var(--ty, 0px) + 2px)) rotate(0deg) scale(1.06) !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:hover svg,
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:focus-visible svg {
+      fill: #000000 !important;
     }
 
     /* ==========================================================================
