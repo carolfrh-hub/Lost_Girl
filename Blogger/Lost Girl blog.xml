@@ -897,7 +897,7 @@ letter-spacing:1px;
       box-shadow: none !important;
     }
 
-    /* Reglas exclusivas del modo 1-Bit Pixel Horror (index.html) */
+    /* Reglas exclusivas del modo 1-Bit Pixel Horror (estilo portal 1-bit de index.html) */
     html[data-theme="pixel"] body {
       background-color: #000000 !important;
       background-image:
@@ -907,6 +907,8 @@ letter-spacing:1px;
       background-size: auto, auto, 16px 16px !important;
       background-attachment: fixed !important;
       font-family: var(--lg-font) !important;
+      font-size: 20px !important;
+      line-height: 1.38 !important;
       -webkit-font-smoothing: none;
     }
 
@@ -935,9 +937,41 @@ letter-spacing:1px;
       font-family: var(--lg-font) !important;
     }
 
+    /* Mismo tamaño de letra que en modo clásico */
+    html[data-theme="pixel"] .content-outer {
+      font-size: 90% !important;
+      background: #000000 !important;
+      border: 4px solid #ffffff !important;
+      border-radius: 0 !important;
+      box-shadow:
+        0 0 0 4px #000000,
+        0 0 0 8px #3a3a3a,
+        14px 14px 0 8px rgba(255, 255, 255, 0.08) !important;
+      margin: 20px auto 46px !important;
+    }
+    html[data-theme="pixel"] .content-inner {
+      padding: 14px !important;
+    }
+
+    /* Cabecera estilo banner 1-bit del portal */
+    html[data-theme="pixel"] .header-outer {
+      border: 3px solid #ffffff !important;
+      border-radius: 0 !important;
+      margin-bottom: 14px !important;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at 25% 50%, rgba(255, 255, 255, 0.14), transparent 60%),
+        radial-gradient(ellipse at 80% 40%, rgba(255, 255, 255, 0.1), transparent 55%),
+        var(--lg-dither-sparse),
+        #050505 !important;
+      background-size: auto, auto, auto, 16px 16px, auto !important;
+      box-shadow: inset 0 0 0 4px #000000, inset 0 0 0 5px rgba(255, 255, 255, 0.28) !important;
+    }
+
     html[data-theme="pixel"] .Header h1,
     html[data-theme="pixel"] .Header h1 a {
       font-family: var(--lg-title-font) !important;
+      font-size: 48px !important;
       letter-spacing: 6px;
       text-shadow:
         4px 0 0 #000, 0 4px 0 #000, 4px 4px 0 #000,
@@ -949,20 +983,109 @@ letter-spacing:1px;
     html[data-theme="pixel"] h3.post-title,
     html[data-theme="pixel"] .comments h4 {
       font-family: var(--lg-title-font) !important;
+      font-size: 18px !important;
       letter-spacing: 1px;
     }
 
+    html[data-theme="pixel"] .post-body {
+      font-size: 18px !important;
+      line-height: 1.48 !important;
+    }
+
+    /* Barras de título rayadas estilo Mac 1-bit en fechas y widgets de contenido */
+    html[data-theme="pixel"] .date-header {
+      background: repeating-linear-gradient(180deg, #ffffff 0 2px, #000000 2px 4px) !important;
+      border: 2px solid #ffffff !important;
+      padding: 4px 8px !important;
+      margin: 0 0 10px 0 !important;
+      text-align: center !important;
+    }
+    html[data-theme="pixel"] .date-header span {
+      display: inline-block !important;
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      padding: 1px 10px !important;
+      font-size: 16px !important;
+      letter-spacing: 2px !important;
+    }
+    html[data-theme="pixel"] .sidebar .widget:not(.Image):not(.Text):not(.Followers):not(.FeaturedPost) > h2.title {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      padding: 4px 8px !important;
+      margin: 0 0 8px 0 !important;
+      font-size: 18px !important;
+      letter-spacing: 1.2px !important;
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    html[data-theme="pixel"] .sidebar .widget:not(.Image):not(.Text):not(.Followers):not(.FeaturedPost) > h2.title::before,
+    html[data-theme="pixel"] .sidebar .widget:not(.Image):not(.Text):not(.Followers):not(.FeaturedPost) > h2.title::after {
+      content: "" !important;
+      flex: 1 1 10px !important;
+      height: 12px !important;
+      background: repeating-linear-gradient(180deg, #ffffff 0 2px, #000000 2px 4px) !important;
+    }
+
+    /* Entradas del blog estilo ventana 1-bit */
     html[data-theme="pixel"] .post-outer {
       background: #000000 !important;
       border: 2px solid #ffffff !important;
       border-radius: 0 !important;
-      box-shadow: 4px 4px 0 #333333 !important;
+      box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.16) !important;
       padding: 16px !important;
-      margin-bottom: 24px !important;
+      margin-bottom: 20px !important;
     }
-
+    html[data-theme="pixel"] h3.post-title {
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.45) !important;
+      padding-bottom: 6px !important;
+      margin-bottom: 10px !important;
+    }
+    html[data-theme="pixel"] h3.post-title a,
+    html[data-theme="pixel"] h3.post-title a:visited {
+      color: #ffffff !important;
+    }
+    html[data-theme="pixel"] h3.post-title a:hover {
+      background: #ffffff !important;
+      color: #000000 !important;
+      text-decoration: none !important;
+      padding: 0 4px !important;
+    }
     html[data-theme="pixel"] .post-footer {
       color: var(--lg-muted) !important;
+      border-top: 1px dashed rgba(255, 255, 255, 0.4) !important;
+      padding-top: 8px !important;
+      margin-top: 12px !important;
+      background: #000000 !important;
+    }
+
+    /* Etiquetas y botones de paginación estilo chips 1-bit */
+    html[data-theme="pixel"] .Label ul li a,
+    html[data-theme="pixel"] .post-labels a,
+    html[data-theme="pixel"] #blog-pager a {
+      display: inline-block !important;
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      border-radius: 0 !important;
+      padding: 2px 8px !important;
+      margin: 2px 3px !important;
+      box-shadow: 3px 3px 0 #333333 !important;
+      text-decoration: none !important;
+      transition: transform 0.08s steps(1), background 0.08s, color 0.08s !important;
+    }
+    html[data-theme="pixel"] .Label ul li a:hover,
+    html[data-theme="pixel"] .post-labels a:hover,
+    html[data-theme="pixel"] #blog-pager a:hover {
+      background: #ffffff !important;
+      color: #000000 !important;
+      transform: translate(2px, 2px) !important;
+      box-shadow: 1px 1px 0 #ffffff !important;
+      text-decoration: none !important;
     }
 
     html[data-theme="pixel"] ::-webkit-scrollbar { width: 12px; }
@@ -1181,6 +1304,99 @@ letter-spacing:1px;
       transform: rotate(1.5deg);
       opacity: 0.85;
     }
+
+
+    /* ==========================================================================
+       MODO PIXEL: BANNER 1-BIT CON NOMBRE DEL BLOG (REEMPLAZA EL GIF EN PIXEL)
+       ========================================================================== */
+    .lg-pixel-banner {
+      display: none;
+    }
+    html[data-theme="pixel"] #Header1 #header-inner {
+      display: none !important;
+    }
+    html[data-theme="pixel"] .header-outer {
+      min-height: 155px !important;
+      padding: 14px 18px !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: 126px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner-bottom {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-end !important;
+      gap: 16px !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner-note {
+      background: #000000 !important;
+      border: 2px solid #ffffff !important;
+      padding: 6px 12px !important;
+      font-family: var(--lg-font) !important;
+      font-size: 14px !important;
+      line-height: 1.3 !important;
+      color: #ffffff !important;
+      text-align: left !important;
+      box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner-title,
+    html[data-theme="pixel"] .lg-pixel-banner-title:link,
+    html[data-theme="pixel"] .lg-pixel-banner-title:visited {
+      font-family: var(--lg-title-font) !important;
+      font-size: clamp(42px, 5.2vw, 66px) !important;
+      line-height: 0.95 !important;
+      letter-spacing: 6px !important;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      text-transform: uppercase !important;
+      text-shadow:
+        3px 0 0 #000000, 0 3px 0 #000000, 3px 3px 0 #000000,
+        6px 6px 0 #444444,
+        0 0 18px rgba(255, 255, 255, 0.28) !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner-title:hover {
+      color: #ffffff !important;
+      text-shadow:
+        3px 0 0 #000000, 0 3px 0 #000000, 3px 3px 0 #000000,
+        6px 6px 0 #777777,
+        0 0 26px rgba(255, 255, 255, 0.55) !important;
+    }
+
+    /* ==========================================================================
+       MODO PIXEL: MENÚ DE JACK PEGADO AL BORDE IZQUIERDO DEL CONTENEDOR
+       (Botones a la izquierda de Jack, igual que en la imagen de index.html)
+       ========================================================================== */
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-widget-row {
+      flex-direction: row-reverse !important;
+      align-items: flex-end !important;
+      gap: 6px !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-main-trigger {
+      width: 112px !important;
+      transform-origin: 50% 100% !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-sub-menu {
+      align-items: center !important;
+      padding: 0 4px 10px 0 !important;
+      transform: translateX(8px) !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer:hover .roo-sub-menu,
+    html[data-theme="pixel"] #rooTopLeftContainer.active .roo-sub-menu {
+      transform: translateX(0) !important;
+    }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:nth-child(1) { --i: 0; --tx: -10px; --ty: -8px; --rot: -18deg; }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:nth-child(2) { --i: 1; --tx: 2px;   --ty: 0px;  --rot: 14deg; }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:nth-child(3) { --i: 2; --tx: -14px; --ty: 6px;  --rot: -14deg; }
+    html[data-theme="pixel"] #rooTopLeftContainer .roo-hud-btn:nth-child(4) { --i: 3; --tx: 0px;   --ty: 10px; --rot: 10deg; }
 
     @media (prefers-reduced-motion: reduce) {
       html[data-theme="pixel"] body::before { display: none; }
@@ -4416,6 +4632,208 @@ head.appendChild(script);
     } else {
       waitForIntroAndTour();
     }
+  })();
+  //]]>
+  </script>
+
+  
+  <!-- MOTOR DE POSICIÓN DE JACK + SONIDOS RETRO 8-BIT (MODO PIXEL) -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function () {
+    /* ---------- 0. CREAR BANNER 1-BIT PARA MODO PIXEL SIN ALTERAR Header1 XML ---------- */
+    function ensurePixelBanner() {
+      var headerWidget = document.getElementById('Header1') || document.querySelector('.header-outer');
+      if (!headerWidget || headerWidget.querySelector('.lg-pixel-banner')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'lg-pixel-banner';
+      wrap.innerHTML =
+        '<div class="lg-pixel-banner-bottom">' +
+          '<div class="lg-pixel-banner-note">Por favor s\u00e9 amable conmigo.<br>No apagues el monitor</div>' +
+          '<a class="lg-pixel-banner-title" href="https://lostgirl-wasd.blogspot.com/">LOST GIRL</a>' +
+        '</div>';
+      headerWidget.appendChild(wrap);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensurePixelBanner);
+    else ensurePixelBanner();
+
+    /* ---------- 1. POSICIONAR MENÚ DE JACK JUNTO AL BORDE IZQUIERDO DEL CONTENEDOR EN MODO PIXEL ---------- */
+    function placeJackMenu() {
+      var hud = document.getElementById('rooTopLeftContainer');
+      if (!hud) return;
+      var theme = document.documentElement.getAttribute('data-theme') || window.LG_DEFAULT_THEME || 'pixel';
+      if (theme !== 'pixel') {
+        hud.style.removeProperty('left');
+        hud.style.removeProperty('top');
+        return;
+      }
+      var frame = document.querySelector('.content-outer');
+      if (frame && frame.getBoundingClientRect().width > 0) {
+        var r = frame.getBoundingClientRect();
+        var hudW = hud.offsetWidth || 160;
+        var left = Math.max(4, Math.round(r.left - hudW + 18));
+        var top = Math.max(44, Math.round(r.top + 28));
+        hud.style.setProperty('left', left + 'px', 'important');
+        hud.style.setProperty('top', top + 'px', 'important');
+      }
+    }
+    var jackQueued = false;
+    function queueJack() {
+      if (!jackQueued) {
+        jackQueued = true;
+        requestAnimationFrame(function () {
+          jackQueued = false;
+          placeJackMenu();
+        });
+      }
+    }
+    window.addEventListener('load', queueJack);
+    window.addEventListener('resize', queueJack);
+    window.addEventListener('scroll', queueJack, { passive: true });
+    window.addEventListener('lg:themechange', queueJack);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueJack);
+    else queueJack();
+
+    /* ---------- 2. SINTETIZADOR WEB AUDIO API 8-BIT (IGUAL QUE index.html) ---------- */
+    var ctx = null;
+    var sfxEnabled = true;
+    try {
+      var savedSfx = localStorage.getItem('lostGirlSfx');
+      if (savedSfx !== null) sfxEnabled = (savedSfx === '1');
+    } catch (e) {}
+
+    function isPixelActive() {
+      var t = document.documentElement.getAttribute('data-theme') || window.LG_DEFAULT_THEME || 'pixel';
+      return t === 'pixel';
+    }
+    function initCtx() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(function () {});
+      }
+    }
+    function unlockAudio() {
+      initCtx();
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    }
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+
+    var Sfx = window.Sfx = {
+      isEnabled: function () { return sfxEnabled; },
+      toggle: function (state) {
+        sfxEnabled = (typeof state === 'boolean') ? state : !sfxEnabled;
+        try { localStorage.setItem('lostGirlSfx', sfxEnabled ? '1' : '0'); } catch (e) {}
+        return sfxEnabled;
+      },
+      click: function () {
+        if (!sfxEnabled || !isPixelActive()) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(360, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.025);
+          gain.gain.setValueAtTime(0.03, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.025);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.025);
+        } catch (e) {}
+      },
+      beep: function (freq, duration) {
+        if (!sfxEnabled || !isPixelActive()) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          freq = freq || 540;
+          duration = duration || 0.04;
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.025, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {}
+      },
+      saveFanfare: function () {
+        if (!sfxEnabled || !isPixelActive()) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          var notes = [523.25, 659.25, 783.99, 1046.50];
+          var step = 0.065;
+          notes.forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'square';
+            var t = ctx.currentTime + (idx * step);
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.04, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.11);
+          });
+        } catch (e) {}
+      },
+      error: function () {
+        if (!sfxEnabled || !isPixelActive()) return;
+        initCtx();
+        if (!ctx) return;
+        try {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.setValueAtTime(100, ctx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.035, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }
+    };
+
+    // Eventos globales de sonido en modo Pixel (clic + hover suave con throttle)
+    var lastHoverTs = 0;
+    document.addEventListener('click', function (ev) {
+      if (!isPixelActive()) return;
+      var el = ev.target && ev.target.closest ? ev.target.closest('a, button, input[type="button"], input[type="submit"], .roo-main-trigger, .roo-cam-link') : null;
+      if (el) Sfx.click();
+    }, true);
+
+    document.addEventListener('pointerover', function (ev) {
+      if (!isPixelActive() || !ctx || ctx.state !== 'running') return;
+      var el = ev.target && ev.target.closest ? ev.target.closest('.roo-hud-btn, .jump-link a, .lg-ult-btn, .Label ul li a, #blog-pager a, .roo-navbar a, .roo-theme-btn') : null;
+      if (!el) return;
+      if (ev.relatedTarget && el.contains(ev.relatedTarget)) return;
+      var now = Date.now();
+      if (now - lastHoverTs > 90) {
+        lastHoverTs = now;
+        Sfx.beep(580, 0.035);
+      }
+    }, true);
+
+    window.addEventListener('lg:themechange', function (ev) {
+      if (ev && ev.detail && ev.detail.theme === 'pixel') {
+        Sfx.saveFanfare();
+      }
+    });
   })();
   //]]>
   </script>
