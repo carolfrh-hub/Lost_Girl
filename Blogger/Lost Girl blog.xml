@@ -1958,7 +1958,7 @@ letter-spacing:1px;
     /* 12. Pop-up aleatorio "Mira esto" para entradas fijadas */
     #lgMiraEstoPopup {
       position: fixed !important;
-      width: 245px !important;
+      width: 340px !important;
       max-width: calc(100vw - 24px) !important;
       background: #000000 !important;
       color: #ffffff !important;
@@ -2073,9 +2073,525 @@ letter-spacing:1px;
       text-decoration: none !important;
     }
 
+
+    /* ==========================================================================
+       MEJORAS DE ESTÉTICA: VARIABLES TIPOGRÁFICAS, 4 PALETAS 1-BIT, PORTAL Y RESPONSIVE
+       ========================================================================== */
+    :root,
+    html[data-theme="pixel"] {
+      --lg-fs-body: 16px;
+      --lg-fs-post: 13.5px;
+      --lg-fs-title: 16px;
+      --lg-fs-small: 12.5px;
+    }
+    html[data-theme="classic"] {
+      --lg-fs-body: 18px;
+      --lg-fs-post: 15px;
+      --lg-fs-title: 17px;
+      --lg-fs-small: 13px;
+    }
+
+    /* Aplicar escala tipográfica por tema (letra más pequeña en entradas/posts) */
+    html[data-theme="pixel"] body { font-size: var(--lg-fs-body) !important; }
+    .post-body,
+    .post-body p,
+    .post-body div,
+    .post-body li,
+    .post-body span {
+      font-size: var(--lg-fs-post) !important;
+      line-height: 1.44 !important;
+    }
+    html[data-theme="pixel"] h2,
+    html[data-theme="pixel"] h3.post-title,
+    html[data-theme="pixel"] .comments h4 { font-size: var(--lg-fs-title) !important; }
+
+    /* Regla limpia de títulos de widgets: sin marco ni rayas duplicadas */
+    html[data-theme="pixel"] .sidebar .widget > h2.title {
+      display: block !important;
+      background: transparent !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 0 6px 0 !important;
+      margin: 0 0 6px 0 !important;
+      text-align: center !important;
+    }
+    html[data-theme="pixel"] .sidebar .widget > h2.title::before,
+    html[data-theme="pixel"] .sidebar .widget > h2.title::after {
+      display: none !important;
+      content: none !important;
+    }
+
+    /* Adaptar contenedores 1-bit para usar var(--lg-accent) / var(--lg-bg) / var(--lg-text) */
+    html[data-theme="pixel"] .content-outer {
+      background: var(--lg-bg, #000000) !important;
+      border-color: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-text, #ffffff) !important;
+    }
+    html[data-theme="pixel"] .header-outer,
+    html[data-theme="pixel"] .post-outer,
+    html[data-theme="pixel"] .date-header,
+    html[data-theme="pixel"] .date-header span,
+    html[data-theme="pixel"] .lg-pixel-banner-note,
+    html[data-theme="pixel"] .Label ul li a,
+    html[data-theme="pixel"] .post-labels a,
+    html[data-theme="pixel"] #blog-pager a {
+      border-color: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-text, #ffffff) !important;
+    }
+    html[data-theme="pixel"] .post-outer,
+    html[data-theme="pixel"] .date-header span,
+    html[data-theme="pixel"] .lg-pixel-banner-note,
+    html[data-theme="pixel"] .post-footer {
+      background: var(--lg-panel, #050505) !important;
+    }
+    html[data-theme="pixel"] .lg-pixel-banner-title,
+    html[data-theme="pixel"] h3.post-title a,
+    html[data-theme="pixel"] h3.post-title a:visited {
+      color: var(--lg-text, #ffffff) !important;
+    }
+
+    /* ---------- 4 PALETAS 1-BIT (SOLO EN MODO PIXEL) ---------- */
+    /* Paleta 2: Sangre CRT */
+    html[data-theme="pixel"][data-palette="blood"] {
+      --lg-bg: #000000;
+      --lg-panel: #060102;
+      --lg-surface: #0a0203;
+      --lg-surface-alt: #120406;
+      --lg-tint: #1a0508;
+      --lg-text: #ff2238;
+      --lg-muted: #d88a92;
+      --lg-accent: #ff2238;
+      --lg-accent-rgb: 255, 34, 56;
+      --lg-bright: #ff2238;
+      --lg-bright-rgb: 255, 34, 56;
+      --lg-link: #ff6677;
+      --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="blood"] .content-outer {
+      box-shadow: 0 0 0 4px #000000, 0 0 0 8px #5c0f18, 0 0 36px rgba(255, 0, 30, 0.25) !important;
+    }
+    html[data-theme="pixel"][data-palette="blood"] .lg-pixel-banner-title {
+      text-shadow: 3px 3px 0 #000, 6px 6px 0 #5c0f18, 0 0 22px rgba(255, 0, 30, 0.65) !important;
+    }
+
+    /* Paleta 3: Fósforo Verde */
+    html[data-theme="pixel"][data-palette="green"] {
+      --lg-bg: #020a04;
+      --lg-panel: #020a04;
+      --lg-surface: #031207;
+      --lg-surface-alt: #061c0b;
+      --lg-tint: #092610;
+      --lg-text: #33ff66;
+      --lg-muted: #80c894;
+      --lg-accent: #33ff66;
+      --lg-accent-rgb: 51, 255, 102;
+      --lg-bright: #33ff66;
+      --lg-bright-rgb: 51, 255, 102;
+      --lg-link: #80ff9f;
+      --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="green"] body {
+      background-color: #020a04 !important;
+    }
+    html[data-theme="pixel"][data-palette="green"] .content-outer {
+      box-shadow: 0 0 0 4px #020a04, 0 0 0 8px #0e4a1f, 0 0 32px rgba(51, 255, 102, 0.22) !important;
+    }
+    html[data-theme="pixel"][data-palette="green"] .lg-pixel-banner-title {
+      text-shadow: 3px 3px 0 #000, 6px 6px 0 #0e4a1f, 0 0 20px rgba(51, 255, 102, 0.55) !important;
+    }
+
+
+
+    /* ---------- ELEMENTOS DEL PORTAL DE index.html (SOLO VISIBLES EN MODO PIXEL) ---------- */
+    .lg-portal-only { display: none; }
+    html[data-theme="pixel"] .lg-portal-only { display: block; }
+
+    /* Barra horizontal de categorías bajo el banner */
+    .lg-catbar {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px;
+      margin: 0 0 14px 0;
+      background: var(--lg-panel, #050505);
+      border: 2px solid var(--lg-accent, #ffffff);
+      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.14);
+      box-sizing: border-box;
+    }
+    html[data-theme="pixel"] .lg-catbar { display: flex; }
+    .lg-cat-btn,
+    .lg-cat-btn:link,
+    .lg-cat-btn:visited {
+      display: inline-block;
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff) !important;
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 4px 10px;
+      font-family: var(--lg-font);
+      font-size: var(--lg-fs-small, 13px);
+      letter-spacing: 1px;
+      text-decoration: none !important;
+      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22);
+      transition: transform 0.08s steps(1), background 0.08s, color 0.08s;
+    }
+    .lg-cat-btn:hover,
+    .lg-cat-btn.active {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--lg-accent, #ffffff);
+      text-decoration: none !important;
+    }
+
+    /* Cajas 1-bit del portal (TEMAS, VISITOR COUNT, INTRO, BUSCADOR) */
+    .lg-pbox {
+      position: relative;
+      background: var(--lg-panel, #050505);
+      border: 2px solid var(--lg-accent, #ffffff);
+      box-shadow: 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.16);
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      font-family: var(--lg-font);
+      color: var(--lg-text, #ffffff);
+    }
+    .lg-pbox-head {
+      background: repeating-linear-gradient(180deg, var(--lg-accent, #ffffff) 0 2px, var(--lg-bg, #000000) 2px 4px);
+      border-bottom: 2px solid var(--lg-accent, #ffffff);
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .lg-pbox-head span {
+      display: inline-block;
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff);
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 1px 8px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .lg-theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px;
+    }
+    .lg-theme-btn {
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff);
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 5px 4px;
+      font-family: var(--lg-font);
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.25);
+      transition: transform 0.08s steps(1), background 0.08s, color 0.08s;
+    }
+    .lg-theme-btn:hover,
+    .lg-theme-btn.active {
+      background: var(--lg-accent, #ffffff);
+      color: var(--lg-bg, #000000);
+      transform: translate(1px, 1px);
+    }
+    .lg-theme-classic-btn {
+      grid-column: 1 / -1;
+      border-style: dashed;
+      font-size: 11.5px;
+    }
+
+    /* Visitor Count + FUN value */
+    .lg-visitor-counter {
+      text-align: center;
+      padding: 9px 6px;
+    }
+    .lg-visitor-digits {
+      display: inline-block;
+      background: var(--lg-bg, #000000);
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 3px 10px;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--lg-text, #ffffff);
+      box-shadow: inset 0 0 8px rgba(var(--lg-accent-rgb, 255, 255, 255), 0.2);
+    }
+    .lg-visitor-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--lg-muted, #cacaca);
+      letter-spacing: 1px;
+    }
+
+
+
+    /* Buscador rápido 1-bit sobre las entradas */
+    .lg-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      background: var(--lg-panel, #050505);
+      border: 2px solid var(--lg-accent, #ffffff);
+      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.14);
+      font-family: var(--lg-font);
+    }
+    .lg-search-label {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--lg-text, #ffffff);
+    }
+    .lg-search-form {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin: 0;
+    }
+    .lg-search-input {
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff);
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 3px 8px;
+      font-family: var(--lg-font);
+      font-size: 13px;
+      width: 175px;
+      outline: none;
+    }
+    .lg-search-submit {
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff);
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 3px 10px;
+      font-family: var(--lg-font);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lg-search-submit:hover {
+      background: var(--lg-accent, #ffffff);
+      color: var(--lg-bg, #000000);
+    }
+
+    /* ---------- MOTOR DE TERROR PSICOLÓGICO SUTIL (horror.js) ---------- */
+    .lg-return-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483640;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0 2px, rgba(0, 0, 0, 0.85) 2px 6px, transparent 6px 14px);
+      mix-blend-mode: difference;
+      animation: lgReturnTear 0.16s steps(2) forwards;
+    }
+    @keyframes lgReturnTear {
+      0%   { opacity: 0.9; transform: translateX(-5px); }
+      50%  { opacity: 0.65; transform: translateX(6px); }
+      100% { opacity: 0; transform: none; }
+    }
+    .lg-afk-stalk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483630;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.92) 74%, #000000 100%);
+      transition: opacity 5s ease-in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lg-afk-stalk-overlay.active { opacity: 1; }
+    .lg-afk-eyes {
+      width: 6px;
+      height: 6px;
+      color: #ffffff;
+      margin-bottom: 36px;
+      box-shadow:
+        -34px 0 0 0 currentColor, -28px 0 0 0 currentColor, -22px 0 0 0 currentColor,
+        22px 0 0 0 currentColor, 28px 0 0 0 currentColor, 34px 0 0 0 currentColor,
+        -28px 6px 0 0 currentColor, 28px 6px 0 0 currentColor;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+    }
+    .lg-afk-whisper {
+      font-family: var(--lg-font);
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, 0.42);
+      text-transform: lowercase;
+    }
+
+    /* ---------- RESPONSIVE REAL PARA CELULAR / TABLET ---------- */
+    @media (max-width: 960px) {
+      html[data-theme="pixel"] body {
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+      }
+      html[data-theme="pixel"] .content-outer,
+      html[data-theme="pixel"] .content-fauxcolumn-outer,
+      html[data-theme="pixel"] .region-inner {
+        min-width: 0 !important;
+        max-width: 96vw !important;
+        width: auto !important;
+      }
+      html[data-theme="pixel"] .main-inner .columns {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      html[data-theme="pixel"] .main-inner .column-center-outer,
+      html[data-theme="pixel"] .main-inner .column-left-outer,
+      html[data-theme="pixel"] .main-inner .column-right-outer {
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        right: auto !important;
+        float: none !important;
+      }
+      html[data-theme="pixel"] .lg-center-split {
+        grid-template-columns: 1fr !important;
+      }
+      html[data-theme="pixel"] #rooTopLeftContainer {
+        left: 10px !important;
+        top: 10px !important;
+      }
+      html[data-theme="pixel"] #rooTopLeftContainer .roo-widget-row {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+      }
+      html[data-theme="pixel"] #rooTopLeftContainer .roo-main-trigger {
+        width: 78px !important;
+      }
+    }
+
+
+    /* Mejora ventana "Mira esto": más grande y drageable */
+    #lgMiraEstoPopup {
+      width: 340px !important;
+      max-width: calc(100vw - 20px) !important;
+    }
+    #lgMiraEstoPopup .lg-mira-bar {
+      padding: 7px 10px !important;
+      cursor: grab !important;
+      user-select: none !important;
+      touch-action: none !important;
+    }
+    #lgMiraEstoPopup.lg-mira-dragging .lg-mira-bar {
+      cursor: grabbing !important;
+    }
+    #lgMiraEstoPopup .lg-mira-title {
+      font-size: 13px !important;
+      padding: 2px 9px !important;
+    }
+    #lgMiraEstoPopup .lg-mira-close {
+      width: 24px !important;
+      height: 24px !important;
+      font-size: 13px !important;
+    }
+    #lgMiraEstoPopup .lg-mira-body {
+      padding: 12px 14px !important;
+    }
+    #lgMiraEstoPopup .lg-mira-thumb {
+      width: 78px !important;
+      height: 78px !important;
+    }
+    #lgMiraEstoPopup .lg-mira-post-title {
+      font-size: 15px !important;
+      line-height: 1.25 !important;
+      margin-bottom: 6px !important;
+    }
+    #lgMiraEstoPopup .lg-mira-snippet {
+      font-size: 13px !important;
+      line-height: 1.38 !important;
+    }
+    #lgMiraEstoPopup .lg-mira-link {
+      font-size: 13px !important;
+      padding: 7px 10px !important;
+      margin-top: 10px !important;
+    }
+
+    /* Auto-ocultar menú lateral izquierdo (.roo-nav-container) hasta pasar el cursor */
+    .roo-nav-container {
+      left: 0 !important;
+      padding: 12px 20px 12px 10px !important;
+      transform: translate(-42px, -50%) !important;
+      opacity: 0.28 !important;
+      transition: transform 0.26s ease, opacity 0.26s ease !important;
+    }
+    .roo-nav-container::after {
+      content: "›";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      color: var(--lg-accent, #ffffff);
+      border: 1px solid var(--lg-accent, #ffffff);
+      border-left: none;
+      font-family: var(--lg-font);
+      font-size: 14px;
+      line-height: 1;
+      opacity: 0.9;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .roo-nav-container:hover,
+    .roo-nav-container:focus-within {
+      transform: translate(0, -50%) !important;
+      opacity: 1 !important;
+    }
+    .roo-nav-container:hover::after,
+    .roo-nav-container:focus-within::after {
+      opacity: 0;
+    }
+
+    /* Efecto glitch al hacer hover en el marco de posts y widgets */
+    @keyframes lgHoverFrameGlitch {
+      0% {
+        transform: translate(0, 0);
+        box-shadow: 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.18);
+      }
+      25% {
+        transform: translate(-2px, 1px);
+        box-shadow: -3px 0 0 var(--lg-bright, #ffffff), 3px 0 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.75);
+      }
+      55% {
+        transform: translate(2px, -1px);
+        box-shadow: 3px 0 0 var(--lg-bright, #ffffff), -2px 2px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.65);
+      }
+      80% {
+        transform: translate(-1px, 0);
+        box-shadow: -2px 0 0 var(--lg-accent, #ffffff), 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.28);
+      }
+      100% {
+        transform: translate(0, 0);
+        box-shadow: 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.28);
+      }
+    }
+    .post-outer:hover,
+    .lg-pbox:hover,
+    .sidebar .widget.Label:hover,
+    .sidebar .widget.BlogArchive:hover,
+    .sidebar .widget.HTML:not(#HTML26):not(#HTML44):not(#HTML50):not(#HTML28):not(#HTML29):not(#HTML15):not(#HTML36):not(#HTML62):not(#HTML27):not(#HTML38):not(#HTML34):not(#HTML39):not(#HTML42):not(#HTML59) .widget-content > div:hover {
+      animation: lgHoverFrameGlitch 0.28s steps(2) 1 !important;
+      border-color: var(--lg-bright, #ffffff) !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html[data-theme="pixel"] body::before { display: none; }
       html[data-theme="pixel"] [class*="status-dot"] { animation: none !important; }
+      .post-outer:hover,
+      .lg-pbox:hover,
+      .sidebar .widget.Label:hover,
+      .sidebar .widget.BlogArchive:hover,
+      .sidebar .widget.HTML .widget-content > div:hover { animation: none !important; }
     }
     /*]]>*/
     </style>
@@ -5388,7 +5904,7 @@ head.appendChild(script);
       var hud = document.getElementById('rooTopLeftContainer');
       if (!hud) return;
       var theme = document.documentElement.getAttribute('data-theme') || window.LG_DEFAULT_THEME || 'pixel';
-      if (theme !== 'pixel') {
+      if (theme !== 'pixel' || window.innerWidth <= 960) {
         hud.style.removeProperty('left');
         hud.style.removeProperty('top');
         return;
@@ -5732,8 +6248,8 @@ head.appendChild(script);
 
       var vw = window.innerWidth || 1024;
       var vh = window.innerHeight || 720;
-      var pw = pop.offsetWidth || 245;
-      var ph = pop.offsetHeight || 160;
+      var pw = pop.offsetWidth || 340;
+      var ph = pop.offsetHeight || 210;
       var minX = Math.min(60, Math.max(12, vw - pw - 12));
       var maxX = Math.max(minX, vw - pw - 20);
       var minY = 50;
@@ -5742,6 +6258,40 @@ head.appendChild(script);
       var ry = Math.round(minY + Math.random() * (maxY - minY));
       pop.style.left = rx + 'px';
       pop.style.top = ry + 'px';
+
+      // Hacer la ventana "Mira esto" drageable desde su barra superior
+      var dragBar = pop.querySelector('.lg-mira-bar');
+      if (dragBar) {
+        var dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+        dragBar.addEventListener('pointerdown', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('.lg-mira-close')) return;
+          dragging = true;
+          startX = ev.clientX;
+          startY = ev.clientY;
+          origL = parseFloat(pop.style.left) || pop.getBoundingClientRect().left;
+          origT = parseFloat(pop.style.top) || pop.getBoundingClientRect().top;
+          pop.classList.add('lg-mira-dragging');
+          if (dragBar.setPointerCapture) { try { dragBar.setPointerCapture(ev.pointerId); } catch (e) {} }
+          ev.preventDefault();
+        });
+        dragBar.addEventListener('pointermove', function (ev) {
+          if (!dragging) return;
+          var nx = origL + (ev.clientX - startX);
+          var ny = origT + (ev.clientY - startY);
+          var maxL = Math.max(8, (window.innerWidth || 1024) - (pop.offsetWidth || 340) - 8);
+          var maxT = Math.max(8, (window.innerHeight || 720) - (pop.offsetHeight || 200) - 8);
+          pop.style.left = Math.max(8, Math.min(nx, maxL)) + 'px';
+          pop.style.top = Math.max(8, Math.min(ny, maxT)) + 'px';
+        });
+        function stopDrag() {
+          if (!dragging) return;
+          dragging = false;
+          pop.classList.remove('lg-mira-dragging');
+        }
+        dragBar.addEventListener('pointerup', stopDrag);
+        dragBar.addEventListener('pointercancel', stopDrag);
+      }
+
 
       if (window.Sfx && typeof window.Sfx.beep === 'function') window.Sfx.beep(680, 0.05);
 
@@ -5766,6 +6316,204 @@ head.appendChild(script);
     } else {
       scheduleMiraEsto(35000 + Math.floor(Math.random() * 20000));
     }
+  })();
+  //]]>
+  </script>
+
+  
+  <!-- INTEGRACIÓN PORTAL index.html (4 PALETAS, CATEGORÍAS, BUSCADOR, INTRO, FUN Y TERROR SUTIL) -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function () {
+    /* ---------- 1. PALETAS 1-BIT (bw | blood | green | paper) ---------- */
+    var PALETTE_KEY = 'lg_pixel_palette';
+    function applyPalette(pal) {
+      var p = (pal === 'blood' || pal === 'green') ? pal : 'bw';
+      if (p === 'bw') document.documentElement.removeAttribute('data-palette');
+      else document.documentElement.setAttribute('data-palette', p);
+      try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
+      var btns = document.querySelectorAll('#lgThemeButtons .lg-theme-btn[data-palette]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-palette') === p);
+      }
+    }
+    try {
+      var savedPal = localStorage.getItem(PALETTE_KEY);
+      if (savedPal) applyPalette(savedPal);
+    } catch (e) {}
+    window.lgSetPalette = applyPalette;
+
+    /* ---------- 2. FUN VALUE + VISITOR COUNT ---------- */
+    var funVal = null;
+    try { funVal = parseInt(sessionStorage.getItem('lostGirlFunValue'), 10); } catch (e) {}
+    if (!funVal || isNaN(funVal)) {
+      funVal = Math.floor(Math.random() * 100) + 1;
+      try { sessionStorage.setItem('lostGirlFunValue', String(funVal)); } catch (e) {}
+    }
+    window.lostGirlFun = funVal;
+
+    function getVisits() {
+      var n = 6801;
+      try {
+        var s = parseInt(localStorage.getItem('lostGirlPortalVisits'), 10);
+        n = (!isNaN(s) && s >= 6800) ? s + 1 : 6801;
+        localStorage.setItem('lostGirlPortalVisits', String(n));
+      } catch (e) {}
+      var str = String(n);
+      while (str.length < 6) str = '0' + str;
+      return str;
+    }
+
+    /* ---------- 3. MONTAR MÓDULOS DEL PORTAL EN MODO PIXEL ---------- */
+    function mountPortalModules() {
+      var base = 'https://lostgirl-wasd.blogspot.com';
+      var curHref = window.location.href;
+
+      // 3a. Barra horizontal de categorías bajo el banner
+      var headerOuter = document.querySelector('.header-outer');
+      if (headerOuter && !document.getElementById('lgPortalCatNav')) {
+        var cats = [
+          { label: 'Todas', url: base + '/' },
+          { label: 'Carograf\u00edas', url: base + '/search/label/Carograf%C3%ADa' },
+          { label: 'CaroInvocaciones', url: base + '/search/label/CaroInvocaci%C3%B3n' },
+          { label: 'CaroTeor\u00edas', url: base + '/search/label/CaroTeor%C3%ADa' },
+          { label: 'Michgajero', url: base + '/search/label/Michgajero' },
+          { label: 'No soy creativa', url: base + '/search/label/Copy' },
+          { label: 'Fanfic', url: base + '/search/label/Fanfic' },
+          { label: 'Yo merengues', url: base + '/search/label/Yo%20merengues' }
+        ];
+        var nav = document.createElement('nav');
+        nav.id = 'lgPortalCatNav';
+        nav.className = 'lg-catbar';
+        nav.setAttribute('aria-label', 'Categor\u00edas del blog');
+        var html = '';
+        for (var i = 0; i < cats.length; i++) {
+          var isAct = (i === 0)
+            ? (window.location.pathname === '/' || window.location.pathname === '')
+            : (curHref.indexOf(cats[i].url) !== -1);
+          html += '<a class="lg-cat-btn' + (isAct ? ' active' : '') + '" href="' + cats[i].url + '">' + cats[i].label + '</a>';
+        }
+        nav.innerHTML = html;
+        headerOuter.insertAdjacentElement('afterend', nav);
+      }
+
+      // 3b. Selector de 4 paletas (TEMAS) + VISITOR COUNT / FUN arriba de la sidebar izquierda
+      var leftCol = document.querySelector('.column-left-inner aside') || document.getElementById('sidebar-left-1');
+      if (leftCol && !document.getElementById('lgLeftPortalBoxes')) {
+        var boxWrap = document.createElement('div');
+        boxWrap.id = 'lgLeftPortalBoxes';
+        boxWrap.className = 'lg-portal-only';
+        var curPal = document.documentElement.getAttribute('data-palette') || 'bw';
+        boxWrap.innerHTML =
+          '<div class="lg-pbox">' +
+            '<div class="lg-pbox-head"><span>temas</span></div>' +
+            '<div class="lg-theme-grid" id="lgThemeButtons">' +
+              '<button type="button" class="lg-theme-btn' + (curPal === 'bw' ? ' active' : '') + '" data-palette="bw">1-Bit B&amp;W</button>' +
+              '<button type="button" class="lg-theme-btn' + (curPal === 'blood' ? ' active' : '') + '" data-palette="blood">Sangre CRT</button>' +
+              '<button type="button" class="lg-theme-btn' + (curPal === 'green' ? ' active' : '') + '" data-palette="green">F\u00f3sforo</button>' +
+              '<button type="button" class="lg-theme-btn" id="lgSwitchClassicBtn">\u2665 Cl\u00e1sica</button>' +
+            '</div>' +
+          '</div>';
+        leftCol.insertBefore(boxWrap, leftCol.firstChild);
+
+        var pBtns = boxWrap.querySelectorAll('.lg-theme-btn[data-palette]');
+        for (var j = 0; j < pBtns.length; j++) {
+          pBtns[j].addEventListener('click', function () {
+            applyPalette(this.getAttribute('data-palette'));
+          });
+        }
+        var clsBtn = document.getElementById('lgSwitchClassicBtn');
+        if (clsBtn) {
+          clsBtn.addEventListener('click', function () {
+            if (typeof window.lgSetTheme === 'function') window.lgSetTheme('classic');
+          });
+        }
+      }
+
+      // 3c. En la columna central: Intro + 2 subcolumnas (solo home) + Buscador 1-bit
+      var mainCol = document.querySelector('#Blog1') || document.querySelector('#main');
+      if (mainCol && !document.getElementById('lgCenterPortalWrap')) {
+        var filterText = 'TODAS';
+        var mLbl = window.location.pathname.match(/\/search\/label\/([^/?#]+)/);
+        if (mLbl) {
+          try { filterText = decodeURIComponent(mLbl[1]).toUpperCase(); } catch (e) {}
+        }
+
+        var searchHtml =
+          '<div class="lg-search-bar" id="lgBloggerSearchBar">' +
+            '<span class="lg-search-label">[ FILTRO: ' + filterText + ' ]</span>' +
+            '<form class="lg-search-form" action="/search" method="get">' +
+              '<input type="search" name="q" class="lg-search-input" placeholder="buscar entrada..." aria-label="Buscar entradas" />' +
+              '<button type="submit" class="lg-search-submit">Ir &gt;</button>' +
+            '</form>' +
+          '</div>';
+
+        wrap.innerHTML = searchHtml;
+        mainCol.parentNode.insertBefore(wrap, mainCol);
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountPortalModules);
+    else mountPortalModules();
+
+    /* ---------- 4. MOTOR DE TERROR PSICOLÓGICO SUTIL (SOLO MODO PIXEL) ---------- */
+    var origTitle = document.title || 'Lost Girl';
+    var awayTitles = ['no te vayas...', 'sigues ah\u00ed?', 'no apagues el monitor', '>_ te estoy viendo'];
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function isPixelMode() {
+      return (document.documentElement.getAttribute('data-theme') || window.LG_DEFAULT_THEME || 'pixel') === 'pixel';
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!isPixelMode()) { document.title = origTitle; return; }
+      if (document.hidden) {
+        document.title = awayTitles[Math.floor(Math.random() * awayTitles.length)];
+      } else {
+        document.title = origTitle;
+        if (!reducedMotion) {
+          var fl = document.createElement('div');
+          fl.className = 'lg-return-flash';
+          document.body.appendChild(fl);
+          setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, 220);
+        }
+        if (window.Sfx && typeof window.Sfx.beep === 'function') window.Sfx.beep(220, 0.04);
+      }
+    });
+
+    // Acecho AFK sutil (tras 65s sin actividad en modo Pixel)
+    if (!reducedMotion) {
+      var afkTimer = null;
+      var afkOverlay = null;
+      function clearAfk() {
+        if (afkOverlay) afkOverlay.classList.remove('active');
+        clearTimeout(afkTimer);
+        afkTimer = setTimeout(function () {
+          if (!isPixelMode() || document.hidden) return;
+          if (!afkOverlay) {
+            afkOverlay = document.createElement('div');
+            afkOverlay.className = 'lg-afk-stalk-overlay';
+            afkOverlay.innerHTML = '<div class="lg-afk-eyes"></div><div class="lg-afk-whisper">sigues ah\u00ed...</div>';
+            document.body.appendChild(afkOverlay);
+          }
+          afkOverlay.classList.add('active');
+        }, 65000);
+      }
+      ['pointermove', 'keydown', 'scroll', 'click'].forEach(function (ev) {
+        window.addEventListener(ev, clearAfk, { passive: true });
+      });
+      clearAfk();
+    }
+
+    // Pistas en consola (F12)
+    window.findHer = function () {
+      console.log('%c[SYS]: FUN=' + funVal + ' // No deber\u00edas estar buscando aqu\u00ed.', 'color:#fff;background:#000;padding:4px 8px;font-family:monospace;border:1px solid #fff;');
+      return '01001100 01000111';
+    };
+    window.whoIsThere = function () {
+      console.log('%c[SYS]: Solo t\u00fa... y el monitor encendido.', 'color:#fff;background:#000;padding:4px 8px;font-family:monospace;border:1px solid #fff;');
+      return 'WASD';
+    };
   })();
   //]]>
   </script>
@@ -7578,27 +8326,42 @@ function showrecentpostswiththumbs(json) {
   </b:widget>
   <b:widget id='HTML33' locked='false' title='🦦ྀི Que chismosos' type='HTML'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: SYSTEM.LOG (ESTÁNDAR CONTENEDOR LOST GIRL) -->
-<div class="roo-log-widget">
-  <!-- Barra de título superior centrada con línea punteada muy leve -->
-  <div class="roo-log-header">
-    <span class="roo-log-title-text">[ SYSTEM.LOG ]</span>
-    <span class="roo-log-status-dot">●</span>
-  </div>
-  <div class="roo-log-screen">
-    <div class="roo-log-subtitle">
-      Archivo de tráfico recuperado
-    </div>
-    <div class="roo-log-counter">
-      <!-- Script nativo del contador -->
-<script type="text/javascript" src="https://contador.websiteout.com/js/33/5/908/0"></script>
-    </div>
-    <div class="roo-log-footer">
-      — FIN DEL REGISTRO —
-    </div>
+      <b:widget-setting name='content'><![CDATA[<!-- WIDGET: VISITOR COUNT + FUN VALUE (REEMPLAZA QUE CHISMOSOS) -->
+<div class="lg-pbox lg-visitor-widget" id="lgVisitorCountWidget">
+  <div class="lg-pbox-head"><span>visitor count</span></div>
+  <div class="lg-visitor-counter">
+    <div class="lg-visitor-digits" id="lgWidgetVisitorDigits">006801</div>
+    <div class="lg-visitor-sub">FUN: <span id="lgWidgetFunVal">--</span> // ONLINE</div>
   </div>
 </div>
-<style type="text/css">.roo-log-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);margin:20px auto;color:#d5d5d5;font-family:var(--lg-font);box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;text-align:center;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-log-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.roo-log-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:logBlink 1.5s infinite alternate}@keyframes logBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-log-screen{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-log-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-log-screen>*{position:relative;z-index:2}.roo-log-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-log-widget:hover .roo-log-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-log-subtitle{color:#666666;font-size:9px;margin-bottom:10px;line-height:1.3;transition:color 0.3s ease}.roo-log-counter{display:flex;justify-content:center;align-items:center;min-height:30px;margin:5px 0}.roo-log-counter *{font-family:var(--lg-font) !important}.roo-log-footer{color:var(--lg-accent);font-size:9.5px;margin-top:10px;font-weight:bold;letter-spacing:1px;transition:color 0.3s ease,text-shadow 0.3s ease}.roo-log-widget:hover .roo-log-subtitle{color:#a5a5a5}.roo-log-widget:hover .roo-log-footer{color:var(--lg-bright);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.6)}</style>]]></b:widget-setting>
+<script>
+(function(){
+  function initVisitorWidget(){
+    var dEl = document.getElementById("lgWidgetVisitorDigits");
+    var fEl = document.getElementById("lgWidgetFunVal");
+    var n = 6801;
+    try {
+      var s = parseInt(localStorage.getItem("lostGirlPortalVisits"), 10);
+      n = (!isNaN(s) && s >= 6800) ? s + 1 : 6801;
+      localStorage.setItem("lostGirlPortalVisits", String(n));
+    } catch (e) {}
+    var str = String(n);
+    while (str.length < 6) str = "0" + str;
+    if (dEl) dEl.textContent = str;
+
+    var fun = null;
+    try { fun = parseInt(sessionStorage.getItem("lostGirlFunValue"), 10); } catch (e) {}
+    if (!fun || isNaN(fun)) {
+      fun = window.lostGirlFun || (Math.floor(Math.random() * 100) + 1);
+      try { sessionStorage.setItem("lostGirlFunValue", String(fun)); } catch (e) {}
+    }
+    window.lostGirlFun = fun;
+    if (fEl) fEl.textContent = String(fun);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisitorWidget);
+  else initVisitorWidget();
+})();
+</script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
@@ -12606,17 +13369,8 @@ document.addEventListener("DOMContentLoaded", function() {
   <div class="roo-link-screen">
     <div class="roo-links-directory">
       <!-- Blogs activos -->
-      <a href="https://yuriprincess13.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>yuriprincess13</span>
-      </a>
-      <a href="https://kuuangelo.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>kuuangelo</span>
-      </a>
       <a href="https://aquarium-site.blogspot.com/p/proyectos.html" target="_blank" rel="noopener" class="roo-blog-link">
         <span>aquarium-site</span>
-      </a>
-      <a href="https://madeleinesmusingsxx.blogspot.com/2026/09/journal-entry-3.html#more" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>madeleines musings</span>
       </a>
       <a href="https://dearnovemberangel.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
         <span>dearnovemberangel</span>
@@ -12630,14 +13384,8 @@ document.addEventListener("DOMContentLoaded", function() {
       <a href="https://writtenbythegirlnextdoor.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
         <span>girl next door</span>
       </a>
-      <a href="https://miwakofeelings.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>miwakofeelings</span>
-      </a>
       <a href="https://kiranalogy.blogspot.com/2026/10/something-new-on-kiranalogy.html" target="_blank" rel="noopener" class="roo-blog-link">
         <span>kiranalogy</span>
-      </a>
-      <a href="https://el-rincon-de-los-craneos-negros.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>craneos negros</span>
       </a>
       <a href="https://cliff-shop.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>cliff-shop</span>
@@ -12647,9 +13395,6 @@ document.addEventListener("DOMContentLoaded", function() {
       </a>
       <a href="https://tutozzpatt.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>tutozzpatt</span>
-      </a>
-      <a href="https://spectrummomi.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>spectrummomi</span>
       </a>
       <a href="https://venusb0y.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>venusb0y</span>
@@ -12674,9 +13419,6 @@ document.addEventListener("DOMContentLoaded", function() {
       </a>
       <a href="https://kkyoukaconnected.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>kkyoukaconnected</span>
-      </a>
-      <a href="https://bloggweird.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>bloggweird</span>
       </a>
       <a href="https://ne0nbandit.art/cable" target="_blank" rel="noopener" class="roo-blog-link">
         <span>ne0nbandit</span>
