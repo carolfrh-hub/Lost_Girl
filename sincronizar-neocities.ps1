@@ -152,7 +152,7 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 foreach ($d in 'img','img\eventos','src') { New-Item -ItemType Directory -Force -Path (Join-Path $out $d) | Out-Null }
 
 # ---------- Copiar y transformar archivos de texto ----------
-$TEXT_FILES = 'index.html','style.css','manifest.json','src\intro.css','src\intro.js','src\script.js'
+$TEXT_FILES = 'index.html','style.css','manifest.json','src\intro.css','src\intro.js','src\script.js','src\redesign.css','src\entries.css','src\left-widgets.css','src\right-widgets.css','src\portal-extras.css','src\global-widgets.css','src\horror.js','src\entries.js','src\left-widgets.js','src\right-widgets.js','src\portal-extras.js','src\global-widgets.js'
 foreach ($f in $TEXT_FILES) {
   $txt = [IO.File]::ReadAllText((Join-Path $root $f), [Text.Encoding]::UTF8)
   if ($REPLACE.ContainsKey($f)) {

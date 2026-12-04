@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!--
+  ============================================================
+  [SYS_NOTE]: Si estás leyendo el código fuente, ya es tarde.
+  Abre la consola (F12) y escribe: findHer() o whoIsThere()
+  ============================================================
+-->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%23000000%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M3%202h3v1H3zM9%202h3v1H9zM2%203h5v1H2zM9%203h5v1H9zM1%204h14v1H1zM1%205h14v1H1zM1%206h14v1H1zM1%207h14v1H1zM2%208h12v1H2zM3%209h10v1H3zM4%2010h8v1H4zM5%2011h6v1H5zM6%2012h4v1H6zM7%2013h2v1H7z%27/%3E%3C/svg%3E" />
@@ -12,7 +18,7 @@
 <link rel="dns-prefetch" href="https://lostgirl-wasd.blogspot.com" />
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
 <link href="https://fonts.cdnfonts.com/css/pixel-operator" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="src/intro.css" /><script src="src/intro.js"></script>
+<link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="src/intro.css" /><link rel="stylesheet" href="src/redesign.css" /><link rel="stylesheet" href="src/entries.css" /><link rel="stylesheet" href="src/left-widgets.css" /><link rel="stylesheet" href="src/right-widgets.css" /><link rel="stylesheet" href="src/portal-extras.css" /><link rel="stylesheet" href="src/global-widgets.css" /><script src="src/intro.js"></script>
 
 </head>
 <body>
@@ -126,7 +132,7 @@
     <!-- Burbuja de diálogo retro -->
     <div id="rooBouncerText" class="roo-bouncer-bubble">[ CLICKEAME ]</div>
     <!-- Imagen del Sprite -->
-    <img id="rooBouncerSprite" src="img/eventos/mike-bailando.gif" onerror="if(this.src.indexOf('Mike bailando.gif')===-1)this.src='https://i.imgur.com/I279igH.gif';" alt="Bouncing Sprite" class="roo-bouncer-sprite" />
+    <img id="rooBouncerSprite" src="Recursos/Eventos especiales/Mike bailando.gif" onerror="if(this.src.indexOf('Mike bailando.gif')===-1)this.src='https://i.imgur.com/I279igH.gif';" alt="Bouncing Sprite" class="roo-bouncer-sprite" />
   </a>
 </div>
 
@@ -145,7 +151,7 @@
     </div>
   </div>
   <div id="roo-mobile-glitch-box" class="roo-mobile-glitch-container" style="display: none;">
-    <img src="img/eventos/friend-asomandose.gif" onerror="if(this.src.indexOf('Friend asomandose.gif')===-1)this.src='https://i.imgur.com/k9Ka56h.gif';" alt="System Error" class="roo-troll-egg" />
+    <img src="Recursos/Eventos especiales/Friend asomandose.gif" onerror="if(this.src.indexOf('Friend asomandose.gif')===-1)this.src='https://i.imgur.com/k9Ka56h.gif';" alt="System Error" class="roo-troll-egg" />
     <div class="roo-glitch-warn-text">[ MEMORY_OVERFLOW.EXE ]</div>
   </div>
 </div>
@@ -157,7 +163,7 @@
     <div class="roo-gaster-widget">
       <div class="roo-gaster-title">[ GASTER PROBABILITY ]</div>
       <div class="roo-gaster-screen">
-        <img id="gasterImage" class="roo-gaster-image" src="img/eventos/gatito-asustado.gif" onerror="if(this.src.indexOf('Gatito asustado.gif')===-1)this.src='https://i.imgur.com/7sFxv2L.gif';" alt="Gaster" />
+        <img id="gasterImage" class="roo-gaster-image" src="Recursos/Eventos especiales/Gatito asustado.gif" onerror="if(this.src.indexOf('Gatito asustado.gif')===-1)this.src='https://i.imgur.com/7sFxv2L.gif';" alt="Gaster" />
       </div>
       <div class="roo-gaster-bar"><div id="gasterFill"></div></div>
       <div id="gasterText"></div>
@@ -171,7 +177,7 @@
     <button type="button" class="roo-close-x" aria-label="Cerrar">✕</button>
     <div class="roo-night-widget">
       <div class="roo-night-title">[ NIGHT.LOG ]</div>
-      <div class="roo-night-screen"><img id="nightImage" class="roo-night-image" src="img/eventos/foto-undertale.jpeg" onerror="if(this.src.indexOf('Foto undertale.jpg')===-1)this.src='https://i.imgur.com/D4qn3aw.jpeg';" alt="Status Image" /></div>
+      <div class="roo-night-screen"><img id="nightImage" class="roo-night-image" src="Recursos/Eventos especiales/Foto undertale.jpg" onerror="if(this.src.indexOf('Foto undertale.jpg')===-1)this.src='https://i.imgur.com/D4qn3aw.jpeg';" alt="Status Image" /></div>
       <div id="nightText" class="roo-night-text">Cargando registro...</div>
     </div>
   </div>
@@ -198,10 +204,10 @@
         <div class="roo-rc-target">໒꒰ྀིっ˕ -｡꒱ྀི১</div>
       </div>
       <div class="roo-rc-grid" id="rooDecGrid">
-        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="img/eventos/conejo-con-cuchillo.jpg" onerror="this.src='https://i.imgur.com/TRRwPPy.jpeg';" alt="" /></div>
-        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="img/eventos/gato-asustado-2.jpg" onerror="this.src='https://i.imgur.com/je1P76v.jpeg';" alt="" /></div>
-        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="img/eventos/conejos-mensos.jpg" onerror="this.src='https://i.imgur.com/DcAnpXH.jpeg';" alt="" /></div>
-        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="img/eventos/nooooo.jpeg" onerror="this.src='https://i.imgur.com/ZcoSsxC.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="Recursos/Eventos especiales/Conejo con cuchillo.jpg" onerror="this.src='https://i.imgur.com/TRRwPPy.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="Recursos/Eventos especiales/Gato asustado 2.jpg" onerror="this.src='https://i.imgur.com/je1P76v.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="true"><div class="roo-rc-check">✓</div><img src="Recursos/Eventos especiales/Conejos mensos.jpg" onerror="this.src='https://i.imgur.com/DcAnpXH.jpeg';" alt="" /></div>
+        <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="Recursos/Eventos especiales/Nooooo.jpg" onerror="this.src='https://i.imgur.com/ZcoSsxC.jpeg';" alt="" /></div>
         <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/IHfakoI.jpeg" alt="" /></div>
         <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/5ED1Ygz.jpeg" alt="" /></div>
         <div class="roo-rc-tile" data-correct="false"><div class="roo-rc-check">✓</div><img src="https://i.imgur.com/ASUL8Ny.jpeg" alt="" /></div>
@@ -456,7 +462,14 @@
 </div>
 
 <script defer src="src/script.js"></script>
+<script defer src="src/horror.js"></script>
+<script defer src="src/entries.js"></script>
+<script defer src="src/left-widgets.js"></script>
+<script defer src="src/right-widgets.js"></script>
+<script defer src="src/portal-extras.js"></script>
+<script defer src="src/global-widgets.js"></script>
 
+<!-- [LOG_04]: Ella sigue esperando en FUN = 5. No digas que no te advertimos. -->
 </body>
 </html>
   <!--

@@ -404,19 +404,11 @@
     const menu = document.getElementById("rooHeroModeMenu");
     const tagsBox = document.getElementById("rooBlogTagsContainer") || (welcomeContent ? welcomeContent.querySelector(".warn") : null);
 
-    if (level === "easy") {
-      // En modo fácil: bienvenida visible con las etiquetas
-      if (welcomeContent) welcomeContent.style.display = "block";
-      if (tagsBox) tagsBox.style.display = "flex";
-      if (panel) panel.style.display = "block";
-      if (menu) menu.style.display = "flex";
-    } else {
-      // En modo normal y difícil: bienvenida oculta hasta dar clic en Leer entradas
-      if (welcomeContent) welcomeContent.style.display = "none";
-      if (tagsBox) tagsBox.style.display = "none";
-      if (panel) panel.style.display = "block";
-      if (menu) menu.style.display = "flex";
-    }
+    // Mismo diseño de bienvenida en todos los niveles (Fácil, Normal y Difícil)
+    if (welcomeContent) welcomeContent.style.display = "none";
+    if (tagsBox) tagsBox.style.display = "none";
+    if (panel) panel.style.display = "block";
+    if (menu) menu.style.display = "flex";
   }
 
   function hideHeroModePanel() {
@@ -567,15 +559,8 @@
 
     if (btnRead) {
       btnRead.addEventListener("click", () => {
-        const welcomeContent = document.getElementById("rooHeroWelcomeContent");
-        const tagsBox = document.getElementById("rooBlogTagsContainer") || (welcomeContent ? welcomeContent.querySelector(".warn") : null);
-        if (welcomeContent) {
-          const isCurrentlyHidden = (welcomeContent.style.display === "none" || !welcomeContent.style.display);
-          welcomeContent.style.display = isCurrentlyHidden ? "block" : "none";
-          if (tagsBox) tagsBox.style.display = isCurrentlyHidden ? "flex" : "none";
-          if (isCurrentlyHidden) {
-            welcomeContent.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+        if (typeof window.openLostGirlEntries === "function") {
+          window.openLostGirlEntries("");
         }
       });
     }
@@ -2396,8 +2381,121 @@
     WIN_OPENERS["timeline:201X"] = () => { if (st.unlocked201X) openTimelineFolder("201X"); };
     WIN_OPENERS["timeline:202X"] = () => { if (st.unlocked202X && st.opened200X && st.opened201X) openTimelineFolder("202X"); };
 
+    const timelineInsistCount = {};
+
+    function triggerAnalogBlackout(onDone) {
+      playSpasmClick();
+      let bo = document.getElementById("lgAnalogBlackout");
+      if (bo) bo.remove();
+      bo = document.createElement("div");
+      bo.id = "lgAnalogBlackout";
+      bo.className = "lg-analog-blackout";
+      bo.innerHTML = '<div class="lg-analog-blackout-text">NO SIGNAL</div>';
+      dt.appendChild(bo);
+      setTimeout(() => {
+        if (bo && bo.parentNode) bo.remove();
+        if (typeof onDone === "function") onDone();
+      }, 1150);
+    }
+
     function showTimelineLockedDialog(tl, reason) {
       playSpasmClick();
+
+      // Reacciones escalonadas por insistencia al forzar 200X o 201X
+      if (tl === "200X" || tl === "201X") {
+        timelineInsistCount[tl] = (timelineInsistCount[tl] || 0) + 1;
+        const count = timelineInsistCount[tl];
+
+        if (count === 1) {
+          const lockWin = makeWin(
+            "smirk",
+            tl + " // ACCESS DENIED",
+            '<div class="retro-win-body">' +
+              '<div class="retro-smirk-message" style="font-size:22px;">' +
+                '"Did you think it was going to be that easy? :)"<br><br>' +
+                '<span style="color:#aaaaaa; font-size:15px;">' + reason + '</span>' +
+              '</div>' +
+              '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
+                '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ENTENDIDO ]</button>' +
+              '</div>' +
+            '</div>',
+            "min(460px, 90vw)",
+            "retro-smirk-dialog"
+          );
+          lockWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
+          return;
+        }
+
+        if (count === 2) {
+          const lockWin = makeWin(
+            "smirk",
+            tl + " // WARNING",
+            '<div class="retro-win-body">' +
+              '<div class="retro-smirk-message" style="font-size:22px; color:#ff4444;">' +
+                '"Stop clicking. There is nothing left here."<br><br>' +
+                '<span style="color:#888888; font-size:14px;">' + reason + '</span>' +
+              '</div>' +
+              '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
+                '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ... ]</button>' +
+              '</div>' +
+            '</div>',
+            "min(460px, 90vw)",
+            "retro-smirk-dialog"
+          );
+          lockWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
+          return;
+        }
+
+        if (count === 3) {
+          dt.classList.remove("retro-screen-shake");
+          void dt.offsetWidth;
+          dt.classList.add("retro-screen-shake");
+          dt.classList.add("retro-icons-vanish");
+          setTimeout(() => dt.classList.remove("retro-screen-shake"), 750);
+          setTimeout(() => dt.classList.remove("retro-icons-vanish"), 2600);
+
+          const lockWin = makeWin(
+            "smirk",
+            "...",
+            '<div class="retro-win-body">' +
+              '<div class="retro-smirk-message" style="font-size:30px; color:#ff0022; letter-spacing:3px;">' +
+                'I said stop.' +
+              '</div>' +
+              '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
+                '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ ... ]</button>' +
+              '</div>' +
+            '</div>',
+            "min(420px, 88vw)",
+            "retro-smirk-dialog"
+          );
+          lockWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
+          return;
+        }
+
+        // 4to clic o más: apagón analógico momentáneo
+        timelineInsistCount[tl] = 0;
+        closeWin("smirk");
+        triggerAnalogBlackout(() => {
+          const lockWin = makeWin(
+            "smirk",
+            "SIGNAL LOST",
+            '<div class="retro-win-body">' +
+              '<div class="retro-smirk-message" style="font-size:24px; color:#ff0022;">' +
+                'You never listen.<br><br>' +
+                '<span style="color:#888888; font-size:14px;">' + reason + '</span>' +
+              '</div>' +
+              '<div style="display:flex; justify-content:center; margin-bottom:10px;">' +
+                '<button type="button" class="retro-shutdown-btn" id="rooBtnSmirkClose">[ CERRAR ]</button>' +
+              '</div>' +
+            '</div>',
+            "min(440px, 88vw)",
+            "retro-smirk-dialog"
+          );
+          lockWin.querySelector("#rooBtnSmirkClose").addEventListener("click", () => closeWin("smirk"));
+        });
+        return;
+      }
+
       const lockWin = makeWin(
         "smirk",
         tl + " // CARPETA BLOQUEADA",

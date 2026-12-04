@@ -1,0 +1,5276 @@
+@charset "UTF-8";
+/* AUTO-GENERATED FROM Archivo/Widgets (28 RIGHT SIDEBAR WIDGETS - VERBATIM) */
+
+.lg-right-widgets-stack { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.lg-right-widget-slot { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* ===== 1. Imagenes_13.txt ===== */
+.roo-random-widget-13 {
+  width: 100%;
+  max-width: 100%;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  user-select: none;
+}
+
+.roo-random-widget-13 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.roo-random-widget-13 img:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.6));
+}
+
+/* ===== 2. 🥕 ༘⋆ Sobre mi.txt ===== */
+.roo-about-system {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover unificado del sistema */
+.roo-about-system:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-about-system:hover .roo-about-header-bar {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior idéntica al estándar */
+.roo-about-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-about-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: aboutBlink 1.5s infinite alternate;
+}
+
+@keyframes aboutBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT (líneas de escaneo) */
+.roo-about-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-about-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Contenido interior adaptado al nuevo ancho */
+.roo-about-avatar-wrap {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 8px auto;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(160deg, #111 0%, #83242a 50%, #000 100%);
+  box-shadow: 0 0 0 2px #ff001e;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #ff001e;
+}
+
+.roo-about-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+  text-shadow: 0 0 4px #ff001e;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-sub {
+  display: block;
+  font-size: 8px;
+  color: #aaaaaa;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-about-desc {
+  font-size: 9px;
+  line-height: 1.4;
+  color: #cccccc;
+  margin: 0;
+  padding: 6px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  text-align: left;
+  position: relative;
+  z-index: 6;
+}
+
+/* ===== 3. 𑣲⌛⋆｡˚ ¿No quieres saber de mi vida.txt ===== */
+.roo-twitter-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-twitter-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-twitter-widget:hover .feed-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve */
+.feed-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.feed-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: feedBlink 1.5s infinite alternate;
+}
+
+@keyframes feedBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-feed-screen {
+  background: #000000;
+  padding: 10px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-feed-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+#twitter-feed {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+  position: relative;
+  z-index: 6;
+}
+
+.tweet {
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 6px 4px 8px 4px;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, background-color 0.2s ease;
+}
+
+.roo-twitter-widget:hover .tweet {
+  border-bottom-color: rgba(255, 0, 30, 0.4);
+}
+
+.tweet:hover {
+  background: rgba(255, 0, 30, 0.15);
+  border-radius: 6px;
+}
+
+.tweet:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.tweet-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  box-shadow: 0 0 4px rgba(131, 36, 42, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tweet:hover .avatar {
+  border-color: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.tweet-user-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.name {
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.date {
+  color: #888888;
+  font-size: 8px;
+}
+
+.tweet-text {
+  font-size: 10px;
+  color: #d5d5d5;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-left: 2px;
+}
+
+.tweet-actions {
+  display: flex;
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  color: #777777;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.like-btn:hover {
+  color: #ff001e;
+  background: rgba(255, 0, 30, 0.15);
+  box-shadow: 0 0 4px rgba(255, 0, 30, 0.3);
+}
+
+.like-btn.has-liked {
+  color: #ff001e !important;
+  font-weight: bold;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.6);
+}
+
+.like-btn.liked-pulse {
+  animation: rooHeartBeat 0.3s ease-out;
+}
+
+@keyframes rooHeartBeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+#twitter-feed::-webkit-scrollbar {
+  width: 4px;
+}
+#twitter-feed::-webkit-scrollbar-track {
+  background: #000000;
+}
+#twitter-feed::-webkit-scrollbar-thumb {
+  background: #83242a;
+  border-radius: 4px;
+}
+#twitter-feed::-webkit-scrollbar-thumb:hover {
+  background: #ff001e;
+}
+
+/* ===== 4. Admin.txt ===== */
+.roo-admin-system {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover unificado */
+.roo-admin-system:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-admin-system:hover .roo-admin-header-bar {
+  color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+}
+
+/* Cabecera superior */
+.roo-admin-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.roo-admin-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: adminBlink 1.5s infinite alternate;
+}
+
+@keyframes adminBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal con efecto CRT (líneas de escaneo) */
+.roo-admin-screen {
+  background: #000000;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-admin-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-admin-status-text {
+  font-size: 10px;
+  color: #ff001e;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-admin-info-box {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #cccccc;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-admin-item {
+  margin: 3px 0;
+}
+
+.roo-bullet {
+  color: #ff001e;
+  font-weight: bold;
+}
+
+/* Pie de página con el badge de status.cafe */
+.roo-admin-footer {
+  margin: 0;
+  padding: 8px;
+  background: #050505;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.roo-admin-footer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Contenedor del Chibi */
+.roo-chibi-container {
+  display: flex;
+  flex-direction: row; /* Coloca al personaje y al globo lado a lado */
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 10px 6px;
+  background: #000000;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  position: relative;
+  gap: 8px;
+}
+
+/* Globo de diálogo lateral estilo cómic con "piquito" apuntando al personaje */
+.roo-chibi-bubble {
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #83242a;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.4);
+  text-align: left;
+  max-width: 105px;
+  word-wrap: break-word;
+  position: relative;
+  animation: rooChibiPulse 1.8s infinite ease-in-out;
+  transition: opacity 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* El piquito del globo apuntando hacia la derecha (hacia el chibi) */
+.roo-chibi-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 4px 0 4px 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent #83242a;
+  display: block;
+  width: 0;
+}
+
+.roo-chibi-container:hover .roo-chibi-bubble {
+  border-color: #ff001e;
+  box-shadow: 0 0 12px rgba(255, 0, 30, 0.8);
+}
+
+.roo-chibi-container:hover .roo-chibi-bubble::after {
+  border-color: transparent transparent transparent #ff001e;
+}
+
+.roo-chibi-sprite-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.roo-chibi-img {
+  display: block;
+  max-width: 75px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.roo-chibi-container:hover .roo-chibi-img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.7));
+}
+
+@keyframes rooChibiPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(131, 36, 42, 0.4); border-color: #83242a; }
+  50% { box-shadow: 0 0 12px #ff001e; border-color: #ff001e; }
+}
+
+/* ===== 5. Árbol.txt ===== */
+/* Contenedor del avatar del árbol */
+.man-tree-wrapper {
+  width: 160px;
+  margin: 20px auto;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.man-tree-avatar {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 10px rgba(131, 36, 42, 0.6));
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.man-tree-avatar:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 16px rgba(255, 0, 30, 0.9));
+}
+
+/* Capa de apagón total para toda la página */
+.man-blackout-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 999990; /* Por debajo de la caja de texto y la criatura */
+  pointer-events: none; /* Permite que los clics sigan fluyendo hacia los elementos interactivos */
+}
+
+.man-blackout-layer.man-visible {
+  display: block;
+}
+
+/* Contenedor flotante superior */
+#treeBox {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: 280px;
+  min-height: 55px;
+  background: rgba(17, 17, 17, 0.96);
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  padding: 14px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 999999;
+  box-sizing: border-box;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#treeBox.man-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+  border-color: #ff001e;
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.75);
+}
+
+#manPromptText {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Botones de decisión (Yes / No) */
+.man-options-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.5);
+  padding-top: 8px;
+}
+
+.man-action-btn {
+  background: #000000;
+  color: #ff001e;
+  border: 1px dashed #83242a;
+  padding: 5px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.man-action-btn:hover {
+  background: #ff001e;
+  color: #000000;
+  box-shadow: 0 0 8px #ff001e;
+}
+
+/* Criatura misteriosa lateral con resplandor neón */
+#manPeekCreature {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: auto;
+  z-index: 999995; /* Por encima del apagón negro */
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(131, 36, 42, 0.5));
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s ease, filter 0.3s ease;
+}
+
+#manPeekCreature.man-visible {
+  opacity: 1;
+  transform: translateX(0);
+  filter: drop-shadow(0 0 10px rgba(255, 0, 30, 0.7));
+}
+
+/* Estilos de la ventana modal y screamer */
+.man-popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 999999;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  backdrop-filter: blur(3px);
+}
+
+.man-modal-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+  background: #000000;
+  border: 2px solid #ff001e;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.6);
+  animation: manPopInAni 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes manPopInAni {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.man-modal-bar {
+  background: #000000;
+  border-bottom: 1px dashed rgba(255, 0, 30, 0.4);
+  color: #ff001e;
+  padding: 8px 12px;
+  margin: -16px -16px 14px -16px;
+  text-align: left;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.man-modal-close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #ff001e;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.man-modal-close:hover {
+  transform: translateY(-50%) scale(1.2);
+  text-shadow: 0 0 6px #ff001e;
+}
+
+.man-modal-scroll {
+  height: 380px;
+  overflow-y: auto;
+  color: #d5d5d5;
+  line-height: 1.6;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.man-modal-img-dock {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-bottom: 14px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.man-modal-img-dock img {
+  max-height: 100px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.5));
+}
+
+.man-modal-title {
+  color: #ff001e;
+  text-align: center;
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+.man-msg-content {
+  font-size: 11px;
+}
+
+.man-msg-content p {
+  margin: 10px 0;
+}
+
+.man-msg-content a {
+  color: #ff001e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.man-msg-content a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+.man-modal-footer {
+  color: #83242a;
+  text-align: right;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+}
+
+.man-modal-scroll::-webkit-scrollbar { width: 4px; }
+.man-modal-scroll::-webkit-scrollbar-track { background: #000000; }
+.man-modal-scroll::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+
+.man-screamer-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.man-screamer-inner {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.man-screamer-inner img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: manZoomInAni 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes manZoomInAni {
+  0% { transform: scale(0.01); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* ===== 6. 𝄞⨾💿✮˚.⋆ Date una vuelta por mi mp3.txt ===== */
+.roo-music-widget {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+.roo-player-box {
+  width: 100%;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-music-widget:hover .roo-player-box {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-music-widget:hover .roo-player-header-bar {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y punto parpadeante */
+.roo-player-header-bar {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-player-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: musicBlink 1.5s infinite alternate;
+}
+
+@keyframes musicBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla LCD con CRT */
+.ipod-screen {
+  width: 100px;
+  height: 100px;
+  margin: 12px auto 8px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000000;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ipod-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-music-widget:hover .ipod-screen {
+  border-color: #ff001e;
+  box-shadow: 0 0 12px rgba(255, 0, 30, 0.6);
+}
+
+#coverArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* Ecualizador digital */
+.roo-eq-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.roo-eq-bar {
+  width: 5px;
+  height: 2px;
+  background: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.roo-music-playing .roo-eq-overlay { opacity: 1; }
+.roo-music-playing .roo-eq-bar:nth-child(1) { animation: rooEqWave 0.6s infinite ease-in-out alternate; }
+.roo-music-playing .roo-eq-bar:nth-child(2) { animation: rooEqWave 0.4s infinite ease-in-out alternate 0.1s; }
+.roo-music-playing .roo-eq-bar:nth-child(3) { animation: rooEqWave 0.7s infinite ease-in-out alternate 0.2s; }
+.roo-music-playing .roo-eq-bar:nth-child(4) { animation: rooEqWave 0.5s infinite ease-in-out alternate 0.05s; }
+
+@keyframes rooEqWave {
+  0% { height: 4px; }
+  100% { height: 26px; }
+}
+
+/* Panel de texto limpio (sin recuadros punteados) */
+.roo-player-track-info {
+  width: 166px;
+  overflow: hidden;
+  background: transparent;
+  padding: 4px 5px;
+  margin: 0 auto 8px auto;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.roo-track-title {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: bold;
+  display: inline-block;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.roo-track-marquee {
+  animation: rooTrackScroll 8s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes rooTrackScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Controles multimedia mejorados */
+.roo-media-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.roo-media-controls button {
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-media-controls button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 8px #ff001e;
+}
+
+/* Control de volumen mejorado */
+.roo-volume-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+}
+
+.roo-vol-icon {
+  color: #888888;
+  font-size: 10px;
+  transition: color 0.3s ease;
+}
+
+.roo-music-widget:hover .roo-vol-icon {
+  color: #ff001e;
+}
+
+#volumeSlider {
+  flex-grow: 1;
+  height: 5px;
+  background: #000000;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  accent-color: #ff001e;
+}
+
+/* Opciones de reproducción (Shuffle y Repeat) */
+.playerOptions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.playerOptions button {
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  flex: 1;
+  transition: all 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.playerOptions button:hover {
+  border-color: #ff001e;
+  background: rgba(131, 36, 42, 0.3);
+}
+
+/* Selector de playlist */
+#playlistSelect {
+  width: calc(100% - 24px);
+  margin: 0 12px 12px 12px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #050505;
+  color: #d5d5d5;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.roo-music-widget:hover #playlistSelect {
+  border-color: #ff001e;
+}
+
+#youtube-player {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ===== 7. Imagenes_2.txt ===== */
+.roo-random-widget-2 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-2 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-2 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+
+/* ===== 8. 𝜗ৎ Unete al chat, ahora puedo leer sus críticas sobre mi bajo nombres anónimos.txt ===== */
+.roo-chat-widget {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  user-select: none;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-chat-container {
+  position: relative;
+  width: 100%;
+}
+
+.roo-chat-widget:hover {
+  border-color: #ff001e;
+}
+
+.roo-chat-widget:hover .chat-sys-header {
+  border-color: #ff001e;
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior de terminal */
+.chat-sys-header {
+  background: #0a0a0d;
+  border: 2px solid #83242a;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #888888; /* Título en gris leve por defecto */
+  border-radius: 10px 10px 0 0; /* Esquinas a 10px */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Indicador Online Parpadeante */
+.roo-online-indicator {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #d5d5d5;
+}
+
+.chat-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  animation: chatBlink 1.5s infinite alternate;
+}
+
+/* Animación de parpadeo */
+@keyframes chatBlink {
+  0% { opacity: 0.2; text-shadow: none; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Contenedor estilo terminal de comunicaciones */
+.roo-chat-screen {
+  width: 100%;
+  background: #000000;
+  border: 2px solid #83242a;
+  border-top: none;
+  padding: 6px;
+  border-radius: 0 0 10px 10px; /* Esquinas inferiores a 10px */
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  
+  box-shadow:
+    0 0 12px rgba(131, 36, 42, 0.4);
+  
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-chat-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Ajuste del iframe para que encaje suavemente en los bordes curvos */
+.roo-chat-screen iframe {
+  display: block;
+  width: 100% !important;
+  height: 320px !important;
+  border-radius: 6px;
+  background: #000000;
+  position: relative;
+  z-index: 6;
+}
+
+/* Efecto de encendido cuando pasas el cursor sobre el widget completo */
+.roo-chat-widget:hover .roo-chat-screen {
+  border-color: #ff001e;
+  box-shadow:
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+/* ===== 9. Padlet.txt ===== */
+.roo-padlet-widget-container {
+  width: 190px;
+  margin: 20px auto;
+  text-align: center;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* Estilos idénticos al botón Lost Girl */
+.roo-padlet-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) igual al botón de referencia */
+.roo-padlet-trigger-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 2px,
+      transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-padlet-trigger-btn span, .roo-padlet-trigger-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo */
+.roo-padlet-trigger-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.9),
+      0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.roo-padlet-trigger-btn:active {
+  transform: scale(0.97);
+}
+
+/* Fondo oscuro de la ventana modal */
+.roo-padlet-modal {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  z-index: 999999 !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  user-select: none !important;
+}
+
+/* Caja de la ventana flotante */
+.roo-padlet-window {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 90% !important;
+  max-width: 720px !important;
+  background: #000000 !important;
+  border: 2px solid #ff001e !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.6) !important;
+}
+
+/* Barra superior del modal */
+.roo-padlet-bar {
+  background: #000000 !important;
+  border-bottom: 1px dashed rgba(255, 0, 30, 0.4) !important;
+  color: #ff001e !important;
+  padding: 8px 12px !important;
+  margin: -16px -16px 14px -16px !important;
+  font-weight: bold !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  position: relative !important;
+}
+
+/* Botón de cerrar (X) */
+.roo-padlet-close {
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  color: #ff001e !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+}
+
+.roo-padlet-content {
+  background: #000 !important;
+  border: 1px dashed rgba(255, 0, 30, 0.4) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+/* ===== 10. Imagenes_8.txt ===== */
+.roo-random-widget-8 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-8 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-8 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+
+/* ===== 11. ✎ᝰ.⚠️ Nota.txt ===== */
+/* Contenedor principal que controla el flujo en la barra lateral */
+.notita-postit-wrapper {
+  width: 190px;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* El Post-it con transición optimizada para el hover neón */
+.notita-postit {
+  width: 100%;
+  background: #ffe66d;
+  padding: 18px 12px;
+  position: relative;
+  border: 1px solid #d9b100;
+  box-sizing: border-box;
+  
+  /* Sombreado dual inicial */
+  box-shadow: 
+    0 0 6px rgba(255, 230, 109, 0.4),
+    4px 4px 10px rgba(0, 0, 0, 0.35);
+  
+  transform-origin: top center;
+  animation: roo-notita-sway 6s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecto hover: se endereza y el brillo cambia a rojo neón */
+.notita-postit-wrapper:hover .notita-postit {
+  transform: rotate(0deg) scale(1.02);
+  animation-play-state: paused; /* Pausa el balanceo para una lectura limpia */
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.6),
+    4px 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Esquina doblada realista */
+.notita-postit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(225deg, transparent 50%, #d9b100 50%);
+  box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-postit::after {
+  background: linear-gradient(225deg, transparent 50%, #ff001e 50%);
+}
+
+/* Cinta adhesiva superior con destello en hover */
+.notita-cinta {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 65px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 10;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-cinta {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 0, 30, 0.4);
+}
+
+/* Título de archivo de sistema */
+.notita-title {
+  color: #83242a;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 2px rgba(131, 36, 42, 0.2);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-title {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+/* Mensaje manuscrito con transición de claridad */
+.notita-text {
+  color: #242424;
+  text-align: center;
+  font-family: 'Gruppo', 'Courier New', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: text-shadow 0.3s ease;
+}
+
+.notita-postit-wrapper:hover .notita-text {
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Animación orgánica de balanceo */
+@keyframes roo-notita-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(1deg); }
+}
+
+/* ===== 12. 🧸ྀི Aquí mis mains y por otro lado mis esposos.txt ===== */
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .main-guy-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve */
+.main-guy-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.main-guy-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: mainGuyBlink 1.5s infinite alternate;
+}
+
+@keyframes mainGuyBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 166px;
+  background: #000000;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-slider-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* ===== ESTILOS INTERNOS: MAIN.EXE ===== */
+.roo-main-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  background: #050505;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.roo-main-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.roo-main-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.roo-main-slide.active {
+  opacity: 1;
+}
+
+.roo-main-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.roo-slider-widget:hover .roo-main-slide img {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-main-slide-caption {
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  color: #ff001e;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 0 0 6px #000000, 0 0 8px #ff001e;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* ===== ESTILOS INTERNOS: GUY.EXE ===== */
+.roo-crush-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  background: #050505;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.roo-crush-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.roo-guy-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.roo-guy-slide.active { 
+  opacity: 1; 
+}
+
+.roo-guy-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.roo-slider-widget:hover .roo-guy-slide img {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-guy-slide-caption {
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  color: #ff001e;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 0 0 6px #000000, 0 0 8px #ff001e;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.main-guy-nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.main-guy-nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.main-guy-nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+
+/* ===== 13. 🖼️✨ Gallery.txt ===== */
+.roo-cyber-window {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  font-family: 'Courier New', Courier, monospace;
+  margin: 20px auto;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-cyber-window:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-cyber-window:hover .ig-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.ig-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.ig-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: igBlink 1.5s infinite alternate;
+}
+
+@keyframes igBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-cyber-content { 
+  padding: 10px; 
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-cyber-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-user-info { 
+  display: flex; 
+  align-items: center; 
+  margin-bottom: 8px; 
+  color: #ffffff; 
+  padding: 4px;
+  border-radius: 6px;
+  position: relative;
+  z-index: 6;
+  transition: background 0.2s ease;
+}
+
+.roo-user-info:hover {
+  background: rgba(255, 0, 30, 0.15);
+}
+
+.roo-avatar { 
+  width: 28px; 
+  height: 28px; 
+  border: 1px solid #83242a; 
+  border-radius: 50%;
+  object-fit: cover;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-cyber-window:hover .roo-avatar {
+  border-color: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.roo-username { 
+  margin-left: 8px; 
+  font-weight: bold; 
+  font-size: 10px;
+  color: #d5d5d5;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-user-info:hover .roo-username {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.8);
+}
+
+.roo-cyber-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 4px; 
+  position: relative;
+  z-index: 6;
+}
+
+.roo-cyber-grid img { 
+  width: 100%; 
+  height: 50px; 
+  object-fit: cover; 
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  border-radius: 4px;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roo-cyber-grid img:hover {
+  transform: scale(1.08);
+  border-color: #ff001e;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+  z-index: 10;
+  position: relative;
+}
+
+/* ===== ESTILOS DEL MODAL (VISOR A TAMAÑO COMPLETO) ===== */
+.roo-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.roo-modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: #111111;
+  border: 2px solid #ff001e;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.7);
+  animation: rooModalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.roo-modal-content img {
+  max-width: 85vw;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+@keyframes rooModalPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== 14. 𓍢ִ໋🌷͙֒  No me  juzgues (demasiado), maldiciones a lo desgraciado.txt ===== */
+/* Contenedor general */
+.roo-outer-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* El rectángulo principal de la sidebar (190px exactos) */
+.roo-slider-widget {
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  color: #d5d5d5;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-slider-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-slider-widget:hover .multi-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.multi-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.multi-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: multiBlink 1.5s infinite alternate;
+}
+
+@keyframes multiBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Paneles del slider con pantalla CRT interna */
+.roo-slider-body {
+  min-height: 190px;
+  background: #000000;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-slider-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-slide-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-slide-panel.active {
+  display: block;
+}
+
+/* ===== ESTILOS: LOGROS ===== */
+.roo-achiev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0;
+}
+
+.achiev {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  cursor: help;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.achiev.locked {
+  filter: grayscale(1) opacity(0.3);
+  border-color: rgba(131, 36, 42, 0.2);
+  background: #070707;
+}
+
+.achiev:hover { 
+  transform: scale(1.1); 
+  z-index: 50; 
+  border-color: #ff001e;
+  background: rgba(255, 0, 30, 0.08);
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.6);
+}
+
+.achiev.locked:hover {
+  filter: grayscale(0.3) opacity(0.8);
+}
+
+.achiev::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid #ff001e;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.5);
+  z-index: 9999;
+}
+
+.achiev:hover::after { 
+  opacity: 1; 
+  transform: translateX(-50%) scale(1);
+}
+
+/* ===== ESTILOS: CONTADOR (RECUPERACIÓN) ===== */
+.roo-countdown-widget-inner {
+  text-align: center;
+}
+
+.roo-countdown-sub-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.roo-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.roo-countdown-grid div {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.6);
+  border-radius: 6px;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.roo-countdown-grid span {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.roo-countdown-grid small {
+  color: #83242a;
+  font-size: 7.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-top: 2px;
+}
+
+.roo-slider-widget:hover .roo-countdown-grid small {
+  color: #ff001e;
+}
+
+.roo-countdown-footer {
+  margin-top: 8px;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #666666;
+}
+
+/* ===== ESTILOS: CURRENT THOUGHT ===== */
+.roo-thought-widget-inner {
+  text-align: center;
+}
+
+.roo-thought-screen {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42,.4);
+  border-radius: 6px;
+  padding: 10px;
+  color: #d5d5d5;
+  font-size: 9.5px;
+  line-height: 1.35;
+  text-align: center;
+  font-style: italic;
+  filter: drop-shadow(0 0 4px rgba(131, 36, 42, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.roo-slider-widget:hover .roo-thought-screen {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.8));
+}
+
+.roo-thought-footer {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* ===== ESTILOS: SYSTEM.CALENDAR ===== */
+#witch-calendar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  padding: 0 2px;
+}
+
+.calendar-header button {
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  color: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.calendar-header button:hover {
+  background: #ff001e;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+#monthYear {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+#witch-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#witch-calendar th {
+  color: #83242a;
+  padding-bottom: 3px;
+  font-size: 8.5px;
+  font-weight: bold;
+}
+
+#witch-calendar td {
+  text-align: center;
+  height: 18px;
+  color: #aaaaaa;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#witch-calendar td:hover {
+  background: rgba(255, 0, 30, 0.15);
+  color: #ffffff;
+}
+
+.today {
+  background: #83242a !important;
+  color: #ffffff !important;
+}
+
+.event-day {
+  border: 1px solid rgba(131, 36, 42, 0.8);
+  color: #ffb6b6 !important;
+}
+
+#event-box {
+  margin-top: 6px;
+  min-height: 34px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  padding: 5px;
+  color: #d5d5d5;
+  font-size: 8.5px;
+  line-height: 1.25;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ===== ESTILOS: RABBIT ARCHIVE ===== */
+.roo-rabbit-archive {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.roo-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 3px;
+  border-bottom: 1px dashed rgba(131, 36, 42,.3);
+  font-size: 8.5px;
+  color: #d5d5d5;
+}
+
+.roo-data-row:last-child {
+  border-bottom: none;
+}
+
+.roo-data-row:hover {
+  background: rgba(255,0,30,.12);
+  border-radius: 4px;
+}
+
+.roo-data-row span:first-child {
+  color: #888;
+}
+
+.roo-data-row span:last-child {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ===== ESTILOS: SYSTEM STATS ===== */
+.roo-skills-inner-widget {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.roo-skill-item {
+  margin-bottom: 6px;
+}
+
+.roo-skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.roo-skill-name {
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
+.roo-skill-bar {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  height: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.roo-slider-widget:hover .roo-skill-bar {
+  border-color: rgba(255, 0, 30, 0.6);
+}
+
+.roo-skill-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #83242a,
+    #ab2a31,
+    #ff001e
+  );
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: bold;
+  text-align: right;
+  padding-right: 4px;
+  line-height: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== ESTILOS: AUDIO ARCHIVE ===== */
+.roo-audio-archive-inner {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.roo-track {
+  padding: 4px 6px;
+  font-size: 9.5px;
+  color: #a5a5a5;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.3);
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s, background-color 0.2s;
+}
+
+.roo-track:last-child {
+  border-bottom: none;
+}
+
+.roo-slider-widget:hover .roo-track {
+  border-bottom-color: rgba(255, 0, 30, 0.3);
+}
+
+.roo-track:hover {
+  color: #ffffff;
+  background-color: rgba(255, 0, 30, 0.15);
+  border-radius: 4px;
+  cursor: pointer;
+  transform: translateX(4px); 
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) ===== */
+.log-count-thought-calendar-nav-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.log-count-thought-calendar-nav-buttons button {
+  width: 50px;
+  height: 28px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #83242a;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(131, 36, 42, 0.3);
+  transition: all 0.2s ease;
+}
+
+.log-count-thought-calendar-nav-buttons button:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+
+/* ===== 15. ᝰ.ᐟ Mood Actual.txt ===== */
+.moodexe-container{
+  width: 190px;
+  margin: 20px auto;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+.moodexe-widget{
+  width: 190px;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  color: #d5d5d5;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(131,36,42,.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moodexe-widget:hover{
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255,0,30,.7),
+    inset 0 0 10px rgba(255,0,30,.3);
+}
+
+.moodexe-widget:hover .moodexe-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.moodexe-header{
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131,36,42,.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.moodexe-dot{
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: moodexeBlink 1.5s infinite alternate;
+}
+
+@keyframes moodexeBlink{
+  from { opacity: .3; }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 6px #ff001e;
+  }
+}
+
+.moodexe-body{
+  background: #000;
+  padding: 10px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.moodexe-body::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.02),
+    rgba(255,255,255,.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.moodexe-stage{
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(131,36,42,.4);
+  background: #050505;
+  position: relative;
+}
+
+.moodexe-carousel{
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.moodexe-slide{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.moodexe-slide.active{
+  opacity: 1;
+}
+
+.moodexe-slide img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(131,36,42,.5));
+}
+
+.moodexe-widget:hover .moodexe-slide img{
+  filter: drop-shadow(0 0 8px rgba(255,0,30,.8));
+}
+
+/* ===== 16. 𓏲๋࣭࣪˖🪼.ᐟ Opina.txt ===== */
+/* Contenedor principal de 190px SIN MARCO (fondo transparente y sin bordes) */
+.poll-pure-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  user-select: none;
+}
+
+/* Título superior limpio con cambio de color al pasar el cursor */
+.poll-pure-header {
+  padding: 4px 0 6px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poll-pure-title {
+  color: #83242a;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  font-size: 11px;
+  text-shadow: 0 0 5px rgba(131, 36, 42, 0.4);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.poll-pure-container:hover .poll-pure-title {
+  color: #ff001e;
+  text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+}
+
+/* Cuerpo transparente sin recuadro */
+.poll-pure-body {
+  background: transparent;
+  padding: 4px 0;
+  min-height: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.poll-pure-panel {
+  display: none;
+}
+
+.poll-pure-panel.active {
+  display: block;
+}
+
+/* Texto de instrucción */
+.poll-pure-instruction {
+  font-size: 9px;
+  color: #aaaaaa;
+  margin-bottom: 6px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* Botones adaptados con el estilo exacto de #rooSurpriseBtn */
+.poll-pure-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 12px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve dentro del botón */
+.poll-pure-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poll-pure-btn span, .poll-pure-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo para los botones principales */
+.poll-pure-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.poll-pure-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== ESTILOS GLOBALES DE LOS POPUPS (MODALES) ===== */
+.poll-sys-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999999;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  backdrop-filter: blur(3px);
+}
+
+.poll-sys-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 420px;
+  background: #111111;
+  border: 2px solid #ff001e;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.8), 0 0 50px rgba(0,0,0,0.5);
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: pollSysPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes pollSysPopIn {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.poll-sys-bar {
+  background: #ff001e;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+.poll-sys-close-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.9;
+  transition: all 0.2s ease;
+}
+
+.poll-sys-close-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.poll-sys-content {
+  padding: 24px 20px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.poll-sys-content h3 {
+  text-align: center;
+  color: #ff001e;
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 0, 30, 0.6);
+}
+
+.poll-sys-vote-note {
+  text-align: center;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.poll-sys-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.poll-sys-content label {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #e0e0e0;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.poll-sys-content label:hover {
+  background: rgba(255, 0, 30, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 0, 30, 0.3);
+}
+
+.poll-sys-options-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.poll-sys-option-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.poll-sys-option-row:hover {
+  border-color: rgba(255, 0, 30, 0.6);
+  background: rgba(255, 0, 30, 0.05);
+}
+
+.poll-sys-option-row label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: #d5d5d5;
+  width: 100%;
+  padding: 0;
+}
+
+.poll-sys-option-row label:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.poll-sys-content input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #83242a;
+  border-radius: 50%;
+  margin-right: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  background: #050505;
+  flex-shrink: 0;
+}
+
+.poll-sys-content input[type="radio"]:checked {
+  background: #ff001e;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px #ff001e;
+}
+
+.poll-sys-content input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.poll-sys-audio-btn {
+  background: #050505;
+  color: #ff001e;
+  border: 1px solid #83242a;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.poll-sys-audio-btn:hover {
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.5);
+  transform: scale(1.05);
+}
+
+.poll-sys-play-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.poll-sys-audio-btn.poll-playing {
+  background: #ff001e;
+  color: #ffffff;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+}
+
+.poll-sys-buttons-container {
+  display: flex;
+  gap: 12px;
+  border-top: 1px dashed rgba(255, 0, 30, 0.3);
+  padding-top: 16px;
+}
+
+.poll-sys-action-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.poll-sys-send {
+  background: #ff001e;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.4);
+}
+
+.poll-sys-send:hover {
+  box-shadow: 0 0 14px rgba(255, 0, 30, 0.8);
+  transform: translateY(-1px);
+}
+
+.poll-sys-results {
+  background: #050505;
+  color: #cccccc;
+  border: 1px solid #83242a;
+}
+
+.poll-sys-results:hover {
+  border-color: #ff001e;
+  color: #ffffff;
+  background: rgba(255, 0, 30, 0.05);
+}
+
+.poll-sys-options-vertical::-webkit-scrollbar { width: 4px; }
+.poll-sys-options-vertical::-webkit-scrollbar-track { background: #050505; }
+.poll-sys-options-vertical::-webkit-scrollbar-thumb { background: #83242a; border-radius: 4px; }
+
+/* ===== BOTONES DE NAVEGACIÓN INFERIORES (FUERA) CON EL ESTILO UNIFICADO ===== */
+.poll-pure-nav {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.poll-pure-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 28px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.poll-pure-nav button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poll-pure-nav button span, .poll-pure-nav button {
+  position: relative;
+  z-index: 2;
+}
+
+.poll-pure-nav button:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.poll-pure-nav button:active {
+  transform: scale(0.97);
+}
+
+/* ===== 17. ˚.🎀༘⋆ Zona de pruebas.txt ===== */
+/* ===== CONTENEDOR EN LA SIDEBAR (190PX) SIN MARCO ===== */
+.roo-trigger-container {
+  width: 190px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.roo-title {
+  color: #ffd700;
+}
+
+/* Estilo unificado de botón estándar Lost Girl */
+.roo-archive-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: #000000;
+  border: 1px solid #83242a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(131, 36, 42, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efecto visual CRT (líneas de escaneo) muy leve dentro del botón */
+.roo-archive-trigger-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roo-archive-trigger-btn span, 
+.roo-archive-trigger-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover en rojo neón completo */
+.roo-archive-trigger-btn:hover {
+  background-color: rgba(255, 0, 30, 0.1);
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 0, 30, 0.7);
+}
+
+.roo-archive-trigger-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== PANTALLA COMPLETA NEGRA ===== */
+.roo-media-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 99999999;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.roo-media-content {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== REPRODUCTOR DE VIDEO (MÁXIMA COBERTURA) ===== */
+#rooOverlayVideo {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #000000;
+}
+
+/* ===== CONTENEDOR DE GLITCH PARA AUDIOS ===== */
+#rooOverlayGlitch {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: #050505;
+}
+
+.roo-glitch-text {
+  color: #ff001e;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  position: relative;
+  text-shadow: 0 0 10px rgba(255, 0, 30, 0.8);
+  animation: rooAudioGlitchText 0.15s infinite;
+}
+
+.roo-glitch-text::before,
+.roo-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0.8;
+}
+
+.roo-glitch-text::before { color: #00ffff; transform: translateX(-3px); }
+.roo-glitch-text::after { color: #ff00ff; transform: translateX(3px); }
+
+/* Líneas CRT de fondo parpadeantes */
+.roo-crt-lines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(255, 0, 30, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  animation: rooCrtFlicker 0.1s infinite;
+}
+
+@keyframes rooAudioGlitchText {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 4px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, -4px); }
+  80% { transform: translate(4px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes rooCrtFlicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+/* ===== 18. Friend.txt ===== */
+.system-cat {
+  width: 190px;
+  margin: 20px auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: none;
+  user-select: none;
+}
+
+.system-cat:hover {
+  border: none;
+  box-shadow: none;
+}
+
+.cat-title {
+  color: #83242a;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  font-size: 11.5px;
+  text-shadow: 0 0 5px rgba(131, 36, 42, 0.5);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.system-cat:hover .cat-title {
+  color: #ff001e;
+  text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+}
+
+.cat-screen {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.system-cat img {
+  width: 150px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.12s ease-out;
+  transform-origin: center bottom;
+  display: block;
+  margin: auto;
+  image-rendering: pixelated;
+}
+
+/* ===== 19. ִֶָ🐇་༘࿐ Run rabbit.txt ===== */
+.roo-rabbit-dat-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-rabbit-dat-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-rabbit-dat-widget:hover .rabbit-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.rabbit-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.rabbit-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: rabbitBlink 1.5s infinite alternate;
+}
+
+@keyframes rabbitBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-rabbit-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-rabbit-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-rabbit-content {
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  color: #d5d5d5;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease;
+}
+
+.roo-rabbit-dat-widget:hover .roo-rabbit-content {
+  color: #ffffff;
+}
+
+/* ===== EFECTO GLITCH AL ACTUALIZAR DATOS ===== */
+.roo-data-glitch {
+  animation: rooGlitchText 0.35s steps(2);
+}
+
+@keyframes rooGlitchText {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.98);
+    color: #83242a;
+    filter: blur(0.5px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+    color: #ffffff;
+    text-shadow: 1px 0 #ff0000, -1px 0 #00ffff;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    color: #d5d5d5;
+    text-shadow: none;
+    filter: blur(0);
+  }
+}
+
+/* ===== 20. 𓂃 ࣪🩰˖ ִֶָ ೀ.txt ===== */
+.roo-quote-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-quote-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-quote-widget:hover .quote-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.quote-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.quote-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: quoteBlink 1.5s infinite alternate;
+}
+
+@keyframes quoteBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-quote-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-quote-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-quote-text {
+  color: #d5d5d5;
+  line-height: 1.4;
+  text-align: center;
+  font-size: 10px;
+  font-style: italic;
+  position: relative;
+  z-index: 6;
+  padding: 0 2px;
+  word-break: break-word;
+  transition: color 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-text {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Comillas tipográficas dinámicas en rojo neón */
+.roo-quote-text::before {
+  content: "\201C";
+  color: #83242a;
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-quote-text::after {
+  content: "\201D";
+  color: #83242a;
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-text::before,
+.roo-quote-widget:hover .roo-quote-text::after {
+  color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+}
+
+.roo-quote-author {
+  margin-top: 10px;
+  text-align: right;
+  color: #83242a;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  padding-top: 6px;
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.roo-quote-widget:hover .roo-quote-author {
+  color: #ff001e;
+  border-top-color: rgba(255, 0, 30, 0.5);
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.6);
+}
+
+/* ===== 21. ˚˖𓍢ִ໋🔪͙֒✧˚.🎀༘⋆💌.txt ===== */
+.roo-hanging-widget {
+  width: 190px; /* Ancho unificado con tus otros widgets */
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.roo-hanging-container {
+  position: relative;
+  width: 100%;
+  transform-origin: top center;
+  animation: rooSwing 5s infinite ease-in-out;
+  cursor: pointer;
+  transition: animation-duration 0.3s ease;
+}
+
+/* Efecto hover: al pasar el cursor, se agita más rápido */
+.roo-hanging-widget:hover .roo-hanging-container {
+  animation-duration: 1.5s;
+}
+
+/* El pin 📌 */
+.roo-hanging-container::before {
+  content: '📌';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  z-index: 10;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+}
+
+.roo-hanging-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(131, 36, 42, 0.7));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Resplandor neón intenso al pasar el cursor */
+.roo-hanging-widget:hover .roo-hanging-container img {
+  filter: drop-shadow(0 0 16px rgba(255, 0, 30, 0.9));
+  transform: scale(1.03);
+}
+
+@keyframes rooSwing {
+  0%, 100% { transform: rotate(2.5deg); }
+  50% { transform: rotate(-2.5deg); }
+}
+
+/* ===== ESTILOS DEL MODAL DE PANTALLA COMPLETA ===== */
+.roo-fs-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999999;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+  user-select: none;
+  animation: rooFsFadeIn 0.25s ease;
+}
+
+@keyframes rooFsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.roo-fs-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.roo-fs-img {
+  max-width: 85vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.6);
+  border: 2px solid #83242a;
+}
+
+.roo-fs-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #ff001e;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, text-shadow 0.2s;
+}
+
+.roo-fs-close:hover {
+  transform: scale(1.2);
+  text-shadow: 0 0 8px #ff001e;
+}
+
+/* ===== 22. ⋆. ✨ ˚ Blinkies que me definen.txt ===== */
+.roo-archive-box {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-archive-box:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-archive-box:hover .archive-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior idéntica al estándar unificado */
+.archive-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.archive-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: archiveBlink 1.5s infinite alternate;
+}
+
+@keyframes archiveBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior con efecto de líneas de escaneo */
+.roo-archive-screen {
+  background: #000000;
+  padding: 10px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-archive-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Distribución en cuadrícula adaptativa para evitar desbordes */
+.roo-archive-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 6;
+}
+
+/* El último botón (Graphics) abarca dos columnas para balancear el diseño */
+.roo-tab-btn:nth-child(5) {
+  grid-column: span 2;
+}
+
+.roo-tab-btn {
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.6);
+  color: #d5d5d5;
+  padding: 5px 2px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.roo-tab-btn:hover {
+  border-color: #83242a;
+  color: #ffffff;
+}
+
+.roo-tab-btn.active {
+  background: #83242a;
+  color: #ffffff;
+  border-style: solid;
+  border-color: #ff001e;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+/* Pantallas de previsualización con scroll minimalista */
+.roo-archive-panel {
+  display: none;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 6;
+}
+
+.roo-archive-panel.active {
+  display: block;
+}
+
+.roo-assets-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.roo-assets-gallery img {
+  display: block;
+  width: auto;
+  max-width: 90%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.roo-assets-gallery img:hover {
+  transform: scale(1.06);
+}
+
+/* Scrollbars personalizadas estilo consola */
+.roo-archive-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.roo-archive-panel::-webkit-scrollbar-track {
+  background: #050505;
+}
+.roo-archive-panel::-webkit-scrollbar-thumb {
+  background: #83242a;
+  border-radius: 4px;
+}
+.roo-archive-panel::-webkit-scrollbar-thumb:hover {
+  background: #ff001e;
+}
+
+/* ===== 23. ˚˖𓍢ִ໋📰 Blogs que me gustan.txt ===== */
+.roo-blogroll-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-blogroll-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-blogroll-widget:hover .link-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.link-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.link-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px;
+  animation: linkBlink 1.5s infinite alternate;
+}
+
+@keyframes linkBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-link-screen {
+  background: #000000;
+  padding: 14px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-link-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-links-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.4);
+  border-radius: 6px;
+  padding: 10px 8px;
+  max-height: 520px;
+  overflow-y: auto;
+  position: relative;
+  z-index: 6;
+  box-sizing: border-box;
+}
+
+.roo-blog-link {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  background: rgba(17, 17, 17, 0.9);
+  color: #d5d5d5;
+  font-size: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: left;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(131, 36, 42, 0.3);
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.roo-blog-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roo-blog-link:hover {
+  color: #ffffff;
+  background: rgba(131, 36, 42, 0.3);
+  border-color: #ff001e;
+  text-shadow: 0 0 6px rgba(255, 0, 30, 0.8);
+  padding-left: 14px;
+}
+
+.roo-blogroll-footer {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 8.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.3);
+  position: relative;
+  z-index: 6;
+  transition: color 0.3s ease;
+}
+
+.roo-blogroll-widget:hover .roo-blogroll-footer {
+  color: #83242a;
+}
+
+.roo-links-directory::-webkit-scrollbar {
+  width: 4px;
+}
+.roo-links-directory::-webkit-scrollbar-track {
+  background: #050505;
+}
+.roo-links-directory::-webkit-scrollbar-thumb {
+  background: #83242a;
+  border-radius: 4px;
+}
+.roo-links-directory::-webkit-scrollbar-thumb:hover {
+  background: #ff001e;
+}
+
+/* ===== 24. Imagenes_6.txt ===== */
+.roo-random-widget-6 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-6 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-6 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+
+/* ===== 25. ⭒˚｡🎬⁠☆∘⁠˚⁠˳⁠° Esta semana vi....txt ===== */
+/* ===== CONTENEDOR GENERAL EN LA SIDEBAR (190PX) ===== */
+#roo-multimedia-widget, #roo-multimedia-widget * {
+  box-sizing: border-box !important;
+}
+
+#roo-multimedia-widget {
+  width: 190px;
+  margin: 20px auto;
+  background-color: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#roo-multimedia-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+#roo-multimedia-widget:hover .multi-sys-header-top {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+.roo-multi-header {
+  background-color: #0a0a0d;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.multi-sys-header-top {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.multi-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: multiSysBlink 1.5s infinite alternate;
+}
+
+@keyframes multiSysBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+.roo-multi-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 6px 8px;
+  background: #050505;
+}
+
+.roo-m-tab {
+  background: #111111;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  color: #888888;
+  font-size: 11px;
+  padding: 3px 0;
+  flex: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roo-m-tab:hover {
+  border-color: #ff001e;
+  color: #ffffff;
+}
+
+.roo-m-tab.active {
+  background: #83242a;
+  border-color: #ff001e;
+  color: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 0, 30, 0.6);
+}
+
+.roo-multi-body {
+  padding: 12px 10px;
+  background-color: #000000;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.roo-multi-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.roo-multi-panel {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.roo-multi-panel.active {
+  display: block;
+}
+
+.roo-multi-category-title {
+  font-size: 8.5px;
+  font-weight: bold;
+  color: #777777;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.roo-multi-carousel {
+  display: grid;
+}
+
+.roo-multi-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  z-index: 1;
+}
+
+.roo-multi-slide.active-slide {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.roo-multi-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  background-color: #050505;
+  margin-bottom: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#roo-multimedia-widget:hover .roo-multi-poster {
+  border-color: rgba(255, 0, 30, 0.7);
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.4);
+}
+
+.roo-multi-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.roo-multi-poster:hover img {
+  transform: scale(1.03);
+}
+
+.roo-multi-slide h3 {
+  margin: 0 0 6px 0;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: bold;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+.roo-multi-tag {
+  background-color: #050505;
+  color: #ff001e;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 8px;
+  font-weight: bold;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.4);
+}
+
+#roo-multimedia-widget:hover .roo-multi-tag {
+  border-color: #ff001e;
+  background: rgba(255, 0, 30, 0.1);
+}
+
+.roo-book-author {
+  margin: 0 0 6px 0;
+  font-size: 9px;
+  font-weight: bold;
+  color: #888888;
+  transition: color 0.3s ease;
+}
+
+#roo-multimedia-widget:hover .roo-book-author {
+  color: #aaaaaa;
+}
+
+.roo-book-progress-container {
+  width: 100%;
+}
+
+.roo-book-progress-wrapper {
+  background-color: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.5);
+  border-radius: 4px;
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.roo-book-progress-fill {
+  background-color: #ff001e;
+  height: 100%;
+  width: 0%; 
+  box-shadow: 0 0 6px #ff001e;
+  transition: width 0.6s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.roo-book-progress-text {
+  font-size: 8px;
+  font-weight: bold;
+  color: #ff001e;
+  text-shadow: 0 0 4px rgba(255, 0, 30, 0.4);
+}
+
+/* ===== 26. 𐔌՞ ܸ.ˬ.ܸ՞𐦯 Hoy te recomiendo....txt ===== */
+.roo-recommend-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  text-align: center;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* Efecto hover general: el widget se enciende en rojo neón */
+.roo-recommend-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-recommend-widget:hover .roo-recommend-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.roo-recommend-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.roo-recommend-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: recomBlink 1.5s infinite alternate;
+}
+
+@keyframes recomBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla del terminal interior */
+.roo-recommend-screen-container {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-recommend-screen-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-recommend-btn {
+  background: #050505;
+  border: 1px solid rgba(131, 36, 42, 0.6);
+  color: #ffffff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 6px rgba(131, 36, 42, 0.3);
+  position: relative;
+  z-index: 6;
+}
+
+.roo-recommend-btn:hover {
+  background: #83242a;
+  border-color: #ff001e;
+  box-shadow: 0 0 10px #ff001e;
+  color: #ffffff;
+}
+
+/* Pantalla del terminal de resultados */
+.roo-recom-screen {
+  margin-top: 10px;
+  padding: 10px 6px;
+  background: #050505;
+  border: 1px dashed rgba(131, 36, 42, 0.5);
+  border-radius: 6px;
+  color: #d5d5d5;
+  font-weight: bold;
+  font-size: 10px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1.35;
+  position: relative;
+  z-index: 6;
+  transition: border-color 0.3s ease;
+}
+
+.roo-recommend-widget:hover .roo-recom-screen {
+  border-color: rgba(255, 0, 30, 0.5);
+}
+
+/* ===== EFECTO DE ERROR/GLITCH AL GENERAR CON HARDWARE ===== */
+.roo-recom-screen.active-glitch {
+  border-color: #ff001e;
+  animation: rooGlitchAnim 0.4s steps(2);
+}
+
+@keyframes rooGlitchAnim {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+    text-shadow: 1.5px 0 #ff0000, -1.5px 0 #00ffff;
+  }
+  25% { transform: translateX(4px); }
+  50% { transform: translateX(-2px); text-shadow: -1.5px 0 #ff0000, 1.5px 0 #00ffff; }
+  75% { transform: translateX(2px); }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 8px rgba(255, 0, 30, 0.8);
+    color: #ffffff;
+  }
+}
+
+/* ===== 27. Imagenes_9.txt ===== */
+.roo-random-widget-9 {
+  width: 100% !important;
+  margin: 15px auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+
+.roo-random-widget-9 img {
+  max-width: 100% !important;
+  max-height: 250px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.roo-random-widget-9 img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 30, 0.7));
+}
+
+/* ===== 28. ˙⟡  Llegar al final del blog te llena de determinación.txt ===== */
+.roo-save-widget {
+  width: 190px;
+  margin: 20px auto;
+  background: #111111;
+  border: 2px solid #83242a;
+  border-radius: 10px; /* Esquinas a 10px */
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 12px rgba(131, 36, 42, 0.4);
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roo-save-widget:hover {
+  border-color: #ff001e;
+  box-shadow: 
+    0 0 16px rgba(255, 0, 30, 0.7),
+    inset 0 0 10px rgba(255, 0, 30, 0.3);
+}
+
+.roo-save-widget:hover .save-sys-header {
+  border-bottom-color: rgba(255, 0, 30, 0.6);
+  color: #ff001e;
+}
+
+/* Cabecera superior centrada con título en gris leve y línea punteada muy leve */
+.save-sys-header {
+  background: #0a0a0d;
+  border-bottom: 1px dashed rgba(131, 36, 42, 0.4);
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #888888; /* Título en gris leve por defecto */
+  display: flex;
+  justify-content: center; /* Título centrado */
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.save-sys-status-dot {
+  color: #ff001e;
+  font-size: 8px;
+  position: absolute;
+  right: 10px; /* Punto a la derecha */
+  animation: saveBlink 1.5s infinite alternate;
+}
+
+@keyframes saveBlink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; text-shadow: 0 0 6px #ff001e; }
+}
+
+/* Pantalla CRT interior */
+.roo-save-screen {
+  background: #000000;
+  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual CRT antiguo (líneas de escaneo) */
+.roo-save-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roo-save-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 6;
+}
+
+/* Fila de Nombre, Nivel y Tiempo alineados */
+.roo-save-stats {
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.roo-save-name {
+  color: #ffffff;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roo-save-location {
+  color: #aaaaaa;
+  font-size: 10px;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+
+/* Panel inferior de botones */
+.roo-save-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px dashed rgba(131, 36, 42, 0.4);
+  padding-top: 10px;
+}
+
+.roo-save-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 2px 4px;
+  position: relative;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* El alma/corazón de Undertale que aparece al pasar el cursor */
+.roo-save-btn:hover {
+  color: #ff0000;
+}
+
+.roo-save-btn:hover::before {
+  content: "❤";
+  position: absolute;
+  left: -10px;
+  font-size: 9px;
+  color: #ff0000;
+  animation: rooSoulBlink 0.6s infinite;
+}
+
+/* ===== EFECTO DE IMPACTO TOTAL "FILE SAVED" ===== */
+.roo-save-success {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 20px #ffffff !important;
+  animation: rooSaveFlash 0.3s ease-out;
+}
+
+@keyframes rooSoulBlink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes rooSaveFlash {
+  0% { filter: brightness(2); transform: scale(0.98); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   REDISEÑO 1-BIT PIXEL BLANCO (ESTILO VISITOR COUNT / SIDEBAR IZQUIERDA)
+   PARA LOS 28 WIDGETS DE LA SIDEBAR DERECHA
+   Solo estética (0 cambios de lógica/funcionamiento). Respeta var(--ink).
+   ========================================================================== */
+
+.lg-right-widgets-stack {
+  gap: 12px !important;
+  margin-top: 12px;
+}
+
+.lg-right-widget-slot {
+  width: 100% !important;
+}
+
+/* Ancho unificado 100% de la sidebar (como visitor count y sidebar izquierda) */
+.lg-right-widgets-stack .roo-about-system,
+.lg-right-widgets-stack .roo-twitter-widget,
+.lg-right-widgets-stack .roo-admin-system,
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-music-widget,
+.lg-right-widgets-stack .roo-player-box,
+.lg-right-widgets-stack .roo-chat-widget,
+.lg-right-widgets-stack .roo-chat-container,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .notita-postit-wrapper,
+.lg-right-widgets-stack .notita-postit,
+.lg-right-widgets-stack .roo-outer-container,
+.lg-right-widgets-stack .roo-slider-widget,
+.lg-right-widgets-stack .roo-cyber-window,
+.lg-right-widgets-stack .moodexe-container,
+.lg-right-widgets-stack .moodexe-widget,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .system-cat,
+.lg-right-widgets-stack .roo-rabbit-dat-widget,
+.lg-right-widgets-stack .roo-quote-widget,
+.lg-right-widgets-stack .roo-hanging-widget,
+.lg-right-widgets-stack .roo-archive-box,
+.lg-right-widgets-stack .roo-blogroll-widget,
+.lg-right-widgets-stack #roo-multimedia-widget,
+.lg-right-widgets-stack .roo-recommend-widget,
+.lg-right-widgets-stack .roo-save-widget {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Marcos principales: negro puro, esquinas rectas, borde 2px blanco, sombra pixel */
+.lg-right-widgets-stack .roo-about-system,
+.lg-right-widgets-stack .roo-twitter-widget,
+.lg-right-widgets-stack .roo-admin-system,
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-player-box,
+.lg-right-widgets-stack .roo-chat-container,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .notita-postit,
+.lg-right-widgets-stack .roo-slider-widget,
+.lg-right-widgets-stack .roo-cyber-window,
+.lg-right-widgets-stack .moodexe-widget,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .system-cat,
+.lg-right-widgets-stack .roo-rabbit-dat-widget,
+.lg-right-widgets-stack .roo-quote-widget,
+.lg-right-widgets-stack .roo-hanging-widget,
+.lg-right-widgets-stack .roo-archive-box,
+.lg-right-widgets-stack .roo-blogroll-widget,
+.lg-right-widgets-stack #roo-multimedia-widget,
+.lg-right-widgets-stack .roo-recommend-widget,
+.lg-right-widgets-stack .roo-save-widget,
+#treeBox,
+.man-modal-window,
+.roo-padlet-window,
+.poll-sys-window,
+.roo-modal-content {
+  background: #000000 !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.16) !important;
+  color: var(--ink, #ffffff) !important;
+  font-family: var(--mono, 'Pixel Operator', 'VT323', monospace) !important;
+}
+
+/* Padding interior para widgets pequeños sin caja previa */
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .roo-hanging-widget {
+  padding: 8px !important;
+}
+
+.lg-right-widgets-stack .notita-postit {
+  transform: none !important;
+  padding: 12px !important;
+}
+
+.lg-right-widgets-stack .notita-cinta {
+  background: repeating-linear-gradient(180deg, var(--ink, #ffffff) 0 2px, #000000 2px 4px) !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  transform: translateX(-50%) !important;
+  top: -6px !important;
+  height: 10px !important;
+}
+
+/* Hover limpio en blanco (sin brillo rojo vino) */
+.lg-right-widgets-stack .roo-about-system:hover,
+.lg-right-widgets-stack .roo-twitter-widget:hover,
+.lg-right-widgets-stack .roo-admin-system:hover,
+.lg-right-widgets-stack .man-tree-wrapper:hover,
+.lg-right-widgets-stack .roo-player-box:hover,
+.lg-right-widgets-stack .roo-chat-container:hover,
+.lg-right-widgets-stack .roo-padlet-widget-container:hover,
+.lg-right-widgets-stack .notita-postit:hover,
+.lg-right-widgets-stack .roo-slider-widget:hover,
+.lg-right-widgets-stack .roo-cyber-window:hover,
+.lg-right-widgets-stack .moodexe-widget:hover,
+.lg-right-widgets-stack .poll-pure-container:hover,
+.lg-right-widgets-stack .roo-trigger-container:hover,
+.lg-right-widgets-stack .system-cat:hover,
+.lg-right-widgets-stack .roo-rabbit-dat-widget:hover,
+.lg-right-widgets-stack .roo-quote-widget:hover,
+.lg-right-widgets-stack .roo-hanging-widget:hover,
+.lg-right-widgets-stack .roo-archive-box:hover,
+.lg-right-widgets-stack .roo-blogroll-widget:hover,
+.lg-right-widgets-stack #roo-multimedia-widget:hover,
+.lg-right-widgets-stack .roo-recommend-widget:hover,
+.lg-right-widgets-stack .roo-save-widget:hover {
+  border-color: var(--ink, #ffffff) !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+/* Cabeceras estilo VISITOR COUNT (rayas horizontales 1-bit + recuadro negro) */
+.lg-right-widgets-stack .roo-about-header-bar,
+.lg-right-widgets-stack .feed-sys-header,
+.lg-right-widgets-stack .roo-admin-header-bar,
+.lg-right-widgets-stack .roo-player-header-bar,
+.lg-right-widgets-stack .chat-sys-header,
+.lg-right-widgets-stack .main-guy-header,
+.lg-right-widgets-stack .ig-sys-header,
+.lg-right-widgets-stack .multi-sys-header,
+.lg-right-widgets-stack .moodexe-header,
+.lg-right-widgets-stack .poll-pure-header,
+.lg-right-widgets-stack .cat-title,
+.lg-right-widgets-stack .rabbit-sys-header,
+.lg-right-widgets-stack .quote-sys-header,
+.lg-right-widgets-stack .archive-sys-header,
+.lg-right-widgets-stack .link-sys-header,
+.lg-right-widgets-stack .multi-sys-header-top,
+.lg-right-widgets-stack .roo-recommend-header,
+.lg-right-widgets-stack .save-sys-header,
+.man-modal-bar,
+.roo-padlet-bar,
+.poll-sys-bar {
+  background: repeating-linear-gradient(180deg, var(--ink, #ffffff) 0 2px, #000000 2px 4px) !important;
+  border-bottom: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  padding: 4px 8px !important;
+  color: var(--ink, #ffffff) !important;
+}
+
+.lg-right-widgets-stack .roo-multi-header {
+  background: #000000 !important;
+  border-bottom: 2px solid var(--ink, #ffffff) !important;
+  padding: 0 !important;
+}
+
+.lg-right-widgets-stack .roo-multi-tabs {
+  padding: 4px 6px !important;
+  background: #000000 !important;
+}
+
+.lg-right-widgets-stack .poll-pure-header,
+.lg-right-widgets-stack .cat-title {
+  margin: -8px -8px 8px -8px !important;
+}
+.lg-right-widgets-stack .system-cat .cat-title {
+  margin: -10px -10px 8px -10px !important;
+}
+
+.lg-right-widgets-stack .roo-about-header-bar > span:first-child,
+.lg-right-widgets-stack .feed-sys-header > span:first-child,
+.lg-right-widgets-stack .roo-admin-header-bar > span:first-child,
+.lg-right-widgets-stack .roo-player-header-bar > span:first-child,
+.lg-right-widgets-stack .chat-sys-header > span:first-child,
+.lg-right-widgets-stack .main-guy-header > span:first-child,
+.lg-right-widgets-stack .ig-sys-header > span:first-child,
+.lg-right-widgets-stack .multi-sys-header > span:first-child,
+.lg-right-widgets-stack .moodexe-header > span:first-child,
+.lg-right-widgets-stack .poll-pure-header > span:first-child,
+.lg-right-widgets-stack .rabbit-sys-header > span:first-child,
+.lg-right-widgets-stack .quote-sys-header > span:first-child,
+.lg-right-widgets-stack .archive-sys-header > span:first-child,
+.lg-right-widgets-stack .link-sys-header > span:first-child,
+.lg-right-widgets-stack .multi-sys-header-top > span:first-child,
+.lg-right-widgets-stack .roo-recommend-header > span:first-child,
+.lg-right-widgets-stack .save-sys-header > span:first-child,
+.man-modal-bar > span:first-child,
+.roo-padlet-bar > span:first-child,
+.poll-sys-bar > span:first-child {
+  display: inline-block;
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  padding: 1px 6px !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+  font-size: 12px !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+/* Puntos de estado e indicadores en blanco limpio (sin rojo) */
+.lg-right-widgets-stack [class*="status-dot"],
+.lg-right-widgets-stack [class*="blink-dot"],
+.lg-right-widgets-stack .moodexe-dot,
+.lg-right-widgets-stack .roo-online-indicator {
+  color: var(--ink, #ffffff) !important;
+  text-shadow: 0 0 6px var(--ink, #ffffff) !important;
+  background: #000000 !important;
+  padding: 0 2px;
+}
+
+/* Pantallas interiores y sub-tarjetas */
+.lg-right-widgets-stack .roo-about-screen,
+.lg-right-widgets-stack .roo-feed-screen,
+.lg-right-widgets-stack .roo-admin-screen,
+.lg-right-widgets-stack .roo-admin-info-box,
+.lg-right-widgets-stack .roo-chibi-bubble,
+.lg-right-widgets-stack .ipod-screen,
+.lg-right-widgets-stack .roo-chat-screen,
+.lg-right-widgets-stack .roo-slider-body,
+.lg-right-widgets-stack .roo-slide-panel,
+.lg-right-widgets-stack .roo-main-stage,
+.lg-right-widgets-stack .roo-crush-stage,
+.lg-right-widgets-stack .roo-cyber-content,
+.lg-right-widgets-stack .roo-achiev-grid .achiev,
+.lg-right-widgets-stack .roo-countdown-grid div,
+.lg-right-widgets-stack .roo-thought-screen,
+.lg-right-widgets-stack #event-box,
+.lg-right-widgets-stack .roo-track,
+.lg-right-widgets-stack .moodexe-body,
+.lg-right-widgets-stack .moodexe-stage,
+.lg-right-widgets-stack .poll-pure-body,
+.lg-right-widgets-stack .cat-screen,
+.lg-right-widgets-stack .roo-rabbit-screen,
+.lg-right-widgets-stack .roo-quote-screen,
+.lg-right-widgets-stack .roo-archive-screen,
+.lg-right-widgets-stack .roo-link-screen,
+.lg-right-widgets-stack .roo-multi-body,
+.lg-right-widgets-stack .roo-recommend-screen-container,
+.lg-right-widgets-stack .roo-recom-screen,
+.lg-right-widgets-stack .roo-save-screen,
+.man-options-box,
+.roo-padlet-content,
+.poll-sys-content,
+.poll-sys-option-row {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0 !important;
+  color: #e4e4e4 !important;
+  box-shadow: none !important;
+}
+
+/* Bordes internos punteados, avatares, miniaturas y acentos de texto en blanco/gris */
+.lg-right-widgets-stack .roo-about-avatar,
+.lg-right-widgets-stack .roo-about-name,
+.lg-right-widgets-stack .roo-about-desc,
+.lg-right-widgets-stack .tweet,
+.lg-right-widgets-stack .tweet .avatar,
+.lg-right-widgets-stack .roo-admin-status-text,
+.lg-right-widgets-stack .roo-admin-footer,
+.lg-right-widgets-stack .man-tree-avatar,
+.lg-right-widgets-stack .roo-chat-screen iframe,
+.lg-right-widgets-stack .notita-title,
+.lg-right-widgets-stack .notita-text,
+.lg-right-widgets-stack .roo-main-slide-caption,
+.lg-right-widgets-stack .roo-guy-slide-caption,
+.lg-right-widgets-stack .roo-user-info,
+.lg-right-widgets-stack .roo-avatar,
+.lg-right-widgets-stack .roo-cyber-grid img,
+.lg-right-widgets-stack #witch-calendar th,
+.lg-right-widgets-stack #witch-calendar td,
+.lg-right-widgets-stack .roo-data-row,
+.lg-right-widgets-stack .roo-rabbit-content,
+.lg-right-widgets-stack .roo-quote-author,
+.lg-right-widgets-stack .roo-blog-link,
+.lg-right-widgets-stack .roo-blogroll-footer,
+.lg-right-widgets-stack .roo-multi-poster,
+.lg-right-widgets-stack .roo-multi-tag,
+.lg-right-widgets-stack .roo-save-header-info,
+.lg-right-widgets-stack .roo-save-actions {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0 !important;
+}
+
+/* Textos y acentos que antes eran rojos (#ff001e / #83242a / #ff4d4d) ahora en blanco pixel */
+.lg-right-widgets-stack .roo-about-name,
+.lg-right-widgets-stack .tweet-header,
+.lg-right-widgets-stack .like-btn,
+.lg-right-widgets-stack .roo-admin-status-text,
+.lg-right-widgets-stack .roo-bullet,
+.lg-right-widgets-stack .roo-admin-footer,
+.lg-right-widgets-stack .notita-title,
+.lg-right-widgets-stack .notita-text,
+.lg-right-widgets-stack .roo-main-slide-caption,
+.lg-right-widgets-stack .roo-guy-slide-caption,
+.lg-right-widgets-stack .roo-username,
+.lg-right-widgets-stack .roo-bio,
+.lg-right-widgets-stack .roo-countdown-grid div,
+.lg-right-widgets-stack .roo-countdown-grid small,
+.lg-right-widgets-stack #witch-calendar,
+.lg-right-widgets-stack #witch-calendar th,
+.lg-right-widgets-stack .roo-data-row b,
+.lg-right-widgets-stack .roo-title,
+.lg-right-widgets-stack .roo-rabbit-title,
+.lg-right-widgets-stack .roo-quote-text::before,
+.lg-right-widgets-stack .roo-quote-author,
+.lg-right-widgets-stack .roo-blog-link,
+.lg-right-widgets-stack .roo-blogroll-footer,
+.lg-right-widgets-stack .roo-multi-tag,
+.lg-right-widgets-stack .roo-book-progress-text,
+.lg-right-widgets-stack .roo-save-star,
+.lg-right-widgets-stack .roo-save-btn:hover,
+.lg-right-widgets-stack .roo-save-btn:hover::before {
+  color: var(--ink, #ffffff) !important;
+  text-shadow: none !important;
+}
+
+.lg-right-widgets-stack .roo-about-avatar-wrap::after {
+  display: none !important;
+}
+
+/* Calendario y días especiales en 1-bit */
+.lg-right-widgets-stack #witch-calendar .today {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+.lg-right-widgets-stack #witch-calendar .event-day {
+  background: #222222 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+}
+
+/* Todos los botones de los widgets de la sidebar derecha */
+.lg-right-widgets-stack button,
+.lg-right-widgets-stack .roo-padlet-trigger-btn,
+.lg-right-widgets-stack .poll-pure-btn,
+.lg-right-widgets-stack .roo-archive-trigger-btn,
+.lg-right-widgets-stack .roo-tab-btn,
+.lg-right-widgets-stack .roo-m-tab,
+.lg-right-widgets-stack .roo-recommend-btn,
+.lg-right-widgets-stack .roo-save-btn,
+.man-action-btn,
+.man-modal-close,
+.roo-padlet-close,
+.poll-sys-close-btn,
+.poll-sys-audio-btn,
+.poll-sys-action-btn,
+.roo-fs-close {
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 #444444 !important;
+  text-shadow: none !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+  transition: transform 0.06s steps(1), background 0.06s, color 0.06s !important;
+}
+
+.lg-right-widgets-stack button:hover,
+.lg-right-widgets-stack button.active,
+.lg-right-widgets-stack .roo-padlet-trigger-btn:hover,
+.lg-right-widgets-stack .poll-pure-btn:hover,
+.lg-right-widgets-stack .roo-archive-trigger-btn:hover,
+.lg-right-widgets-stack .roo-tab-btn:hover,
+.lg-right-widgets-stack .roo-tab-btn.active,
+.lg-right-widgets-stack .roo-m-tab:hover,
+.lg-right-widgets-stack .roo-m-tab.active,
+.lg-right-widgets-stack .roo-recommend-btn:hover,
+.lg-right-widgets-stack .roo-save-btn:hover,
+.man-action-btn:hover,
+.man-modal-close:hover,
+.roo-padlet-close:hover,
+.poll-sys-close-btn:hover,
+.poll-sys-audio-btn:hover,
+.poll-sys-action-btn:hover,
+.roo-fs-close:hover {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  border-color: var(--ink, #ffffff) !important;
+  box-shadow: 1px 1px 0 var(--ink, #ffffff) !important;
+}
+
+/* Botón like de Twitter discreto */
+.lg-right-widgets-stack .like-btn {
+  padding: 1px 6px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Links del directorio blogroll en 1-bit */
+.lg-right-widgets-stack .roo-blog-link {
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: none !important;
+}
+.lg-right-widgets-stack .roo-blog-link:hover {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  border-color: var(--ink, #ffffff) !important;
+}
+.lg-right-widgets-stack .roo-blog-link:hover span {
+  color: #000000 !important;
+}
+
+/* Inputs, selects y sliders en 1-bit */
+.lg-right-widgets-stack input:not([type="color"]):not([type="range"]),
+.lg-right-widgets-stack select,
+.lg-right-widgets-stack textarea,
+.lg-right-widgets-stack #playlistSelect {
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+}
+
+.lg-right-widgets-stack #volumeSlider {
+  background: #222222 !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack #volumeSlider::-webkit-slider-thumb {
+  background: var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Barras de progreso, ecualizador y skills en blanco pixel */
+.lg-right-widgets-stack .roo-eq-bar,
+.lg-right-widgets-stack .roo-skill-fill,
+.lg-right-widgets-stack .roo-book-progress-fill {
+  background: var(--ink, #ffffff) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack .roo-skill-bar,
+.lg-right-widgets-stack .roo-book-progress-wrapper {
+  background: #111111 !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+
+/* Scrollbars internos en blanco/negro */
+.lg-right-widgets-stack *::-webkit-scrollbar-thumb {
+  background: var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack *::-webkit-scrollbar-track {
+  background: #000000 !important;
+}
+
+/* Widgets de imágenes aleatorias (Imagenes_13, 2, 8, 6, 9) en marco pixel */
+.lg-right-widgets-stack [class^="roo-random-widget-"] {
+  margin: 0 !important;
+  padding: 6px !important;
+  background: #000000 !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.16) !important;
+}
+.lg-right-widgets-stack [class^="roo-random-widget-"] img:hover,
+.lg-right-widgets-stack .roo-hanging-container img {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7)) !important;
+}
+
+/* Compatibilidad con el tema Papel Viejo */
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-about-system,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-twitter-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-admin-system,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .man-tree-wrapper,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-player-box,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-chat-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-padlet-widget-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .notita-postit,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-slider-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-cyber-window,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .moodexe-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .poll-pure-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-trigger-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .system-cat,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-rabbit-dat-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-quote-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-hanging-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-archive-box,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-blogroll-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack #roo-multimedia-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-recommend-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-save-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack [class^="roo-random-widget-"] {
+  background: #ebe4d5 !important;
+  color: #111111 !important;
+}

@@ -216,7 +216,7 @@
       link.onclick = function() {
         if (hasBeenClicked) return;
         hasBeenClicked = true;
-        sprite.src = "img/eventos/mike-bailando-2.gif";
+        sprite.src = "Recursos/Eventos especiales/Mike bailando 2.gif";
         sprite.onerror = function() { this.src = "https://i.imgur.com/rxbIYsB.gif"; };
         bubbleText.textContent = "[ DETECTADO ]";
         bubbleText.classList.add("roo-captured");
@@ -252,7 +252,7 @@
         const prob = rand(0, 100);
         const msg = prob <= 30 ? "Sombras formándose." : (prob <= 85 ? "Photon readings: negative." : "⚠ ENTRY 17 ⚠");
         if (prob > 85 && gasterImg) {
-          gasterImg.src = "img/eventos/gaster.gif";
+          gasterImg.src = "Recursos/Eventos especiales/Gaster.gif";
           gasterImg.onerror = function() { this.src = "https://i.imgur.com/HCtteSh.gif"; };
           gasterImg.classList.add("glitchAlert");
         }
@@ -266,11 +266,11 @@
       if (nightImg && nightTxt) {
         const h = new Date().getHours();
         if (h >= 6 && h < 20) {
-          nightImg.src = "img/eventos/foto-undertale.jpeg";
+          nightImg.src = "Recursos/Eventos especiales/Foto undertale.jpg";
           nightImg.onerror = function() { this.src = "https://i.imgur.com/D4qn3aw.jpeg"; };
           nightTxt.innerHTML = "☀ DAYTIME";
         } else {
-          nightImg.src = "img/eventos/nocturno.gif";
+          nightImg.src = "Recursos/Eventos especiales/Nocturno.gif";
           nightImg.onerror = function() { this.src = "https://i.imgur.com/kkPsFPk.gif"; };
           nightTxt.innerHTML = "🌙 NIGHTTIME";
         }
@@ -404,18 +404,23 @@
       let queued = false;
       const place = function () {
         queued = false;
-        const frameEl = document.querySelector(".frame") || document.getElementById("sidebar-left-1");
+        const inEntries = document.body.classList.contains("lg-entries-mode");
+        const frameEl = inEntries
+          ? document.getElementById("lgEntriesPortal")
+          : (document.querySelector(".frame") || document.getElementById("sidebar-left-1"));
         const clipWrap = hud.querySelector(".roo-trigger-clip") || trigger;
         const tx = clipWrap.offsetLeft || 36, tw = trigger.offsetWidth || 152;
         let left, top;
         if (frameEl && frameEl.getBoundingClientRect().width > 0) {
           const fr = frameEl.getBoundingClientRect();
           left = fr.left + CFG.HIDE_X - tw - tx;
-          // Por default empieza justo donde comienza el contenedor (.frame)
-          top = Math.max(12, Math.round(fr.top));
+          // En Leer entradas se baja ligeramente para que Jack no se vea cortado
+          top = inEntries
+            ? Math.max(58, Math.round(fr.top) + 52)
+            : Math.max(12, Math.round(fr.top));
         } else {
           left = window.innerWidth / 2 - 440 - tx;
-          top = 160;
+          top = inEntries ? 190 : 160;
         }
         left = Math.max(4, left);
         hud.style.left = left + "px";

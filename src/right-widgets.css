@@ -4766,3 +4766,511 @@ html, body {
   100% { filter: brightness(1); transform: scale(1); }
 }
 
+
+/* ==========================================================================
+   REDISEÑO 1-BIT PIXEL BLANCO (ESTILO VISITOR COUNT / SIDEBAR IZQUIERDA)
+   PARA LOS 28 WIDGETS DE LA SIDEBAR DERECHA
+   Solo estética (0 cambios de lógica/funcionamiento). Respeta var(--ink).
+   ========================================================================== */
+
+.lg-right-widgets-stack {
+  gap: 12px !important;
+  margin-top: 12px;
+}
+
+.lg-right-widget-slot {
+  width: 100% !important;
+}
+
+/* Ancho unificado 100% de la sidebar (como visitor count y sidebar izquierda) */
+.lg-right-widgets-stack .roo-about-system,
+.lg-right-widgets-stack .roo-twitter-widget,
+.lg-right-widgets-stack .roo-admin-system,
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-music-widget,
+.lg-right-widgets-stack .roo-player-box,
+.lg-right-widgets-stack .roo-chat-widget,
+.lg-right-widgets-stack .roo-chat-container,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .notita-postit-wrapper,
+.lg-right-widgets-stack .notita-postit,
+.lg-right-widgets-stack .roo-outer-container,
+.lg-right-widgets-stack .roo-slider-widget,
+.lg-right-widgets-stack .roo-cyber-window,
+.lg-right-widgets-stack .moodexe-container,
+.lg-right-widgets-stack .moodexe-widget,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .system-cat,
+.lg-right-widgets-stack .roo-rabbit-dat-widget,
+.lg-right-widgets-stack .roo-quote-widget,
+.lg-right-widgets-stack .roo-hanging-widget,
+.lg-right-widgets-stack .roo-archive-box,
+.lg-right-widgets-stack .roo-blogroll-widget,
+.lg-right-widgets-stack #roo-multimedia-widget,
+.lg-right-widgets-stack .roo-recommend-widget,
+.lg-right-widgets-stack .roo-save-widget {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Marcos principales: negro puro, esquinas rectas, borde 2px blanco, sombra pixel */
+.lg-right-widgets-stack .roo-about-system,
+.lg-right-widgets-stack .roo-twitter-widget,
+.lg-right-widgets-stack .roo-admin-system,
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-player-box,
+.lg-right-widgets-stack .roo-chat-container,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .notita-postit,
+.lg-right-widgets-stack .roo-slider-widget,
+.lg-right-widgets-stack .roo-cyber-window,
+.lg-right-widgets-stack .moodexe-widget,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .system-cat,
+.lg-right-widgets-stack .roo-rabbit-dat-widget,
+.lg-right-widgets-stack .roo-quote-widget,
+.lg-right-widgets-stack .roo-hanging-widget,
+.lg-right-widgets-stack .roo-archive-box,
+.lg-right-widgets-stack .roo-blogroll-widget,
+.lg-right-widgets-stack #roo-multimedia-widget,
+.lg-right-widgets-stack .roo-recommend-widget,
+.lg-right-widgets-stack .roo-save-widget,
+#treeBox,
+.man-modal-window,
+.roo-padlet-window,
+.poll-sys-window,
+.roo-modal-content {
+  background: #000000 !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.16) !important;
+  color: var(--ink, #ffffff) !important;
+  font-family: var(--mono, 'Pixel Operator', 'VT323', monospace) !important;
+}
+
+/* Padding interior para widgets pequeños sin caja previa */
+.lg-right-widgets-stack .man-tree-wrapper,
+.lg-right-widgets-stack .roo-padlet-widget-container,
+.lg-right-widgets-stack .poll-pure-container,
+.lg-right-widgets-stack .roo-trigger-container,
+.lg-right-widgets-stack .roo-hanging-widget {
+  padding: 8px !important;
+}
+
+.lg-right-widgets-stack .notita-postit {
+  transform: none !important;
+  padding: 12px !important;
+}
+
+.lg-right-widgets-stack .notita-cinta {
+  background: repeating-linear-gradient(180deg, var(--ink, #ffffff) 0 2px, #000000 2px 4px) !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  transform: translateX(-50%) !important;
+  top: -6px !important;
+  height: 10px !important;
+}
+
+/* Hover limpio en blanco (sin brillo rojo vino) */
+.lg-right-widgets-stack .roo-about-system:hover,
+.lg-right-widgets-stack .roo-twitter-widget:hover,
+.lg-right-widgets-stack .roo-admin-system:hover,
+.lg-right-widgets-stack .man-tree-wrapper:hover,
+.lg-right-widgets-stack .roo-player-box:hover,
+.lg-right-widgets-stack .roo-chat-container:hover,
+.lg-right-widgets-stack .roo-padlet-widget-container:hover,
+.lg-right-widgets-stack .notita-postit:hover,
+.lg-right-widgets-stack .roo-slider-widget:hover,
+.lg-right-widgets-stack .roo-cyber-window:hover,
+.lg-right-widgets-stack .moodexe-widget:hover,
+.lg-right-widgets-stack .poll-pure-container:hover,
+.lg-right-widgets-stack .roo-trigger-container:hover,
+.lg-right-widgets-stack .system-cat:hover,
+.lg-right-widgets-stack .roo-rabbit-dat-widget:hover,
+.lg-right-widgets-stack .roo-quote-widget:hover,
+.lg-right-widgets-stack .roo-hanging-widget:hover,
+.lg-right-widgets-stack .roo-archive-box:hover,
+.lg-right-widgets-stack .roo-blogroll-widget:hover,
+.lg-right-widgets-stack #roo-multimedia-widget:hover,
+.lg-right-widgets-stack .roo-recommend-widget:hover,
+.lg-right-widgets-stack .roo-save-widget:hover {
+  border-color: var(--ink, #ffffff) !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+/* Cabeceras estilo VISITOR COUNT (rayas horizontales 1-bit + recuadro negro) */
+.lg-right-widgets-stack .roo-about-header-bar,
+.lg-right-widgets-stack .feed-sys-header,
+.lg-right-widgets-stack .roo-admin-header-bar,
+.lg-right-widgets-stack .roo-player-header-bar,
+.lg-right-widgets-stack .chat-sys-header,
+.lg-right-widgets-stack .main-guy-header,
+.lg-right-widgets-stack .ig-sys-header,
+.lg-right-widgets-stack .multi-sys-header,
+.lg-right-widgets-stack .moodexe-header,
+.lg-right-widgets-stack .poll-pure-header,
+.lg-right-widgets-stack .cat-title,
+.lg-right-widgets-stack .rabbit-sys-header,
+.lg-right-widgets-stack .quote-sys-header,
+.lg-right-widgets-stack .archive-sys-header,
+.lg-right-widgets-stack .link-sys-header,
+.lg-right-widgets-stack .multi-sys-header-top,
+.lg-right-widgets-stack .roo-recommend-header,
+.lg-right-widgets-stack .save-sys-header,
+.man-modal-bar,
+.roo-padlet-bar,
+.poll-sys-bar {
+  background: repeating-linear-gradient(180deg, var(--ink, #ffffff) 0 2px, #000000 2px 4px) !important;
+  border-bottom: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  padding: 4px 8px !important;
+  color: var(--ink, #ffffff) !important;
+}
+
+.lg-right-widgets-stack .roo-multi-header {
+  background: #000000 !important;
+  border-bottom: 2px solid var(--ink, #ffffff) !important;
+  padding: 0 !important;
+}
+
+.lg-right-widgets-stack .roo-multi-tabs {
+  padding: 4px 6px !important;
+  background: #000000 !important;
+}
+
+.lg-right-widgets-stack .poll-pure-header,
+.lg-right-widgets-stack .cat-title {
+  margin: -8px -8px 8px -8px !important;
+}
+.lg-right-widgets-stack .system-cat .cat-title {
+  margin: -10px -10px 8px -10px !important;
+}
+
+.lg-right-widgets-stack .roo-about-header-bar > span:first-child,
+.lg-right-widgets-stack .feed-sys-header > span:first-child,
+.lg-right-widgets-stack .roo-admin-header-bar > span:first-child,
+.lg-right-widgets-stack .roo-player-header-bar > span:first-child,
+.lg-right-widgets-stack .chat-sys-header > span:first-child,
+.lg-right-widgets-stack .main-guy-header > span:first-child,
+.lg-right-widgets-stack .ig-sys-header > span:first-child,
+.lg-right-widgets-stack .multi-sys-header > span:first-child,
+.lg-right-widgets-stack .moodexe-header > span:first-child,
+.lg-right-widgets-stack .poll-pure-header > span:first-child,
+.lg-right-widgets-stack .rabbit-sys-header > span:first-child,
+.lg-right-widgets-stack .quote-sys-header > span:first-child,
+.lg-right-widgets-stack .archive-sys-header > span:first-child,
+.lg-right-widgets-stack .link-sys-header > span:first-child,
+.lg-right-widgets-stack .multi-sys-header-top > span:first-child,
+.lg-right-widgets-stack .roo-recommend-header > span:first-child,
+.lg-right-widgets-stack .save-sys-header > span:first-child,
+.man-modal-bar > span:first-child,
+.roo-padlet-bar > span:first-child,
+.poll-sys-bar > span:first-child {
+  display: inline-block;
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  padding: 1px 6px !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+  font-size: 12px !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+/* Puntos de estado e indicadores en blanco limpio (sin rojo) */
+.lg-right-widgets-stack [class*="status-dot"],
+.lg-right-widgets-stack [class*="blink-dot"],
+.lg-right-widgets-stack .moodexe-dot,
+.lg-right-widgets-stack .roo-online-indicator {
+  color: var(--ink, #ffffff) !important;
+  text-shadow: 0 0 6px var(--ink, #ffffff) !important;
+  background: #000000 !important;
+  padding: 0 2px;
+}
+
+/* Pantallas interiores y sub-tarjetas */
+.lg-right-widgets-stack .roo-about-screen,
+.lg-right-widgets-stack .roo-feed-screen,
+.lg-right-widgets-stack .roo-admin-screen,
+.lg-right-widgets-stack .roo-admin-info-box,
+.lg-right-widgets-stack .roo-chibi-bubble,
+.lg-right-widgets-stack .ipod-screen,
+.lg-right-widgets-stack .roo-chat-screen,
+.lg-right-widgets-stack .roo-slider-body,
+.lg-right-widgets-stack .roo-slide-panel,
+.lg-right-widgets-stack .roo-main-stage,
+.lg-right-widgets-stack .roo-crush-stage,
+.lg-right-widgets-stack .roo-cyber-content,
+.lg-right-widgets-stack .roo-achiev-grid .achiev,
+.lg-right-widgets-stack .roo-countdown-grid div,
+.lg-right-widgets-stack .roo-thought-screen,
+.lg-right-widgets-stack #event-box,
+.lg-right-widgets-stack .roo-track,
+.lg-right-widgets-stack .moodexe-body,
+.lg-right-widgets-stack .moodexe-stage,
+.lg-right-widgets-stack .poll-pure-body,
+.lg-right-widgets-stack .cat-screen,
+.lg-right-widgets-stack .roo-rabbit-screen,
+.lg-right-widgets-stack .roo-quote-screen,
+.lg-right-widgets-stack .roo-archive-screen,
+.lg-right-widgets-stack .roo-link-screen,
+.lg-right-widgets-stack .roo-multi-body,
+.lg-right-widgets-stack .roo-recommend-screen-container,
+.lg-right-widgets-stack .roo-recom-screen,
+.lg-right-widgets-stack .roo-save-screen,
+.man-options-box,
+.roo-padlet-content,
+.poll-sys-content,
+.poll-sys-option-row {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0 !important;
+  color: #e4e4e4 !important;
+  box-shadow: none !important;
+}
+
+/* Bordes internos punteados, avatares, miniaturas y acentos de texto en blanco/gris */
+.lg-right-widgets-stack .roo-about-avatar,
+.lg-right-widgets-stack .roo-about-name,
+.lg-right-widgets-stack .roo-about-desc,
+.lg-right-widgets-stack .tweet,
+.lg-right-widgets-stack .tweet .avatar,
+.lg-right-widgets-stack .roo-admin-status-text,
+.lg-right-widgets-stack .roo-admin-footer,
+.lg-right-widgets-stack .man-tree-avatar,
+.lg-right-widgets-stack .roo-chat-screen iframe,
+.lg-right-widgets-stack .notita-title,
+.lg-right-widgets-stack .notita-text,
+.lg-right-widgets-stack .roo-main-slide-caption,
+.lg-right-widgets-stack .roo-guy-slide-caption,
+.lg-right-widgets-stack .roo-user-info,
+.lg-right-widgets-stack .roo-avatar,
+.lg-right-widgets-stack .roo-cyber-grid img,
+.lg-right-widgets-stack #witch-calendar th,
+.lg-right-widgets-stack #witch-calendar td,
+.lg-right-widgets-stack .roo-data-row,
+.lg-right-widgets-stack .roo-rabbit-content,
+.lg-right-widgets-stack .roo-quote-author,
+.lg-right-widgets-stack .roo-blog-link,
+.lg-right-widgets-stack .roo-blogroll-footer,
+.lg-right-widgets-stack .roo-multi-poster,
+.lg-right-widgets-stack .roo-multi-tag,
+.lg-right-widgets-stack .roo-save-header-info,
+.lg-right-widgets-stack .roo-save-actions {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0 !important;
+}
+
+/* Textos y acentos que antes eran rojos (#ff001e / #83242a / #ff4d4d) ahora en blanco pixel */
+.lg-right-widgets-stack .roo-about-name,
+.lg-right-widgets-stack .tweet-header,
+.lg-right-widgets-stack .like-btn,
+.lg-right-widgets-stack .roo-admin-status-text,
+.lg-right-widgets-stack .roo-bullet,
+.lg-right-widgets-stack .roo-admin-footer,
+.lg-right-widgets-stack .notita-title,
+.lg-right-widgets-stack .notita-text,
+.lg-right-widgets-stack .roo-main-slide-caption,
+.lg-right-widgets-stack .roo-guy-slide-caption,
+.lg-right-widgets-stack .roo-username,
+.lg-right-widgets-stack .roo-bio,
+.lg-right-widgets-stack .roo-countdown-grid div,
+.lg-right-widgets-stack .roo-countdown-grid small,
+.lg-right-widgets-stack #witch-calendar,
+.lg-right-widgets-stack #witch-calendar th,
+.lg-right-widgets-stack .roo-data-row b,
+.lg-right-widgets-stack .roo-title,
+.lg-right-widgets-stack .roo-rabbit-title,
+.lg-right-widgets-stack .roo-quote-text::before,
+.lg-right-widgets-stack .roo-quote-author,
+.lg-right-widgets-stack .roo-blog-link,
+.lg-right-widgets-stack .roo-blogroll-footer,
+.lg-right-widgets-stack .roo-multi-tag,
+.lg-right-widgets-stack .roo-book-progress-text,
+.lg-right-widgets-stack .roo-save-star,
+.lg-right-widgets-stack .roo-save-btn:hover,
+.lg-right-widgets-stack .roo-save-btn:hover::before {
+  color: var(--ink, #ffffff) !important;
+  text-shadow: none !important;
+}
+
+.lg-right-widgets-stack .roo-about-avatar-wrap::after {
+  display: none !important;
+}
+
+/* Calendario y días especiales en 1-bit */
+.lg-right-widgets-stack #witch-calendar .today {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+.lg-right-widgets-stack #witch-calendar .event-day {
+  background: #222222 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+}
+
+/* Todos los botones de los widgets de la sidebar derecha */
+.lg-right-widgets-stack button,
+.lg-right-widgets-stack .roo-padlet-trigger-btn,
+.lg-right-widgets-stack .poll-pure-btn,
+.lg-right-widgets-stack .roo-archive-trigger-btn,
+.lg-right-widgets-stack .roo-tab-btn,
+.lg-right-widgets-stack .roo-m-tab,
+.lg-right-widgets-stack .roo-recommend-btn,
+.lg-right-widgets-stack .roo-save-btn,
+.man-action-btn,
+.man-modal-close,
+.roo-padlet-close,
+.poll-sys-close-btn,
+.poll-sys-audio-btn,
+.poll-sys-action-btn,
+.roo-fs-close {
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 #444444 !important;
+  text-shadow: none !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+  transition: transform 0.06s steps(1), background 0.06s, color 0.06s !important;
+}
+
+.lg-right-widgets-stack button:hover,
+.lg-right-widgets-stack button.active,
+.lg-right-widgets-stack .roo-padlet-trigger-btn:hover,
+.lg-right-widgets-stack .poll-pure-btn:hover,
+.lg-right-widgets-stack .roo-archive-trigger-btn:hover,
+.lg-right-widgets-stack .roo-tab-btn:hover,
+.lg-right-widgets-stack .roo-tab-btn.active,
+.lg-right-widgets-stack .roo-m-tab:hover,
+.lg-right-widgets-stack .roo-m-tab.active,
+.lg-right-widgets-stack .roo-recommend-btn:hover,
+.lg-right-widgets-stack .roo-save-btn:hover,
+.man-action-btn:hover,
+.man-modal-close:hover,
+.roo-padlet-close:hover,
+.poll-sys-close-btn:hover,
+.poll-sys-audio-btn:hover,
+.poll-sys-action-btn:hover,
+.roo-fs-close:hover {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  border-color: var(--ink, #ffffff) !important;
+  box-shadow: 1px 1px 0 var(--ink, #ffffff) !important;
+}
+
+/* Botón like de Twitter discreto */
+.lg-right-widgets-stack .like-btn {
+  padding: 1px 6px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Links del directorio blogroll en 1-bit */
+.lg-right-widgets-stack .roo-blog-link {
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: none !important;
+}
+.lg-right-widgets-stack .roo-blog-link:hover {
+  background: var(--ink, #ffffff) !important;
+  color: #000000 !important;
+  border-color: var(--ink, #ffffff) !important;
+}
+.lg-right-widgets-stack .roo-blog-link:hover span {
+  color: #000000 !important;
+}
+
+/* Inputs, selects y sliders en 1-bit */
+.lg-right-widgets-stack input:not([type="color"]):not([type="range"]),
+.lg-right-widgets-stack select,
+.lg-right-widgets-stack textarea,
+.lg-right-widgets-stack #playlistSelect {
+  background: #000000 !important;
+  color: var(--ink, #ffffff) !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--mono, 'VT323', monospace) !important;
+}
+
+.lg-right-widgets-stack #volumeSlider {
+  background: #222222 !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack #volumeSlider::-webkit-slider-thumb {
+  background: var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Barras de progreso, ecualizador y skills en blanco pixel */
+.lg-right-widgets-stack .roo-eq-bar,
+.lg-right-widgets-stack .roo-skill-fill,
+.lg-right-widgets-stack .roo-book-progress-fill {
+  background: var(--ink, #ffffff) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack .roo-skill-bar,
+.lg-right-widgets-stack .roo-book-progress-wrapper {
+  background: #111111 !important;
+  border: 1px solid var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+
+/* Scrollbars internos en blanco/negro */
+.lg-right-widgets-stack *::-webkit-scrollbar-thumb {
+  background: var(--ink, #ffffff) !important;
+  border-radius: 0 !important;
+}
+.lg-right-widgets-stack *::-webkit-scrollbar-track {
+  background: #000000 !important;
+}
+
+/* Widgets de imágenes aleatorias (Imagenes_13, 2, 8, 6, 9) en marco pixel */
+.lg-right-widgets-stack [class^="roo-random-widget-"] {
+  margin: 0 !important;
+  padding: 6px !important;
+  background: #000000 !important;
+  border: 2px solid var(--ink, #ffffff) !important;
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.16) !important;
+}
+.lg-right-widgets-stack [class^="roo-random-widget-"] img:hover,
+.lg-right-widgets-stack .roo-hanging-container img {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7)) !important;
+}
+
+/* Compatibilidad con el tema Papel Viejo */
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-about-system,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-twitter-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-admin-system,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .man-tree-wrapper,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-player-box,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-chat-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-padlet-widget-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .notita-postit,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-slider-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-cyber-window,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .moodexe-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .poll-pure-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-trigger-container,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .system-cat,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-rabbit-dat-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-quote-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-hanging-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-archive-box,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-blogroll-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack #roo-multimedia-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-recommend-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack .roo-save-widget,
+html[data-blog-theme="paper"] .lg-right-widgets-stack [class^="roo-random-widget-"] {
+  background: #ebe4d5 !important;
+  color: #111111 !important;
+}
