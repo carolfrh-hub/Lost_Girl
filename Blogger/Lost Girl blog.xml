@@ -5524,6 +5524,173 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       pointer-events: none !important;
     }
 
+    /* ---------- ADMIN_ROO: PANEL DE ACTIVIDAD EN VIVO (BITCHORD + STEAM VIA LANYARD) ---------- */
+    .roo-live-panel {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      z-index: 6;
+      text-align: left;
+      font-family: var(--lg-font);
+    }
+    .roo-live-card {
+      background: var(--lg-panel);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.45);
+      border-radius: var(--lg-radius-md);
+      padding: 6px;
+      box-sizing: border-box;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .roo-live-card.is-active {
+      border-color: rgba(var(--lg-bright-rgb), 0.75);
+      box-shadow: inset 0 0 8px rgba(var(--lg-bright-rgb), 0.14);
+    }
+    .roo-live-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
+      font-size: 8px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #9a9a9a;
+    }
+    .roo-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--lg-bright);
+      font-weight: bold;
+    }
+    .roo-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      background: #747f8d;
+    }
+    .roo-live-dot.is-online { background: #3ba55d; }
+    .roo-live-dot.is-idle { background: #faa81a; }
+    .roo-live-dot.is-dnd { background: #ed4245; }
+    .roo-live-dot.is-offline { background: #747f8d; }
+    .roo-live-card.is-active .roo-live-dot {
+      animation: rooLivePulse 1.6s infinite ease-in-out;
+      box-shadow: 0 0 5px currentColor;
+    }
+    @keyframes rooLivePulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .roo-live-src {
+      font-size: 7.5px;
+      color: #8c8c8c;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-live-body {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .roo-live-art {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.55);
+      border-radius: 2px;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--lg-bright);
+      font-size: 13px;
+      position: relative;
+    }
+    .roo-live-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .roo-live-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.25;
+    }
+    .roo-live-title {
+      font-size: 9.5px;
+      font-weight: bold;
+      color: #f0f0f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-live-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .roo-live-title a:hover {
+      color: var(--lg-bright);
+      text-decoration: underline;
+    }
+    .roo-live-sub {
+      font-size: 8.5px;
+      color: #b5b5b5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-live-extra {
+      font-size: 8px;
+      color: #8a8a8a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-live-empty {
+      font-size: 8.5px;
+      color: #7e7e7e;
+      font-style: italic;
+      padding: 2px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-live-prog {
+      margin-top: 5px;
+    }
+    .roo-live-bar {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border-radius: 1px;
+    }
+    .roo-live-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lg-bright);
+      box-shadow: 0 0 6px rgba(var(--lg-bright-rgb), 0.7);
+      transition: width 0.5s linear;
+    }
+    .roo-live-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5px;
+      color: #8c8c8c;
+      margin-top: 2px;
+    }
+
     /*]]>*/
     </style>
   </head>
@@ -11130,8 +11297,543 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       }
     });
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(fetchLastActivity, 300); });
-    else setTimeout(fetchLastActivity, 300);
+    /* ---------- 3. ACTIVIDAD EN VIVO: LAST.FM (BITCHORD) + DISCORD/LANYARD (STEAM) EN ADMIN_ROO ---------- */
+    var DISCORD_ID = '937882267039186986';
+    var LASTFM_USER = 'bunny-wasd';
+    var LASTFM_STAR_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
+    var MUSIC_APP_RE = /bitchord|music|spotify|soundcloud|tidal|cider|foobar|musicbee|deezer|last\.fm|yt\s*music|metrolist|innertune|outertune|simpmusic/i;
+    var artCache = {};
+    var liveState = {
+      discordMusic: null,
+      lastfmMusic: null,
+      game: null,
+      status: 'offline',
+      discordErr: '',
+      lastfmErr: ''
+    };
+    var liveTickId = null;
+
+    function resolveDiscordImage(img, appId) {
+      if (!img || typeof img !== 'string') return '';
+      if (img.indexOf('https://') === 0 || img.indexOf('http://') === 0) return img;
+      if (img.indexOf('mp:') === 0) return 'https://media.discordapp.net/' + img.slice(3);
+      if (img.indexOf('spotify:') === 0) return 'https://i.scdn.co/image/' + img.slice(8);
+      if (appId) return 'https://cdn.discordapp.com/app-assets/' + appId + '/' + img + '.png';
+      return '';
+    }
+
+    function extractLiveActivities(data) {
+      var d = data || {};
+      var acts = Array.isArray(d.activities) ? d.activities : [];
+      var musicAct = null;
+      var music = null;
+      var game = null;
+      var i;
+
+      // 1) Actividad de escucha (type === 2: BitChord / Discord Listening RPC), priorizando BitChord
+      for (i = 0; i < acts.length; i++) {
+        if (acts[i] && acts[i].type === 2) {
+          if (/bitchord/i.test(acts[i].name || '')) {
+            musicAct = acts[i];
+            break;
+          }
+          if (!musicAct) musicAct = acts[i];
+        }
+      }
+
+      if (musicAct) {
+        var ma = musicAct.assets || {};
+        var mt = musicAct.timestamps || {};
+        music = {
+          source: musicAct.name || 'BitChord',
+          title: musicAct.details || musicAct.name || 'Reproduciendo',
+          artist: musicAct.state || '',
+          album: ma.large_text || '',
+          art: resolveDiscordImage(ma.large_image || ma.small_image, musicAct.application_id),
+          nowPlaying: true,
+          playedAt: 0,
+          url: '',
+          start: mt.start || 0,
+          end: mt.end || 0
+        };
+      } else if (d.listening_to_spotify && d.spotify) {
+        // 2) Spotify nativo de Lanyard
+        var sp = d.spotify;
+        var st = sp.timestamps || {};
+        music = {
+          source: 'Spotify',
+          title: sp.song || 'Reproduciendo',
+          artist: sp.artist || '',
+          album: sp.album || '',
+          art: sp.album_art_url || '',
+          nowPlaying: true,
+          playedAt: 0,
+          url: '',
+          start: st.start || 0,
+          end: st.end || 0
+        };
+      } else {
+        // 3) Fallback si el reproductor envía RPC como type === 0
+        for (i = 0; i < acts.length; i++) {
+          if (acts[i] && acts[i].type === 0 && MUSIC_APP_RE.test(acts[i].name || '')) {
+            musicAct = acts[i];
+            break;
+          }
+        }
+        if (musicAct) {
+          var fa = musicAct.assets || {};
+          var ft = musicAct.timestamps || {};
+          music = {
+            source: musicAct.name || 'BitChord',
+            title: musicAct.details || musicAct.name || 'Reproduciendo',
+            artist: musicAct.state || '',
+            album: fa.large_text || '',
+            art: resolveDiscordImage(fa.large_image || fa.small_image, musicAct.application_id),
+            nowPlaying: true,
+            playedAt: 0,
+            url: '',
+            start: ft.start || 0,
+            end: ft.end || 0
+          };
+        }
+      }
+
+      // Juego actual (Steam / PC / En directo), excluyendo la actividad de música elegida
+      for (i = 0; i < acts.length; i++) {
+        var g = acts[i];
+        if (!g || g === musicAct) continue;
+        if (g.type === 0 || g.type === 1 || g.type === 5) {
+          var ga = g.assets || {};
+          var gt = g.timestamps || {};
+          game = {
+            source: g.type === 1 ? 'En directo' : 'Steam / PC',
+            title: g.name || 'Jugando',
+            sub: [g.details, g.state].filter(Boolean).join(' · '),
+            art: resolveDiscordImage(ga.large_image || ga.small_image, g.application_id),
+            start: gt.start || g.created_at || 0
+          };
+          break;
+        }
+      }
+
+      return {
+        status: d.discord_status || 'offline',
+        music: music,
+        game: game
+      };
+    }
+
+    function parseLastfmTrack(payload) {
+      var t = payload && payload.track;
+      if (!t || !t.name) return null;
+
+      var artist = '';
+      if (t.artist) {
+        artist = typeof t.artist === 'string' ? t.artist : (t.artist['#text'] || t.artist.name || '');
+      }
+      var album = '';
+      if (t.album) {
+        album = typeof t.album === 'string' ? t.album : (t.album['#text'] || '');
+      }
+      var nowPlaying = !!(t['@attr'] && (t['@attr'].nowplaying === 'true' || t['@attr'].nowplaying === true));
+      var playedAt = (t.date && t.date.uts) ? (parseInt(t.date.uts, 10) * 1000) : 0;
+      if (isNaN(playedAt)) playedAt = 0;
+      var url = (typeof t.url === 'string' && t.url.indexOf('https://') === 0) ? t.url : '';
+
+      var imgs = Array.isArray(t.image) ? t.image : [];
+      var bySize = {};
+      var bestArt = '';
+      var i;
+      for (i = 0; i < imgs.length; i++) {
+        var im = imgs[i];
+        var src = im && im['#text'];
+        if (src && src.indexOf(LASTFM_STAR_HASH) === -1) {
+          if (im.size) bySize[im.size] = src;
+          else if (!bestArt) bestArt = src;
+        }
+      }
+      bestArt = bySize.large || bySize.medium || bySize.extralarge || bySize.small || bestArt || '';
+
+      return {
+        source: 'Last.fm',
+        title: t.name,
+        artist: artist,
+        album: album,
+        art: bestArt,
+        nowPlaying: nowPlaying,
+        playedAt: playedAt,
+        url: url,
+        start: 0,
+        end: 0
+      };
+    }
+
+    function selectDisplayMusic(state) {
+      if (!state) return null;
+      if (state.lastfmMusic && state.lastfmMusic.nowPlaying) return state.lastfmMusic;
+      if (state.discordMusic) return state.discordMusic;
+      if (state.lastfmMusic) return state.lastfmMusic;
+      return null;
+    }
+
+    function fmtRelativeAgo(ms) {
+      var diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (diffSec < 60) return 'ahora';
+      if (diffSec < 3600) return 'hace ' + Math.floor(diffSec / 60) + 'm';
+      if (diffSec < 86400) return 'hace ' + Math.floor(diffSec / 3600) + 'h';
+      return 'hace ' + Math.floor(diffSec / 86400) + 'd';
+    }
+
+    function fetchFallbackArt(trackKey, title, artist, onFound) {
+      if (!trackKey || !title || Object.prototype.hasOwnProperty.call(artCache, trackKey)) return;
+      artCache[trackKey] = '';
+      var q = encodeURIComponent((artist ? (artist + ' ') : '') + title);
+      fetch('https://itunes.apple.com/search?term=' + q + '&entity=song&limit=1')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var res = j && Array.isArray(j.results) && j.results[0];
+          var artUrl = res && (res.artworkUrl100 || res.artworkUrl60);
+          if (artUrl) {
+            artCache[trackKey] = artUrl;
+            if (typeof onFound === 'function') onFound(artUrl);
+          }
+        })
+        .catch(function () {});
+    }
+
+    function fmtTrackTime(ms) {
+      var totalSec = Math.max(0, Math.floor(ms / 1000));
+      var h = Math.floor(totalSec / 3600);
+      var m = Math.floor((totalSec % 3600) / 60);
+      var s = totalSec % 60;
+      var sStr = s < 10 ? ('0' + s) : String(s);
+      if (h > 0) return h + ':' + (m < 10 ? ('0' + m) : m) + ':' + sStr;
+      return m + ':' + sStr;
+    }
+
+    function fmtElapsed(ms) {
+      return fmtTrackTime(ms) + ' jugando';
+    }
+
+    function mkEl(tag, cls, id, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (id) el.id = id;
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function buildLiveCard(cardId, dotId, tagId, tagText, srcId, artId, titleId, subId, extraId, emptyId, emptyText, withProgress) {
+      var card = mkEl('div', 'roo-live-card', cardId);
+      var head = mkEl('div', 'roo-live-head');
+      var tag = mkEl('span', 'roo-live-tag');
+      tag.appendChild(mkEl('span', 'roo-live-dot is-offline', dotId));
+      tag.appendChild(document.createTextNode(' '));
+      tag.appendChild(mkEl('span', '', tagId, tagText));
+      head.appendChild(tag);
+      head.appendChild(mkEl('span', 'roo-live-src', srcId, ''));
+      card.appendChild(head);
+
+      var body = mkEl('div', 'roo-live-body');
+      var art = mkEl('div', 'roo-live-art', artId, tagText.charAt(0));
+      var meta = mkEl('div', 'roo-live-meta');
+      meta.appendChild(mkEl('div', 'roo-live-title', titleId, ''));
+      meta.appendChild(mkEl('div', 'roo-live-sub', subId, ''));
+      meta.appendChild(mkEl('div', 'roo-live-extra', extraId, ''));
+      meta.appendChild(mkEl('div', 'roo-live-empty', emptyId, emptyText));
+      body.appendChild(art);
+      body.appendChild(meta);
+      card.appendChild(body);
+
+      if (withProgress) {
+        var prog = mkEl('div', 'roo-live-prog', 'rooLiveMusicProg');
+        prog.style.display = 'none';
+        var bar = mkEl('div', 'roo-live-bar');
+        bar.appendChild(mkEl('div', 'roo-live-fill', 'rooLiveMusicFill'));
+        var times = mkEl('div', 'roo-live-times');
+        times.appendChild(mkEl('span', '', 'rooLiveMusicCur', '0:00'));
+        times.appendChild(mkEl('span', '', 'rooLiveMusicEnd', '0:00'));
+        prog.appendChild(bar);
+        prog.appendChild(times);
+        card.appendChild(prog);
+      }
+      return card;
+    }
+
+    function ensureLivePanel() {
+      var screens = document.querySelectorAll('.roo-admin-system .roo-admin-screen');
+      if (!screens.length) return null;
+      var screen = screens[0];
+      var existing = document.getElementById('rooLiveActivity');
+      if (existing) return existing;
+
+      var panel = mkEl('div', 'roo-live-panel', 'rooLiveActivity');
+      panel.appendChild(buildLiveCard(
+        'rooLiveMusic', 'rooLiveMusicDot', 'rooLiveMusicTagText', '♪ ESCUCHANDO', 'rooLiveMusicSrc',
+        'rooLiveMusicArt', 'rooLiveMusicTitle', 'rooLiveMusicSub', 'rooLiveMusicExtra',
+        'rooLiveMusicEmpty', 'cargando...', true
+      ));
+      panel.appendChild(buildLiveCard(
+        'rooLiveGame', 'rooLiveGameDot', 'rooLiveGameTagText', '▶ JUGANDO', 'rooLiveGameSrc',
+        'rooLiveGameArt', 'rooLiveGameTitle', 'rooLiveGameSub', 'rooLiveGameExtra',
+        'rooLiveGameEmpty', 'cargando...', false
+      ));
+
+      var infoBox = screen.querySelector('.roo-admin-info-box');
+      if (infoBox && infoBox.nextSibling) {
+        screen.insertBefore(panel, infoBox.nextSibling);
+      } else {
+        screen.appendChild(panel);
+      }
+      return panel;
+    }
+
+    function setArt(artEl, imgUrl, fallbackGlyph) {
+      if (!artEl) return;
+      var nextUrl = imgUrl || '';
+      if (artEl.dataset.artUrl === nextUrl && artEl.firstChild) return;
+      artEl.dataset.artUrl = nextUrl;
+      while (artEl.firstChild) artEl.removeChild(artEl.firstChild);
+      if (!nextUrl) {
+        artEl.textContent = fallbackGlyph;
+        return;
+      }
+      var img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = function () {
+        artEl.dataset.artUrl = '';
+        while (artEl.firstChild) artEl.removeChild(artEl.firstChild);
+        artEl.textContent = fallbackGlyph;
+      };
+      img.src = nextUrl;
+      artEl.appendChild(img);
+    }
+
+    function applyDotStatus(dotEl, status) {
+      if (!dotEl) return;
+      var st = (status === 'online' || status === 'idle' || status === 'dnd') ? status : 'offline';
+      dotEl.className = 'roo-live-dot is-' + st;
+    }
+
+    function updateLiveTimers() {
+      var m = selectDisplayMusic(liveState);
+      var prog = document.getElementById('rooLiveMusicProg');
+      if (prog && m && m.start && m.end && m.end > m.start) {
+        var now = Date.now();
+        var dur = m.end - m.start;
+        var el = Math.max(0, Math.min(dur, now - m.start));
+        var pct = Math.max(0, Math.min(100, (el / dur) * 100));
+        var fill = document.getElementById('rooLiveMusicFill');
+        var cur = document.getElementById('rooLiveMusicCur');
+        var end = document.getElementById('rooLiveMusicEnd');
+        if (fill) fill.style.width = pct.toFixed(1) + '%';
+        if (cur) cur.textContent = fmtTrackTime(el);
+        if (end) end.textContent = fmtTrackTime(dur);
+        prog.style.display = 'block';
+      } else if (prog) {
+        prog.style.display = 'none';
+      }
+
+      var mSrc = document.getElementById('rooLiveMusicSrc');
+      if (mSrc && m && !m.nowPlaying && m !== liveState.discordMusic && m.playedAt) {
+        mSrc.textContent = fmtRelativeAgo(m.playedAt);
+      }
+
+      var g = liveState.game;
+      var gameExtra = document.getElementById('rooLiveGameExtra');
+      if (gameExtra && g && g.start) {
+        gameExtra.textContent = fmtElapsed(Math.max(0, Date.now() - g.start));
+        gameExtra.style.display = 'block';
+      }
+    }
+
+    function renderLivePanel() {
+      if (!ensureLivePanel()) return;
+      var dStatus = liveState.status || 'offline';
+      var dErr = liveState.discordErr;
+      var lErr = liveState.lastfmErr;
+
+      var mCard = document.getElementById('rooLiveMusic');
+      var mDot = document.getElementById('rooLiveMusicDot');
+      var mTagText = document.getElementById('rooLiveMusicTagText');
+      var mSrc = document.getElementById('rooLiveMusicSrc');
+      var mArt = document.getElementById('rooLiveMusicArt');
+      var mTitle = document.getElementById('rooLiveMusicTitle');
+      var mSub = document.getElementById('rooLiveMusicSub');
+      var mExtra = document.getElementById('rooLiveMusicExtra');
+      var mEmpty = document.getElementById('rooLiveMusicEmpty');
+      var m = selectDisplayMusic(liveState);
+
+      if (m) {
+        var isLiveMusic = !!(m.nowPlaying || (m === liveState.discordMusic));
+        mCard.classList.toggle('is-active', isLiveMusic);
+        if (mTagText) mTagText.textContent = isLiveMusic ? '♪ ESCUCHANDO' : '♪ ÚLTIMA CANCIÓN';
+        applyDotStatus(mDot, isLiveMusic ? 'online' : 'idle');
+        if (isLiveMusic) {
+          mSrc.textContent = (m.source === 'Last.fm') ? 'EN VIVO' : (m.source || 'EN VIVO');
+        } else {
+          mSrc.textContent = m.playedAt ? fmtRelativeAgo(m.playedAt) : 'Last.fm';
+        }
+
+        var trackKey = (m.artist || '') + '||' + (m.title || '');
+        mCard.dataset.trackKey = trackKey;
+        var resolvedArt = m.art || (artCache[trackKey] || '');
+        setArt(mArt, resolvedArt, '♪');
+        if (!resolvedArt && m.title) {
+          fetchFallbackArt(trackKey, m.title, m.artist, function (foundUrl) {
+            if (mCard.dataset.trackKey === trackKey) setArt(mArt, foundUrl, '♪');
+          });
+        }
+
+        while (mTitle.firstChild) mTitle.removeChild(mTitle.firstChild);
+        if (m.url) {
+          var link = document.createElement('a');
+          link.href = m.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = m.title || '';
+          mTitle.appendChild(link);
+        } else {
+          mTitle.textContent = m.title || '';
+        }
+        mTitle.title = m.title || '';
+        mSub.textContent = m.artist || '';
+        mSub.style.display = m.artist ? 'block' : 'none';
+        mExtra.textContent = m.album || '';
+        mExtra.style.display = m.album ? 'block' : 'none';
+        mTitle.style.display = 'block';
+        mEmpty.style.display = 'none';
+      } else {
+        mCard.classList.remove('is-active');
+        mCard.dataset.trackKey = '';
+        if (mTagText) mTagText.textContent = '♪ ESCUCHANDO';
+        applyDotStatus(mDot, 'offline');
+        mSrc.textContent = '';
+        setArt(mArt, '', '♪');
+        mTitle.style.display = 'none';
+        mSub.style.display = 'none';
+        mExtra.style.display = 'none';
+        mEmpty.textContent = lErr || 'nada reproduciéndose';
+        mEmpty.style.display = 'block';
+      }
+
+      var gCard = document.getElementById('rooLiveGame');
+      var gDot = document.getElementById('rooLiveGameDot');
+      var gSrc = document.getElementById('rooLiveGameSrc');
+      var gArt = document.getElementById('rooLiveGameArt');
+      var gTitle = document.getElementById('rooLiveGameTitle');
+      var gSub = document.getElementById('rooLiveGameSub');
+      var gExtra = document.getElementById('rooLiveGameExtra');
+      var gEmpty = document.getElementById('rooLiveGameEmpty');
+      var g = liveState.game;
+
+      applyDotStatus(gDot, dStatus);
+      if (g) {
+        gCard.classList.add('is-active');
+        gSrc.textContent = g.source || 'Steam';
+        setArt(gArt, g.art, '▶');
+        gTitle.textContent = g.title || '';
+        gTitle.title = g.title || '';
+        gSub.textContent = g.sub || '';
+        gSub.style.display = g.sub ? 'block' : 'none';
+        gExtra.style.display = g.start ? 'block' : 'none';
+        gTitle.style.display = 'block';
+        gEmpty.style.display = 'none';
+      } else {
+        gCard.classList.remove('is-active');
+        gSrc.textContent = '';
+        setArt(gArt, '', '▶');
+        gTitle.style.display = 'none';
+        gSub.style.display = 'none';
+        gExtra.style.display = 'none';
+        gEmpty.textContent = dErr || 'sin juego activo';
+        gEmpty.style.display = 'block';
+      }
+
+      updateLiveTimers();
+    }
+
+    function fetchLiveDiscord() {
+      if (document.hidden) return;
+      ensureLivePanel();
+      fetch('https://api.lanyard.rest/v1/users/' + DISCORD_ID)
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.success && j.data) {
+            var parsed = extractLiveActivities(j.data);
+            liveState.status = parsed.status;
+            liveState.discordMusic = parsed.music;
+            liveState.game = parsed.game;
+            liveState.discordErr = '';
+          } else {
+            liveState.status = 'offline';
+            liveState.discordMusic = null;
+            liveState.game = null;
+            liveState.discordErr = 'únete a discord.gg/lanyard';
+          }
+          renderLivePanel();
+        })
+        .catch(function () {
+          liveState.discordErr = 'sin conexión';
+          renderLivePanel();
+        });
+    }
+
+    function fetchLastfm() {
+      if (document.hidden) return;
+      ensureLivePanel();
+      fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(LASTFM_USER) + '/latest-song')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var parsed = parseLastfmTrack(j);
+          if (parsed) {
+            liveState.lastfmMusic = parsed;
+            liveState.lastfmErr = '';
+          } else {
+            liveState.lastfmMusic = null;
+            liveState.lastfmErr = 'sin canciones aún';
+          }
+          renderLivePanel();
+        })
+        .catch(function () {
+          if (!liveState.lastfmMusic) liveState.lastfmErr = 'sin conexión';
+          renderLivePanel();
+        });
+    }
+
+    function initLiveDiscord() {
+      ensureLivePanel();
+      fetchLastfm();
+      fetchLiveDiscord();
+      if (!liveTickId) {
+        liveTickId = setInterval(updateLiveTimers, 1000);
+        setInterval(fetchLiveDiscord, 20000);
+        setInterval(fetchLastfm, 25000);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) {
+            fetchLastfm();
+            fetchLiveDiscord();
+          }
+        });
+      }
+      setTimeout(function () {
+        if (!document.getElementById('rooLiveActivity')) {
+          ensureLivePanel();
+          renderLivePanel();
+        }
+      }, 800);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(fetchLastActivity, 300);
+        setTimeout(initLiveDiscord, 200);
+      });
+    } else {
+      setTimeout(fetchLastActivity, 300);
+      setTimeout(initLiveDiscord, 200);
+    }
   })();
   //]]>
   </script>
@@ -15938,13 +16640,18 @@ document.addEventListener("DOMContentLoaded", function() {
     if(u.avatar) $('lgDcAv').src='https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+'.png?size=96';
     $('lgDcDot').style.background=COL[st]||COL.offline; $('lgDcDot').title=TXT[st]||st;
     note(TXT[st]||st);
-    var acts=d.activities||[], custom=null, game=null;
-    acts.forEach(function(a){ if(a.type===4) custom=a; else if(a.type===0&&!game) game=a; });
-    var line=''; 
-    if(d.listening_to_spotify&&d.spotify){ line='♪ '+d.spotify.song+' — '+d.spotify.artist; }
-    else if(game){ line='▶ '+game.name+(game.details?(' · '+game.details):''); }
-    else if(custom&&(custom.state||custom.emoji)){ line=((custom.emoji&&custom.emoji.name)?custom.emoji.name+' ':'')+(custom.state||''); }
-    var act=$('lgDcAct'); if(line){ act.style.display='block'; act.textContent=line; } else { act.style.display='none'; }
+    var acts=d.activities||[], custom=null, game=null, listen=null;
+    acts.forEach(function(a){
+      if(a.type===4) custom=a;
+      else if(a.type===2&&!listen) listen=a;
+      else if(a.type===0&&!game) game=a;
+    });
+    var lines=[];
+    if(listen){ lines.push('♪ '+(listen.details||listen.name)+(listen.state?(' — '+listen.state):'')); }
+    else if(d.listening_to_spotify&&d.spotify){ lines.push('♪ '+d.spotify.song+' — '+d.spotify.artist); }
+    if(game){ lines.push('▶ '+game.name+(game.details?(' · '+game.details):'')); }
+    if(!lines.length&&custom&&(custom.state||custom.emoji)){ lines.push(((custom.emoji&&custom.emoji.name)?custom.emoji.name+' ':'')+(custom.state||'')); }
+    var act=$('lgDcAct'); if(lines.length){ act.style.display='block'; act.textContent=lines.join('  |  '); } else { act.style.display='none'; }
   }
   function load(){
     if(document.hidden) return;
