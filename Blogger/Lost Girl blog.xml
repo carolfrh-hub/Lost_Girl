@@ -5691,6 +5691,52 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       margin-top: 2px;
     }
 
+    /* ---------- WEBRING.EXE: CARTEL "SORRY! OUT OF ORDER" ---------- */
+    #HTML106 #lgRing {
+      display: block !important;
+      position: relative;
+    }
+    #HTML106 #lgRing .lgw-inset {
+      opacity: 0.28;
+      filter: grayscale(0.8);
+      pointer-events: none;
+      user-select: none;
+    }
+    .lg-ooo-sign {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .lg-ooo-card {
+      transform: rotate(-3.5deg);
+      background: #0c0c10;
+      border: 2px solid var(--lg-bright);
+      border-radius: var(--lg-radius-md);
+      box-shadow: 0 0 12px rgba(var(--lg-accent-rgb), 0.55), 2px 3px 0 #000;
+      overflow: hidden;
+      max-width: 100%;
+      text-align: center;
+      font-family: var(--lg-font);
+    }
+    .lg-ooo-stripe {
+      height: 5px;
+      background: repeating-linear-gradient(-45deg, var(--lg-accent) 0 5px, #111116 5px 10px);
+    }
+    .lg-ooo-text {
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      color: #f5f5f5;
+      text-shadow: 0 0 6px rgba(var(--lg-bright-rgb), 0.7);
+      white-space: nowrap;
+    }
+
     /*]]>*/
     </style>
   </head>
@@ -5987,7 +6033,7 @@ head.appendChild(script);
         <div class="roo-comic-tail"></div>
       </div>
       <div id="rooAssistantAvatar">
-        <img src="https://i.pinimg.com/736x/e9/f4/fb/e9f4fb6099effd9931bc3965d7b5d6dc.jpg" alt="system assistant" loading="lazy" />
+        <img src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="system assistant" loading="lazy" />
       </div>
     </div>
   </div>
@@ -6012,8 +6058,8 @@ head.appendChild(script);
   // --- CONFIGURACIÓN DEL TOUR DE 12 PASOS ---
   var KG = {
     storageKey: 'lostGirlTourNeverShow',
-    imageClosed: 'https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg',
-    imageOpen: 'https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg',
+    imageClosed: 'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg',
+    imageOpen: 'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg',
     name: 'Wasd',
     typeSpeed: 16,
     charSize: 140,
@@ -10985,7 +11031,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       wrap.className = 'lg-dlg-rabbit-wrap';
       wrap.innerHTML =
         '<button type="button" class="lg-dlg-rabbit-btn" id="lgDlgRabbitChar" title="...?" aria-label="Hablar con el personaje">' +
-          '<img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg';" alt="Rabbit" />' +
+          '<img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />' +
         '</button>';
       dlgBox.insertAdjacentElement('afterend', wrap);
 
@@ -11802,7 +11848,42 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         });
     }
 
+    function syncProfileAvatars() {
+      var targetAvatar = 'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';
+      var imgs = document.querySelectorAll('.roo-about-avatar');
+      for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].src !== targetAvatar) imgs[i].src = targetAvatar;
+      }
+    }
+
+    function ensureWebringOutOfOrder() {
+      var ring = document.querySelector('#HTML106 #lgRing') || document.querySelector('#HTML106 .widget-content');
+      if (!ring) return;
+      ring.style.display = 'block';
+      ring.style.position = 'relative';
+      if (ring.querySelector('.lg-ooo-sign')) return;
+      var sign = document.createElement('div');
+      sign.className = 'lg-ooo-sign';
+      sign.setAttribute('aria-label', 'Sorry! Out of order');
+      var card = document.createElement('div');
+      card.className = 'lg-ooo-card';
+      var stripeTop = document.createElement('div');
+      stripeTop.className = 'lg-ooo-stripe';
+      var txt = document.createElement('div');
+      txt.className = 'lg-ooo-text';
+      txt.textContent = '⚠ Sorry! Out of order';
+      var stripeBot = document.createElement('div');
+      stripeBot.className = 'lg-ooo-stripe';
+      card.appendChild(stripeTop);
+      card.appendChild(txt);
+      card.appendChild(stripeBot);
+      sign.appendChild(card);
+      ring.appendChild(sign);
+    }
+
     function initLiveDiscord() {
+      syncProfileAvatars();
+      ensureWebringOutOfOrder();
       ensureLivePanel();
       fetchLastfm();
       fetchLiveDiscord();
@@ -11818,6 +11899,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         });
       }
       setTimeout(function () {
+        syncProfileAvatars();
+        ensureWebringOutOfOrder();
         if (!document.getElementById('rooLiveActivity')) {
           ensureLivePanel();
           renderLivePanel();
@@ -16443,7 +16526,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <div class="roo-about-screen">
     <!-- Imagen de perfil -->
     <div class="roo-about-avatar-wrap">
-      <img src="https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg" alt="Avatar" class="roo-about-avatar" loading="lazy" />
+      <img src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="Avatar" class="roo-about-avatar" loading="lazy" />
     </div>
     <!-- Nombre / Alias -->
     <div class="roo-about-name">Wasd</div>
@@ -19536,7 +19619,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="lg-dlg-rabbit-wrap">
   <button type="button" class="lg-dlg-rabbit-btn" id="lgDlgRabbitChar" title="...?" aria-label="Hablar con el personaje">
-    <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/1200x/11/1c/97/111c97ba1d163c514235dca396dbe35e.jpg';" alt="Rabbit" />
+    <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />
   </button>
 </div>
 <style type="text/css">.lg-dialog-widget{position:relative;width:100%;max-width:196px;margin:6px auto 0;padding:10px 12px 16px;background:var(--lg-bg);border:2px solid var(--lg-text);border-radius:var(--lg-radius-sm);box-sizing:border-box;font-family:var(--lg-font);color:var(--lg-text);cursor:pointer;box-shadow:var(--lg-shadow)}.lg-dialog-text{margin:0;min-height:68px;font-size:13.5px;line-height:1.35;text-align:left;white-space:pre-wrap}.lg-dialog-hint{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--lg-muted);animation:lgDlgBob 1s steps(2,end) infinite}@keyframes lgDlgBob{50%{transform:translateY(2px)}}.lg-dlg-rabbit-wrap{display:flex;justify-content:center;margin:8px auto 2px;background:transparent;border:none}.lg-dlg-rabbit-btn{background:transparent;border:none;padding:0;margin:0;cursor:pointer;transition:transform .18s ease,filter .18s ease}.lg-dlg-rabbit-btn:hover{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb,255,255,255),.75))}.lg-dlg-rabbit-btn img{display:block;width:72px;height:auto;image-rendering:pixelated}.lg-dlg-choices{display:none;justify-content:center;gap:8px;margin-top:8px}.lg-dlg-choices.lg-show{display:flex}.lg-dlg-choice-btn{background:#000;color:var(--lg-text,#fff);border:1px solid var(--lg-bright,#fff);padding:3px 12px;font-family:var(--lg-font);font-size:12px;cursor:pointer}.lg-dlg-choice-btn:hover{background:var(--lg-bright,#fff);color:#000}</style>
@@ -20166,13 +20249,20 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
     </div>
     <a id="lgRingGo" class="lgw-muted" target="_blank" rel="noopener noreferrer" href="#" style="display:block;margin-top:6px">visitar ↗</a>
   </div>
+  <div class="lg-ooo-sign" aria-label="Sorry! Out of order">
+    <div class="lg-ooo-card">
+      <div class="lg-ooo-stripe"></div>
+      <div class="lg-ooo-text">⚠ Sorry! Out of order</div>
+      <div class="lg-ooo-stripe"></div>
+    </div>
+  </div>
 </div>
 <script>
 (function(){
   function init(){
     var box=document.getElementById('lgRing'); if(!box) return;
     var links=[].slice.call(document.querySelectorAll('.roo-blog-link[href]')).map(function(a){ return { href:a.href, name:(a.textContent||'').trim() }; });
-    if(!links.length){ box.style.display='none'; return; }
+    if(!links.length) return;
     var i=Math.floor(Math.random()*links.length);
     var nm=document.getElementById('lgRingName'), go=document.getElementById('lgRingGo');
     function show(){ nm.textContent=links[i].name||links[i].href; go.href=links[i].href; }
