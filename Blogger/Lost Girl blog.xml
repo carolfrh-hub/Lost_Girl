@@ -5737,6 +5737,338 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       white-space: nowrap;
     }
 
+    /* ---------- GITHUB CONTRIBUTIONS EN SOBRE_MI.TXT (carolfrh) ---------- */
+    .roo-gh-box {
+      margin: 0;
+      padding: 6px;
+      background: var(--lg-panel);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.45);
+      border-radius: var(--lg-radius-md);
+      text-align: left;
+      position: relative;
+      z-index: 6;
+      font-family: var(--lg-font);
+      box-sizing: border-box;
+    }
+    .roo-gh-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
+      font-size: 8px;
+    }
+    .roo-gh-user {
+      color: var(--lg-bright);
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 0.4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-gh-user:hover {
+      text-decoration: underline;
+    }
+    .roo-gh-total {
+      color: #9e9e9e;
+      font-size: 7.5px;
+      white-space: nowrap;
+    }
+    .roo-gh-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      grid-auto-flow: column;
+      gap: 2px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px;
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.25);
+      border-radius: 2px;
+      box-sizing: border-box;
+    }
+    .roo-gh-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .roo-gh-cell[data-lv="1"] { background: rgba(var(--lg-accent-rgb), 0.30); }
+    .roo-gh-cell[data-lv="2"] { background: rgba(var(--lg-accent-rgb), 0.56); }
+    .roo-gh-cell[data-lv="3"] { background: rgba(var(--lg-accent-rgb), 0.84); }
+    .roo-gh-cell[data-lv="4"] {
+      background: var(--lg-bright);
+      box-shadow: 0 0 4px rgba(var(--lg-bright-rgb), 0.7);
+    }
+    .roo-gh-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 5px;
+      font-size: 7.5px;
+      color: #8c8c8c;
+    }
+    .roo-gh-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .roo-gh-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .roo-gh-dot[data-lv="1"] { background: rgba(var(--lg-accent-rgb), 0.30); }
+    .roo-gh-dot[data-lv="2"] { background: rgba(var(--lg-accent-rgb), 0.56); }
+    .roo-gh-dot[data-lv="3"] { background: rgba(var(--lg-accent-rgb), 0.84); }
+    .roo-gh-dot[data-lv="4"] { background: var(--lg-bright); }
+    .roo-gh-msg {
+      font-size: 8px;
+      color: #8c8c8c;
+      text-align: center;
+      padding: 8px 2px;
+    }
+    .roo-gh-fallback-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: invert(0.92) hue-rotate(180deg) contrast(1.1);
+      border-radius: 2px;
+    }
+
+    /* ---------- WIDGETS DE PRUEBA: INSTAGRAM & TIKTOK (COLUMNA DERECHA) ---------- */
+    .roo-demo-win {
+      width: 190px;
+      max-width: 100%;
+      margin: 14px auto;
+      background: var(--lg-surface-alt);
+      border: 2px solid var(--lg-accent);
+      border-radius: var(--lg-radius-lg);
+      overflow: hidden;
+      box-sizing: border-box;
+      font-family: var(--lg-font);
+      box-shadow: 0 0 12px rgba(var(--lg-accent-rgb), 0.35);
+      text-align: left;
+    }
+    .roo-demo-head {
+      background: var(--lg-surface);
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb), 0.4);
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      letter-spacing: 0.9px;
+      color: var(--lg-bright);
+      font-weight: bold;
+    }
+    .roo-demo-pill {
+      font-size: 7px;
+      padding: 1px 4px;
+      border: 1px solid var(--lg-bright);
+      color: var(--lg-bright);
+      border-radius: 2px;
+      letter-spacing: 0.6px;
+    }
+    .roo-demo-body {
+      background: #050507;
+      padding: 8px;
+      position: relative;
+    }
+    .roo-igp-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .roo-igp-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--lg-bright);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .roo-igp-meta {
+      min-width: 0;
+      flex: 1;
+      line-height: 1.2;
+    }
+    .roo-igp-handle {
+      font-size: 8.5px;
+      font-weight: bold;
+      color: #f0f0f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-igp-stats {
+      font-size: 7.5px;
+      color: #9a9a9a;
+    }
+    .roo-igp-btn {
+      font-size: 7.5px;
+      padding: 2px 6px;
+      border: 1px solid var(--lg-accent);
+      background: var(--lg-panel);
+      color: var(--lg-bright);
+      text-decoration: none;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .roo-igp-btn:hover {
+      border-color: var(--lg-bright);
+      box-shadow: 0 0 6px rgba(var(--lg-bright-rgb), 0.5);
+    }
+    .roo-igp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      margin-top: 7px;
+    }
+    .roo-igp-tile {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.4);
+      background: #111;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .roo-igp-tile.is-sel {
+      border-color: var(--lg-bright);
+      box-shadow: 0 0 6px rgba(var(--lg-bright-rgb), 0.7);
+    }
+    .roo-igp-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .roo-igp-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      color: #fff;
+      font-size: 7.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .roo-igp-tile:hover .roo-igp-ov {
+      opacity: 1;
+    }
+    .roo-igp-cap {
+      margin-top: 6px;
+      padding: 5px 6px;
+      background: var(--lg-panel);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.35);
+      border-radius: var(--lg-radius-md);
+      font-size: 8px;
+      color: #cccccc;
+      line-height: 1.35;
+      min-height: 24px;
+    }
+    .roo-tkp-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 13;
+      background: radial-gradient(circle at 30% 20%, rgba(var(--lg-accent-rgb), 0.28), #07070b 70%);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.5);
+      border-radius: var(--lg-radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+    .roo-tkp-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: #dcdcdc;
+      z-index: 2;
+    }
+    .roo-tkp-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--lg-bright);
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--lg-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(var(--lg-bright-rgb), 0.45);
+      z-index: 2;
+    }
+    .roo-tkp-rail {
+      position: absolute;
+      right: 6px;
+      bottom: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      font-size: 7.5px;
+      color: #e5e5e5;
+      z-index: 2;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .roo-tkp-info {
+      font-size: 8px;
+      color: #f0f0f0;
+      padding-right: 26px;
+      z-index: 2;
+      line-height: 1.3;
+    }
+    .roo-tkp-audio {
+      margin-top: 2px;
+      font-size: 7.5px;
+      color: var(--lg-bright);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .roo-tkp-ctrl {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .roo-tkp-ctrl button,
+    .roo-tkp-ctrl a {
+      background: var(--lg-panel);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.55);
+      color: #e5e5e5;
+      font-family: var(--lg-font);
+      font-size: 8px;
+      padding: 3px 6px;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .roo-tkp-ctrl a {
+      flex: 1;
+      color: var(--lg-bright);
+    }
+    .roo-demo-note {
+      margin-top: 6px;
+      font-size: 7.5px;
+      color: #7e7e7e;
+      text-align: center;
+      border-top: 1px dashed rgba(var(--lg-accent-rgb), 0.25);
+      padding-top: 4px;
+    }
+
     /*]]>*/
     </style>
   </head>
@@ -11881,9 +12213,431 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       ring.appendChild(sign);
     }
 
+    /* ---------- 4. GITHUB CONTRIBUTIONS (carolfrh) + PREVIEWS IG / TIKTOK ---------- */
+    var GITHUB_USER = 'carolfrh';
+    var IG_DEMO_TILES = [
+      { img: 'https://i.imgur.com/T6nnvhu.jpeg', likes: '142', cap: 'archivo 01 // noches de teoría y café ♡' },
+      { img: 'https://i.imgur.com/Cg1WTtr.jpeg', likes: '98', cap: 'archivo 02 // screenshots del dark world' },
+      { img: 'https://i.imgur.com/iQvOLhx.jpeg', likes: '215', cap: 'archivo 03 // pixel diary · 03:14 am' },
+      { img: 'https://i.imgur.com/GD04K1U.jpeg', likes: '167', cap: 'archivo 04 // playlist de madrugada' },
+      { img: 'https://i.imgur.com/Z7PbRqK.jpeg', likes: '124', cap: 'archivo 05 // apuntes perdidos' },
+      { img: 'https://i.imgur.com/ki0Rvr2.jpeg', likes: '189', cap: 'archivo 06 // lost_girl.exe activo' }
+    ];
+    var TK_DEMO_CLIPS = [
+      { title: 'teoría rápida de deltarune en 30s 🦌', audio: '♫ BitChord — Twilight Loop', likes: '1.2k', coms: '48' },
+      { title: 'rediseñando mi blog estilo win98 crt ✦', audio: '♫ Plastic Tree — Track 01', likes: '890', coms: '31' },
+      { title: 'cosas raras escondidas en los widgets 👀', audio: '♫ Lost Girl — Menu Theme', likes: '2.4k', coms: '95' }
+    ];
+
+    function summarizeGithubContributions(data, weeksToShow) {
+      var weeks = weeksToShow || 16;
+      var list = Array.isArray(data && data.contributions) ? data.contributions : [];
+      var total = 0;
+      var i;
+      if (data && data.total && typeof data.total.lastYear === 'number') {
+        total = data.total.lastYear;
+      } else {
+        for (i = 0; i < list.length; i++) {
+          total += (list[i] && list[i].count) ? list[i].count : 0;
+        }
+      }
+      var streak = 0;
+      var idx = list.length - 1;
+      if (idx >= 0 && list[idx] && (!list[idx].count || list[idx].count <= 0)) {
+        idx -= 1;
+      }
+      while (idx >= 0 && list[idx] && list[idx].count > 0) {
+        streak += 1;
+        idx -= 1;
+      }
+      var maxCells = weeks * 7;
+      var startIdx = list.length > maxCells ? (list.length - maxCells) : 0;
+      var cells = list.slice(startIdx);
+      return { total: total, streak: streak, cells: cells };
+    }
+
+    function renderGithubFallback(box) {
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var head = document.createElement('div');
+      head.className = 'roo-gh-head';
+      var link = document.createElement('a');
+      link.className = 'roo-gh-user';
+      link.href = 'https://github.com/' + GITHUB_USER;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'GH // @' + GITHUB_USER + ' ↗';
+      head.appendChild(link);
+      box.appendChild(head);
+
+      var img = document.createElement('img');
+      img.className = 'roo-gh-fallback-img';
+      img.alt = 'GitHub contributions ' + GITHUB_USER;
+      img.loading = 'lazy';
+      img.onerror = function () {
+        while (box.firstChild) box.removeChild(box.firstChild);
+        box.appendChild(head);
+        var msg = document.createElement('div');
+        msg.className = 'roo-gh-msg';
+        msg.textContent = 'ver perfil en github.com/' + GITHUB_USER;
+        box.appendChild(msg);
+      };
+      img.src = 'https://ghchart.rshah.org/' + GITHUB_USER;
+      box.appendChild(img);
+    }
+
+    function renderGithubWidget(box, data) {
+      var summary = summarizeGithubContributions(data, 16);
+      while (box.firstChild) box.removeChild(box.firstChild);
+
+      var head = document.createElement('div');
+      head.className = 'roo-gh-head';
+      var link = document.createElement('a');
+      link.className = 'roo-gh-user';
+      link.href = 'https://github.com/' + GITHUB_USER;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'GH // @' + GITHUB_USER + ' ↗';
+      var tot = document.createElement('span');
+      tot.className = 'roo-gh-total';
+      tot.textContent = summary.total + ' contribs';
+      head.appendChild(link);
+      head.appendChild(tot);
+      box.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'roo-gh-grid';
+      for (var i = 0; i < summary.cells.length; i++) {
+        var c = summary.cells[i] || {};
+        var cell = document.createElement('div');
+        cell.className = 'roo-gh-cell';
+        var lv = typeof c.level === 'number' ? Math.max(0, Math.min(4, c.level)) : (c.count > 0 ? Math.min(4, Math.ceil(c.count / 2)) : 0);
+        if (lv > 0) cell.setAttribute('data-lv', String(lv));
+        var cnt = c.count || 0;
+        var dt = c.date || '';
+        cell.title = cnt + ' contribuciones' + (dt ? (' · ' + dt) : '');
+        grid.appendChild(cell);
+      }
+      box.appendChild(grid);
+
+      var foot = document.createElement('div');
+      foot.className = 'roo-gh-foot';
+      var racha = document.createElement('span');
+      racha.textContent = 'racha: ' + summary.streak + 'd';
+      var leg = document.createElement('span');
+      leg.className = 'roo-gh-legend';
+      var lvls = [0, 1, 2, 3, 4];
+      for (var k = 0; k < lvls.length; k++) {
+        var dot = document.createElement('span');
+        dot.className = 'roo-gh-dot';
+        if (lvls[k] > 0) dot.setAttribute('data-lv', String(lvls[k]));
+        leg.appendChild(dot);
+      }
+      foot.appendChild(racha);
+      foot.appendChild(leg);
+      box.appendChild(foot);
+    }
+
+    function ensureGithubWidget() {
+      var screens = document.querySelectorAll('.roo-about-system .roo-about-screen');
+      if (!screens.length) return;
+      var screen = screens[0];
+
+      var oldDescs = screen.querySelectorAll('.roo-about-desc');
+      for (var i = 0; i < oldDescs.length; i++) {
+        if (oldDescs[i] && oldDescs[i].parentNode) oldDescs[i].parentNode.removeChild(oldDescs[i]);
+      }
+
+      var box = document.getElementById('rooGithubBox');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'rooGithubBox';
+        box.className = 'roo-gh-box';
+        var msg = document.createElement('div');
+        msg.className = 'roo-gh-msg';
+        msg.textContent = 'cargando github...';
+        box.appendChild(msg);
+        screen.appendChild(box);
+      }
+
+      if (box.dataset.ghLoaded === '1') return;
+      box.dataset.ghLoaded = '1';
+
+      fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(GITHUB_USER) + '?y=last')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && Array.isArray(j.contributions) && j.contributions.length) {
+            renderGithubWidget(box, j);
+          } else {
+            renderGithubFallback(box);
+          }
+        })
+        .catch(function () {
+          renderGithubFallback(box);
+        });
+    }
+
+    function bindSocialPreviewInteractions() {
+      var ig = document.getElementById('rooIgPreview');
+      if (ig && ig.dataset.demoBound !== '1') {
+        ig.dataset.demoBound = '1';
+        var cap = document.getElementById('rooIgPreviewCap');
+        var tiles = ig.querySelectorAll('.roo-igp-tile');
+        for (var i = 0; i < tiles.length; i++) {
+          (function (tile) {
+            tile.addEventListener('click', function () {
+              for (var j = 0; j < tiles.length; j++) tiles[j].classList.remove('is-sel');
+              tile.classList.add('is-sel');
+              if (cap) {
+                var cTxt = tile.getAttribute('data-cap') || '';
+                var lk = tile.getAttribute('data-likes') || '0';
+                cap.textContent = '♥ ' + lk + ' · ' + cTxt;
+              }
+            });
+          })(tiles[i]);
+        }
+      }
+
+      var tk = document.getElementById('rooTkPreview');
+      if (tk && tk.dataset.demoBound !== '1') {
+        tk.dataset.demoBound = '1';
+        var idx = 0;
+        var playing = false;
+        var stage = document.getElementById('rooTkPreviewStage');
+        var prev = document.getElementById('rooTkPrev');
+        var next = document.getElementById('rooTkNext');
+        var playBtn = document.getElementById('rooTkPlayIcon');
+        var titleEl = document.getElementById('rooTkClipTitle');
+        var audioEl = document.getElementById('rooTkClipAudio');
+        var likesEl = document.getElementById('rooTkLikes');
+        var comsEl = document.getElementById('rooTkComs');
+        var counterEl = document.getElementById('rooTkCounter');
+
+        function paintClip() {
+          var clip = TK_DEMO_CLIPS[idx];
+          if (titleEl) titleEl.textContent = clip.title;
+          if (audioEl) audioEl.textContent = clip.audio;
+          if (likesEl) likesEl.textContent = clip.likes;
+          if (comsEl) comsEl.textContent = clip.coms;
+          if (counterEl) counterEl.textContent = (idx + 1) + '/' + TK_DEMO_CLIPS.length;
+        }
+        if (stage) {
+          stage.addEventListener('click', function () {
+            playing = !playing;
+            if (playBtn) playBtn.textContent = playing ? '❚❚' : '▶';
+          });
+        }
+        if (prev) {
+          prev.addEventListener('click', function () {
+            idx = (idx - 1 + TK_DEMO_CLIPS.length) % TK_DEMO_CLIPS.length;
+            paintClip();
+          });
+        }
+        if (next) {
+          next.addEventListener('click', function () {
+            idx = (idx + 1) % TK_DEMO_CLIPS.length;
+            paintClip();
+          });
+        }
+        paintClip();
+      }
+    }
+
+    function createDemoShell(headTitle, pillText) {
+      var win = document.createElement('div');
+      win.className = 'roo-demo-win';
+      var head = document.createElement('div');
+      head.className = 'roo-demo-head';
+      var t = document.createElement('span');
+      t.textContent = headTitle;
+      var p = document.createElement('span');
+      p.className = 'roo-demo-pill';
+      p.textContent = pillText;
+      head.appendChild(t);
+      head.appendChild(p);
+      win.appendChild(head);
+      return win;
+    }
+
+    function ensureSocialPreviewWidgets() {
+      var container = document.getElementById('sidebar-right-1') ||
+        document.querySelector('.column-right-inner .sidebar') ||
+        document.querySelector('.column-right-inner');
+      if (!container) return;
+
+      if (!document.getElementById('rooIgPreview')) {
+        var igWin = createDemoShell('INSTAGRAM.EXE', 'DEMO');
+        igWin.id = 'rooIgPreview';
+        var body = document.createElement('div');
+        body.className = 'roo-demo-body';
+
+        var top = document.createElement('div');
+        top.className = 'roo-igp-top';
+        var av = document.createElement('img');
+        av.className = 'roo-igp-av';
+        av.alt = 'Instagram avatar';
+        av.loading = 'lazy';
+        av.src = 'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';
+        var meta = document.createElement('div');
+        meta.className = 'roo-igp-meta';
+        var hdl = document.createElement('div');
+        hdl.className = 'roo-igp-handle';
+        hdl.textContent = '@chaoticca_roo';
+        var sts = document.createElement('div');
+        sts.className = 'roo-igp-stats';
+        sts.textContent = '6 posts · feed visual';
+        meta.appendChild(hdl);
+        meta.appendChild(sts);
+        var btn = document.createElement('a');
+        btn.className = 'roo-igp-btn';
+        btn.href = 'https://www.instagram.com/chaoticca_roo/';
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.textContent = 'Seguir ↗';
+        top.appendChild(av);
+        top.appendChild(meta);
+        top.appendChild(btn);
+        body.appendChild(top);
+
+        var grid = document.createElement('div');
+        grid.className = 'roo-igp-grid';
+        for (var i = 0; i < IG_DEMO_TILES.length; i++) {
+          var item = IG_DEMO_TILES[i];
+          var tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'roo-igp-tile' + (i === 0 ? ' is-sel' : '');
+          tile.setAttribute('data-cap', item.cap);
+          tile.setAttribute('data-likes', item.likes);
+          var im = document.createElement('img');
+          im.src = item.img;
+          im.alt = 'IG preview ' + (i + 1);
+          im.loading = 'lazy';
+          var ov = document.createElement('span');
+          ov.className = 'roo-igp-ov';
+          ov.textContent = '♥ ' + item.likes;
+          tile.appendChild(im);
+          tile.appendChild(ov);
+          grid.appendChild(tile);
+        }
+        body.appendChild(grid);
+
+        var cap = document.createElement('div');
+        cap.id = 'rooIgPreviewCap';
+        cap.className = 'roo-igp-cap';
+        cap.textContent = '♥ ' + IG_DEMO_TILES[0].likes + ' · ' + IG_DEMO_TILES[0].cap;
+        body.appendChild(cap);
+
+        var note = document.createElement('div');
+        note.className = 'roo-demo-note';
+        note.textContent = 'vista previa · conectable vía Behold / embed';
+        body.appendChild(note);
+
+        igWin.appendChild(body);
+        container.appendChild(igWin);
+      }
+
+      if (!document.getElementById('rooTkPreview')) {
+        var tkWin = createDemoShell('TIKTOK.EXE', 'DEMO');
+        tkWin.id = 'rooTkPreview';
+        var tBody = document.createElement('div');
+        tBody.className = 'roo-demo-body';
+
+        var stage = document.createElement('div');
+        stage.id = 'rooTkPreviewStage';
+        stage.className = 'roo-tkp-stage';
+
+        var sTop = document.createElement('div');
+        sTop.className = 'roo-tkp-top';
+        var sUser = document.createElement('span');
+        sUser.textContent = '@chaoticca_roo';
+        var sCnt = document.createElement('span');
+        sCnt.id = 'rooTkCounter';
+        sCnt.textContent = '1/3';
+        sTop.appendChild(sUser);
+        sTop.appendChild(sCnt);
+        stage.appendChild(sTop);
+
+        var play = document.createElement('div');
+        play.id = 'rooTkPlayIcon';
+        play.className = 'roo-tkp-play';
+        play.textContent = '▶';
+        stage.appendChild(play);
+
+        var rail = document.createElement('div');
+        rail.className = 'roo-tkp-rail';
+        var r1 = document.createElement('div');
+        r1.appendChild(document.createTextNode('♥'));
+        r1.appendChild(document.createElement('br'));
+        var lkSp = document.createElement('span');
+        lkSp.id = 'rooTkLikes';
+        lkSp.textContent = '1.2k';
+        r1.appendChild(lkSp);
+        var r2 = document.createElement('div');
+        r2.appendChild(document.createTextNode('💬'));
+        r2.appendChild(document.createElement('br'));
+        var cmSp = document.createElement('span');
+        cmSp.id = 'rooTkComs';
+        cmSp.textContent = '48';
+        r2.appendChild(cmSp);
+        var r3 = document.createElement('div');
+        r3.textContent = '↗';
+        rail.appendChild(r1);
+        rail.appendChild(r2);
+        rail.appendChild(r3);
+        stage.appendChild(rail);
+
+        var info = document.createElement('div');
+        info.className = 'roo-tkp-info';
+        var cTitle = document.createElement('div');
+        cTitle.id = 'rooTkClipTitle';
+        cTitle.textContent = TK_DEMO_CLIPS[0].title;
+        var cAudio = document.createElement('div');
+        cAudio.id = 'rooTkClipAudio';
+        cAudio.className = 'roo-tkp-audio';
+        cAudio.textContent = TK_DEMO_CLIPS[0].audio;
+        info.appendChild(cTitle);
+        info.appendChild(cAudio);
+        stage.appendChild(info);
+        tBody.appendChild(stage);
+
+        var ctrl = document.createElement('div');
+        ctrl.className = 'roo-tkp-ctrl';
+        var pBtn = document.createElement('button');
+        pBtn.type = 'button';
+        pBtn.id = 'rooTkPrev';
+        pBtn.setAttribute('aria-label', 'Clip anterior');
+        pBtn.textContent = '◂';
+        var tkLink = document.createElement('a');
+        tkLink.href = 'https://www.tiktok.com/';
+        tkLink.target = '_blank';
+        tkLink.rel = 'noopener noreferrer';
+        tkLink.textContent = 'TikTok ↗';
+        var nBtn = document.createElement('button');
+        nBtn.type = 'button';
+        nBtn.id = 'rooTkNext';
+        nBtn.setAttribute('aria-label', 'Siguiente clip');
+        nBtn.textContent = '▸';
+        ctrl.appendChild(pBtn);
+        ctrl.appendChild(tkLink);
+        ctrl.appendChild(nBtn);
+        tBody.appendChild(ctrl);
+
+        var tNote = document.createElement('div');
+        tNote.className = 'roo-demo-note';
+        tNote.textContent = 'vista previa · listo para embed oficial';
+        tBody.appendChild(tNote);
+
+        tkWin.appendChild(tBody);
+        container.appendChild(tkWin);
+      }
+
+      bindSocialPreviewInteractions();
+    }
+
     function initLiveDiscord() {
       syncProfileAvatars();
+      ensureGithubWidget();
       ensureWebringOutOfOrder();
+      ensureSocialPreviewWidgets();
       ensureLivePanel();
       fetchLastfm();
       fetchLiveDiscord();
@@ -11900,7 +12654,9 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       }
       setTimeout(function () {
         syncProfileAvatars();
+        ensureGithubWidget();
         ensureWebringOutOfOrder();
+        ensureSocialPreviewWidgets();
         if (!document.getElementById('rooLiveActivity')) {
           ensureLivePanel();
           renderLivePanel();
@@ -16419,100 +17175,6 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML49' locked='false' title='admin_roo.sys' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: PERFIL ADMINISTRADOR (ESTÁNDAR CONTENEDOR LOST GIRL) -->
-<div class="roo-admin-system">
-  <!-- Barra de título superior centrada con línea punteada -->
-  <div class="roo-admin-header-bar">
-    <span class="roo-admin-title-text">ADMINISTRADOR</span>
-    <span class="roo-admin-status-dot">●</span>
-  </div>
-  <!-- Pantalla del terminal con efecto CRT -->
-  <div class="roo-admin-screen">
-    <div class="roo-admin-status-text">● activo</div>
-    <div class="roo-admin-info-box">
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> stalking</p>
-      <p class="roo-admin-item">(2006) she/her</p>
-      <p class="roo-admin-item">spa/eng</p>
-      <p class="roo-admin-item">cannibal blogger & theorist</p>
-    </div>
-  </div>
-  <!-- Pie de página con Badge de Status Cafe -->
-  <div class="roo-admin-footer">
-    <a href="https://status.cafe/users/roo0100" target="_blank" rel="noopener"><img src="https://status.cafe/users/roo0100/badge.png" alt="Status Cafe Profile" loading="lazy" /></a>
-  </div>
-  <!-- Personaje interactivo Chibi integrado con globo de diálogo lateral -->
-  <div class="roo-chibi-container" id="rooChibiWidget">
-    <div class="roo-chibi-bubble" id="rooChibiBubble">...</div>
-    <div class="roo-chibi-sprite-box">
-      <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Lost Girl Chibi" class="roo-chibi-img" loading="lazy" />
-    </div>
-  </div>
-</div>
-<style type="text/css">.roo-admin-system{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-sizing:border-box;font-family:var(--lg-font);user-select:none;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-admin-system:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-admin-system:hover .roo-admin-header-bar{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-admin-header-bar{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease}.roo-admin-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:adminBlink 1.5s infinite alternate}@keyframes adminBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-admin-screen{background:#000000;padding:10px;position:relative;overflow:hidden}.roo-admin-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-admin-status-text{font-size:10px;color:var(--lg-bright);font-weight:bold;letter-spacing:0.5px;margin-bottom:8px;position:relative;z-index:6}.roo-admin-info-box{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.4);border-radius:var(--lg-radius-md);padding:8px;text-align:left;font-size:10px;line-height:1.4;color:#cccccc;position:relative;z-index:6}.roo-admin-item{margin:3px 0}.roo-bullet{color:var(--lg-bright);font-weight:bold}.roo-admin-footer{margin:0;padding:8px;background:var(--lg-panel);border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);display:flex;justify-content:center;align-items:center}.roo-admin-footer img{display:block;max-width:100%;height:auto;image-rendering:pixelated}.roo-chibi-container{display:flex;flex-direction:row;align-items:center;justify-content:center;width:100%;cursor:pointer;padding:10px 6px;background:#000000;border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);position:relative;gap:8px}.roo-chibi-bubble{background-color:#000000;color:#ffffff;font-size:9px;font-weight:bold;padding:6px 8px;border-radius:var(--lg-radius-md);border:1px solid var(--lg-accent);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.4);text-align:left;max-width:105px;word-wrap:break-word;position:relative;animation:rooChibiPulse 1.8s infinite ease-in-out;transition:opacity 0.15s ease,border-color 0.3s ease,box-shadow 0.3s ease}.roo-chibi-bubble::after{content:'';position:absolute;top:50%;right:-5px;transform:translateY(-50%);border-width:4px 0 4px 5px;border-style:solid;border-color:transparent transparent transparent var(--lg-accent);display:block;width:0}.roo-chibi-container:hover .roo-chibi-bubble{border-color:var(--lg-bright);box-shadow:0 0 12px rgba(var(--lg-bright-rgb),0.8)}.roo-chibi-container:hover .roo-chibi-bubble::after{border-color:transparent transparent transparent var(--lg-bright)}.roo-chibi-sprite-box{display:flex;justify-content:center;align-items:center;flex-shrink:0}.roo-chibi-img{display:block;max-width:75px;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.5));transition:transform 0.2s ease,filter 0.2s ease}.roo-chibi-container:hover .roo-chibi-img{transform:scale(1.05);filter:drop-shadow(0 0 10px rgba(var(--lg-bright-rgb),0.7))}@keyframes rooChibiPulse{0%,100%{box-shadow:0 0 6px rgba(var(--lg-accent-rgb),0.4);border-color:var(--lg-accent)}50%{box-shadow:0 0 12px var(--lg-bright);border-color:var(--lg-bright)}}</style>
-<script>
-(function() {
-  document.addEventListener("DOMContentLoaded", function() {
-    const container = document.getElementById("rooChibiWidget");
-    const bubble = document.getElementById("rooChibiBubble");
-    if (!container || !bubble) return;
-
-    bubble.textContent = "...";
-
-    const chibiQuotes = [
-      "Otra vez buscando teorías en este rincón oscuro del internet?",
-      "Revisando cartografías ... Todo sigue igual. Soy floja, q te digo?",
-      "No soy creativa, solo estoy atrapada aquí escribiendo Fanfics.",
-      "Escuchaste ese ruido? Ah, solo soy yo publicando un nuevo 'Yo merengues'.",
-      "Kris dónde chingados estamos?",
-      "Desconectada de la realidad. Bienvenido a Lost Girl.",
-      "Sigo buscando la salida de este blog, yo tmb me quiero ir.",
-      "Una invocación fallida más y ya van...",
-      "Gracias por leer mis pensamientos.",
-      "Ten cuidado con el hombre detrás del árbol",
-      "Revisa bien todo lo clickeable",
-      "Ten cuidado con el hombre que habla con las manos",
-      "Asriel no es el caballero",
-      "Toby fox me quiere tanto que hizo un juego sobre mi",
-      "Jax vuelve T-T",
-      "Por eso nadie te quiere",
-      "Pq estas aquí?, no te quiero aquí"
-    ];
-
-    let lastIndex = -1;
-
-    container.addEventListener("click", function() {
-      let randomIndex;
-      do {
-        randomIndex = Math.floor(Math.random() * chibiQuotes.length);
-      } while (randomIndex === lastIndex && chibiQuotes.length > 1);
-
-      lastIndex = randomIndex;
-
-      bubble.style.opacity = "0";
-      setTimeout(() => {
-        bubble.textContent = chibiQuotes[randomIndex];
-        bubble.style.opacity = "1";
-        if (typeof window.lgPlayVoiceTick === "function") window.lgPlayVoiceTick();
-      }, 150);
-    });
-  });
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='HTML7' locked='false' title='sobre_mi.txt' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: SOBRE MÍ (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -16531,10 +17193,10 @@ document.addEventListener("DOMContentLoaded", function() {
     <!-- Nombre / Alias -->
     <div class="roo-about-name">Wasd</div>
     <span class="roo-about-sub">Computer Engineering Student 💻</span>
-    <!-- Descripción corta -->
-    <p class="roo-about-desc">
-      Este espacio existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar. ✨
-    </p>
+    <!-- Contribuciones de GitHub -->
+    <div class="roo-gh-box" id="rooGithubBox">
+      <div class="roo-gh-msg">cargando github...</div>
+    </div>
   </div>
 </div>
 <style type="text/css">.roo-about-system{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-sizing:border-box;font-family:var(--lg-font);user-select:none;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-about-system:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-about-system:hover .roo-about-header-bar{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-about-header-bar{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease}.roo-about-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:aboutBlink 1.5s infinite alternate}@keyframes aboutBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-about-screen{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-about-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-about-avatar-wrap{width:65px;height:65px;margin:0 auto 8px auto;border-radius:50%;padding:2px;background:linear-gradient(160deg,#111 0%,var(--lg-accent) 50%,#000 100%);box-shadow:0 0 0 2px var(--lg-bright);position:relative;z-index:6}.roo-about-avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--lg-bright)}.roo-about-name{font-size:11px;font-weight:bold;color:#ffffff;letter-spacing:1px;margin-bottom:2px;text-shadow:0 0 4px var(--lg-bright);position:relative;z-index:6}.roo-about-sub{display:block;font-size:8px;color:#aaaaaa;margin-bottom:8px;position:relative;z-index:6}.roo-about-desc{font-size:9px;line-height:1.4;color:#cccccc;margin:0;padding:6px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.4);border-radius:var(--lg-radius-md);text-align:left;position:relative;z-index:6}</style>]]></b:widget-setting>
@@ -16758,21 +17420,97 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML103' locked='false' title='discord_id.sys' type='HTML' version='1'>
+  <b:widget id='HTML49' locked='false' title='admin_roo.sys' type='HTML'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
-  <div class="roo-ws-header">
-    <span>DISCORD.ID</span>
-    <span class="roo-ws-status-dot">&#9679;</span>
+      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: PERFIL ADMINISTRADOR (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-admin-system">
+  <!-- Barra de título superior centrada con línea punteada -->
+  <div class="roo-admin-header-bar">
+    <span class="roo-admin-title-text">ADMINISTRADOR</span>
+    <span class="roo-admin-status-dot">●</span>
   </div>
-  <div class="roo-ws-screen">
-    <ws-widget type="discord" iid="34381" embed="script" data-user-id="937882267039186986"></ws-widget>
+  <!-- Pantalla del terminal con efecto CRT -->
+  <div class="roo-admin-screen">
+    <div class="roo-admin-status-text">● activo</div>
+    <div class="roo-admin-info-box">
+      <p class="roo-admin-item"><span class="roo-bullet">▸</span> stalking</p>
+      <p class="roo-admin-item">(2006) she/her</p>
+      <p class="roo-admin-item">spa/eng</p>
+      <p class="roo-admin-item">cannibal blogger & theorist</p>
+    </div>
   </div>
-</div>]]></b:widget-setting>
+  <!-- Pie de página con Badge de Status Cafe -->
+  <div class="roo-admin-footer">
+    <a href="https://status.cafe/users/roo0100" target="_blank" rel="noopener"><img src="https://status.cafe/users/roo0100/badge.png" alt="Status Cafe Profile" loading="lazy" /></a>
+  </div>
+  <!-- Personaje interactivo Chibi integrado con globo de diálogo lateral -->
+  <div class="roo-chibi-container" id="rooChibiWidget">
+    <div class="roo-chibi-bubble" id="rooChibiBubble">...</div>
+    <div class="roo-chibi-sprite-box">
+      <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Lost Girl Chibi" class="roo-chibi-img" loading="lazy" />
+    </div>
+  </div>
+</div>
+<style type="text/css">.roo-admin-system{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-sizing:border-box;font-family:var(--lg-font);user-select:none;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-admin-system:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-admin-system:hover .roo-admin-header-bar{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-admin-header-bar{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease}.roo-admin-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:adminBlink 1.5s infinite alternate}@keyframes adminBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-admin-screen{background:#000000;padding:10px;position:relative;overflow:hidden}.roo-admin-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-admin-status-text{font-size:10px;color:var(--lg-bright);font-weight:bold;letter-spacing:0.5px;margin-bottom:8px;position:relative;z-index:6}.roo-admin-info-box{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.4);border-radius:var(--lg-radius-md);padding:8px;text-align:left;font-size:10px;line-height:1.4;color:#cccccc;position:relative;z-index:6}.roo-admin-item{margin:3px 0}.roo-bullet{color:var(--lg-bright);font-weight:bold}.roo-admin-footer{margin:0;padding:8px;background:var(--lg-panel);border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);display:flex;justify-content:center;align-items:center}.roo-admin-footer img{display:block;max-width:100%;height:auto;image-rendering:pixelated}.roo-chibi-container{display:flex;flex-direction:row;align-items:center;justify-content:center;width:100%;cursor:pointer;padding:10px 6px;background:#000000;border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);position:relative;gap:8px}.roo-chibi-bubble{background-color:#000000;color:#ffffff;font-size:9px;font-weight:bold;padding:6px 8px;border-radius:var(--lg-radius-md);border:1px solid var(--lg-accent);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.4);text-align:left;max-width:105px;word-wrap:break-word;position:relative;animation:rooChibiPulse 1.8s infinite ease-in-out;transition:opacity 0.15s ease,border-color 0.3s ease,box-shadow 0.3s ease}.roo-chibi-bubble::after{content:'';position:absolute;top:50%;right:-5px;transform:translateY(-50%);border-width:4px 0 4px 5px;border-style:solid;border-color:transparent transparent transparent var(--lg-accent);display:block;width:0}.roo-chibi-container:hover .roo-chibi-bubble{border-color:var(--lg-bright);box-shadow:0 0 12px rgba(var(--lg-bright-rgb),0.8)}.roo-chibi-container:hover .roo-chibi-bubble::after{border-color:transparent transparent transparent var(--lg-bright)}.roo-chibi-sprite-box{display:flex;justify-content:center;align-items:center;flex-shrink:0}.roo-chibi-img{display:block;max-width:75px;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.5));transition:transform 0.2s ease,filter 0.2s ease}.roo-chibi-container:hover .roo-chibi-img{transform:scale(1.05);filter:drop-shadow(0 0 10px rgba(var(--lg-bright-rgb),0.7))}@keyframes rooChibiPulse{0%,100%{box-shadow:0 0 6px rgba(var(--lg-accent-rgb),0.4);border-color:var(--lg-accent)}50%{box-shadow:0 0 12px var(--lg-bright);border-color:var(--lg-bright)}}</style>
+<script>
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    const container = document.getElementById("rooChibiWidget");
+    const bubble = document.getElementById("rooChibiBubble");
+    if (!container || !bubble) return;
+
+    bubble.textContent = "...";
+
+    const chibiQuotes = [
+      "Otra vez buscando teorías en este rincón oscuro del internet?",
+      "Revisando cartografías ... Todo sigue igual. Soy floja, q te digo?",
+      "No soy creativa, solo estoy atrapada aquí escribiendo Fanfics.",
+      "Escuchaste ese ruido? Ah, solo soy yo publicando un nuevo 'Yo merengues'.",
+      "Kris dónde chingados estamos?",
+      "Desconectada de la realidad. Bienvenido a Lost Girl.",
+      "Sigo buscando la salida de este blog, yo tmb me quiero ir.",
+      "Una invocación fallida más y ya van...",
+      "Gracias por leer mis pensamientos.",
+      "Ten cuidado con el hombre detrás del árbol",
+      "Revisa bien todo lo clickeable",
+      "Ten cuidado con el hombre que habla con las manos",
+      "Asriel no es el caballero",
+      "Toby fox me quiere tanto que hizo un juego sobre mi",
+      "Jax vuelve T-T",
+      "Por eso nadie te quiere",
+      "Pq estas aquí?, no te quiero aquí"
+    ];
+
+    let lastIndex = -1;
+
+    container.addEventListener("click", function() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * chibiQuotes.length);
+      } while (randomIndex === lastIndex && chibiQuotes.length > 1);
+
+      lastIndex = randomIndex;
+
+      bubble.style.opacity = "0";
+      setTimeout(() => {
+        bubble.textContent = chibiQuotes[randomIndex];
+        bubble.style.opacity = "1";
+        if (typeof window.lgPlayVoiceTick === "function") window.lgPlayVoiceTick();
+      }, 150);
+    });
+  });
+})();
+</script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -20752,64 +21490,6 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML84' locked='false' title='save_point.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET NUEVO: SAVE POINT / ESTADO (contador de visitas guardado en tu navegador) -->
-<div class="lg-save-widget" id="lgSave">
-  <div class="lg-save-head"><span>[ ESTADO ]</span><span class="lg-save-star" aria-hidden="true">★</span></div>
-  <div class="lg-save-body">
-    <div class="lg-save-row"><span>NOMBRE</span><b>ALMA</b></div>
-    <div class="lg-save-row"><span>LV</span><b id="lgSaveLv">1</b></div>
-    <div class="lg-save-row"><span>HP</span>
-      <span class="lg-save-hp" role="img" aria-label="Barra de vida"><i id="lgSaveHp"></i></span>
-      <b id="lgSaveHpTxt">20/20</b></div>
-    <div class="lg-save-row"><span>VISITAS</span><b id="lgSaveVisits">1</b></div>
-    <p class="lg-save-last" id="lgSaveLast">Primera vez aquí...</p>
-    <button type="button" class="lg-save-btn" id="lgSaveBtn">★ GUARDAR</button>
-    <p class="lg-save-msg" id="lgSaveMsg" aria-live="polite"></p>
-  </div>
-</div>
-<style type="text/css">.lg-save-widget{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);box-sizing:border-box;font-family:var(--lg-font);color:var(--lg-text);box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden}.lg-save-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:var(--lg-surface);border-bottom:2px dotted var(--lg-accent);font-size:13px;letter-spacing:1px}.lg-save-star{color:var(--lg-bright);animation:lgSaveBlink 1.6s steps(2,end) infinite}@keyframes lgSaveBlink{50%{opacity:.25}}.lg-save-body{padding:8px 10px;font-size:13px}.lg-save-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0}.lg-save-row>span:first-child{color:var(--lg-muted)}.lg-save-hp{flex:1;height:10px;border:2px solid var(--lg-accent);background:var(--lg-bg);position:relative;min-width:40px}.lg-save-hp i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--lg-bright);transition:width .4s steps(8,end)}.lg-save-last{margin:6px 0 4px;font-size:11px;color:var(--lg-muted);text-align:center}.lg-save-btn{display:block;width:100%;margin-top:6px;padding:5px 0;background:var(--lg-bg);color:var(--lg-text);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-sm);font-family:inherit;font-size:13px;cursor:pointer;transition:background .15s,color .15s}.lg-save-btn:hover,.lg-save-btn:focus-visible{background:var(--lg-bright);color:var(--lg-bg)}.lg-save-msg{min-height:14px;margin:6px 0 0;font-size:11px;text-align:center;color:var(--lg-bright)}</style>
-<script>
-(function(){
-  var K='lg_save_v1', root=document.getElementById('lgSave'); if(!root) return;
-  var data={visits:0,last:null,saved:null};
-  try{ var raw=localStorage.getItem(K); if(raw) data=JSON.parse(raw)||data; }catch(e){}
-  try{ if(!sessionStorage.getItem('lg_save_counted')){ data.visits=(data.visits||0)+1; sessionStorage.setItem('lg_save_counted','1'); } }catch(e){ data.visits=(data.visits||0)+1; }
-  if(!data.visits) data.visits=1;
-  var prev=data.last; data.last=new Date().toISOString();
-  function persist(){ try{ localStorage.setItem(K,JSON.stringify(data)); }catch(e){} }
-  persist();
-  function fmt(iso){ try{ return new Date(iso).toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'}); }catch(e){ return ''; } }
-  var lv=Math.min(20,1+Math.floor(data.visits/3));
-  document.getElementById('lgSaveLv').textContent=lv;
-  document.getElementById('lgSaveVisits').textContent=data.visits;
-  var hp=20, hpEl=document.getElementById('lgSaveHp'), hpTxt=document.getElementById('lgSaveHpTxt');
-  if(prev){ var days=Math.floor((Date.now()-new Date(prev).getTime())/86400000); hp=Math.max(5,20-Math.min(15,days)); }
-  if(data.saved){ hp=20; }
-  hpEl.style.width=(hp/20*100)+'%'; hpTxt.textContent=hp+'/20';
-  document.getElementById('lgSaveLast').textContent = prev ? ('Última visita: '+fmt(prev)) : 'Primera vez aquí...';
-  var msg=document.getElementById('lgSaveMsg');
-  document.getElementById('lgSaveBtn').addEventListener('click',function(){
-    data.saved=new Date().toISOString(); persist();
-    hpEl.style.width='100%'; hpTxt.textContent='20/20';
-    msg.textContent='* Tu alma se llena de determinación.';
-  });
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='Image11' locked='false' title='' type='Image'>
     <b:widget-settings>
       <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEhgNCxcC9uorI6uQxo5lx9HkUTeuJJFgfT3kVLnE9wYILzy7FNrAKxEFjuaAsf_npC1sr9IvnZVERqB86BtIBX_xjDlJU1_KBAf12z4g55u_vOA66nVJww5OvkYLQKmYWixb1tPB1DEKHFS1neSYaLhflEo_KGckdLkX8gPaRq6DiRCu6TL2KVuuf_kV4w=s200</b:widget-setting>
@@ -20850,6 +21530,71 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
       }
     </style>
   </b:includable>
+  </b:widget>
+  <b:widget id='HTML108' locked='false' title='instagram_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooIgPreview">
+  <div class="roo-demo-head"><span>INSTAGRAM.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-igp-top">
+      <img class="roo-igp-av" src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="Instagram avatar" loading="lazy" />
+      <div class="roo-igp-meta">
+        <div class="roo-igp-handle">@chaoticca_roo</div>
+        <div class="roo-igp-stats">6 posts · feed visual</div>
+      </div>
+      <a class="roo-igp-btn" href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener noreferrer">Seguir ↗</a>
+    </div>
+    <div class="roo-igp-grid">
+      <button type="button" class="roo-igp-tile is-sel" data-cap="archivo 01 // noches de teoría y café ♡" data-likes="142"><img src="https://i.imgur.com/T6nnvhu.jpeg" alt="IG preview 1" loading="lazy" /><span class="roo-igp-ov">♥ 142</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 02 // screenshots del dark world" data-likes="98"><img src="https://i.imgur.com/Cg1WTtr.jpeg" alt="IG preview 2" loading="lazy" /><span class="roo-igp-ov">♥ 98</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 03 // pixel diary · 03:14 am" data-likes="215"><img src="https://i.imgur.com/iQvOLhx.jpeg" alt="IG preview 3" loading="lazy" /><span class="roo-igp-ov">♥ 215</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 04 // playlist de madrugada" data-likes="167"><img src="https://i.imgur.com/GD04K1U.jpeg" alt="IG preview 4" loading="lazy" /><span class="roo-igp-ov">♥ 167</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 05 // apuntes perdidos" data-likes="124"><img src="https://i.imgur.com/Z7PbRqK.jpeg" alt="IG preview 5" loading="lazy" /><span class="roo-igp-ov">♥ 124</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 06 // lost_girl.exe activo" data-likes="189"><img src="https://i.imgur.com/ki0Rvr2.jpeg" alt="IG preview 6" loading="lazy" /><span class="roo-igp-ov">♥ 189</span></button>
+    </div>
+    <div class="roo-igp-cap" id="rooIgPreviewCap">♥ 142 · archivo 01 // noches de teoría y café ♡</div>
+    <div class="roo-demo-note">vista previa · conectable vía Behold / embed</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML109' locked='false' title='tiktok_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooTkPreview">
+  <div class="roo-demo-head"><span>TIKTOK.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-tkp-stage" id="rooTkPreviewStage">
+      <div class="roo-tkp-top"><span>@chaoticca_roo</span><span id="rooTkCounter">1/3</span></div>
+      <div class="roo-tkp-play" id="rooTkPlayIcon">▶</div>
+      <div class="roo-tkp-rail">
+        <div>♥<br/><span id="rooTkLikes">1.2k</span></div>
+        <div>💬<br/><span id="rooTkComs">48</span></div>
+        <div>↗</div>
+      </div>
+      <div class="roo-tkp-info">
+        <div id="rooTkClipTitle">teoría rápida de deltarune en 30s 🦌</div>
+        <div class="roo-tkp-audio" id="rooTkClipAudio">♫ BitChord — Twilight Loop</div>
+      </div>
+    </div>
+    <div class="roo-tkp-ctrl">
+      <button type="button" id="rooTkPrev" aria-label="Clip anterior">◂</button>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      <button type="button" id="rooTkNext" aria-label="Siguiente clip">▸</button>
+    </div>
+    <div class="roo-demo-note">vista previa · listo para embed oficial</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
   </b:widget>
 </b:section-contents><b:section-contents id='footer-1'>
   <b:widget id='HTML22' locked='false' title='' type='HTML'>
