@@ -168,7 +168,7 @@ URL:      www.blogger.com
    <Group description="Blog Title" selector=".header h1">
      <Variable name="header.font" description="Title Font" type="font"
          default="normal normal 36px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 48px Just Another Hand"/>
-     <Variable name="header.text.color" description="Text Color" type="color" default="#ffffff"  value="#ffffff"/>
+     <Variable name="header.text.color" description="Text Color" type="color" default="#ffffff" value="#ffffff"/>
    </Group>
 
    <Group description="Tabs Text" selector=".tabs-inner .widget li a">
@@ -924,9 +924,9 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
 ]]></b:skin>
 
     <b:template-skin>
-      <b:variable default='960px' name='content.width' type='length' value='1050px'/>
-      <b:variable default='0' name='main.column.left.width' type='length' value='235px'/>
-      <b:variable default='310px' name='main.column.right.width' type='length' value='235px'/>
+      <b:variable default='960px' name='content.width' type='length' value='1160px'/>
+      <b:variable default='0' name='main.column.left.width' type='length' value='230px'/>
+      <b:variable default='310px' name='main.column.right.width' type='length' value='230px'/>
 
       <![CDATA[
       body {
@@ -1141,25 +1141,17 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     /* Widgets de imágenes y separadores: explícitamente SIN marco */
     .widget.Image,
     .widget.Image .widget-content,
-    .widget.Image img,
-    html[data-theme="pixel"] .widget.Image,
-    html[data-theme="pixel"] .widget.Image .widget-content,
-    html[data-theme="pixel"] .widget.Image img,
-    .widget.HTML:has(> .widget-content > img:only-child),
-    .widget.HTML:has(> .widget-content > a:only-child > img:only-child),
     .widget.Text,
     .widget.Text .widget-content,
     .widget.Followers,
     .widget.Followers .widget-content,
     .widget.FeaturedPost,
     .widget.FeaturedPost .widget-content,
-    #Image3, #Image8, #Image11, #Image45,
     #HTML26, #HTML44, #HTML50, #HTML28, #HTML29, #HTML15, #HTML36,
     #HTML62, #HTML27, #HTML38, #HTML34, #HTML39, #HTML42, #HTML59 {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      padding: 0 !important;
     }
 
     /* Reglas exclusivas del modo 1-Bit Pixel Horror (estilo portal 1-bit de index.html) */
@@ -1271,47 +1263,22 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       font-size: 12.5px !important;
     }
 
-    /* Cabecera de fecha estilo ventanita retro */
-    .date-header,
+    /* Barras de título rayadas estilo Mac 1-bit en fechas */
     html[data-theme="pixel"] .date-header {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      background: var(--lg-surface, #0d0b0e) !important;
-      border: 1px solid rgba(var(--lg-accent-rgb), 0.68) !important;
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb), 0.22) !important;
-      padding: 5px 8px 5px 10px !important;
-      margin: 0 0 12px 0 !important;
-      text-align: left !important;
-      box-sizing: border-box !important;
+      background: repeating-linear-gradient(180deg, #ffffff 0 2px, #000000 2px 4px) !important;
+      border: 2px solid #ffffff !important;
+      padding: 3px 8px !important;
+      margin: 0 0 10px 0 !important;
+      text-align: center !important;
     }
-    html[data-theme="pixel"] .date-header {
-      background: #000000 !important;
-      border: 2px solid var(--lg-accent, #ffffff) !important;
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) !important;
-    }
-    .date-header span,
     html[data-theme="pixel"] .date-header span {
       display: inline-block !important;
-      background: transparent !important;
-      border: none !important;
-      padding: 0 !important;
-      color: var(--lg-text, #ffffff) !important;
-      font: 700 11.5px/16px var(--lg-font) !important;
-      letter-spacing: 0.6px !important;
-      text-transform: uppercase !important;
-    }
-    .date-header::after,
-    html[data-theme="pixel"] .date-header::after {
-      content: "-  x";
-      font-family: 'Courier New', Consolas, monospace !important;
-      font-size: 11px !important;
-      font-weight: 700 !important;
-      letter-spacing: 2px !important;
-      color: var(--lg-text, #ffffff) !important;
-      opacity: 0.85;
-      flex: none;
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      padding: 1px 8px !important;
+      font-size: 12.5px !important;
+      letter-spacing: 1.2px !important;
     }
 
     /* Títulos de widgets SIN marco (sidebar y footer) */
@@ -1936,7 +1903,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     html[data-theme="pixel"] .vp-sys-header,
     html[data-theme="pixel"] .roo-hud-bar,
     html[data-theme="pixel"] .lg-ult-bar {
-      background: #000000 !important;
+      background: var(--lg-px-stripes) !important;
       border-bottom: 2px solid #ffffff !important;
       border-radius: 0 !important;
       color: #ffffff !important;
@@ -1975,16 +1942,16 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     html[data-theme="pixel"] .vp-sys-header > span:not([class*="dot"]),
     html[data-theme="pixel"] #rooHudTitle {
       display: inline-block !important;
-      background: transparent !important;
+      background: #000000 !important;
       color: #ffffff !important;
-      border: none !important;
-      padding: 0 !important;
+      border: 2px solid #ffffff !important;
+      padding: 0 7px !important;
       line-height: 1.5 !important;
       letter-spacing: 1px !important;
       text-shadow: none !important;
     }
 
-    /* 3. LEDs de estado: punto blanco limpio parpadeante */
+    /* 3. LEDs de estado: píxel cuadrado parpadeante en lugar de círculo con glow */
     html[data-theme="pixel"] [class*="status-dot"] {
       display: inline-block !important;
       width: 6px !important;
@@ -1993,9 +1960,9 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       line-height: 0 !important;
       color: transparent !important;
       background: #ffffff !important;
-      border: none !important;
-      box-shadow: 0 0 6px #ffffff !important;
-      border-radius: 50% !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #ffffff !important;
+      border-radius: 0 !important;
       text-shadow: none !important;
       vertical-align: middle !important;
       animation: lgPxLedBlink 1.1s steps(1) infinite !important;
@@ -2445,6 +2412,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       color: var(--lg-text, #ffffff) !important;
     }
     html[data-theme="pixel"] .post-outer,
+    html[data-theme="pixel"] .date-header span,
     html[data-theme="pixel"] .lg-pixel-banner-note,
     html[data-theme="pixel"] .post-footer {
       background: var(--lg-panel, #050505) !important;
@@ -2549,58 +2517,33 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       text-decoration: none !important;
     }
 
-    /* Cajas 1-bit del portal (TEMAS con formato de ventanita retro - y x) */
+    /* Cajas 1-bit del portal (TEMAS, VISITOR COUNT, INTRO, BUSCADOR) */
     .lg-pbox {
       position: relative;
-      background: var(--lg-panel, #060608);
-      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.68);
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22);
-      margin: 0 0 16px 0;
+      background: var(--lg-panel, #050505);
+      border: 2px solid var(--lg-accent, #ffffff);
+      box-shadow: 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.16);
+      margin-bottom: 14px;
       box-sizing: border-box;
       font-family: var(--lg-font);
       color: var(--lg-text, #ffffff);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .lg-pbox:hover {
-      border-color: var(--lg-bright, #ffffff);
-      box-shadow: 4px 4px 0 rgba(var(--lg-bright-rgb, 255, 255, 255), 0.36);
-    }
-    html[data-theme="pixel"] .lg-pbox {
-      border: 2px solid var(--lg-accent, #ffffff);
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22);
     }
     .lg-pbox-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 6px 5px 9px;
-      min-height: 24px;
-      box-sizing: border-box;
-      background: var(--lg-surface, #0d0b0e);
-      border-bottom: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.6);
-      font: 700 11.5px/16px var(--lg-font);
-      letter-spacing: 0.5px;
-      color: var(--lg-text, #ffffff);
-      text-align: left;
-    }
-    html[data-theme="pixel"] .lg-pbox-head {
-      background: #000000;
+      background: repeating-linear-gradient(180deg, var(--lg-accent, #ffffff) 0 2px, var(--lg-bg, #000000) 2px 4px);
       border-bottom: 2px solid var(--lg-accent, #ffffff);
+      padding: 4px 8px;
+      text-align: center;
     }
-    .lg-pbox-head .lg-wt {
+    .lg-pbox-head span {
       display: inline-block;
-      background: transparent;
+      background: var(--lg-bg, #000000);
       color: var(--lg-text, #ffffff);
-      border: none;
-      padding: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
+      border: 2px solid var(--lg-accent, #ffffff);
+      padding: 1px 8px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
-    .lg-pbox.lg-collapsed .lg-theme-grid { display: none !important; }
-    .lg-pbox.lg-collapsed .lg-pbox-head { border-bottom: 0 !important; }
     .lg-theme-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3653,52 +3596,101 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     }
 
     /* ==========================================================================
-       SKIN v3 — "VENTANAS RETRO" (marco unificado + estética pulida)
+       SKIN v3 — "VENTANAS RETRO" (híbrido pixel-horror + escritorio retro)
        Se activa con html[data-skin="win"]; se apaga desde control_panel.exe
        ========================================================================== */
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image) {
-      border: 1px solid rgba(var(--lg-accent-rgb), 0.68) !important;
-      background: var(--lg-panel, #060608) !important;
-      box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb), 0.22) !important;
-      margin: 0 0 16px 0 !important;
+    html[data-skin="win"] .sidebar .widget:not(.Text):not(.Followers) {
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.55) !important;
+      background: var(--lg-panel) !important;
+      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb), 0.16) !important;
+      margin: 0 0 14px 0 !important;
       padding: 0 !important;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image):hover {
-      border-color: var(--lg-bright) !important;
-      box-shadow: 4px 4px 0 rgba(var(--lg-bright-rgb), 0.36) !important;
-    }
-    html[data-skin="win"][data-theme] .sidebar .widget:not(.Text):not(.Image) > h2.title {
+    html[data-skin="win"][data-theme] .sidebar .widget:not(.Text) > h2.title {
       display: flex !important; align-items: center !important; justify-content: space-between !important;
       gap: 6px; text-align: left !important; margin: 0 !important;
-      padding: 5px 6px 5px 9px !important; min-height: 24px; box-sizing: border-box;
-      font: 700 11.5px/16px var(--lg-font) !important; letter-spacing: 0.5px;
+      padding: 2px 3px 2px 6px !important; min-height: 20px; box-sizing: border-box;
+      font: 12px/16px var(--lg-font) !important; letter-spacing: 0.3px;
       color: var(--lg-text) !important;
-      background: var(--lg-surface, #0d0b0e) !important;
-      border: 0 !important; border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.6) !important;
+      background: repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb), 0.20) 0 2px, rgba(var(--lg-accent-rgb), 0.07) 2px 4px) !important;
+      border: 0 !important; border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.55) !important;
       overflow: hidden;
     }
-    html[data-theme="pixel"][data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image) {
-      border: 2px solid #ffffff !important;
-      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.22) !important;
-    }
-    html[data-theme="pixel"][data-skin="win"] .sidebar .widget:not(.Text):not(.Image) > h2.title {
-      background: #000000 !important;
-      border-bottom: 2px solid #ffffff !important;
-    }
     html[data-skin="win"] .sidebar .widget:not(.Text) > h2.title .lg-wt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .lg-wc { display: inline-flex; gap: 3px; flex: none; }
+    .lg-wc { display: inline-flex; gap: 2px; flex: none; }
     .lg-wc button {
-      width: 16px; height: 16px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center;
-      font-family: 'Courier New', Consolas, monospace !important; font-size: 11px !important; font-weight: 700 !important; line-height: 1 !important;
-      background: #000000; color: var(--lg-text, #ffffff);
-      border: 1px solid rgba(var(--lg-accent-rgb), 0.8); border-radius: 0; cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
+      width: 14px; height: 14px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center;
+      font: 10px/1 var(--lg-font); background: var(--lg-bg); color: var(--lg-text);
+      border: 1px solid rgba(var(--lg-accent-rgb), 0.75); border-radius: 0; cursor: pointer;
     }
-    .lg-wc button:hover, .lg-wc button:focus-visible { background: var(--lg-bright, #ffffff); color: #000000; border-color: var(--lg-bright, #ffffff); }
+    .lg-wc button:hover, .lg-wc button:focus-visible { background: var(--lg-bright); color: var(--lg-bg); }
     html[data-skin="win"] .sidebar .widget.lg-collapsed > .widget-content { display: none !important; }
     html[data-skin="win"] .sidebar .widget.lg-collapsed > h2.title { border-bottom: 0 !important; }
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.Image) > .widget-content { padding: 4px 0 4px 0; }
+    html[data-skin="win"] .sidebar .widget:not(.Text) > .widget-content { padding: 0 0 2px 0; }
+
+    /* Entradas como ventanas */
+    html[data-skin="win"] .post-outer { box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb), 0.16) !important; }
+    html[data-skin="win"] h3.post-title {
+      display: block; margin: 0 0 10px 0 !important; padding: 3px 8px !important; font-size: 14px !important;
+      background: repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb), 0.20) 0 2px, rgba(var(--lg-accent-rgb), 0.07) 2px 4px) !important;
+      border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.55) !important;
+    }
+    html[data-skin="win"] h3.post-title::after { content: "▁ ▢ ✕"; float: right; font-size: 10px; letter-spacing: 3px; opacity: 0.8; }
+    /* Cabecera como ventana */
+    html[data-skin="win"] .header-outer::before {
+      content: "c:\\lostgirl\\home"; display: block; padding: 2px 8px; font: 12px/18px var(--lg-font); color: var(--lg-text);
+      background: repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb), 0.20) 0 2px, rgba(var(--lg-accent-rgb), 0.07) 2px 4px);
+      border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.55);
+    }
+    html[data-skin="win"] .footer-outer .widget:not(.Text) { border: 1px solid rgba(var(--lg-accent-rgb), 0.45); box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb), 0.12); }
+
+    /* Preferencias del panel de control */
+    html[data-crt="off"][data-theme="pixel"] body::before { display: none !important; }
+    html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+    html[data-motion="off"] #rooSnowCanvas { display: none !important; }
+    @keyframes lgTextGlitch {
+      0%, 92%, 100% { text-shadow: none; transform: none; }
+      94% { text-shadow: 2px 0 rgba(255,0,60,.7), -2px 0 rgba(0,200,255,.7); transform: translateX(1px); }
+      97% { text-shadow: -2px 0 rgba(255,0,60,.7), 2px 0 rgba(0,200,255,.7); transform: translateX(-1px); }
+    }
+    html[data-glitch="on"] h3.post-title a, html[data-glitch="on"] .sidebar .widget > h2.title .lg-wt { animation: lgTextGlitch 4s steps(1) infinite; display: inline-block; }
+
+    /* Base común de los widgets nuevos */
+    .lgw { width: 190px; margin: 10px auto; font: 13px/1.35 var(--lg-font); color: var(--lg-text); box-sizing: border-box; text-align: left; }
+    html:not([data-skin="win"]) .lgw { border: 2px solid var(--lg-accent); background: var(--lg-surface-alt); padding: 8px; box-shadow: 0 0 12px rgba(var(--lg-accent-rgb), 0.35); }
+    .lgw button, .lgw input[type="text"] { font: inherit; color: var(--lg-text); background: var(--lg-bg); border: 1px solid var(--lg-accent); border-radius: 0; box-sizing: border-box; }
+    .lgw button { cursor: pointer; padding: 3px 8px; }
+    .lgw button:hover:not(:disabled), .lgw button:focus-visible { background: var(--lg-bright); color: var(--lg-bg); }
+    .lgw button:disabled { opacity: .55; cursor: default; }
+    .lgw input[type="text"] { width: 100%; padding: 3px 5px; box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb), .35); }
+    .lgw .lgw-inset { border: 1px solid rgba(var(--lg-accent-rgb), .55); background: var(--lg-bg); padding: 5px 6px; box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb), .25); }
+    .lgw .lgw-muted { color: var(--lg-muted); font-size: 12px; }
+    html:not([data-skin="win"]) .lg-wc { display: none; }
+    
+
+    /* Widgets de imágenes y separadores: explícitamente SIN marco */
+    .widget.Image,
+    .widget.Image .widget-content,
+    .widget.Image img,
+    html[data-theme="pixel"] .widget.Image,
+    html[data-theme="pixel"] .widget.Image .widget-content,
+    html[data-theme="pixel"] .widget.Image img,
+    .widget.HTML:has(> .widget-content > img:only-child),
+    .widget.HTML:has(> .widget-content > a:only-child > img:only-child),
+    .widget.Text,
+    .widget.Text .widget-content,
+    .widget.Followers,
+    .widget.Followers .widget-content,
+    .widget.FeaturedPost,
+    .widget.FeaturedPost .widget-content,
+    #Image3, #Image8, #Image11, #Image45,
+    #HTML26, #HTML44, #HTML50, #HTML28, #HTML29, #HTML15, #HTML36,
+    #HTML62, #HTML27, #HTML38, #HTML34, #HTML39, #HTML42, #HTML59 {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
 
     /* Ocultar cabeceras internas duplicadas (el título vive únicamente en el marco - y x) */
     html[data-skin="win"] .sidebar .widget .vp-sys-header,
@@ -3804,173 +3796,6 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     /* Separadores decorativos respiran sin ruido visual */
     .sidebar .widget.Text { opacity: 0.65; margin: 6px 0 !important; text-align: center; }
 
-    /* Entradas como ventanas pulidas */
-    html[data-skin="win"] .post-outer {
-      box-shadow: 5px 5px 0 rgba(var(--lg-accent-rgb), 0.2) !important;
-      padding: 18px 20px !important;
-      margin-bottom: 22px !important;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    html[data-skin="win"] .post-outer:hover {
-      box-shadow: 6px 6px 0 rgba(var(--lg-bright-rgb), 0.26) !important;
-    }
-    html[data-skin="win"] h3.post-title {
-      display: block; margin: 0 0 12px 0 !important; padding: 6px 10px !important; font-size: 14.5px !important;
-      background: var(--lg-surface, #0d0b0e) !important;
-      border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.6) !important;
-    }
-    html[data-skin="win"] h3.post-title::after { content: "-  x"; font-family: 'Courier New', Consolas, monospace; font-weight: 700; float: right; font-size: 11px; letter-spacing: 2px; opacity: 0.85; }
-    .post-body { line-height: 1.65 !important; }
-    .post-footer { margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(var(--lg-accent-rgb), 0.35); }
-
-    /* Cabecera como ventana */
-    html[data-skin="win"] .header-outer::before {
-      content: "c:\\lostgirl\\home"; display: block; padding: 4px 10px; font: 700 11.5px/18px var(--lg-font); color: var(--lg-text);
-      background: var(--lg-surface, #0d0b0e);
-      border-bottom: 1px solid rgba(var(--lg-accent-rgb), 0.6);
-    }
-    html[data-skin="win"] .footer-outer .widget:not(.Text):not(.Image) { border: 1px solid rgba(var(--lg-accent-rgb), 0.55); box-shadow: 4px 4px 0 rgba(var(--lg-accent-rgb), 0.16); }
-
-    /* Scrollbar oscuro, selección y etiqueta legible en menú flotante */
-    ::selection { background: var(--lg-bright, #ffffff); color: #000000; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #050507; }
-    ::-webkit-scrollbar-thumb { background: rgba(var(--lg-accent-rgb), 0.75); border: 1px solid #000000; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--lg-bright, #ffffff); }
-    .roo-nav-label {
-      background: rgba(5, 5, 7, 0.92) !important;
-      border: 1px solid rgba(var(--lg-accent-rgb), 0.75) !important;
-      padding: 3px 8px !important;
-      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8) !important;
-    }
-
-    /* Preferencias del panel de control */
-    html[data-crt="off"][data-theme="pixel"] body::before { display: none !important; }
-    html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
-    html[data-motion="off"] #rooSnowCanvas { display: none !important; }
-    @keyframes lgTextGlitch {
-      0%, 92%, 100% { text-shadow: none; transform: none; }
-      94% { text-shadow: 2px 0 rgba(255,0,60,.7), -2px 0 rgba(0,200,255,.7); transform: translateX(1px); }
-      97% { text-shadow: -2px 0 rgba(255,0,60,.7), 2px 0 rgba(0,200,255,.7); transform: translateX(-1px); }
-    }
-    html[data-glitch="on"] h3.post-title a, html[data-glitch="on"] .sidebar .widget > h2.title .lg-wt { animation: lgTextGlitch 4s steps(1) infinite; display: inline-block; }
-
-    /* Base común de los widgets nuevos */
-    .lgw { width: 190px; margin: 10px auto; font: 13px/1.35 var(--lg-font); color: var(--lg-text); box-sizing: border-box; text-align: left; }
-    html:not([data-skin="win"]) .lgw { border: 2px solid var(--lg-accent); background: var(--lg-surface-alt); padding: 8px; box-shadow: 0 0 12px rgba(var(--lg-accent-rgb), 0.35); }
-    .lgw button, .lgw input[type="text"] { font: inherit; color: var(--lg-text); background: var(--lg-bg); border: 1px solid var(--lg-accent); border-radius: 0; box-sizing: border-box; }
-    .lgw button { cursor: pointer; padding: 3px 8px; }
-    .lgw button:hover:not(:disabled), .lgw button:focus-visible { background: var(--lg-bright); color: var(--lg-bg); }
-    .lgw button:disabled { opacity: .55; cursor: default; }
-    .lgw input[type="text"] { width: 100%; padding: 3px 5px; box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb), .35); }
-    .lgw .lgw-inset { border: 1px solid rgba(var(--lg-accent-rgb), .55); background: var(--lg-bg); padding: 5px 6px; box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb), .25); }
-    .lgw .lgw-muted { color: var(--lg-muted); font-size: 12px; }
-    html:not([data-skin="win"]) .lg-wc { display: none; }
-
-    /* ==========================================================================
-       SKIN v4 — acabado profesional: ventanas unificadas, sin marcos duplicados
-       ========================================================================== */
-    /* 1) Barras internas decorativas (redundantes con la barra de título de la ventana) */
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.lg-sep):has(> h2.title) :is(.archive-sys-header,.vp-sys-header,.prt-sys-header,.roo-timer-header-bar,.roo-audio-header,.roo-update-header,.roo-fixation-header,.roo-card-header,.guestbook-sys-header,.roo-sub-header,.arcade-sys-header,.gacha-sys-header,.pet-sys-header,.alma-quiz-header,.roo-mood-header,.roo-about-header-bar,.feed-sys-header,.roo-admin-header-bar,.roo-player-header-bar,.chat-sys-header,.main-guy-header,.ig-sys-header,.multi-sys-header,.moodexe-header,.poll-pure-header,.rabbit-sys-header,.quote-sys-header,.link-sys-header,.roo-recommend-header,.save-sys-header,.multi-sys-header-top,.roo-ws-header,.roo-stats-header) { display: none !important; }
-    /* 2) Marcos y brillos duplicados: la ventana ya es el marco */
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.lg-sep):has(> h2.title) .widget-content > :is(.roo-archive-box,.roo-blogroll-widget,.vp-outer-container,.prt-widget,.roo-timer-system,.roo-audio-log-widget,.roo-update-widget,.roo-fixation-widget,.roo-card-box,.roo-guestbook-widget,.roo-subscribe-wrapper,.roo-outer-container,.roo-paint-widget,.roo-mood-widget,.roo-about-system,.roo-twitter-widget,.roo-admin-system,.roo-music-widget,.roo-chat-widget,.roo-padlet-widget-container,.roo-cyber-window,.moodexe-container,.poll-pure-container,.roo-quote-widget,.roo-save-widget,.roo-recommend-widget,.roo-ws-widget,.roo-stats-widget,.roo-search-widget,.roo-recent-posts-widget,.roo-random-post-widget,.roo-hanging-widget,.roo-trigger-container,.lg-save-widget,.lg-dialog-widget) {
-      border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; margin: 8px auto !important;
-    }
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.lg-sep) > .widget-content { padding: 2px 0 4px; }
-    /* 3) Separadores decorativos (títulos tipo ──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──) no son ventanas */
-    html[data-skin="win"] .sidebar .widget.lg-sep { border: 0 !important; background: transparent !important; box-shadow: none !important; margin: 0 0 6px !important; }
-    html[data-skin="win"][data-theme] .sidebar .widget.lg-sep > h2.title { background: none !important; border: 0 !important; justify-content: center !important; text-align: center !important; padding: 0 !important; }
-    /* 4) Pestañas de la cinta de assets en 2 columnas (4 botones) */
-    .roo-archive-tabs { grid-template-columns: repeat(2, 1fr) !important; }
-    /* 5) Detalles de acabado */
-    html[data-skin="win"] .sidebar .widget a { text-underline-offset: 2px; }
-    html[data-skin="win"] .sidebar .widget-content img { max-width: 100%; }
-    html[data-skin="win"] .sidebar .widget:not(.Text):hover { box-shadow: 3px 3px 0 rgba(var(--lg-bright-rgb), 0.28) !important; }
-    @media (max-width: 768px) {
-      html[data-skin="win"] .sidebar .widget:not(.Text):not(.Followers) { margin-bottom: 10px !important; }
-    }
-    :root {
-      --lg-m-drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h24v2H0zM2 2h2v5H2zM1 7h4v3H1zM10 2h2v2H10zM9 4h4v2H9zM17 2h2v6H17zM16 8h4v2H16zM21 2h1v2H21z'/%3E%3C/svg%3E");
-      --lg-m-splat-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M10 2h3v1H10zM10 3h3v1H10zM2 4h3v1H2zM6 4h7v1H6zM3 5h9v1H3zM4 6h9v1H4zM4 7h9v1H4zM4 8h12v1H4zM4 9h12v1H4zM4 10h9v1H4zM3 11h1v1H3zM5 11h7v1H5zM3 12h2v1H3zM6 12h5v1H6zM12 12h2v1H12zM8 13h2v1H8zM11 13h4v1H11zM8 14h2v1H8zM11 14h4v1H11zM8 15h6v1H8z'/%3E%3C/svg%3E");
-      --lg-m-splat-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' shape-rendering='crispEdges'%3E%3Cpath d='M10 5h2v1H10zM10 6h2v1H10zM21 6h5v1H21zM6 7h2v1H6zM17 7h10v1H17zM7 8h1v1H7zM14 8h13v1H14zM5 9h2v1H5zM13 9h15v1H13zM5 10h1v1H5zM11 10h19v1H11zM10 11h21v1H10zM10 12h21v1H10zM9 13h23v1H9zM8 14h25v1H8zM8 15h25v1H8zM8 16h25v1H8zM7 17h27v1H7zM7 18h27v1H7zM7 19h27v1H7zM3 20h31v1H3zM36 20h4v1H36zM2 21h32v1H2zM35 21h5v1H35zM2 22h38v1H2zM1 23h39v1H1zM1 24h39v1H1zM1 25h39v1H1zM1 26h39v1H1zM1 27h39v1H1zM2 28h38v1H2zM4 29h4v1H4zM10 29h30v1H10zM11 30h19v1H11zM31 30h8v1H31zM13 31h17v1H13zM31 31h8v1H31zM14 32h16v1H14zM31 32h7v1H31zM17 33h14v1H17zM33 33h4v1H33zM22 34h9v1H22zM22 35h8v1H22zM21 36h9v1H21zM21 37h2v1H21zM24 37h5v1H24z'/%3E%3C/svg%3E");
-      --lg-m-splat-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' shape-rendering='crispEdges'%3E%3Cpath d='M14 5h4v1H14zM12 6h7v1H12zM10 7h10v1H10zM9 8h11v1H9zM8 9h12v1H8zM7 10h13v1H7zM6 11h15v1H6zM27 11h11v1H27zM6 12h15v1H6zM24 12h17v1H24zM52 12h2v1H52zM6 13h15v1H6zM22 13h21v1H22zM52 13h1v1H52zM6 14h39v1H6zM6 15h40v1H6zM55 15h5v1H55zM6 16h41v1H6zM53 16h9v1H53zM7 17h41v1H7zM51 17h12v1H51zM7 18h42v1H7zM51 18h13v1H51zM8 19h56v1H8zM10 20h54v1H10zM12 21h52v1H12zM12 22h52v1H12zM11 23h53v1H11zM11 24h53v1H11zM11 25h53v1H11zM12 26h52v1H12zM11 27h53v1H11zM11 28h52v1H11zM11 29h51v1H11zM10 30h51v1H10zM8 31h54v1H8zM7 32h55v1H7zM6 33h57v1H6zM6 34h57v1H6zM6 35h57v1H6zM6 36h57v1H6zM6 37h57v1H6zM6 38h57v1H6zM6 39h57v1H6zM7 40h56v1H7zM8 41h54v1H8zM10 42h51v1H10zM14 43h46v1H14zM14 44h37v1H14zM53 44h5v1H53zM15 45h35v1H15zM16 46h33v1H16zM17 47h31v1H17zM18 48h29v1H18zM19 49h27v1H19zM20 50h26v1H20zM22 51h28v1H22zM24 52h17v1H24zM43 52h8v1H43zM25 53h13v1H25zM43 53h8v1H43zM23 54h9v1H23zM42 54h10v1H42zM22 55h11v1H22zM42 55h10v1H42zM21 56h12v1H21zM42 56h10v1H42zM21 57h13v1H21zM43 57h8v1H43zM20 58h14v1H20zM44 58h7v1H44zM20 59h15v1H20zM45 59h4v1H45zM20 60h15v1H20zM20 61h15v1H20zM20 62h14v1H20zM21 63h13v1H21z'/%3E%3C/svg%3E");
-      --lg-m-skull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1H2zM1 1h6v1H1zM1 2h1v2H1zM3 2h2v2H3zM6 2h1v2H6zM1 4h6v1H1zM2 5h4v1H2zM2 6h1v1H2zM4 6h1v1H4z'/%3E%3C/svg%3E");
-      --lg-m-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h4v1H2zM1 3h1v2H1zM6 3h1v2H6zM3 3h2v2H3zM2 5h4v1H2z'/%3E%3C/svg%3E");
-    }
-
-    /* ==========================================================================
-       SKIN v5 — PIXEL + TERROR: goteo, salpicaduras, costuras, calaveras y viñeta
-       (todo con máscaras: toma el color de la paleta activa: B/N, sangre o fósforo)
-       Se apaga con la casilla "sangre y goteo" de control_panel.exe
-       ========================================================================== */
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep) > h2.title,
-    html[data-skin="win"][data-gore="on"] h3.post-title { position: relative; overflow: visible !important; }
-    /* goteo bajo cada barra de título */
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep) > h2.title::before,
-    html[data-skin="win"][data-gore="on"] h3.post-title::before,
-    html[data-skin="win"][data-gore="on"] .header-outer::after {
-      content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 15px; z-index: 3; pointer-events: none;
-      background: var(--lg-bright); opacity: .6;
-      -webkit-mask: var(--lg-m-drip) repeat-x 0 0 / 36px 15px; mask: var(--lg-m-drip) repeat-x 0 0 / 36px 15px;
-    }
-    html[data-skin="win"][data-gore="on"] .header-outer::after { top: auto; bottom: -38px; height: 40px; opacity: .8; -webkit-mask-size: 96px 40px; mask-size: 96px 40px; z-index: 11; }
-    /* salpicadura en la esquina de cada barra de título */
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep) > h2.title::after,
-    html[data-skin="win"][data-gore="on"] h3.post-title::after {
-      /* (en las entradas se reutiliza el ::after para los botones; ver más abajo) */
-    }
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep) > h2.title::after {
-      content: ""; position: absolute; right: 44px; top: -4px; width: 26px; height: 26px; pointer-events: none; z-index: 1;
-      background: var(--lg-bright); opacity: .85;
-      -webkit-mask: var(--lg-m-splat-s) no-repeat center / contain; mask: var(--lg-m-splat-s) no-repeat center / contain;
-    }
-    /* icono pixel (calavera / ojo) antes del título */
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep) > h2.title .lg-wt::before {
-      content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
-      background: var(--lg-bright);
-      -webkit-mask: var(--lg-m-skull) no-repeat center / contain; mask: var(--lg-m-skull) no-repeat center / contain;
-    }
-    html[data-skin="win"][data-gore="on"] h3.post-title a::before {
-      content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px;
-      background: var(--lg-bright);
-      -webkit-mask: var(--lg-m-eye) no-repeat center / contain; mask: var(--lg-m-eye) no-repeat center / contain;
-    }
-    /* costuras (puntadas) en el borde interior de las ventanas */
-    html[data-skin="win"][data-gore="on"] .sidebar .widget:not(.Text):not(.lg-sep):not(.Followers),
-    html[data-skin="win"][data-gore="on"] .post-outer { outline: 1px dashed rgba(var(--lg-accent-rgb), .28); outline-offset: -5px; }
-    /* tramado de puntos sutil en el cuerpo de las ventanas (estilo escritorio retro) */
-    html[data-skin="win"] .sidebar .widget:not(.Text):not(.lg-sep) > .widget-content {
-      background-image: repeating-conic-gradient(rgba(255,255,255,.025) 0 25%, transparent 0 50%); background-size: 4px 4px;
-    }
-    /* viñeta oscura + salpicaduras fijas en las esquinas */
-    html[data-theme="pixel"][data-crt="on"] body::after {
-      content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
-      box-shadow: inset 0 0 160px rgba(0, 0, 0, .9), inset 0 0 40px rgba(0, 0, 0, .6);
-    }
-    #lgBlood { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    html:not([data-gore="on"]) #lgBlood { display: none; }
-    #lgBlood i { position: absolute; display: block; background: var(--lg-bright); opacity: .22;
-      -webkit-mask: var(--lg-m-splat-l) no-repeat center / contain; mask: var(--lg-m-splat-l) no-repeat center / contain; }
-    #lgBlood i:nth-child(1) { width: 300px; height: 300px; right: -70px; bottom: -80px; }
-    #lgBlood i:nth-child(2) { width: 190px; height: 190px; left: -60px; bottom: 12%; opacity: .14; transform: scaleX(-1) rotate(20deg); }
-    #lgBlood i:nth-child(3) { width: 140px; height: 140px; right: 6%; top: -50px; opacity: .12; transform: rotate(160deg); }
-    /* entradas: puntos de ventana y etiquetas tipo [tag] */
-    html[data-skin="win"] h3.post-title::after { content: "● ● ●" !important; letter-spacing: 2px !important; font-size: 9px !important; opacity: .85 !important; }
-    html[data-skin="win"] .post-labels a { display: inline-block; margin: 0 4px 4px 0; padding: 0 6px; border: 1px solid rgba(var(--lg-accent-rgb), .75); color: var(--lg-text) !important; text-decoration: none !important; font-size: 11px; line-height: 18px; }
-    html[data-skin="win"] .post-labels a::before { content: "["; opacity: .6; margin-right: 2px; }
-    html[data-skin="win"] .post-labels a::after { content: "]"; opacity: .6; margin-left: 2px; }
-    html[data-skin="win"] .post-labels a:hover { background: var(--lg-bright); color: var(--lg-bg) !important; }
-    /* currently.exe: etiquetas con el color de acento */
-    .lgw .lg-now-k { color: var(--lg-bright); }
-    /* lista de pendientes */
-    .lg-todo li { list-style: none; position: relative; padding: 2px 0 2px 16px; }
-    .lg-todo li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; background: var(--lg-bright);
-      -webkit-mask: var(--lg-m-skull) no-repeat center / contain; mask: var(--lg-m-skull) no-repeat center / contain; }
-    .lg-todo li.done { text-decoration: line-through; opacity: .5; }
-    .lg-todo li.done::before { opacity: .4; }
-    html[data-motion="off"] #lgBlood i { transition: none; }
-    @media (max-width: 768px) { #lgBlood { display: none; } }
-    
     /* ==========================================================================
        MYSTIC MESSENGER SPACESHIP (COLUMNA CENTRAL) + GUESTBOOK EMBEBIDO DRAGEABLE
        ========================================================================== */
@@ -4277,7 +4102,6 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       color: #000000 !important;
     }
 
-    
     /* ==========================================================================
        PULIDO FINAL: SIN DOBLE MARCO, SIN GOTITAS/MANCHAS, CARPETAS SOLO IMAGEN,
        OPCIONES MENÚ JACK Y POP-UPS DRAGEABLES
@@ -4848,668 +4672,6 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       opacity: 1 !important;
     }
 
-    
-    /* ==========================================================================
-       REDISEÑO HÍBRIDO: CRYB4BY.MOE × LOST GIRL (WIN98 CRT MONOCROMO OSCURO)
-       Aplicado exclusivamente sobre html[data-theme="pixel"]
-       ========================================================================== */
-    html[data-theme="pixel"] {
-      --cb-bg: #070709;
-      --cb-win: #111115;
-      --cb-inset: #060608;
-      --cb-bar-a: #16161b;
-      --cb-bar-b: #2c2c35;
-      --cb-hi: #80808b;
-      --cb-mid: #474752;
-      --cb-lo: #0e0e12;
-      --cb-text: #d8d8e0;
-      --cb-muted: #8f8f9b;
-      --cb-bright: #ffffff;
-
-      --lg-bg: var(--cb-bg);
-      --lg-panel: var(--cb-win);
-      --lg-surface: var(--cb-bar-a);
-      --lg-surface-alt: var(--cb-inset);
-      --lg-text: var(--cb-text);
-      --lg-muted: var(--cb-muted);
-      --lg-accent: var(--cb-mid);
-      --lg-accent-rgb: 140, 140, 155;
-      --lg-bright: var(--cb-bright);
-      --lg-bright-rgb: 255, 255, 255;
-      --lg-link: #c4c4d0;
-      --lg-link-hover: #ffffff;
-    }
-
-    /* Armonización para paletas alternativas dentro del modo Pixel */
-    html[data-theme="pixel"][data-palette="blood"] {
-      --cb-bg: #070305;
-      --cb-win: #15090d;
-      --cb-inset: #080204;
-      --cb-bar-a: #1c090e;
-      --cb-bar-b: #441621;
-      --cb-hi: #a9475a;
-      --cb-mid: #6d2633;
-      --cb-lo: #090204;
-      --cb-text: #f1cfd5;
-      --cb-muted: #b87e88;
-      --cb-bright: #ff445e;
-      --lg-bg: var(--cb-bg);
-      --lg-panel: var(--cb-win);
-      --lg-surface: var(--cb-bar-a);
-      --lg-surface-alt: var(--cb-inset);
-      --lg-text: var(--cb-text);
-      --lg-muted: var(--cb-muted);
-      --lg-accent: var(--cb-mid);
-      --lg-accent-rgb: 220, 65, 90;
-      --lg-bright: var(--cb-bright);
-      --lg-bright-rgb: 255, 68, 94;
-      --lg-link: #ff8899;
-      --lg-link-hover: #ffffff;
-    }
-    html[data-theme="pixel"][data-palette="green"] {
-      --cb-bg: #030905;
-      --cb-win: #0a140d;
-      --cb-inset: #040b06;
-      --cb-bar-a: #0c1a10;
-      --cb-bar-b: #1b3d25;
-      --cb-hi: #4fb86d;
-      --cb-mid: #27683a;
-      --cb-lo: #020603;
-      --cb-text: #b7f5c6;
-      --cb-muted: #6eb983;
-      --cb-bright: #4dff7c;
-      --lg-bg: var(--cb-bg);
-      --lg-panel: var(--cb-win);
-      --lg-surface: var(--cb-bar-a);
-      --lg-surface-alt: var(--cb-inset);
-      --lg-text: var(--cb-text);
-      --lg-muted: var(--cb-muted);
-      --lg-accent: var(--cb-mid);
-      --lg-accent-rgb: 77, 255, 124;
-      --lg-bright: var(--cb-bright);
-      --lg-bright-rgb: 77, 255, 124;
-      --lg-link: #8affaa;
-      --lg-link-hover: #ffffff;
-    }
-
-    /* 1. VIEWPORT & SCROLLBAR WIN98 METÁLICO OSCURO */
-    html[data-theme="pixel"] body {
-      background-color: var(--cb-bg) !important;
-      background-image:
-        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 72%),
-        radial-gradient(ellipse 75% 45% at 50% 100%, rgba(0, 0, 0, 0.8), transparent 75%),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px) !important;
-      background-size: auto, auto, auto !important;
-      background-attachment: fixed !important;
-      color: var(--cb-text) !important;
-    }
-    html[data-theme="pixel"] ::-webkit-scrollbar {
-      width: 14px;
-      height: 14px;
-    }
-    html[data-theme="pixel"] ::-webkit-scrollbar-track {
-      background-color: #0b0b0e;
-      background-image: repeating-conic-gradient(#17171d 0% 25%, #0c0c10 0% 50%);
-      background-size: 4px 4px;
-      border-left: 1px solid var(--cb-mid);
-    }
-    html[data-theme="pixel"] ::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, var(--cb-bar-b), var(--cb-bar-a));
-      border-top: 2px solid var(--cb-hi);
-      border-left: 2px solid var(--cb-hi);
-      border-right: 2px solid var(--cb-lo);
-      border-bottom: 2px solid var(--cb-lo);
-      border-radius: 0;
-    }
-    html[data-theme="pixel"] ::-webkit-scrollbar-thumb:hover {
-      background: var(--cb-mid);
-    }
-
-    /* 2. VENTANA PRINCIPAL (.content-outer) + BARRA SUPERIOR c:\lost_girl\home */
-    html[data-theme="pixel"] .content-outer {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      box-shadow:
-        0 0 0 1px #000000,
-        10px 12px 28px rgba(0, 0, 0, 0.92),
-        0 0 42px rgba(255, 255, 255, 0.04) !important;
-      animation: none !important;
-      transition: max-width 0.2s ease, width 0.2s ease;
-    }
-    html[data-theme="pixel"] .content-outer.lg-cb-wide {
-      max-width: 1260px !important;
-      width: calc(100vw - 36px) !important;
-    }
-    html[data-theme="pixel"] .content-inner {
-      padding: 8px !important;
-      background: var(--cb-win) !important;
-    }
-
-    .lg-cb-appbar {
-      display: none;
-    }
-    html[data-theme="pixel"] .lg-cb-appbar {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      height: 24px !important;
-      padding: 2px 4px 2px 7px !important;
-      margin: 2px 2px 0 2px !important;
-      background: linear-gradient(90deg, var(--cb-bar-a) 0%, var(--cb-bar-b) 55%, var(--cb-bar-a) 100%) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      color: var(--cb-bright) !important;
-      font-family: var(--lg-font) !important;
-      font-size: 12px !important;
-      letter-spacing: 0.8px !important;
-      user-select: none !important;
-      box-sizing: border-box !important;
-    }
-    .lg-cb-app-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .lg-cb-app-path {
-      color: var(--cb-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lg-cb-app-btns {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      flex: none;
-    }
-    .lg-cb-winbtn {
-      width: 17px !important;
-      height: 16px !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: var(--cb-win) !important;
-      color: var(--cb-bright) !important;
-      border-top: 1px solid var(--cb-hi) !important;
-      border-left: 1px solid var(--cb-hi) !important;
-      border-right: 1px solid var(--cb-lo) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      font-family: 'Courier New', monospace !important;
-      font-size: 11px !important;
-      font-weight: bold !important;
-      line-height: 1 !important;
-      cursor: pointer !important;
-    }
-    .lg-cb-winbtn:hover,
-    .lg-cb-winbtn:focus-visible {
-      background: var(--cb-bar-b) !important;
-      color: #ffffff !important;
-    }
-    .lg-cb-winbtn:active {
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-    }
-    .lg-cb-toast {
-      position: fixed;
-      top: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2147483640;
-      background: var(--cb-inset);
-      color: var(--cb-bright);
-      border-top: 2px solid var(--cb-hi);
-      border-left: 2px solid var(--cb-hi);
-      border-right: 2px solid var(--cb-lo);
-      border-bottom: 2px solid var(--cb-lo);
-      padding: 5px 14px;
-      font-family: var(--lg-font);
-      font-size: 12.5px;
-      letter-spacing: 1px;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-    }
-
-    /* 3. BANNER ATMOSFÉRICO + WATERMARK ECHO + QUOTE STRIP */
-    html[data-theme="pixel"] .header-outer {
-      position: relative !important;
-      border-top: 2px solid var(--cb-lo) !important;
-      border-left: 2px solid var(--cb-lo) !important;
-      border-right: 2px solid var(--cb-hi) !important;
-      border-bottom: 2px solid var(--cb-hi) !important;
-      border-radius: 0 !important;
-      margin: 0 0 6px 0 !important;
-      min-height: 162px !important;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
-        radial-gradient(ellipse 68% 75% at 72% 45%, rgba(255, 255, 255, 0.12), transparent 68%),
-        radial-gradient(ellipse 50% 60% at 22% 55%, rgba(255, 255, 255, 0.05), transparent 70%),
-        linear-gradient(180deg, #16161b 0%, #09090c 58%, #040406 100%) !important;
-      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.85) !important;
-      overflow: hidden !important;
-      animation: none !important;
-    }
-    html[data-theme="pixel"] .content-outer.lg-cb-minimized .header-outer {
-      display: none !important;
-    }
-    .lg-cb-echo {
-      display: none;
-    }
-    html[data-theme="pixel"] .lg-cb-echo {
-      display: block !important;
-      position: absolute !important;
-      left: 26px !important;
-      top: 12px !important;
-      font-family: var(--lg-title-font) !important;
-      font-size: 38px !important;
-      line-height: 0.92 !important;
-      letter-spacing: 5px !important;
-      color: rgba(255, 255, 255, 0.065) !important;
-      text-transform: lowercase !important;
-      pointer-events: none !important;
-      user-select: none !important;
-      white-space: pre !important;
-      z-index: 1 !important;
-    }
-    html[data-theme="pixel"] .lg-pixel-banner {
-      position: relative !important;
-      z-index: 2 !important;
-    }
-    html[data-theme="pixel"] .lg-pixel-banner-note {
-      background: rgba(6, 6, 8, 0.88) !important;
-      border-top: 1px solid var(--cb-hi) !important;
-      border-left: 1px solid var(--cb-hi) !important;
-      border-right: 1px solid var(--cb-lo) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      color: var(--cb-text) !important;
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.7) !important;
-    }
-    html[data-theme="pixel"] .lg-pixel-banner-title {
-      color: var(--cb-bright) !important;
-      text-shadow:
-        2px 2px 0 #000000,
-        5px 5px 0 var(--cb-bar-b),
-        0 0 22px rgba(var(--lg-bright-rgb), 0.32) !important;
-    }
-
-    .lg-cb-quote-bar {
-      display: none;
-    }
-    html[data-theme="pixel"] .lg-cb-quote-bar {
-      display: block !important;
-      background: #040406 !important;
-      border-top: 1px solid var(--cb-mid) !important;
-      border-bottom: 1px solid var(--cb-mid) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      color: var(--cb-muted) !important;
-      font-family: var(--lg-font) !important;
-      font-size: 12px !important;
-      letter-spacing: 1.4px !important;
-      text-align: center !important;
-      padding: 4px 10px !important;
-      margin: 0 0 8px 0 !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-    html[data-theme="pixel"] .lg-cb-quote-bar:hover {
-      background: var(--cb-inset) !important;
-      color: var(--cb-bright) !important;
-    }
-
-    /* 4. FONDO CHECKERBOARD DE SIDEBARS (ESTILO crybaby.moe) */
-    html[data-theme="pixel"] .column-left-inner,
-    html[data-theme="pixel"] .column-right-inner {
-      background-color: #09090c !important;
-      background-image: repeating-conic-gradient(#121218 0% 25%, #09090c 0% 50%) !important;
-      background-size: 16px 16px !important;
-      padding: 6px !important;
-      border: 1px solid var(--cb-lo) !important;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75) !important;
-      box-sizing: border-box !important;
-    }
-    html[data-theme="pixel"] .column-center-inner {
-      padding: 0 4px !important;
-    }
-
-    /* 5. REMODELADO DE WIDGETS: VENTANAS WIN98 OSCURAS CON BISEL 3D Y SIN DOBLE MARCO */
-    html[data-theme="pixel"][data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image):not(#HTML47):not(#HTML37):not(#HTML83):not(#FeaturedPost1):not(#HTML2):not(#HTML73):not(#HTML44):not(#HTML28):not(#HTML50):not(#HTML29):not(#HTML15):not(#HTML36):not(#HTML26):not(#HTML27):not(#HTML34):not(#HTML39):not(#HTML38):not(#HTML42):not(#HTML62):not(#HTML24) {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.75) !important;
-      margin: 0 0 12px 0 !important;
-      padding: 2px !important;
-      box-sizing: border-box !important;
-    }
-    html[data-theme="pixel"][data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image):not(#HTML47):not(#HTML37):not(#HTML83):not(#FeaturedPost1):not(#HTML2):not(#HTML73):not(#HTML44):not(#HTML28):not(#HTML50):not(#HTML29):not(#HTML15):not(#HTML36):not(#HTML26):not(#HTML27):not(#HTML34):not(#HTML39):not(#HTML38):not(#HTML42):not(#HTML62):not(#HTML24) > h2.title {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      min-height: 21px !important;
-      padding: 2px 4px 2px 7px !important;
-      margin: 0 0 3px 0 !important;
-      background: linear-gradient(90deg, var(--cb-bar-a) 0%, var(--cb-bar-b) 100%) !important;
-      border: none !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      color: var(--cb-bright) !important;
-      font: 700 11.5px/16px var(--lg-font) !important;
-      letter-spacing: 0.6px !important;
-      text-align: left !important;
-    }
-    html[data-theme="pixel"][data-skin="win"] .sidebar .widget:not(.Text):not(.Followers):not(.Image):not(#HTML47):not(#HTML37):not(#HTML83):not(#FeaturedPost1):not(#HTML2):not(#HTML73):not(#HTML44):not(#HTML28):not(#HTML50):not(#HTML29):not(#HTML15):not(#HTML36):not(#HTML26):not(#HTML27):not(#HTML34):not(#HTML39):not(#HTML38):not(#HTML42):not(#HTML62):not(#HTML24) > .widget-content {
-      background: var(--cb-inset) !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-      padding: 7px 6px !important;
-      color: var(--cb-text) !important;
-      background-image: none !important;
-    }
-    html[data-theme="pixel"] .lg-wc button {
-      width: 15px !important;
-      height: 15px !important;
-      background: var(--cb-win) !important;
-      color: var(--cb-bright) !important;
-      border-top: 1px solid var(--cb-hi) !important;
-      border-left: 1px solid var(--cb-hi) !important;
-      border-right: 1px solid var(--cb-lo) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-    }
-    html[data-theme="pixel"] .lg-wc button:hover {
-      background: var(--cb-bar-b) !important;
-      color: #ffffff !important;
-    }
-
-    /* 6. NAVEGACIÓN TIPO CARPETA CON FLECHA DE ACCESO DIRECTO WIN98 (cryb4by's favorite pages) */
-    html[data-theme="pixel"] #lgFolderNav .lg-ftabs {
-      border-bottom: 2px solid var(--cb-mid) !important;
-    }
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab {
-      background: var(--cb-mid) !important;
-      overflow: visible !important;
-    }
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab::before {
-      background: var(--cb-bar-a) !important;
-    }
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab::after {
-      content: "↗";
-      position: absolute;
-      left: 3px;
-      bottom: 1px;
-      width: 9px;
-      height: 9px;
-      background: #e8e8ee;
-      color: #000000;
-      border: 1px solid #000000;
-      font-family: monospace;
-      font-size: 8px;
-      line-height: 8px;
-      text-align: center;
-      pointer-events: none;
-      z-index: 3;
-    }
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab:hover,
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab.active,
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab.lg-active {
-      background: var(--cb-bright) !important;
-    }
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab:hover::before,
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab.active::before,
-    html[data-theme="pixel"] #lgFolderNav a.lg-ftab.lg-active::before {
-      background: var(--cb-bar-b) !important;
-    }
-
-    /* 7. ENTRADAS (.post-outer), FECHAS, BUSCADOR Y BOTONES BISELADOS */
-    html[data-theme="pixel"] .date-header {
-      background: var(--cb-inset) !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-      padding: 2px 8px !important;
-    }
-    html[data-theme="pixel"] .date-header span {
-      background: transparent !important;
-      border: none !important;
-      color: var(--cb-muted) !important;
-      font-size: 12px !important;
-      letter-spacing: 1.5px !important;
-    }
-    html[data-theme="pixel"] .post-outer {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.72) !important;
-      padding: 3px !important;
-      margin-bottom: 16px !important;
-      animation: none !important;
-    }
-    html[data-theme="pixel"] h3.post-title {
-      background: linear-gradient(90deg, var(--cb-bar-a) 0%, var(--cb-bar-b) 100%) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      padding: 5px 10px !important;
-      margin: 0 0 4px 0 !important;
-    }
-    html[data-theme="pixel"] h3.post-title a,
-    html[data-theme="pixel"] h3.post-title a:visited {
-      color: var(--cb-bright) !important;
-    }
-    html[data-theme="pixel"] .post-body {
-      background: var(--cb-bg) !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-      padding: 12px 14px !important;
-      color: #dcdce4 !important;
-      line-height: 1.56 !important;
-    }
-    html[data-theme="pixel"] .post-footer {
-      background: var(--cb-win) !important;
-      border-top: 1px dashed var(--cb-mid) !important;
-      padding: 6px 10px !important;
-      margin-top: 4px !important;
-      color: var(--cb-muted) !important;
-    }
-
-    html[data-theme="pixel"] .lg-search-bar {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65) !important;
-    }
-    html[data-theme="pixel"] .lg-search-input,
-    html[data-theme="pixel"] #HTML88 select,
-    html[data-theme="pixel"] input[type="text"],
-    html[data-theme="pixel"] input[type="search"],
-    html[data-theme="pixel"] select,
-    html[data-theme="pixel"] textarea {
-      background: var(--cb-inset) !important;
-      color: var(--cb-bright) !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-      border-radius: 0 !important;
-    }
-
-    html[data-theme="pixel"] .jump-link a,
-    html[data-theme="pixel"] #blog-pager a,
-    html[data-theme="pixel"] .lg-pop-btn,
-    html[data-theme="pixel"] .lg-gb-quick-btn,
-    html[data-theme="pixel"] .lg-search-submit,
-    html[data-theme="pixel"] .lg-theme-btn,
-    html[data-theme="pixel"] .Label ul li a,
-    html[data-theme="pixel"] .post-labels a {
-      background: var(--cb-win) !important;
-      color: var(--cb-bright) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7) !important;
-    }
-    html[data-theme="pixel"] .jump-link a:hover,
-    html[data-theme="pixel"] #blog-pager a:hover,
-    html[data-theme="pixel"] .lg-pop-btn:hover,
-    html[data-theme="pixel"] .lg-gb-quick-btn:hover,
-    html[data-theme="pixel"] .lg-search-submit:hover,
-    html[data-theme="pixel"] .lg-theme-btn:hover,
-    html[data-theme="pixel"] .Label ul li a:hover,
-    html[data-theme="pixel"] .post-labels a:hover {
-      background: var(--cb-bar-b) !important;
-      color: #ffffff !important;
-    }
-
-    /* 8. WIDGETS ESPECÍFICOS REMODELADOS: SPACESHIP, PERFIL APILADO (#HTML7), DIALOGO (#HTML85) Y MODALES */
-    html[data-theme="pixel"] #lgSpaceshipWidget {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72) !important;
-      padding: 2px !important;
-    }
-    html[data-theme="pixel"] #lgSpaceshipWidget .lg-ship-head {
-      background: linear-gradient(90deg, var(--cb-bar-a) 0%, var(--cb-bar-b) 100%) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      padding: 3px 6px !important;
-    }
-    html[data-theme="pixel"] #lgSpaceshipWidget .lg-ship-title,
-    html[data-theme="pixel"] #lgSpaceshipWidget .lg-ship-stats {
-      background: transparent !important;
-      border: none !important;
-    }
-    html[data-theme="pixel"] #lgSpaceshipWidget .lg-ship-space {
-      background-color: #030306 !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-    }
-
-    /* Sub-secciones del perfil apilado (#HTML7) con estilo status.html / currently.exe */
-    html[data-theme="pixel"] .lg-stack-section {
-      margin-top: 8px !important;
-      padding: 6px !important;
-      background: var(--cb-bg) !important;
-      border-top: 1px solid var(--cb-lo) !important;
-      border-left: 1px solid var(--cb-lo) !important;
-      border-right: 1px solid var(--cb-hi) !important;
-      border-bottom: 1px solid var(--cb-hi) !important;
-    }
-    html[data-theme="pixel"] .lg-stack-label {
-      background: linear-gradient(90deg, var(--cb-bar-a), var(--cb-bar-b)) !important;
-      color: var(--cb-bright) !important;
-      padding: 2px 6px !important;
-      margin: -6px -6px 6px -6px !important;
-      text-align: left !important;
-      letter-spacing: 0.8px !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-    }
-
-    /* Caja de diálogo (#HTML85): tira CRT oscura tipo "* I always was a crybaby..." */
-    html[data-theme="pixel"] #HTML85 .lg-dialog-widget {
-      background: #020203 !important;
-      border: 2px solid var(--cb-bright) !important;
-      box-shadow: 0 0 0 2px #000000, 4px 4px 0 rgba(0, 0, 0, 0.75) !important;
-      color: var(--cb-bright) !important;
-    }
-
-    /* Todos los pop-ups y modales flotantes unificados a Win98 oscuro */
-    html[data-theme="pixel"] #lgGuestbookModal,
-    html[data-theme="pixel"] #lgUltimamenteModal,
-    html[data-theme="pixel"] #lgMiraEstoPopup,
-    html[data-theme="pixel"] .lg-float-popup,
-    html[data-theme="pixel"] #rooHudModal .roo-hud-window {
-      background: var(--cb-win) !important;
-      border-top: 2px solid var(--cb-hi) !important;
-      border-left: 2px solid var(--cb-hi) !important;
-      border-right: 2px solid var(--cb-lo) !important;
-      border-bottom: 2px solid var(--cb-lo) !important;
-      border-radius: 0 !important;
-      box-shadow: 6px 8px 22px rgba(0, 0, 0, 0.92) !important;
-      padding: 2px !important;
-    }
-    html[data-theme="pixel"] #lgGuestbookModal .lg-pop-bar,
-    html[data-theme="pixel"] #lgUltimamenteModal .lg-ult-bar,
-    html[data-theme="pixel"] #lgMiraEstoPopup .lg-mira-bar,
-    html[data-theme="pixel"] .lg-float-popup .lg-pop-bar,
-    html[data-theme="pixel"] #rooHudModal .roo-hud-bar {
-      background: linear-gradient(90deg, var(--cb-bar-a) 0%, var(--cb-bar-b) 100%) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-      padding: 4px 6px !important;
-    }
-    html[data-theme="pixel"] .lg-pop-title,
-    html[data-theme="pixel"] .lg-ult-bar-title,
-    html[data-theme="pixel"] .lg-mira-title {
-      background: transparent !important;
-      border: none !important;
-      color: var(--cb-bright) !important;
-      padding: 0 4px !important;
-    }
-    html[data-theme="pixel"] .lg-pop-close,
-    html[data-theme="pixel"] .lg-ult-close,
-    html[data-theme="pixel"] .lg-mira-close,
-    html[data-theme="pixel"] #rooHudClose {
-      background: var(--cb-win) !important;
-      color: var(--cb-bright) !important;
-      border-top: 1px solid var(--cb-hi) !important;
-      border-left: 1px solid var(--cb-hi) !important;
-      border-right: 1px solid var(--cb-lo) !important;
-      border-bottom: 1px solid var(--cb-lo) !important;
-    }
-
-    @media (max-width: 960px) {
-      html[data-theme="pixel"] .content-outer.lg-cb-wide {
-        width: 96vw !important;
-      }
-      html[data-theme="pixel"] .lg-cb-echo {
-        font-size: 24px !important;
-        left: 12px !important;
-      }
-      html[data-theme="pixel"] .column-left-inner,
-      html[data-theme="pixel"] .column-right-inner {
-        margin-bottom: 10px !important;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html[data-theme="pixel"] .content-outer,
-      html[data-theme="pixel"] .header-outer,
-      html[data-theme="pixel"] .post-outer {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-    html[data-motion="off"] .content-outer,
-    html[data-motion="off"] .header-outer,
-    html[data-motion="off"] .post-outer {
-      animation: none !important;
-      transition: none !important;
-    }
-
     /* Eliminar completamente los widgets legacy aunque Blogger los conserve en Diseño */
     #HTML59,
     .roo-findher-container,
@@ -6069,6 +5231,68 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       padding-top: 4px;
     }
 
+    /* ==========================================================================
+       ARMONIZACIÓN v3 FINAL: DIVISORES, BOTONES Y WIDGETS RECIENTES EN 1-BIT
+       ========================================================================== */
+    html[data-skin="win"] .sidebar .widget.lg-sep {
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 4px 0 !important;
+    }
+    html[data-skin="win"] .sidebar .widget.lg-sep > h2.title {
+      display: none !important;
+    }
+
+    #HTML22, #scrollBarWrapper,
+    .footer-outer .widget:has(img[src*="devils"]),
+    .footer-outer .widget:has(a[href*="devils"]) {
+      display: none !important;
+    }
+
+    .sidebar .widget button,
+    .sidebar .widget input[type="button"],
+    .sidebar .widget input[type="submit"],
+    .sidebar .widget select,
+    .post-outer button {
+      background: var(--lg-bg, #000000);
+      color: var(--lg-text, #ffffff);
+      border: 1px solid var(--lg-accent, #ffffff);
+      font-family: var(--lg-font);
+      border-radius: var(--lg-radius-sm, 0px);
+      cursor: pointer;
+    }
+    .sidebar .widget button:hover:not(:disabled),
+    .sidebar .widget input[type="button"]:hover:not(:disabled),
+    .sidebar .widget input[type="submit"]:hover:not(:disabled),
+    .post-outer button:hover:not(:disabled) {
+      background: var(--lg-bright, #ffffff);
+      color: var(--lg-bg, #000000);
+    }
+
+    html[data-theme="pixel"] .roo-demo-win,
+    html[data-theme="pixel"] .roo-live-card,
+    html[data-theme="pixel"] .roo-gh-box,
+    html[data-theme="pixel"] .lg-ooo-card,
+    html[data-theme="pixel"] .roo-igp-cap,
+    html[data-theme="pixel"] .roo-tkp-stage {
+      border-radius: 0 !important;
+      border-color: var(--lg-accent, #ffffff) !important;
+    }
+    html[data-theme="pixel"] .roo-demo-head {
+      background: var(--lg-px-stripes) !important;
+      border-bottom: 2px solid #ffffff !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="pixel"] .roo-demo-head > span:first-child {
+      background: #000000;
+      padding: 0 4px;
+    }
+    html[data-theme="pixel"] .roo-demo-pill {
+      background: #000000;
+      border-radius: 0;
+    }
     /*]]>*/
     </style>
   </head>
@@ -6358,20 +5582,20 @@ head.appendChild(script);
             <div style="text-align: center; margin-top: 10px;">
               <button type="button" id="rooRepeatTourBtn" style="background: var(--lg-surface); color: #fff; border: 1px solid var(--lg-accent); padding: 6px 12px; border-radius: var(--lg-radius-md); cursor: pointer; font-family: var(--lg-font); font-size: 10px; font-weight: bold; box-shadow: 0 2px 0 rgba(var(--lg-accent-rgb), .6); transition: all 0.2s;">
                 🔁 Repetir tour
-              </button>
-            </div>
+            +
+            </button></div>
           </div>
         </div>
         <div class="roo-comic-tail"></div>
       </div>
       <div id="rooAssistantAvatar">
-        <img src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="system assistant" loading="lazy" />
+        <a href="https://chibidoll.com" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAPD0lEQVR4AeycbYxU1RnHn7uNFnmRLFVe1a6piyjBVkRR0W6bppEogm3FD2AjpilNBBqVhrcvtR+A0JZKIrQpTQtN0Q8ttRZpSmqbglYrFV8qVpGXuALLyyJsKQJLqE7P7+z8p2fuzgyzhN05o0P43+c8z3nOvef+//c5Z+4Moc5qf6JioCZIVHKY1QSpCRIZA5FNp1YhNUEiYyCy6dQqpCZIZAxENp1ahdQEiYyByKbTPRUS2U1W03RqgkSmVk2QmiCRMRDZdGoVUhMkMgYim06tQmqCRMZAZNOpVUhNkMgYiGw61VQhedQlSZIphbzkKnKqSpBQgNGjR5vQ76KhBuRjw9wq0qM6flMXuRA9ccIkA5cMvTSP58bLBuf55ADGaHxeQqRO9BUCmZAKuYiwd98eE3bsPmAAbrECvnJoM5ZzcC78mBG1IBAIkQghEmkLVAVQH22gfix9iEObc3FOYrEiWkEgDgIhMiQPcgVVBCIAfHLVT5vxgBg+5+TctGNElIJAGMRBpEiDUADpxAF9X7zxeqMN8LGAPPKB4ljinJtr4MeGKAWBJEjFAkjFB1QCMRC28REHC+gjHzCeGG3iiMKnshhFiU4QSOIJhkABIs/UVr9ssTHqj9VGJwhEQaaeavxyEY4J2xqvGFVCLMYqiUoQVYeIg7SwnfbTffSXC4li5Q7oobyoBOGeqY7Q0i4Xr7zySi41bOeCrsH+4Uzub2xVEp0gMBWSliY29MN2oWpZt/73nM6jUH+MVRKNIFqu/vriS3Y2RIXieAWyB4QAWTd6E40gMHWm5aocYskBnO/DdzZaMaHopxKPvbfPfzHJA0Gs0ohKEMiAIBGKD+SH5CoW9pcrAGMA18LGhCgE4ekM3z1C4iELn/0AwvFpE8NXm7hAn9qhjVGAcH60oxCEiWi5op0GxAPiWKEcn5xqQjSCFCItXJboTxqaMCVRTk6hE8Ty8TcqQdICQFwmkzFIBpnmTYRKghxyBcanB7CZK4YQMS1lFRck3D9Y+yFIZGFdv0EywC8H5AqMLyYA1+omMcqZZsGcigvCrML9A4L4hY84ArFf6GnHEi8FckIwnnMyJi1A+n2HfidghtxKIQpBSt085Kqf5Sf0FZcN+yZcPdTS+WkBNC4mG40ghfYPiFq9erUnlvadI4dhCuKXG9+xMJck97RjCqLYMlYwuQeD0QjC8sSSoXuXQPcM26eQ3XbjaN++/5FV3uqAGPd94XIDipFLlciPVQDNTzYaQTQhWQRatSpL/LvP+vCsX6z3lgOiCBs3biSUB3LXv7nPpk2bZsf/tNC0j+QlRehEKwhcQfTMhxbQzH3SymQ/+q565H4TfIIOTjxyBIWrxUYtyJN/eMY+HDPN7ndLVAiECAnGD/vD9o+nDg9To29HLQjs1W1ZnasEiAfE0yBeCOm80Ne+wnLG/oXNZDJJmNPT7YoLAgF8Qci7B4SkCVh7cJh9Y8L/vzKhDdJ5hfyTO543ljxAfygAX2bqeohBfwyouCAhCYiCj0AhYRIFIX6+vvTXJ+ePuMuE/nf+wH61s95W/Svx/zBbAnBuiSMx6OPh4PqVRElBempiEIEIXE+i8PYOcRBFHGKxAuKkgRBNt8+xEP899W8vhgTgnJxD56UdE6IQJCRE7x8IFIoCyWHe8kcXmbBm+/m+Ej5z7eQwxf7yuwVeDIKhABKH6lCctnuRrOjXJswzCkEgQpXB+wfkMDmAKFfe+E17/W+P2vrWgYQ82BcuaBxnIFPXxxDjkiGX+769+98x4B13CAXg/HyFwjUQQ9alRfFTbsUFCcWgKkQQAlEtf36hBa48Zs+ebYNumGzsI4Ali2UqFOPvm560PdtftV2v/sZ6Dxjjf1NPC5AWxZ88kkPFBUnzwFOLGMQhDntk11N277330jSJgsOS9fUr2mgaQoBLh1/rffaOE0e2GNXFeRCF/YPz+4TgwEOAS1+m9rE3k1AZEAJhWCoDyxOO7dWrlw0aNIimHTx40ItDpfiAO1ARCAGcm/vL+d5+8Wc5X0sXcdoIQCcWVFoM5hJFhUAEovAkMymsRIHk3sPG24oVK7wYCAOomIapy+yFftPtpqavGvsHYHwIyAehAJwfAagMIRxTyXZdJS+evjZLFYDAbc11eUQjytq1a70oVInGFhJBfRAvIADnDQUgJvBQaFwlbTSCQAhVAiRGmhiJsmbNGgPX3PJQOsVXClVFBwIARMBHHAmArzjXxo8B0QgCGaWIUSW0Hj5tN5zf6jd3xpQCAgBEIC8UgGspTl8sqIAgpW+djZw9oVTW/pMdvV8eW2eg15b5FqKj1/x7Be0vfWWRAQnQq88Q/wKIKICcWBCdIF0h5rkVcw20j1lsIa5oWWl3XJrp9KMUooBbbvu2SZSuXK8ncqtSkCEXmBfi1hlLvBAhUbyh7xw23fYfNxs9IOOFIRbm0I5VlKoUBELBM5s/9EsWbdC2ab712b7S44c3mD38WfPCEGNJIydEjKJEKUihJ5pY8+tPGyTyH4KwRCHAr78/17Dgp583kxDf+YfZj/5pNv1KMyqKirHUH87ZcM2dPbp8PfbYYxkhNR3vRikIM4MsLAjb+JArAb47pqMSqIZvPWsmIRDHi9GbEYXBJzeAyN29p0iEmXfMsqlTpvhvoRULZxetIEwSIQDtXHXgZIEA39vSUQlUg0TAvnzQVYYTY+U2s+sucpVytflKyg7tZLpTFIiXEKeHnbK+ffvazUPG5QmjCUUnyPHDLyV8N6UJYguJMSH7nwGxHFEJEuE695WXxNh/gtFOEBfbd6yj3dNHxKAiJMR5LZ800Nb/sJ/KzQfH5aqFQHSCMCmJghCAp5d4CIiXP7y/GSLIDnGVgRhP73aVMTLbN8AMEVnqNK67rcSoP/opfymE8A13qN/UEWtrOmxXjRiREyVKQdx8DVE++KC9YxMnkAICEGI5WrrVDPKxxcTYfsRsaD9G9DyojlAMzUCiyBKPVhAmVwrD3RNPP5WCKNNdJWDZMxCHPkQjDzGwWra0L5ED8K9pOGQX9vkA95yi3lXH+++/n3/O1/LdFwY9nwtELwhkabZhG5KJi3RsKM4j13fsHeQhBjaskPBct9/U1/hKf7b7RXLgwIEZznuu0JbdK2QtEKPNLVf12aXLsn+iF4R5ijw+otKub1ps6/d07AlYyEYMiTLU7SHXXWyGDcVY+abZ68frjX3pRMsG277lJx6IEX6lzzXPFd7ats1EeltWHM5NVdCHxReiFuR0e1vCb+NMFiGwEoU2ZGN58hEDH/v2UbeRHzLDIhb9iHF8+HTSrf34/qS9vd1mzJhhd999t491x2HWrFkJ3zaLdIShDbgen7BcRdL0v/2TH7UgfqbBAVGAQpBNm70B0vFlX37PDJ8KkhiIi8iMSYPfV5YuXWqtra3n9J+SQjKihNUgIXaO2sH1cmIwp+gFgUCIBCwzQtN9D/tla7p74YN0iYLFRwTsoT6XGWBc/YXncc85IEAoxLkWQxeSKPKpEHct27BhQ54Y9EcvCJNEFMhkiRGIA4jHQj5t7D1zlhhANJYkgTzBEZKEULw7LO8j48eP96emWgSEAr4je6gKQbJz7WRE+p5PDLQQbNCg04CzDCxfvjwDVqxYkQHFTjNv3rzcF4dz5871n9YQg/ywGhABEE+jagSp6z3AWGIELTXYK2+eYvRjm6bM87+3E08jffPl+Aihqpw8ebI1NTXZ/PnzvTCIIyAG/xJm5syZBiZOnGhz5szJQHyIM12zagThRiA7DUSgD+x4bQPGiIV5+ADRfEKZB4lB+qFDh/wG/Pjjj9vUqVMNcR544AEDtBFj06aOf5lPbmNjo02aNMmLwvhyUVdu4sczr+OuIZiWxOCj6sUXuxcdglkQo3pcxWQjZ2c+coIcaN5tgxsuy2NDfuPnxru+EX5tz0so4iRJYhLDfQCwJEkM4tNiaDh9LS0tvpIUS5JEzbLsR0qQA83bEi1bZd19F5KeeOIJe/DBB/0IiYQTtvFZzti7aLNsYbuCqhBkcMOIzK13dbxld+XmwtyzrRLOQXWElkpACEAcEMMKGiO/XFsVgpR7M13Ju6pXr5JLl9sLMuwJnJPqmOJ+dqUN8bt27fJLFz5Ix9jgVSX6tEVeOahqQdgvwpuEZJat555aGYY7tRvdXtI2uMHI79QZBEaOdN/pOx8xEMU17Y033rB+/frl7RPETp486fvIYfNHFNpdRVULkr7Zt9wXhulY6GvZUszlJ2qnbSbTuYAQBSxbtswLwrIEGIsIAmMlJn1dwUdKkK7ceKOrEvamYmP27t3rP2GJcPIWLVqUANoIEyJJElu8eHEC6Gd/2bFjB80uIXpBIK3Qhh4uV0dad+bd9H9ad1uxZStdJXkDAydJEl8FCvHU02Zv4dMWy5gsbbBgwQJfVuSGYiRJwtCyEL0g6btACJCOZ31/5ydOnPA2GytozvTxmCddSxAWXyfiPYTqwLI08YaOVf+SJUuSdevWmYCvvjPZaAXp3bt3BnADPO0CRALiIF0dxIS0cOE5qCL3AYBU/1TTSAMRhHSffJYmtUOLCEIYp10KUQqCEKNGjfLzHte23wDkfXpQfwOZk22GKODwvp0GLPjDeFz6JQKWcwiuikgRiopCAssUliWJN3GJgGWPCWPkKBfbVUQpiG5CouDzuzdWQBTIRaz6A81GW31YKgDxiJMDiHMewQlngusrKApiQLjrz/1FBBzZdBsfSBza5SJaQZqbm23r1q3+Pt48dcr4fYMYIHjs2DHeI4y+d+sK3wa5X+vfn3TbO2KEjR071hoaGrzPgfcJQLsUFi5caJDLxg3YP2TDNjGg3FLnLNZX+E6KZfdgHMK53B9PnzYI50kmBhCHJce9RxigTa7gfL+pk4dgxDdv3owxRPKNMg9UB0sTREM+KDaUPkBusZwzxaMVhCeXJUvAFxCHG8Oy/GDx06APwX579Kj/d1eFxEBgJ2B6aJ7PiyBE8w4i4CuJtuJYfKD+rtgoBXEEJRDFkiXgC66fe0yc9XnO4ncCFUIQYRiLn0axsYwDECzgC4rJKo5VDIvfFUQpCDfgiPKEF7Ku3y9Jzhr9zuID1+z4G8YRgUpjDwEIBKgsoWNU5Y/RCnKOqUlUaVgEAk40BPVw18sT1PkV+fs/AAAA///ARDsAAAAABklEQVQDAD3pDqK0S093AAAAAElFTkSuQmCC" alt="system assistant" loading="lazy" /></a>
       </div>
     </div>
   </div>
 </div>
 <!-- 3. ESTILOS CSS UNIFICADOS (TOUR Y ASISTENTE) -->
-<style type='text/css'>#kg-tour{--kg-s:140px;--kg-font:var(--lg-font);--kg-pink:var(--lg-bright);--kg-pink-d:var(--lg-accent);--kg-cream:var(--lg-panel);--kg-ink:#d5d5d5;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:none;opacity:0;transition:opacity .3s ease;pointer-events:none;font-family:var(--kg-font);text-align:left}#kg-tour.kg-on{display:block}#kg-tour.kg-show{opacity:1}#kg-tour.kg-boot .kg-character,#kg-tour.kg-boot .kg-dialogue{visibility:hidden}#kg-tour *{box-sizing:border-box}#kg-tour img{max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important}#kg-tour button{margin:0;text-transform:none;letter-spacing:normal}.kg-tour-catch{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:auto}.kg-tour-spot{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:var(--lg-radius-lg);box-shadow:0 0 0 150vmax rgba(0,0,0,.88);pointer-events:none;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease}.kg-tour-spot::after{content:"";position:absolute;left:-6px;top:-6px;right:-6px;bottom:-6px;border:3px dashed var(--lg-bright);border-radius:13px;box-shadow:0 0 0 3px var(--lg-accent),0 0 30px 10px rgba(var(--lg-bright-rgb),.7);transition:opacity .3s}.kg-tour-spot.kg-spot-off::after{opacity:0}.kg-tour-never.kg-highlight-btn,.kg-tour-skip.kg-highlight-btn{border-color:var(--lg-bright) !important;background-color:#0b0b0b !important;color:#ffffff !important;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.55),0 0 14px rgba(var(--lg-bright-rgb),0.28) !important;animation:kg-btn-pulse 1.2s infinite alternate}@keyframes kg-btn-pulse{0%{transform:scale(1);box-shadow:0 0 5px rgba(var(--lg-bright-rgb),0.4),0 0 10px rgba(var(--lg-bright-rgb),0.18)}100%{transform:scale(1.03);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.75),0 0 18px rgba(var(--lg-bright-rgb),0.36)}}.kg-character{position:fixed;left:0;top:0;width:var(--kg-s);height:var(--kg-s);z-index:2;pointer-events:none;transition:left .8s cubic-bezier(.34,1.5,.55,1),top .8s cubic-bezier(.34,1.5,.55,1)}.kg-char-body{position:relative;width:100%;height:100%;transform-origin:50% 90%;animation:kg-bob 2.8s ease-in-out infinite}.kg-char-ring{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;padding:6px;background:linear-gradient(160deg,#111 0%,var(--lg-accent) 50%,#000 100%);box-shadow:3px 5px 0 rgba(var(--lg-accent-rgb),.5),0 0 0 2px var(--lg-bright),inset 0 0 0 2px rgba(var(--lg-bright-rgb),.4)}.kg-char-ring img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--lg-bright);background:#000}.kg-char-frame-1{opacity:1;animation:kg-talk-closed 1s steps(1,end) infinite}.kg-char-frame-2{opacity:0;animation:kg-talk-open 1s steps(1,end) infinite}@keyframes kg-talk-closed{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes kg-talk-open{0%,49.9%{opacity:0}50%,100%{opacity:1}}.kg-char-name,.kg-dlg-name{position:absolute;font:bold 10px var(--lg-font);letter-spacing:2px;color:#fff;white-space:nowrap;padding:1px 10px 2px;background:var(--lg-surface);border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);text-shadow:0 0 4px var(--lg-bright);box-shadow:0 2px 0 rgba(var(--lg-accent-rgb),.5)}.kg-char-name{left:50%;bottom:-14px;transform:translateX(-50%) rotate(-3deg)}.kg-dialogue{position:fixed;left:0;top:0;width:300px;z-index:3;pointer-events:auto;color:var(--kg-ink);padding:22px 16px 11px;border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);background-color:var(--lg-surface-alt);background-image:repeating-linear-gradient(to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px);box-shadow:0 0 20px rgba(var(--lg-bright-rgb),0.6),inset 0 0 10px rgba(var(--lg-bright-rgb),0.2);transition:left .8s cubic-bezier(.34,1.5,.55,1) .07s,top .8s cubic-bezier(.34,1.5,.55,1) .07s}.kg-dialogue::before{content:"";position:absolute;left:6px;top:6px;right:6px;bottom:6px;border:1px dashed rgba(var(--lg-accent-rgb),.6);border-radius:var(--lg-radius-md);pointer-events:none}.kg-dlg-name{left:12px;top:-12px;font-size:11px;transform:rotate(-2deg)}.kg-dlg-text{position:relative;font-size:12px;line-height:1.4;min-height:3em;max-height:160px;overflow-y:auto;white-space:pre-line;word-wrap:break-word;color:#ffffff;font-family:var(--lg-font)}.kg-dlg-foot{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:9px}.kg-dlg-count{font:10px var(--lg-font);letter-spacing:1px;color:#888888}.kg-tour-next{font:bold 11px var(--lg-font);color:#fff;cursor:pointer;padding:4px 14px 5px;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);text-shadow:0 0 4px var(--lg-bright);background:var(--lg-surface);box-shadow:0 2px 0 rgba(var(--lg-accent-rgb),.6);transition:transform .08s,filter .15s,background .2s}.kg-tour-next:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.6);transform:translateY(-1px)}.kg-tour-skip{position:fixed;top:12px;right:15px;z-index:5;pointer-events:auto;cursor:pointer;font:10px var(--lg-font);color:#ffffff;padding:4px 10px;background:#111;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.45);transition:all 0.2s}.kg-tour-skip:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.65)}.kg-tour-never{position:fixed;top:12px;right:135px;z-index:5;pointer-events:auto;cursor:pointer;font:10px var(--lg-font);color:#cccccc;padding:4px 10px;background:#111;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.45);transition:all 0.2s}.kg-tour-never:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.65)}@keyframes kg-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}@keyframes kg-pop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}#rooAssistantContainer{position:fixed;bottom:20px;right:20px;z-index:999995;font-family:var(--lg-font);user-select:none}.roo-assistant-tab{background:var(--lg-surface-alt);border:2px solid var(--lg-accent);color:#ffffff;padding:8px 12px;border-radius:var(--lg-radius-lg);font-size:11px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);transition:all 0.2s ease}.roo-assistant-tab:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3);transform:translateY(-2px);color:#ffffff}.roo-tab-icon{color:var(--lg-bright);font-size:12px}.roo-assistant-expanded{display:flex;flex-direction:column;animation:rooExpandPop 0.25s cubic-bezier(0.175,0.885,0.32,1.275)}.roo-comic-wrapper{position:relative;display:flex;flex-direction:column;align-items:flex-end;padding-bottom:66px}.roo-speech-box{width:310px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);padding:12px 14px;box-sizing:border-box;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);position:relative;text-align:left;z-index:2;overflow:visible !important;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-speech-box:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-speech-box:hover .roo-speech-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-speech-scroll{max-height:290px;overflow-y:auto;padding-right:4px;position:relative;background:#000000;border-radius:var(--lg-radius-md);padding:8px;border:1px solid rgba(var(--lg-accent-rgb),0.4)}.roo-speech-scroll::-webkit-scrollbar{width:4px}.roo-speech-scroll::-webkit-scrollbar-track{background:var(--lg-panel)}.roo-speech-scroll::-webkit-scrollbar-thumb{background:var(--lg-accent);border-radius:var(--lg-radius-sm)}.roo-speech-scroll::-webkit-scrollbar-thumb:hover{background:var(--lg-bright)}.roo-speech-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;margin-bottom:8px;border-radius:6px 6px 0 0;transition:all 0.3s ease}.roo-speech-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:24px;animation:assistantBlink 1.5s infinite alternate}@keyframes assistantBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-speech-close{background:transparent;border:none;color:#aaaaaa;font-size:11px;font-weight:bold;cursor:pointer;position:absolute;right:8px;padding:0;transition:color 0.2s}.roo-speech-close:hover{color:var(--lg-bright)}.roo-speech-body{color:#d5d5d5;font-size:10px;line-height:1.45;position:relative;z-index:11}.roo-speech-body strong{color:#ffffff}.roo-txt-welcome{margin:0 0 8px 0;font-size:10.5px;color:#ffffff}.roo-txt-section{margin-bottom:8px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.4);border-left:2px solid var(--lg-accent);padding:5px 7px;border-radius:0 4px 4px 0}.roo-txt-title{display:block;font-weight:bold;color:#ffffff;margin-bottom:3px;font-size:9.5px;letter-spacing:0.5px}.roo-speech-body ul{margin:0;padding-left:12px}.roo-speech-body li{margin-bottom:3px;color:#b5b5b5}.roo-txt-footer{margin:6px 0 0 0;color:#999999;font-size:9.5px;border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);padding-top:5px}.roo-comic-tail{position:absolute;bottom:-14px;right:20px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:14px solid var(--lg-accent);z-index:10}.roo-comic-tail::after{content:"";position:absolute;top:-15px;left:-10px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:13px solid var(--lg-surface-alt);z-index:11}#rooAssistantAvatar{position:absolute;bottom:0;right:6px;width:48px;height:48px;cursor:pointer;z-index:5;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.9));transition:transform 0.2s}#rooAssistantAvatar:hover{animation:rooCatWiggle 0.5s ease-in-out infinite}#rooAssistantAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--lg-radius-md);border:1px solid rgba(var(--lg-accent-rgb),0.6)}@keyframes rooCatWiggle{0%,100%{transform:translateX(0) rotate(0deg)}25%{transform:translateX(-5px) rotate(-6deg)}75%{transform:translateX(5px) rotate(6deg)}}@keyframes rooExpandPop{from{opacity:0;transform:translateY(10px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
+<style type='text/css'>#kg-tour{--kg-s:140px;--kg-font:var(--lg-font);--kg-pink:var(--lg-bright);--kg-pink-d:var(--lg-accent);--kg-cream:var(--lg-panel);--kg-ink:#d5d5d5;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:none;opacity:0;transition:opacity .3s ease;pointer-events:none;font-family:var(--kg-font);text-align:left}#kg-tour.kg-on{display:block}#kg-tour.kg-show{opacity:1}#kg-tour.kg-boot .kg-character,#kg-tour.kg-boot .kg-dialogue{visibility:hidden}#kg-tour *{box-sizing:border-box}#kg-tour img{max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important}#kg-tour button{margin:0;text-transform:none;letter-spacing:normal}.kg-tour-catch{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:auto}.kg-tour-spot{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:var(--lg-radius-lg);box-shadow:0 0 0 150vmax rgba(0,0,0,.88);pointer-events:none;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease}.kg-tour-spot::after{content:"";position:absolute;left:-6px;top:-6px;right:-6px;bottom:-6px;border:3px dashed var(--lg-bright);border-radius:13px;box-shadow:0 0 0 3px var(--lg-accent),0 0 30px 10px rgba(var(--lg-bright-rgb),.7);transition:opacity .3s}.kg-tour-spot.kg-spot-off::after{opacity:0}.kg-tour-never.kg-highlight-btn,.kg-tour-skip.kg-highlight-btn{border-color:var(--lg-bright) !important;background-color:#0b0b0b !important;color:#ffffff !important;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.55),0 0 14px rgba(var(--lg-bright-rgb),0.28) !important;animation:kg-btn-pulse 1.2s infinite alternate}@keyframes kg-btn-pulse{0%{transform:scale(1);box-shadow:0 0 5px rgba(var(--lg-bright-rgb),0.4),0 0 10px rgba(var(--lg-bright-rgb),0.18)}100%{transform:scale(1.03);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.75),0 0 18px rgba(var(--lg-bright-rgb),0.36)}}.kg-character{position:fixed;left:0;top:0;width:var(--kg-s);height:var(--kg-s);z-index:2;pointer-events:none;transition:left .8s cubic-bezier(.34,1.5,.55,1),top .8s cubic-bezier(.34,1.5,.55,1)}.kg-char-body{position:relative;width:100%;height:100%;transform-origin:50% 90%;animation:kg-bob 2.8s ease-in-out infinite}.kg-char-ring{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;padding:6px;background:linear-gradient(160deg,#111 0%,var(--lg-accent) 50%,#000 100%);box-shadow:3px 5px 0 rgba(var(--lg-accent-rgb),.5),0 0 0 2px var(--lg-bright),inset 0 0 0 2px rgba(var(--lg-bright-rgb),.4)}.kg-char-ring img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--lg-bright);background:#000}.kg-char-frame-1{opacity:1;animation:kg-talk-closed 1s steps(1,end) infinite}.kg-char-frame-2{opacity:0;animation:kg-talk-open 1s steps(1,end) infinite}@keyframes kg-talk-closed{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes kg-talk-open{0%,49.9%{opacity:0}50%,100%{opacity:1}}.kg-char-name,.kg-dlg-name{position:absolute;font:bold 10px var(--lg-font);letter-spacing:2px;color:#fff;white-space:nowrap;padding:1px 10px 2px;background:var(--lg-surface);border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);text-shadow:0 0 4px var(--lg-bright);box-shadow:0 2px 0 rgba(var(--lg-accent-rgb),.5)}.kg-char-name{left:50%;bottom:-14px;transform:translateX(-50%) rotate(-3deg)}.kg-dialogue{position:fixed;left:0;top:0;width:300px;z-index:3;pointer-events:auto;color:var(--kg-ink);padding:22px 16px 11px;border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);background-color:var(--lg-surface-alt);background-image:repeating-linear-gradient(to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px);box-shadow:0 0 20px rgba(var(--lg-bright-rgb),0.6),inset 0 0 10px rgba(var(--lg-bright-rgb),0.2);transition:left .8s cubic-bezier(.34,1.5,.55,1) .07s,top .8s cubic-bezier(.34,1.5,.55,1) .07s}.kg-dialogue::before{content:"";position:absolute;left:6px;top:6px;right:6px;bottom:6px;border:1px dashed rgba(var(--lg-accent-rgb),.6);border-radius:var(--lg-radius-md);pointer-events:none}.kg-dlg-name{left:12px;top:-12px;font-size:11px;transform:rotate(-2deg)}.kg-dlg-text{position:relative;font-size:12px;line-height:1.4;min-height:3em;max-height:160px;overflow-y:auto;white-space:pre-line;word-wrap:break-word;color:#ffffff;font-family:var(--lg-font)}.kg-dlg-foot{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:9px}.kg-dlg-count{font:10px var(--lg-font);letter-spacing:1px;color:#888888}.kg-tour-next{font:bold 11px var(--lg-font);color:#fff;cursor:pointer;padding:4px 14px 5px;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);text-shadow:0 0 4px var(--lg-bright);background:var(--lg-surface);box-shadow:0 2px 0 rgba(var(--lg-accent-rgb),.6);transition:transform .08s,filter .15s,background .2s}.kg-tour-next:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.6);transform:translateY(-1px)}.kg-tour-skip{position:fixed;top:12px;right:15px;z-index:5;pointer-events:auto;cursor:pointer;font:10px var(--lg-font);color:#ffffff;padding:4px 10px;background:#111;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.45);transition:all 0.2s}.kg-tour-skip:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.65)}.kg-tour-never{position:fixed;top:12px;right:135px;z-index:5;pointer-events:auto;cursor:pointer;font:10px var(--lg-font);color:#cccccc;padding:4px 10px;background:#111;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.45);transition:all 0.2s}.kg-tour-never:hover{background:#181818;color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.65)}@keyframes kg-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}@keyframes kg-pop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}#rooAssistantContainer{position:fixed;bottom:20px;right:20px;z-index:999995;font-family:var(--lg-font);user-select:none}.roo-assistant-tab{background:var(--lg-surface-alt);border:2px solid var(--lg-accent);color:#ffffff;padding:8px 12px;border-radius:var(--lg-radius-lg);font-size:11px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);transition:all 0.2s ease}.roo-assistant-tab:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3);transform:translateY(-2px);color:#ffffff}.roo-tab-icon{color:var(--lg-bright);font-size:12px}.roo-assistant-expanded{display:flex;flex-direction:column;animation:rooExpandPop 0.25s cubic-bezier(0.175,0.885,0.32,1.275)}.roo-comic-wrapper{position:relative;display:flex;flex-direction:column;align-items:flex-end;padding-bottom:76px}.roo-speech-box{width:310px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);padding:12px 14px;box-sizing:border-box;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);position:relative;text-align:left;z-index:2;overflow:visible !important;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-speech-box:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-speech-box:hover .roo-speech-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-speech-scroll{max-height:290px;overflow-y:auto;padding-right:4px;position:relative;background:#000000;border-radius:var(--lg-radius-md);padding:8px;border:1px solid rgba(var(--lg-accent-rgb),0.4)}.roo-speech-scroll::-webkit-scrollbar{width:4px}.roo-speech-scroll::-webkit-scrollbar-track{background:var(--lg-panel)}.roo-speech-scroll::-webkit-scrollbar-thumb{background:var(--lg-accent);border-radius:var(--lg-radius-sm)}.roo-speech-scroll::-webkit-scrollbar-thumb:hover{background:var(--lg-bright)}.roo-speech-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;margin-bottom:8px;border-radius:6px 6px 0 0;transition:all 0.3s ease}.roo-speech-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:24px;animation:assistantBlink 1.5s infinite alternate}@keyframes assistantBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-speech-close{background:transparent;border:none;color:#aaaaaa;font-size:11px;font-weight:bold;cursor:pointer;position:absolute;right:8px;padding:0;transition:color 0.2s}.roo-speech-close:hover{color:var(--lg-bright)}.roo-speech-body{color:#d5d5d5;font-size:10px;line-height:1.45;position:relative;z-index:11}.roo-speech-body strong{color:#ffffff}.roo-txt-welcome{margin:0 0 8px 0;font-size:10.5px;color:#ffffff}.roo-txt-section{margin-bottom:8px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.4);border-left:2px solid var(--lg-accent);padding:5px 7px;border-radius:0 4px 4px 0}.roo-txt-title{display:block;font-weight:bold;color:#ffffff;margin-bottom:3px;font-size:9.5px;letter-spacing:0.5px}.roo-speech-body ul{margin:0;padding-left:12px}.roo-speech-body li{margin-bottom:3px;color:#b5b5b5}.roo-txt-footer{margin:6px 0 0 0;color:#999999;font-size:9.5px;border-top:1px dashed rgba(var(--lg-accent-rgb),0.4);padding-top:5px}.roo-comic-tail{position:absolute;bottom:-14px;right:20px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:14px solid var(--lg-accent);z-index:10}.roo-comic-tail::after{content:"";position:absolute;top:-15px;left:-10px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:13px solid var(--lg-surface-alt);z-index:11}#rooAssistantAvatar{position:absolute;bottom:0;right:4px;width:68px;height:68px;cursor:pointer;z-index:5;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.9));transition:transform 0.2s;background:transparent;border:none}#rooAssistantAvatar:hover{animation:rooCatWiggle 0.5s ease-in-out infinite}#rooAssistantAvatar img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated;border:none;background:transparent}@keyframes rooCatWiggle{0%,100%{transform:translateX(0) rotate(0deg)}25%{transform:translateX(-5px) rotate(-6deg)}75%{transform:translateX(5px) rotate(6deg)}}@keyframes rooExpandPop{from{opacity:0;transform:translateY(10px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
 <!-- 4. ESTILOS DEL SPLASH SCREEN -->
 <style>#custom-splash-screen{position:fixed;top:0;left:0;width:100vw;height:100vh;background-color:#000000;z-index:999999;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1s ease-in-out;opacity:1}#splash-content{position:absolute;text-align:center;cursor:grab;user-select:none;touch-action:none;display:flex;flex-direction:column;align-items:center;left:50%;top:50%;transform:translate(-50%,-50%)}#splash-content:active{cursor:grabbing}#splash-message{color:#ffffff;font-family:var(--lg-font);font-size:18px;letter-spacing:2px;text-shadow:0 0 8px rgba(255,255,255,0.6);margin-bottom:20px;pointer-events:none;white-space:nowrap}#splash-image{max-width:180px;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 0 10px rgba(255,255,255,0.2))}#splash-video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90vw;height:90vh;object-fit:contain;display:none;z-index:10;background-color:#000000}#custom-splash-screen.fade-out{opacity:0;pointer-events:none}</style>
 <!-- 5. LOGICA JAVASCRIPT UNIFICADA -->
@@ -7540,7 +6764,7 @@ head.appendChild(script);
     Array.prototype.forEach.call(titles, function (h) {
       if (h.getAttribute('data-lg-wc')) return;
       var w = h.parentNode; if (!w || !w.id) return;
-      if (/^\s*\u2500/.test(h.textContent || '')) { w.classList.add('lg-sep'); h.setAttribute('data-lg-wc','sep'); return; }
+      if (/^\s*[\u2500\-]{2}|₍ᐢᐢ₎|ᰔᩚ/.test(h.textContent || '') || w.classList.contains('Text')) { w.classList.add('lg-sep'); h.setAttribute('data-lg-wc','sep'); return; }
       h.setAttribute('data-lg-wc', '1');
       var label = document.createElement('span'); label.className = 'lg-wt';
       while (h.firstChild) label.appendChild(h.firstChild);
@@ -7726,25 +6950,25 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       <button type="button" class="roo-hud-btn" id="rooScrollTopBtn" title="Ir al inicio de la página">
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="16" height="16">
           <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></path></svg>
-      </button>
+    +
       <!-- Botón 2: Última entrada con vista previa -->
       <button type="button" class="roo-hud-btn" id="rooLatestBtn" title="Última entrada del blog">
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="16" height="16">
           <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></path></svg>
-      </button>
+    +
       <!-- Botón 3: Control de Música (Toggle) -->
       <button type="button" class="roo-hud-btn" id="rooMusicToggleBtn" title="Control de Audio">
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="16" height="16">
           <path fill="currentColor" d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></path></svg>
-      </button>
+    +
       <!-- Botón 4: Cambiar estética (Pixel / Clásica) -->
       <button type="button" class="roo-hud-btn" id="lgHudThemeBtn" title="Cambiar estética (Pixel / Clásica)" onclick="if(window.lgToggleTheme){window.lgToggleTheme();}">
         <span id="lgHudThemeGlyph" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;line-height:0;">
           <svg class="lg-theme-svg lg-ico-pixel" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 16 16" width="15" height="15" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M2 2h12v12H2V2zm2 2v8h8V4H4zm2 2h4v4H6V6z"/></path></svg>
           <svg class="lg-theme-svg lg-ico-classic" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 14s-5.5-3.4-5.5-7.4C2.5 4.4 4.1 3 6 3c1.1 0 1.8.6 2 1.4C8.2 3.6 8.9 3 10 3c1.9 0 3.5 1.4 3.5 3.6C13.5 10.6 8 14 8 14z"/></path></svg>
         </span>
-      </button>
-    </div>
+    +
+    </button></button></button></button></div>
   </div>
 </div>
 <!-- Ventana Modal con Estilo Terminal -->
@@ -8158,6 +7382,127 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   }
   function go(){ if(window.LG) LG.ready(init); else window.addEventListener('lg:core',function(){ LG.ready(init); }); }
   go();
+})();
+</script>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
+        <b:widget id='HTML111' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- BARRA DE TAREAS RETRO: inicio, ventanas minimizadas, reloj y contador -->
+<div id="lgTaskbar" role="toolbar" aria-label="Barra de tareas">
+  <button type="button" class="lg-b98" id="lgStartBtn" aria-haspopup="true" aria-expanded="false"><span class="lg-skull" aria-hidden="true"></span>inicio</button>
+  <span class="lg-tb-sep" aria-hidden="true"></span>
+  <div id="lgTasks" aria-label="Ventanas minimizadas"></div>
+  <div class="lg-tray"><span id="lgTrayVis" title="visitas de hoy">hoy <b id="lgTrayCount">—</b></span><span id="lgTrayClock" aria-label="Hora">--:--</span></div>
+  <div class="lg-startmenu" id="lgStartMenu" hidden>
+    <div class="lg-sm-side" aria-hidden="true"><span class="lg-gothic">Lost Girl OS</span></div>
+    <div class="lg-sm-list" id="lgStartList" role="menu"></div>
+  </div>
+</div>
+<div id="lgBg" aria-hidden="true"></div>
+<script>
+(function(){
+  var bar=document.getElementById('lgTaskbar'); if(!bar) return;
+  var $=function(i){return document.getElementById(i);}, de=document.documentElement;
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function val(p,k){ if(k==='glitch') return p.glitch===true; if(k==='motion') return p.motion===undefined?!reduce:p.motion!==false; return p[k]!==false; }
+  function applyPrefs(){
+    var p=prefs();
+    de.setAttribute('data-skin',val(p,'skin')?'win':'off'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
+    de.setAttribute('data-motion',val(p,'motion')?'on':'off'); de.setAttribute('data-glitch',val(p,'glitch')?'on':'off'); de.setAttribute('data-gore',val(p,'gore')?'on':'off');
+    de.setAttribute('data-bg',p.bg||'cross');
+    Array.prototype.forEach.call(document.querySelectorAll('#lgCp input[data-k]'),function(i){ i.checked=val(p,i.getAttribute('data-k')); });
+    var bs=document.getElementById('lgBgSel'); if(bs) bs.value=p.bg||'cross';
+  }
+  function setPref(k,v){ var p=prefs(); p[k]=v; lsSet('lg_prefs',JSON.stringify(p)); applyPrefs(); }
+  /* ---- reloj ---- */
+  function tick(){ var d=new Date(); $('lgTrayClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  tick(); setInterval(tick,20000);
+  /* ---- contador de hoy (solo lectura; usa el mismo contador que contador.sys) ---- */
+  (function(){
+    var day=new Date().toISOString().slice(0,10), ck='lg_tb_cnt_'+day;
+    var cached=lsGet(ck); if(cached) $('lgTrayCount').textContent=cached;
+    fetch('https://api.counterapi.dev/v1/lostgirl-blog-v1/visits_'+day).then(function(r){ return r.json(); }).then(function(d){
+      if(d&&typeof d.count==='number'){ var s=String(d.count).padStart(4,'0'); $('lgTrayCount').textContent=s; lsSet(ck,s); }
+    }).catch(function(){});
+  })();
+  /* ---- ventanas minimizadas ---- */
+  function collapsed(){ try{ return JSON.parse(lsGet('lg_collapsed')||'[]'); }catch(e){ return []; } }
+  var tasks=$('lgTasks');
+  function renderTasks(){
+    tasks.textContent='';
+    Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget.lg-collapsed'),function(w){
+      var t=w.querySelector('h2.title .lg-wt'); var name=(t?t.textContent:(w.id||'ventana')).trim();
+      var b=document.createElement('button'); b.type='button'; b.className='lg-b98'; b.textContent=name; b.title='restaurar: '+name;
+      b.addEventListener('click',function(){
+        w.classList.remove('lg-collapsed');
+        var s=collapsed(), i=s.indexOf(w.id); if(i!==-1){ s.splice(i,1); lsSet('lg_collapsed',JSON.stringify(s)); }
+        renderTasks(); try{ w.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+      });
+      tasks.appendChild(b);
+    });
+  }
+  var obs=new MutationObserver(renderTasks);
+  function watch(){ Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ obs.observe(w,{attributes:true,attributeFilter:['class']}); }); renderTasks(); }
+  if(document.readyState!=='loading') setTimeout(watch,600); else document.addEventListener('DOMContentLoaded',function(){ setTimeout(watch,600); });
+  setTimeout(watch,2200);
+  /* ---- menú inicio ---- */
+  var menu=$('lgStartMenu'), list=$('lgStartList'), startBtn=$('lgStartBtn');
+  function item(label,fn,chk){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem');
+    var c=document.createElement('span'); c.className='chk'; c.textContent=chk===undefined?'':(chk?'✓':''); b.appendChild(c);
+    var s=document.createElement('span'); s.textContent=label; b.appendChild(s);
+    b.addEventListener('click',function(){ fn(); if(chk===undefined) close(); else build(); });
+    return b;
+  }
+  function build(){
+    list.textContent='';
+    var p=prefs();
+    Array.prototype.forEach.call(document.querySelectorAll('.lg-ftab[href]'),function(src){
+      var a=document.createElement('a'); a.href=src.href; a.setAttribute('role','menuitem');
+      var c=document.createElement('span'); c.className='chk'; c.textContent=src.classList.contains('active')?'▸':''; a.appendChild(c);
+      var s=document.createElement('span'); s.textContent=(src.textContent||'').trim(); a.appendChild(s); list.appendChild(a);
+    });
+    list.appendChild(document.createElement('hr'));
+    list.appendChild(item('entrada al azar',function(){
+      fetch('/feeds/posts/summary?alt=json&max-results=150').then(function(r){return r.json();}).then(function(d){
+        var e=(d.feed&&d.feed.entry)||[]; if(!e.length) return; var x=e[Math.floor(Math.random()*e.length)];
+        (x.link||[]).forEach(function(l){ if(l.rel==='alternate') location.href=l.href; });
+      }).catch(function(){});
+    }));
+    list.appendChild(document.createElement('hr'));
+    [['skin','ventanas retro'],['crt','filtro crt'],['motion','animaciones'],['gore','sangre y goteo']].forEach(function(o){
+      list.appendChild(item(o[1],function(){ setPref(o[0],!val(prefs(),o[0])); },val(p,o[0])));
+    });
+    list.appendChild(item('cambiar fondo',function(){ var order=['cross','skull','dots','check','none','orig'], cur=prefs().bg||'cross'; setPref('bg',order[(order.indexOf(cur)+1)%order.length]); }));
+    if(window.lgToggleTheme) list.appendChild(item('cambiar estética',function(){ window.lgToggleTheme(); }));
+    list.appendChild(document.createElement('hr'));
+    list.appendChild(item('restaurar ventanas',function(){
+      lsSet('lg_collapsed','[]');
+      Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ w.classList.remove('lg-collapsed'); w.style.display=''; });
+      renderTasks();
+    }));
+  }
+  function open(){ build(); menu.hidden=false; startBtn.setAttribute('aria-expanded','true'); startBtn.classList.add('on'); }
+  function close(){ menu.hidden=true; startBtn.setAttribute('aria-expanded','false'); startBtn.classList.remove('on'); }
+  startBtn.addEventListener('click',function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
+  document.addEventListener('click',function(e){ if(!menu.hidden && !menu.contains(e.target)) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  applyPrefs();
 })();
 </script>]]></b:widget-setting>
           </b:widget-settings>
@@ -9349,6 +8694,57 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 
     <b:include name='quickedit'/>
   </b:includable>
+        </b:widget>
+        <b:widget id='HTML112' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- neighbors.exe: tira continua de botones; se detiene al pasar el cursor y se amplía al hacer clic -->
+<div class="lg-strip" id="lgStrip">
+  <div class="lg-strip-bar">neighbors.exe</div>
+  <div class="lg-strip-view" id="lgStripView"><div class="lg-strip-track" id="lgStripTrack"></div></div>
+</div>
+<script>
+(function(){
+  var URLS=["https://adriansblinkiecollection.neocities.org/buttons/f15.gif", "https://lallys.carrd.co/assets/images/gallery09/bbaaa780.gif?v=292bc4ff", "https://adriansblinkiecollection.neocities.org/buttons/e19.gif", "https://twitch.cymru/images/buttons/bestvw.gif", "https://adriansblinkiecollection.neocities.org/buttons/a106.jpg", "https://twitch.cymru/images/buttons/ilovemusic.gif", "https://adriansblinkiecollection.neocities.org/buttons/e23.gif", "https://twitchcoded.neocities.org/home%20images/stamps/virus.jpg", "https://adriansblinkiecollection.neocities.org/stamps/b12.gif", "https://64.media.tumblr.com/b0b8182e3216c710e5c4d2251201af49/c4a7a5ecdea47622-1b/s100x200/d343c1f69e1a0c08a1b1002cf2657ece439c594f.gifv", "https://supplies.ju.mp/assets/images/gallery01/dc5bd313.gif?v=6a50b904", "https://64.media.tumblr.com/7f09413def10861ebdc24bfadf274b71/0de1c74e9f2b6803-dd/s100x200/33edfe09e21c88fe28f06d3a539fc1a780c02d85.gifv", "https://adriansblinkiecollection.neocities.org/stamps/b13.png", "https://adriansblinkiecollection.neocities.org/stamps/b5.gif", "https://twitchcoded.neocities.org/home%20images/stamps/minecraft.gif", "https://64.media.tumblr.com/81a581c80071375c0eae7ffd6a734567/0de1c74e9f2b6803-97/s100x200/161683f77ba6a682e3d3e68aeb84eee8036a7504.png", "https://twitchcoded.neocities.org/home%20images/stamps/marina.gif", "https://adriansblinkiecollection.neocities.org/stamps/e86.png", "https://adriansblinkiecollection.neocities.org/stamps/b19.gif", "https://64.media.tumblr.com/1e0055215fa10e61e8def1bc5f91ac97/40a5f2f6c73ca09f-d0/s100x200/a52b7df19e00a7b7ec202f5f78d37e9d7df098cc.png", "https://64.media.tumblr.com/cc97b15618fc68bc31844d9d21191e68/tumblr_ooim5nXJEZ1w3tfm5o1_250.jpg", "https://twitchcoded.neocities.org/home%20images/userboxes/curse.jpg", "https://64.media.tumblr.com/53534cc9375bb53dbbb5b836ff782500/tumblr_inline_pb2i7w1XU01sy2y4m_540.png", "https://64.media.tumblr.com/fec0e37c9cf77acb5b03d7363bfc9ddf/tumblr_ocunciPx9a1tganp7o1_250.png", "https://64.media.tumblr.com/a8d9ce1bacf5c4e5304124b70d2112c0/tumblr_inline_oe822q3dFl1sd859g_540.png", "https://64.media.tumblr.com/541aae0d87629d4eaa997b27e909526b/tumblr_inline_odawwv5Kep1rp8j7t_540.png"];
+  var track=document.getElementById('lgStripTrack'), view=document.getElementById('lgStripView'); if(!track||!URLS.length) return;
+  function lightbox(src){
+    var ov=document.createElement('div'); ov.className='lg-lightbox'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    var im=document.createElement('img'); im.alt='Vista ampliada'; im.src=src;
+    im.onload=function(){ var f=Math.max(1,Math.min(6,Math.floor(Math.min(window.innerWidth*0.9,560)/Math.max(1,im.naturalWidth)))); im.style.width=(im.naturalWidth*f)+'px'; };
+    var bar=document.createElement('div'); bar.className='lg-lb-bar';
+    var a=document.createElement('a'); a.href=src; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='abrir original ↗';
+    var c=document.createElement('button'); c.type='button'; c.textContent='cerrar ✕';
+    bar.appendChild(a); bar.appendChild(c); ov.appendChild(im); ov.appendChild(bar);
+    function done(){ document.removeEventListener('keydown',key); ov.remove(); } function key(e){ if(e.key==='Escape') done(); }
+    ov.addEventListener('click',function(e){ if(e.target===ov) done(); }); c.addEventListener('click',done); document.addEventListener('keydown',key);
+    document.body.appendChild(ov); c.focus();
+  }
+  function add(into){ URLS.forEach(function(u){ var im=document.createElement('img'); im.src=u; im.alt='botón'; im.decoding='async'; im.onerror=function(){ im.remove(); }; im.addEventListener('click',function(){ lightbox(u); }); into.appendChild(im); }); }
+  var g1=document.createElement('div'); g1.style.cssText='display:flex;gap:10px;flex:none'; add(g1); track.appendChild(g1);
+  var timer=setTimeout(finish,5000), pending=[].slice.call(g1.querySelectorAll('img'));
+  function finish(){
+    clearTimeout(timer);
+    var w=g1.offsetWidth, vw=view.clientWidth||1000;
+    if(!w) return;
+    var guard=0; while(g1.offsetWidth<vw+60 && guard++<6){ [].slice.call(g1.querySelectorAll('img')).slice(0,URLS.length).forEach(function(im){ var c=im.cloneNode(true); c.addEventListener('click',function(){ lightbox(im.src); }); g1.appendChild(c); }); }
+    var g2=g1.cloneNode(true); g2.setAttribute('aria-hidden','true'); [].forEach.call(g2.querySelectorAll('img'),function(im){ im.addEventListener('click',function(){ lightbox(im.src); }); }); track.appendChild(g2);
+    track.style.animationDuration=Math.max(12,g1.offsetWidth/30)+'s';
+  }
+  var left=pending.length; if(!left) finish();
+  pending.forEach(function(im){ function d(){ if(--left<=0) finish(); } if(im.complete) d(); else { im.addEventListener('load',d); im.addEventListener('error',d); } });
+})();
+</script>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
         </b:widget>
       </b:section>
     </div>
@@ -10599,7 +9995,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       box.id = 'lgDeskAskInlineBox';
       box.style.cssText = 'position:relative;z-index:8;text-align:center;padding:6px 4px;color:#fff;font-family:var(--lg-font);';
       box.innerHTML =
-        (rabbitScreen ? '' : '<img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Wasd" style="width:54px;height:auto;display:block;margin:0 auto 6px;image-rendering:pixelated;" />') +
+        (rabbitScreen ? '' : '<a href="https://chibidoll.com" target="_blank" rel="noopener noreferrer"><img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" alt="Wasd" style="width:54px;height:auto;display:block;margin:0 auto 6px;image-rendering:pixelated;" /></a>') +
         '<h3 id="lgDeskAskTitle" style="margin:0 0 8px;font-size:11px;line-height:1.35;min-height:30px;color:#ffffff;"></h3>' +
         '<div class="lg-desk-ask-btns" style="display:flex;justify-content:center;gap:8px;">' +
           '<button type="button" id="lgDeskYesBtn" style="background:#000;color:#fff;border:1px solid var(--lg-bright);padding:4px 12px;font-size:10px;font-family:var(--lg-font);cursor:pointer;">S\u00ed</button>' +
@@ -10699,7 +10095,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
           '</div>' +
         '</div>' +
         '<div class="lg-desk-dialogue">' +
-          '<img class="lg-desk-avatar" src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Wasd" />' +
+          '<a href="https://chibidoll.com" target="_blank" rel="noopener noreferrer" style="display:inline-block;flex:none"><img class="lg-desk-avatar" src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" alt="Wasd" /></a>' +
           '<div class="lg-desk-dlg-main">' +
             '<span class="lg-desk-speaker">WASD &#9825;</span>' +
             '<p class="lg-desk-text" id="lgDeskDlgText">\u00a1Hola! Bienvenid@ a mi cuarto secreto. Haz clic en cualquier objeto para moverlo e inspeccionarlo.</p>' +
@@ -11363,7 +10759,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       wrap.className = 'lg-dlg-rabbit-wrap';
       wrap.innerHTML =
         '<button type="button" class="lg-dlg-rabbit-btn" id="lgDlgRabbitChar" title="...?" aria-label="Hablar con el personaje">' +
-          '<img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />' +
+          '<img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />' +
         '</button>';
       dlgBox.insertAdjacentElement('afterend', wrap);
 
@@ -12678,105 +12074,79 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   </script>
 
   
-  <!-- ESTRUCTURA DE VENTANA WIN98 OSCURA (CRYB4BY.MOE &#215; LOST GIRL) -->
+  <!-- LIMPIEZA DE WIDGETS LEGACY, ENTIDADES Y ACCESIBILIDAD (ESTILO v3) -->
   <script type='text/javascript'>
   //<![CDATA[
   (function () {
-    var QUOTES = [
-      'we were put here on this earth, put here to feel joy.',
-      '* siempre fui una lost girl, ¿no es así?',
-      'no apagues el monitor... todavía quedan archivos por leer.',
-      'c:\\lost_girl\\home — unos pocos megabytes flotando en la red.',
-      'guarda tu partida antes de adentrarte más en el blog.'
-    ];
-    var quoteIdx = 0;
-
-    function buildAppShell() {
-      var legacyFindHer = document.querySelectorAll('#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay');
-      for (var f = 0; f < legacyFindHer.length; f++) {
-        if (legacyFindHer[f] && legacyFindHer[f].parentNode) {
-          legacyFindHer[f].parentNode.removeChild(legacyFindHer[f]);
-        }
-      }
-      var outer = document.querySelector('.content-outer');
-      if (outer && !document.getElementById('lgCbAppBar')) {
-        var bar = document.createElement('div');
-        bar.id = 'lgCbAppBar';
-        bar.className = 'lg-cb-appbar';
-        bar.innerHTML =
-          '<span class="lg-cb-app-left">' +
-            '<svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
-              '<rect x="2" y="2" width="12" height="9" fill="#070709" stroke="#d8d8e0" stroke-width="1"/>' +
-              '<rect x="4" y="4" width="8" height="5" fill="#2c2c35"/>' +
-              '<rect x="5" y="12" width="6" height="2" fill="#80808b"/>' +
-              '<rect x="3" y="14" width="10" height="1" fill="#d8d8e0"/>' +
-            '</svg>' +
-            '<span class="lg-cb-app-path">c:\\lost_girl\\home</span>' +
-          '</span>' +
-          '<span class="lg-cb-app-btns">' +
-            '<button type="button" class="lg-cb-winbtn" id="lgCbMinBtn" title="Minimizar/mostrar cabecera" aria-label="Minimizar cabecera">_</button>' +
-            '<button type="button" class="lg-cb-winbtn" id="lgCbMaxBtn" title="Alternar ancho completo" aria-label="Alternar ancho">□</button>' +
-            '<button type="button" class="lg-cb-winbtn" id="lgCbCloseBtn" title="Cerrar ventana" aria-label="Cerrar ventana">×</button>' +
-          '</span>';
-        outer.insertBefore(bar, outer.firstChild);
-
-        var minBtn = document.getElementById('lgCbMinBtn');
-        var maxBtn = document.getElementById('lgCbMaxBtn');
-        var closeBtn = document.getElementById('lgCbCloseBtn');
-
-        if (minBtn) {
-          minBtn.addEventListener('click', function () {
-            outer.classList.toggle('lg-cb-minimized');
-            if (window.Sfx && typeof window.Sfx.click === 'function') window.Sfx.click();
-          });
-        }
-        if (maxBtn) {
-          maxBtn.addEventListener('click', function () {
-            outer.classList.toggle('lg-cb-wide');
-            if (window.Sfx && typeof window.Sfx.click === 'function') window.Sfx.click();
-          });
-        }
-        if (closeBtn) {
-          closeBtn.addEventListener('click', function () {
-            if (window.Sfx && typeof window.Sfx.error === 'function') window.Sfx.error();
-            var oldToast = document.getElementById('lgCbToast');
-            if (oldToast && oldToast.parentNode) oldToast.parentNode.removeChild(oldToast);
-            var toast = document.createElement('div');
-            toast.id = 'lgCbToast';
-            toast.className = 'lg-cb-toast';
-            toast.textContent = 'no puedes cerrar lost_girl.exe...';
-            document.body.appendChild(toast);
-            setTimeout(function () {
-              if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
-            }, 2200);
-          });
+    function cleanLegacyAndAccessibility() {
+      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge';
+      var legacyNodes = document.querySelectorAll(legacySelectors);
+      for (var f = 0; f < legacyNodes.length; f++) {
+        if (legacyNodes[f] && legacyNodes[f].parentNode) {
+          legacyNodes[f].parentNode.removeChild(legacyNodes[f]);
         }
       }
 
-      // Agregar tira de citas debajo de .header-outer
-      var headerOuter = document.querySelector('.header-outer');
-      if (headerOuter && !document.getElementById('lgCbQuoteBar')) {
-        var qBar = document.createElement('div');
-        qBar.id = 'lgCbQuoteBar';
-        qBar.className = 'lg-cb-quote-bar';
-        qBar.title = 'Clic para cambiar frase';
-        qBar.textContent = QUOTES[0];
-        headerOuter.insertAdjacentElement('afterend', qBar);
-        qBar.addEventListener('click', function () {
-          quoteIdx = (quoteIdx + 1) % QUOTES.length;
-          qBar.textContent = QUOTES[quoteIdx];
-          if (window.Sfx && typeof window.Sfx.beep === 'function') window.Sfx.beep(520, 0.04);
-        });
+      // Reparar entidades HTML literales (&#9675;, &#10003;, &#191;, &#9656;, &#9650;) impresas como texto
+      var entityMap = {
+        '&#10003;': '\u2713',
+        '&#9656;': '\u25b8',
+        '&#9675;': '\u25cb',
+        '&#9650;': '\u25b2',
+        '&#191;': '\u00bf',
+        '&#9733;': '\u2605',
+        '&#9829;': '\u2665',
+        '&#9679;': '\u25cf'
+      };
+      var entRe = /&#(10003|9656|9675|9650|191|9733|9829|9679);/g;
+      function decodeBrokenEntities(rootNode) {
+        if (!rootNode || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null, false);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (node.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/i.test(node.parentNode.nodeName)) continue;
+          var val = node.nodeValue;
+          if (val && val.indexOf('&#') !== -1) {
+            var next = val.replace(entRe, function (m) { return entityMap[m] || m; });
+            if (next !== val) node.nodeValue = next;
+          }
+        }
+      }
+      decodeBrokenEntities(document.body);
+
+      // Marcar divisores decorativos aunque Blogger los conserve con distinto tipo/ID
+      var allSideWidgets = document.querySelectorAll('.sidebar .widget');
+      for (var wIdx = 0; wIdx < allSideWidgets.length; wIdx++) {
+        var sw = allSideWidgets[wIdx];
+        var txt = (sw.textContent || '').trim();
+        if (sw.classList.contains('Text') || (/^[─\-₊⊹₍ᐢᐢ₎ᰔᩚ\s\.]+$/.test(txt) && txt.length > 0 && txt.length < 40)) {
+          sw.classList.add('lg-sep');
+        }
+        if (/»\s*archivos\s*«/i.test(txt) || /navegacion\.sys/i.test(txt)) {
+          sw.classList.add('lg-nav-fixed');
+        }
       }
 
-      // Agregar watermark eco detrás del banner en modo pixel
-      var banner = document.querySelector('.lg-pixel-banner');
-      if (banner && !banner.querySelector('.lg-cb-echo')) {
-        var echo = document.createElement('span');
-        echo.className = 'lg-cb-echo';
-        echo.setAttribute('aria-hidden', 'true');
-        echo.textContent = 'lost girl\nlost girl\nlost girl';
-        banner.insertBefore(echo, banner.firstChild);
+      // Eliminar widgets residuales del final que Blogger conserve en Diseño (neighbors.exe y proggress)
+      var footerWidgets = document.querySelectorAll('.footer-outer .widget, #HTML22, #scrollBarWrapper');
+      for (var fw = 0; fw < footerWidgets.length; fw++) {
+        var fEl = footerWidgets[fw];
+        if (!fEl || fEl.id === 'Label1' || fEl.id === 'BlogArchive2' || fEl.id === 'Attribution1' || fEl.id === 'Image45' || fEl.id === 'Image8' || fEl.id === 'HTML48' || fEl.id === 'HTML53' || fEl.id === 'HTML42') continue;
+        var fTitle = fEl.querySelector('h2, h2.title');
+        var ftTxt = fTitle ? (fTitle.textContent || '').trim() : '';
+        var fFull = (fEl.textContent || '') + ' ' + (fEl.innerHTML || '');
+        if (fEl.id === 'HTML22' || fEl.id === 'scrollBarWrapper' || /^(neighbors\.exe|proggress)$/i.test(ftTxt) || /neighbors\.exe|devils\.exe|scrollBarWrapper/i.test(fFull)) {
+          if (fEl.parentNode) fEl.parentNode.removeChild(fEl);
+        }
+      }
+      var strayNeighbors = document.querySelectorAll('.widget, body > div, .content-outer > div');
+      for (var sn = 0; sn < strayNeighbors.length; sn++) {
+        var sEl = strayNeighbors[sn];
+        if (!sEl || sEl.id === 'HTML40' || sEl.id === 'HTML35' || sEl.id === 'Blog1' || sEl.classList.contains('content-inner')) continue;
+        var sHead = sEl.querySelector(':scope > h2, :scope > .title');
+        if (sHead && /^\s*(neighbors\.exe|proggress)\s*$/i.test(sHead.textContent || '')) {
+          if (sEl.parentNode) sEl.parentNode.removeChild(sEl);
+        }
       }
 
       // Asegurar tooltips y atributos accesibles en carpetas
@@ -12791,9 +12161,10 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       }
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildAppShell);
-    else buildAppShell();
-    setTimeout(buildAppShell, 450);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanLegacyAndAccessibility);
+    else cleanLegacyAndAccessibility();
+    setTimeout(cleanLegacyAndAccessibility, 450);
+    setTimeout(cleanLegacyAndAccessibility, 1600);
   })();
   //]]>
   </script>
@@ -13706,8 +13077,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     <button type="submit" class="roo-search-btn" aria-label="Buscar ahora">
       <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" class="roo-search-icon">
         <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></path></svg>
-    </button>
-  </input
+  +
+  </button></input
 ></form>
 </div>
 <style>.roo-search-widget{width:190px;margin:20px auto;box-sizing:border-box}.roo-search-form{display:flex;align-items:center;width:100%;height:40px;background:#000000;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);box-shadow:0 4px 16px rgba(0,0,0,0.9),0 0 10px rgba(var(--lg-accent-rgb),0.3);overflow:hidden;position:relative;box-sizing:border-box;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-search-form::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-search-form>*{position:relative;z-index:2}.roo-search-form:hover,.roo-search-form:focus-within{border-color:var(--lg-bright);box-shadow:0 4px 20px rgba(0,0,0,0.9),0 0 16px rgba(var(--lg-bright-rgb),0.7)}.roo-search-input{flex:1;height:100%;background:transparent;border:none;outline:none;padding:0 0 0 12px;color:#ffffff;font-family:var(--lg-font);font-size:11.5px;box-sizing:border-box}.roo-search-input::placeholder{color:#888888;font-style:italic}.roo-search-btn{width:38px;height:100%;background:transparent;border:none;outline:none;color:#d5d5d5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color 0.2s ease,background-color 0.2s ease}.roo-search-btn:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.2)}.roo-search-icon{width:16px;height:16px;display:block}</style>]]></b:widget-setting>
@@ -14289,6 +13660,10 @@ function showrecentpostswiththumbs(json) {
       07 DIC 2026
     </div>
     <div class="roo-update-log">
+      <div class="roo-update-entry">+ Paleta monocroma en tonos de blanco, gris y negro restaurada junto con avatar chibi pixelado</div>
+      <div class="roo-update-entry">+ Rediseño Y2K Cyber-Gothic (sin fondo cuadriculado, carpetas con texto legibles, botones reparados y limpieza de widgets finales)</div>
+      <div class="roo-update-entry">+ Botón oficial 88x31 actualizado en link_me.html</div>
+      <div class="roo-update-entry">+ Rediseño híbrido retro Y2K / Win98 CRT completo (tapiz pixelado, 3 columnas biseladas, widgets remodelados, barra Start y mejoras globales)</div>
       <div class="roo-update-entry">+ Rediseño híbrido Crybaby.moe × Lost Girl (ventanas Win98 CRT oscuras)</div>
       <div class="roo-update-entry">+ Mystic Messenger Spaceship (3 horas) con recompensas ♥, ⏳ y 🪙</div>
       <div class="roo-update-entry">+ Guestbook integrado en el blog y todas las ventanas drageables</div>
@@ -16090,8 +15465,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <button id="pet-feed" type="button">
               FEED TEMMIE.exe
-            </button>
-          </div>
+          +
+          </button></div>
         </div>
       </div>
       <div id="slide-tama" class="roo-slide-panel">
@@ -17447,7 +16822,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <div class="roo-chibi-container" id="rooChibiWidget">
     <div class="roo-chibi-bubble" id="rooChibiBubble">...</div>
     <div class="roo-chibi-sprite-box">
-      <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" alt="Lost Girl Chibi" class="roo-chibi-img" loading="lazy" />
+      <a href="https://chibidoll.com" target="_blank" rel="noopener noreferrer"><img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" alt="Lost Girl Chibi" class="roo-chibi-img" loading="lazy" /></a>
     </div>
   </div>
 </div>
@@ -17615,7 +16990,7 @@ document.addEventListener("DOMContentLoaded", function() {
               <div class="tweet-actions">
                 <button class="like-btn ${userHasLiked}" data-id="${hashId}">
                   ❤️ <span class="count">${currentLikes}</span>
-                </button>
+              +
               </div>
             </div>
           `;
@@ -17739,10 +17114,10 @@ document.addEventListener("DOMContentLoaded", function() {
   </b:widget>
   <b:widget id='HTML104' locked='false' title='link_me.html' type='HTML'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- link_me.html: botón 88x31 generado en el navegador + código para enlazar el blog -->
+      <b:widget-setting name='content'><![CDATA[<!-- link_me.html: botón 88x31 oficial + código para enlazar el blog -->
 <div class="lgw" id="lgLinkMe">
   <div class="lgw-inset" style="text-align:center">
-    <canvas id="lgBtnCanvas" width="88" height="31" style="width:176px;height:62px;image-rendering:pixelated;image-rendering:crisp-edges;border:1px solid rgba(var(--lg-accent-rgb),.6);background:#000" role="img" aria-label="Botón 88x31 de Lost Girl"></canvas>
+    <img id="lgBtnImg" width="88" height="31" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAfCAYAAABjyArgAAACk0lEQVR4AeyYUXbqMAxEc7sq2P8H7Kov134CxyQtaexDyzGnE0kjWbYHE1I+pvn1OV5dFJilnT7srDPQXgG1TSf4er1OA19rAEyQoVaQfSBp59sDaFJsjUESWCdwPp+n3oi53skC03xi05tQ7utB4MvlMvVGuYB38UNcbbmnB4HL5PDvCpSHTraOvSXIac0HksCn02kaaK+BIieBgXTvgGGhnQY3gXUG+iiQTnCf1qOrCgyBVaEjDgvsY0mJcq0lH37kI37Wxrjaro3fw9mvrpdrhcMCuxDIXwz6PqpoXbQWcg4wTA/jaznIeYuAxZeuXPTVDzzbJ+rhsW/dw9q1ueR/giYCb00MpFS5iUTMF7jnzIuZTn9bfkpWF9juU5XewugPeewt0cHpKvBX6y03CfeN1g/q9ljj5GsA6eTXfB0DiYo1pKDTpbnA/sPy7MKtE+4N8qb11+DvI2t8D27PHr6bv6nAwOIE1eJF7KIg1wKG6d6cnJ2X6AnP96nHlFMCtz20uBc3EdgFl3DB8bF+hremHKMvJ/S3AKSUdQGJem45UdaUfpmreXNHcFhgyL+HuqkSLgoec1u8Y815K4DlOPktwLI2+sAjb24Ptubcwx8W2MkUZQ1buS3eHuaEfgm5LZR14Vsb/hFrnyNoIvCRBbz72CFw53d4CPxXBD66Tr+97VHb4OSFsdAPGJeQL+NX+n/iBAO3Z9NSLFjyCivKmlf73QR2oyWObDT61D3WeKAuW41jbNjVogZkN4GBdOog26NrBRYtgNR/Qe4III+HbHcM3VXaTeBdq/hf7GnSDasfqDljEfmwa1zkXmF/jcCQTxLcbQgCP+eix6vsrxH4VQL0nveD+eXHauAz/aLXUodZWv4BAAD//35NnnUAAAAGSURBVAMATcS4Mq1xoCIAAAAASUVORK5CYII=" style="width:176px;height:62px;image-rendering:pixelated;image-rendering:crisp-edges;border:1px solid rgba(var(--lg-accent-rgb),.6);background:#000;display:block;margin:0 auto" alt="Botón 88x31 de Lost Girl" />
     <p class="lgw-muted" style="margin:6px 0 4px">enlázame (botón o texto):</p>
     <label for="lgLinkCode" class="lgw-muted" style="position:absolute;left:-9999px">Código HTML para enlazar el blog</label>
     <textarea id="lgLinkCode" readonly rows="3" style="width:100%;box-sizing:border-box;font:11px/1.3 var(--lg-font);color:var(--lg-text);background:var(--lg-bg);border:1px solid var(--lg-accent);resize:none"></textarea>
@@ -17755,30 +17130,19 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <script>
 (function(){
-  var cv=document.getElementById('lgBtnCanvas'); if(!cv) return;
+  var img=document.getElementById('lgBtnImg'); if(!img) return;
   var URL_BLOG='https://lostgirl-wasd.blogspot.com/';
+  var BTN_SRC=img.getAttribute('src');
   var code=document.getElementById('lgLinkCode'), msg=document.getElementById('lgLinkMsg');
-  code.value='<a href="'+URL_BLOG+'" target="_blank"><img src="URL_DE_TU_COPIA_DEL_BOTON.png" width="88" height="31" alt="Lost Girl"></a>\n\n<a href="'+URL_BLOG+'">Lost Girl</a>';
-  function css(v,f){ try{ var s=getComputedStyle(document.documentElement).getPropertyValue(v).trim(); return s||f; }catch(e){ return f; } }
-  function draw(){
-    var c=cv.getContext('2d'); c.imageSmoothingEnabled=false;
-    var ac=css('--lg-accent','#83242a'), br=css('--lg-bright','#ff3b3b');
-    c.fillStyle='#000'; c.fillRect(0,0,88,31);
-    c.strokeStyle=ac; c.lineWidth=1; c.strokeRect(0.5,0.5,87,30);
-    c.fillStyle=ac; for(var x=2;x<86;x+=2){ c.fillRect(x,2,1,1); c.fillRect(x+1,28,1,1); }
-    c.textAlign='center'; c.textBaseline='middle';
-    c.font='bold 11px monospace'; c.fillStyle='#fff'; c.fillText('LOST GIRL',44,12);
-    c.font='bold 8px monospace'; c.fillStyle=br; c.fillText('★ wasd ★',44,22);
-  }
-  draw(); window.addEventListener('lg:themechange',function(){ setTimeout(draw,60); });
+  code.value='<a href="'+URL_BLOG+'" target="_blank"><img src="'+BTN_SRC+'" width="88" height="31" alt="Lost Girl" style="image-rendering:pixelated" /></a>\n\n<a href="'+URL_BLOG+'">Lost Girl</a>';
   document.getElementById('lgLinkCopy').addEventListener('click',function(){
     function ok(){ msg.textContent='* copiado.'; }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code.value).then(ok,function(){ code.select(); msg.textContent='selecciona y copia (Ctrl+C).'; }); }
     else { code.select(); try{ document.execCommand('copy'); ok(); }catch(e){ msg.textContent='selecciona y copia (Ctrl+C).'; } }
   });
   document.getElementById('lgLinkPng').addEventListener('click',function(){
-    try{ var a=document.createElement('a'); a.download='lostgirl-88x31.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); msg.textContent='* descargado. súbelo a tu sitio y enlázalo.'; }
-    catch(e){ msg.textContent='no se pudo generar el png.'; }
+    try{ var a=document.createElement('a'); a.download='lostgirl-88x31.png'; a.href=BTN_SRC; document.body.appendChild(a); a.click(); a.remove(); msg.textContent='* descargado.'; }
+    catch(e){ msg.textContent='no se pudo descargar el png.'; }
   });
 })();
 </script>]]></b:widget-setting>
@@ -19092,8 +18456,8 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="roo-padlet-widget-container">
   <button type="button" id="rooOpenPadletBtn" class="roo-padlet-trigger-btn">
     ABRIR TABLERO PADLET
-  </button>
-</div>
++
+</button></div>
 <!-- Ventana Modal (Oculta por defecto) -->
 <div id="rooPadletModal" class="roo-padlet-modal" style="display: none !important;">
   <div class="roo-padlet-window">
@@ -19887,45 +19251,45 @@ document.addEventListener("DOMContentLoaded", function() {
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/ymmtio.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="The World Revolving" /> The World Revolving</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/bz0pg6.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Big Shot" /> Big Shot</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/0kdb7r.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Air Waves" /> Air Waves</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yk6yr0.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Hammer Of Justice" /> Hammer Of Justice</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yr2lbc.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Inappropriate Recycling" /> Inappropriate Recycling</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/anudgv.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Friend Inside Me" /> Friend Inside Me</label>
-          </div>
+          </button></div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/wv5of4.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-            </button>
+          +
             <label><input type="radio" name="freedom_motif_radio" value="Cutie Mew Mew Magic" /> Cutie Mew Mew Magic</label>
-          </div>
+          </button></div>
         </div>
         <div class="poll-sys-buttons-container">
           <button type="submit" class="poll-sys-action-btn poll-sys-send">Enviar Voto</button>
@@ -20355,11 +19719,11 @@ document.addEventListener("DOMContentLoaded", function() {
   </div>
   <span class="lg-dialog-hint" aria-hidden="true">▼</span>
 </div>
-<div class="lg-dlg-rabbit-wrap">
++
   <button type="button" class="lg-dlg-rabbit-btn" id="lgDlgRabbitChar" title="...?" aria-label="Hablar con el personaje">
-    <img src="https://chibidoll.com/Mcat_Lthink_Rdown/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />
-  </button>
-</div>
+    <img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />
++
+
 <style type="text/css">.lg-dialog-widget{position:relative;width:100%;max-width:196px;margin:6px auto 0;padding:10px 12px 16px;background:var(--lg-bg);border:2px solid var(--lg-text);border-radius:var(--lg-radius-sm);box-sizing:border-box;font-family:var(--lg-font);color:var(--lg-text);cursor:pointer;box-shadow:var(--lg-shadow)}.lg-dialog-text{margin:0;min-height:68px;font-size:13.5px;line-height:1.35;text-align:left;white-space:pre-wrap}.lg-dialog-hint{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--lg-muted);animation:lgDlgBob 1s steps(2,end) infinite}@keyframes lgDlgBob{50%{transform:translateY(2px)}}.lg-dlg-rabbit-wrap{display:flex;justify-content:center;margin:8px auto 2px;background:transparent;border:none}.lg-dlg-rabbit-btn{background:transparent;border:none;padding:0;margin:0;cursor:pointer;transition:transform .18s ease,filter .18s ease}.lg-dlg-rabbit-btn:hover{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb,255,255,255),.75))}.lg-dlg-rabbit-btn img{display:block;width:72px;height:auto;image-rendering:pixelated}.lg-dlg-choices{display:none;justify-content:center;gap:8px;margin-top:8px}.lg-dlg-choices.lg-show{display:flex}.lg-dlg-choice-btn{background:#000;color:var(--lg-text,#fff);border:1px solid var(--lg-bright,#fff);padding:3px 12px;font-family:var(--lg-font);font-size:12px;cursor:pointer}.lg-dlg-choice-btn:hover{background:var(--lg-bright,#fff);color:#000}</style>
 <script>
 (function(){
@@ -20432,7 +19796,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
   show();
 })();
-</script>]]></b:widget-setting>
+</script></button>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
@@ -20680,7 +20044,15 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://colorfulwonders.neocities.org/images/blinkies/get%20lancered%20blinkie.gif",
         "https://i.postimg.cc/CxNTF14w/cherry.gif",
         "https://adriansblinkiecollection.neocities.org/a11.gif",
-        "https://64.media.tumblr.com/b66010b76e670b81a10c37002742ca54/42b612e4cb769f00-5c/s250x250_c1/41f6b029e4d8ae659cd2dc731da9cd3c8598f577.gifv"
+        "https://64.media.tumblr.com/b66010b76e670b81a10c37002742ca54/42b612e4cb769f00-5c/s250x250_c1/41f6b029e4d8ae659cd2dc731da9cd3c8598f577.gifv",
+        "https://raven-writes.neocities.org/Blinks/5.gif",
+        "https://raven-writes.neocities.org/Blinks/11.gif",
+        "https://raven-writes.neocities.org/Blinks/12.gif",
+        "https://raven-writes.neocities.org/Blinks/18.gif",
+        "https://raven-writes.neocities.org/Blinks/35.gif",
+        "https://raining-starss.neocities.org/pailmail%20(21).gif",
+        "https://external-media.spacehey.net/media/sn7S2bWlqdQj2DIaopG9BTwIiF8icOT3LwwEi1immPS4=/https://i.ibb.co/714Hqvr/IMG-1193.webp",
+        "https://64.media.tumblr.com/fb365439b2e1139ac9d1278388167f6a/a0a1f21c7fc00dcf-aa/s250x400/9514c9136f0194c18608a19b147b4ac1aab218a2.gifv"
       ],
       "roo-buttons": [
         "https://adriansblinkiecollection.neocities.org/buttons/f15.gif",
@@ -20689,7 +20061,8 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://twitch.cymru/images/buttons/bestvw.gif",
         "https://adriansblinkiecollection.neocities.org/buttons/a106.jpg",
         "https://twitch.cymru/images/buttons/ilovemusic.gif",
-        "https://adriansblinkiecollection.neocities.org/buttons/e23.gif"
+        "https://adriansblinkiecollection.neocities.org/buttons/e23.gif",
+        "https://raining-starss.neocities.org/3785739%20(3).gif"
       ],
       "roo-stamps": [
         "https://twitchcoded.neocities.org/home%20images/stamps/virus.jpg",
@@ -20704,7 +20077,32 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://twitchcoded.neocities.org/home%20images/stamps/marina.gif",
         "https://adriansblinkiecollection.neocities.org/stamps/e86.png",
         "https://adriansblinkiecollection.neocities.org/stamps/b19.gif",
-        "https://64.media.tumblr.com/1e0055215fa10e61e8def1bc5f91ac97/40a5f2f6c73ca09f-d0/s100x200/a52b7df19e00a7b7ec202f5f78d37e9d7df098cc.png"
+        "https://64.media.tumblr.com/1e0055215fa10e61e8def1bc5f91ac97/40a5f2f6c73ca09f-d0/s100x200/a52b7df19e00a7b7ec202f5f78d37e9d7df098cc.png",
+        "https://66.media.tumblr.com/1ae68c107bc3e896ae5b71540a5671ff/tumblr_pvyd7hfEjB1xwjivko4_100.png",
+        "https://66.media.tumblr.com/a57868495f35cf16dd9b52c6c342b65d/tumblr_ptmfyyMH5M1xwjivko2_250.gif",
+        "https://66.media.tumblr.com/608cf49b1a4678c6137764009aae0bb8/tumblr_ptmjc0YoEB1xwjivko1_100.gif",
+        "https://raven-writes.neocities.org/BigBlinks/eyes.gif",
+        "https://raven-writes.neocities.org/BigBlinks/coolcat.png",
+        "https://raven-writes.neocities.org/BigBlinks/roadgoes.png",
+        "https://raining-starss.neocities.org/hoot%20(8).png",
+        "https://raining-starss.neocities.org/goodieblink%20(8).png",
+        "https://raining-starss.neocities.org/gittyimages%20(6).gif",
+        "https://64.media.tumblr.com/4e69fac4ebe4354d79c4a85ac99f1ce1/f1570ea685e21737-e5/s250x400/130ddc1e31c5164b1db16f84e6b75765434323f6.pnj",
+        "https://64.media.tumblr.com/d15787e60434266afbba648201beaf4f/f1570ea685e21737-af/s250x400/fa403be011d418835560d351f1cf32f179e3710b.pnj",
+        "https://64.media.tumblr.com/0e0252704e73b12d35bc91ff8c9c5c8d/f1570ea685e21737-b7/s250x400/19045441c87e0d75259e14733e0dd4b8a651107e.pnj",
+        "https://i.ibb.co/M7w5dsY/IMG-7845.png",
+        "https://i.ibb.co/y6kfyzJ/tumblr-pufybm69-P51xbgu08o4-100.webp",
+        "https://i.ibb.co/B6HW3JZ/tumblr-pufybm69-P51xbgu08o7-100.webp",
+        "https://i.ibb.co/FzFwkR3/5d25d3e6.gif",
+        "https://i.ibb.co/r62vyv1/26baab89.gif",
+        "https://i.ibb.co/4m3VDFG/hatsune-miku-stamp-by-mayu-hikaru-d4egeis-fullview.png",
+        "https://external-media.spacehey.net/media/smr1VBB3nTG_M1Maf7XkU8dLrmdFEhzds7L7QuMdmthY=/https://i.ibb.co/j83tW55/IMG-1143.png",
+        "https://external-media.spacehey.net/media/sDWscrtXpWmvPmv4HVeIUNa9PywFjs12Bw5fIa3rCPD0=/https://i.ibb.co/yXcdqXN/IMG-1134.gif",
+        "https://external-media.spacehey.net/media/sfT5Zjsqv8mNijdSt8y2z7UyeE7mw-HdO43hJLbmVKGI=/https://i.ibb.co/BChnckn/IMG-1076.webp",
+        "https://external-media.spacehey.net/media/sHU-fJ32VvtzveWyCaNvLWU4HIrb9-5CyANE6shDuyK0=/https://i.ibb.co/jyscNvM/IMG-8451.png",
+        "https://external-media.spacehey.net/media/s9WAOvUCE8oCfdiI1H0yPwdzX5DQTY1S0eLfrQ_UTNhA=/https://i.ibb.co/yWN0kMy/IMG-8932.png",
+        "https://external-media.spacehey.net/media/sOBMGlWIW4mjsRY3Wly5clgvpxn-Dvw9EHHLFqdiE6Wg=/https://i.ibb.co/X2J6ywF/IMG-8930.gif",
+        "https://external-media.spacehey.net/media/svtRLC269dGj_38OEC7CoOi16ZA0U2X8MdW_jrHf2Ths=/https://i.ibb.co/q12St3M/IMG-7312.gif"
       ],
      "roo-userboxes": [
         "https://64.media.tumblr.com/cc97b15618fc68bc31844d9d21191e68/tumblr_ooim5nXJEZ1w3tfm5o1_250.jpg",
@@ -21273,11 +20671,11 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <div class="roo-recommend-screen-container">
     <button type="button" id="rooRecomBtn" class="roo-recommend-btn">
       Generar archivo
-    </button>
+  +
     <div id="roo-resultado-recom" class="roo-recom-screen">
       Haz clic para escanear
     </div>
-  </div>
+  </button></div>
 </div>
 <style type="text/css">.roo-recommend-widget{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);font-family:var(--lg-font);box-sizing:border-box;user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease;overflow:hidden}.roo-recommend-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-recommend-widget:hover .roo-recommend-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-recommend-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.roo-recommend-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:recomBlink 1.5s infinite alternate}@keyframes recomBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-recommend-screen-container{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-recommend-screen-container::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-recommend-btn{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);color:#ffffff;padding:8px 10px;border-radius:var(--lg-radius-md);cursor:pointer;font-family:var(--lg-font);font-size:9.5px;font-weight:bold;letter-spacing:0.5px;width:100%;box-sizing:border-box;transition:all 0.2s ease;box-shadow:0 0 6px rgba(var(--lg-accent-rgb),0.3);position:relative;z-index:6}.roo-recommend-btn:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}.roo-recom-screen{margin-top:10px;padding:10px 6px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);color:#d5d5d5;font-weight:bold;font-size:10px;min-height:36px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.35;position:relative;z-index:6;transition:border-color 0.3s ease}.roo-recommend-widget:hover .roo-recom-screen{border-color:rgba(var(--lg-bright-rgb),0.5)}.roo-recom-screen.active-glitch{border-color:var(--lg-bright);animation:rooGlitchAnim 0.4s steps(2)}@keyframes rooGlitchAnim{0%{opacity:0;transform:translateX(-4px);text-shadow:1.5px 0 #ff0000,-1.5px 0 #00ffff}25%{transform:translateX(4px)}50%{transform:translateX(-2px);text-shadow:-1.5px 0 #ff0000,1.5px 0 #00ffff}75%{transform:translateX(2px)}100%{opacity:1;transform:translateX(0);text-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8);color:#ffffff}}</style>
 <script>
@@ -21596,58 +20994,9 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-</b:section-contents><b:section-contents id='footer-1'>
-  <b:widget id='HTML22' locked='false' title='' type='HTML'>
+  <b:widget id='Text7' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<h2 class='title'>proggress</h2>
-<div class='widget-content'>
-<style>#scrollBarWrapper{position:fixed !important;bottom:0 !important;left:0 !important;width:100% !important;height:8px;background:rgba(10,10,13,0.85);border-top:1px dashed rgba(var(--lg-accent-rgb),0.5);z-index:999999 !important;margin:0 !important;transform:none !important}#scrollBar{height:100%;width:0%;background:linear-gradient(90deg,var(--lg-accent),var(--lg-bright));box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6);transition:width 0.1s linear}#scrollCat{position:absolute;bottom:6px;left:0%;width:45px;height:auto;transform:translateX(-50%);transition:left 0.1s linear;pointer-events:none;filter:drop-shadow(0 0 4px rgba(var(--lg-bright-rgb),0.5))}</style>
-<script>
-(function () {
-  const wrapper = document.createElement("div");
-  wrapper.id = "scrollBarWrapper";
-  wrapper.innerHTML = `
-    <div id="scrollBar"></div>
-    <img id="scrollCat" src="https://media.tenor.com/7ptXZTWW4IAAAAAj/deltarune-roaring-knight.gif" alt="Knight">
-  `;
-  document.body.appendChild(wrapper);
-
-  const scrollBar = document.getElementById("scrollBar");
-  const scrollCat = document.getElementById("scrollCat");
-
-  const catIdleImg = "https://media.tenor.com/7ptXZTWW4IAAAAAj/deltarune-roaring-knight.gif";
-  const catWalkGif  = "https://media.tenor.com/qDZhftALv4oAAAAj/deltarune-roaring-knight.gif";
-
-  let walkTimer = null;
-  let lastScrollY = window.scrollY;
-
-  window.addEventListener("scroll", function () {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-    scrollBar.style.width = percent + "%";
-    scrollCat.style.left = percent + "%";
-
-    if (window.scrollY < lastScrollY) {
-      scrollCat.style.transform = "translateX(-50%) scaleX(1)";
-    } else {
-      scrollCat.style.transform = "translateX(-50%) scaleX(-1)";
-    }
-    lastScrollY = window.scrollY;
-
-    if (!scrollCat.src.includes("qDZhftALv4o")) {
-      scrollCat.src = catWalkGif;
-    }
-
-    if (walkTimer) clearTimeout(walkTimer);
-    walkTimer = setTimeout(function () {
-      scrollCat.src = catIdleImg;
-    }, 200);
-  });
-})();
-</script>
-</div>]]></b:widget-setting>
+      <b:widget-setting name='content'/>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
@@ -21661,6 +21010,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+</b:section-contents><b:section-contents id='footer-1'>
   <b:widget id='HTML42' locked='false' title='' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- ========================================================== -->
@@ -21734,6 +21084,70 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   resetIdleTimer();
 })();
 </script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML22' locked='false' title='' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<h2 class='title'>proggress</h2>
+<div class='widget-content'>
+<style>#scrollBarWrapper{position:fixed !important;bottom:0 !important;left:0 !important;width:100% !important;height:8px;background:rgba(10,10,13,0.85);border-top:1px dashed rgba(var(--lg-accent-rgb),0.5);z-index:999999 !important;margin:0 !important;transform:none !important}#scrollBar{height:100%;width:0%;background:linear-gradient(90deg,var(--lg-accent),var(--lg-bright));box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6);transition:width 0.1s linear}#scrollCat{position:absolute;bottom:6px;left:0%;width:45px;height:auto;transform:translateX(-50%);transition:left 0.1s linear;pointer-events:none;filter:drop-shadow(0 0 4px rgba(var(--lg-bright-rgb),0.5))}</style>
+<script>
+(function () {
+  const wrapper = document.createElement("div");
+  wrapper.id = "scrollBarWrapper";
+  wrapper.innerHTML = `
+    <div id="scrollBar"></div>
+    <img id="scrollCat" src="https://media.tenor.com/7ptXZTWW4IAAAAAj/deltarune-roaring-knight.gif" alt="Knight">
+  `;
+  document.body.appendChild(wrapper);
+
+  const scrollBar = document.getElementById("scrollBar");
+  const scrollCat = document.getElementById("scrollCat");
+
+  const catIdleImg = "https://media.tenor.com/7ptXZTWW4IAAAAAj/deltarune-roaring-knight.gif";
+  const catWalkGif  = "https://media.tenor.com/qDZhftALv4oAAAAj/deltarune-roaring-knight.gif";
+
+  let walkTimer = null;
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener("scroll", function () {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    scrollBar.style.width = percent + "%";
+    scrollCat.style.left = percent + "%";
+
+    if (window.scrollY < lastScrollY) {
+      scrollCat.style.transform = "translateX(-50%) scaleX(1)";
+    } else {
+      scrollCat.style.transform = "translateX(-50%) scaleX(-1)";
+    }
+    lastScrollY = window.scrollY;
+
+    if (!scrollCat.src.includes("qDZhftALv4o")) {
+      scrollCat.src = catWalkGif;
+    }
+
+    if (walkTimer) clearTimeout(walkTimer);
+    walkTimer = setTimeout(function () {
+      scrollCat.src = catIdleImg;
+    }, 200);
+  });
+})();
+</script>
+</div>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
