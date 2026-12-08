@@ -43,7 +43,10 @@
         de.setAttribute('data-motion', (lgp.motion === undefined ? !lgReduce : lgp.motion !== false) ? 'on' : 'off');
         de.setAttribute('data-glitch', lgp.glitch === true ? 'on' : 'off');
         de.setAttribute('data-gore', lgp.gore === false ? 'off' : 'on');
-      } catch (e) { document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-gore', 'on'); }
+        de.setAttribute('data-static', lgp.static === false ? 'off' : 'on');
+        de.setAttribute('data-snow', lgp.snow === false ? 'off' : 'on');
+        de.setAttribute('data-flashlight', lgp.flashlight === false ? 'off' : 'on');
+      } catch (e) { document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-gore', 'on'); document.documentElement.setAttribute('data-static', 'on'); document.documentElement.setAttribute('data-snow', 'on'); document.documentElement.setAttribute('data-flashlight', 'on'); }
       window.lgSetPalette = function (pal) {
         var p = (pal === 'blood' || pal === 'green') ? pal : 'bw';
         var de = document.documentElement;
@@ -4340,51 +4343,170 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       background: var(--lg-panel, #050505) !important;
     }
 
-    /* 2. PROGRESO DE LECTURA (#lgReadBar): REUBICADO AL BORDE DERECHO SIEMPRE VISIBLE */
+    /* 2. PROGRESO DE LECTURA (#lgReadBar): HUD CRT INTERACTIVO */
     #lgReadBar {
       display: flex !important;
       flex-direction: column !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
+      align-items: stretch !important;
       position: fixed !important;
       top: 50% !important;
       right: 10px !important;
       left: auto !important;
       bottom: auto !important;
       transform: translateY(-50%) !important;
-      width: 12px !important;
-      height: 170px !important;
-      background: #000000 !important;
-      border: 2px solid var(--lg-accent, #ffffff) !important;
-      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.25) !important;
+      width: 44px !important;
+      height: auto !important;
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.78) !important;
+      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.24) !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
       z-index: 99985 !important;
-      pointer-events: none !important;
+      pointer-events: auto !important;
+      box-sizing: border-box !important;
+      font-family: var(--lg-font) !important;
+      color: var(--lg-text, #ffffff) !important;
+      user-select: none !important;
+    }
+    #lgReadBar::after {
+      display: none !important;
+      content: none !important;
+    }
+    #lgReadBar .lg-rb-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 2px !important;
+      padding: 2px 3px !important;
+      background: var(--lg-bg, #000000) repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.26) 0 1px, transparent 1px 3px) !important;
+      border-bottom: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.6) !important;
+      font: bold 8px/11px var(--lg-font) !important;
+      letter-spacing: 0.04em !important;
+    }
+    #lgReadBar .lg-rb-title {
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      padding: 0 2px !important;
+      text-transform: lowercase !important;
+    }
+    #lgReadBar .lg-rb-toggle {
+      width: 12px !important;
+      height: 12px !important;
+      padding: 0 !important;
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.7) !important;
+      font: 9px/10px var(--lg-font) !important;
+      cursor: pointer !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #lgReadBar .lg-rb-body {
+      margin: 4px !important;
+      padding: 4px 3px !important;
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.5) !important;
+      box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.2) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 4px !important;
       box-sizing: border-box !important;
     }
-    #lgReadBar i {
+    #lgReadBar .lg-rb-nav {
+      width: 100% !important;
+      height: 15px !important;
+      padding: 0 !important;
+      background: var(--lg-panel, #050505) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.55) !important;
+      font: 8px/13px var(--lg-font) !important;
+      cursor: pointer !important;
+      border-radius: 0 !important;
+    }
+    #lgReadBar .lg-rb-nav:hover,
+    #lgReadBar .lg-rb-toggle:hover {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+    }
+    #lgReadBar .lg-rb-track {
+      position: relative !important;
+      width: 14px !important;
+      height: 118px !important;
+      background: var(--lg-panel, #050505) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.55) !important;
+      box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.16) !important;
+      cursor: pointer !important;
+      overflow: hidden !important;
+    }
+    #lgReadBar .lg-rb-fill {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
       display: block !important;
       width: 100% !important;
       height: 0%;
-      background: var(--lg-bright, #ffffff) !important;
-      transition: height 0.1s linear !important;
+      background: repeating-linear-gradient(180deg, var(--lg-bright, #ffffff) 0 4px, transparent 4px 6px) !important;
+      transition: height 0.08s linear !important;
     }
-    #lgReadBar::after {
-      content: attr(data-pct);
-      position: absolute;
-      top: calc(100% + 5px);
-      right: -6px;
-      background: #000000;
-      color: var(--lg-text, #ffffff);
-      border: 1px solid var(--lg-accent, #ffffff);
-      padding: 1px 4px;
-      font-family: var(--lg-font);
-      font-size: 9px;
-      line-height: 1.1;
-      white-space: nowrap;
+    #lgReadBar .lg-rb-pct {
+      font: bold 9px/1.1 var(--lg-font) !important;
+      color: var(--lg-bright, #ffffff) !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+    }
+    #lgReadBar .lg-rb-eta {
+      font: 8px/1.1 var(--lg-font) !important;
+      color: var(--lg-muted, #cacaca) !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+    }
+    #lgReadBar.lg-rb-collapsed .lg-rb-track,
+    #lgReadBar.lg-rb-collapsed .lg-rb-nav,
+    #lgReadBar.lg-rb-collapsed .lg-rb-eta {
+      display: none !important;
     }
     @media (max-width: 768px) {
-      #lgReadBar { right: 4px !important; width: 8px !important; height: 110px !important; }
-      #lgReadBar::after { display: none !important; }
+      #lgReadBar {
+        top: auto !important;
+        bottom: 32px !important;
+        left: 0 !important;
+        right: 0 !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 22px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        box-shadow: none !important;
+      }
+      #lgReadBar .lg-rb-head { display: none !important; }
+      #lgReadBar .lg-rb-body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 8px !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+      #lgReadBar .lg-rb-nav[data-dir="down"] { display: none !important; }
+      #lgReadBar .lg-rb-nav[data-dir="up"] { width: 20px !important; height: 14px !important; flex-shrink: 0 !important; }
+      #lgReadBar .lg-rb-track { flex: 1 !important; width: auto !important; height: 8px !important; }
+      #lgReadBar .lg-rb-fill {
+        width: 0%;
+        height: 100% !important;
+        background: repeating-linear-gradient(90deg, var(--lg-bright, #ffffff) 0 5px, transparent 5px 7px) !important;
+        transition: width 0.08s linear !important;
+      }
+      #lgReadBar.lg-rb-collapsed .lg-rb-track,
+      #lgReadBar.lg-rb-collapsed .lg-rb-nav[data-dir="up"],
+      #lgReadBar.lg-rb-collapsed .lg-rb-eta {
+        display: revert !important;
+      }
     }
 
     /* 3. MENÚ DE JACK: MISMA POSICIÓN DE JACK, OPCIONES COMO ANTES (SIN CAJA DOCK) */
@@ -5425,9 +5547,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       color: var(--lg-bg, #000000) !important;
     }
 
-    /* Cohesión en fechas, entradas y cabecera con las mismas rayitas verticales sutiles */
-    html[data-theme] .date-header,
-    html[data-skin="win"][data-theme] h3.post-title,
+    /* Cohesión en cabecera con rayitas verticales sutiles (fechas y títulos editoriales van aparte) */
     html[data-skin="win"][data-theme] .header-outer::before {
       background: repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) 0 2px, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.06) 2px 4px) !important;
       border-color: rgba(var(--lg-accent-rgb, 255, 255, 255), 0.6) !important;
@@ -6257,6 +6377,502 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       display: flex !important;
       flex-direction: column !important;
       gap: 2px !important;
+    }
+
+    /* Ocultar widget de reacciones no-Widgetstar (#HTML95) */
+    #HTML95,
+    .lg-react {
+      display: none !important;
+    }
+
+    /* Contador de vistas por entrada (.lg-post-views) */
+    .lg-post-meta-bar {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      margin: 4px 0 8px !important;
+    }
+    .lg-post-views {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      padding: 2px 8px !important;
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.65) !important;
+      box-shadow: 2px 2px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) !important;
+      border-radius: 0 !important;
+      color: var(--lg-muted, #cacaca) !important;
+      font: 10px/14px var(--lg-font) !important;
+      letter-spacing: 0.04em !important;
+      text-transform: lowercase !important;
+      user-select: none !important;
+    }
+    .lg-post-views .lg-pv-icon {
+      color: var(--lg-bright, #ffffff) !important;
+      font-size: 9px !important;
+      line-height: 1 !important;
+    }
+    .lg-post-views .lg-pv-count {
+      color: var(--lg-text, #ffffff) !important;
+      font-weight: bold !important;
+    }
+
+    /* Estetica 1-bit retro CRT compartida para Evento Especial (solo con marco) y TODOS los pop-ups */
+    html[data-theme] #roo-event-gaster .roo-floating-corner-widget,
+    html[data-theme] #roo-event-night .roo-floating-corner-widget,
+    html[data-theme] #roo-event-void-messages .roo-floating-corner-widget,
+    html[data-theme] #roo-event-decrypt #rooDecryptWrapper,
+    html[data-theme] #roo-event-captcha #roo-troll-captcha,
+    html[data-theme] #rooDecryptModal .roo-glitch-window,
+    html[data-theme] #rooHudModal .roo-hud-window,
+    html[data-theme] #lgUltimamenteModal,
+    html[data-theme] #lgMiraEstoPopup,
+    html[data-theme] #lgPadletInvitePopup,
+    html[data-theme] #lgWidgetInvitePopup,
+    html[data-theme] #collectionModal .roo-modal-box,
+    html[data-theme] #manArchivePopup .man-modal-window,
+    html[data-theme] #rooPadletModal .roo-padlet-window,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-window,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-window,
+    html[data-theme] #rooAssistantExpanded .roo-speech-box,
+    html[data-theme] #lgFriendAskBox,
+    html[data-theme] #lgDeskAskBox,
+    html[data-theme] #rooImageModal .roo-modal-content,
+    html[data-theme] #rooFullscreenModal .roo-fs-content {
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.78) !important;
+      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.24) !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      backdrop-filter: none !important;
+      box-sizing: border-box !important;
+      color: var(--lg-text, #ffffff) !important;
+      font-family: var(--lg-font) !important;
+      overflow: hidden !important;
+    }
+    html[data-theme] #roo-event-captcha #roo-troll-captcha {
+      width: auto !important;
+      height: auto !important;
+    }
+    html[data-theme] #roo-event-captcha .roo-captcha-box {
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: var(--lg-bg, #000000) !important;
+      min-width: 224px !important;
+      padding: 6px 8px !important;
+    }
+
+    /* Barras de titulo rayadas + cursor drageable en todos los pop-ups y eventos */
+    .lg-pop-bar,
+    html[data-theme] #rooDecryptModal .roo-archive-bar,
+    html[data-theme] #rooHudModal .roo-hud-bar,
+    html[data-theme] #lgUltimamenteModal .lg-ult-bar,
+    html[data-theme] #lgMiraEstoPopup .lg-mira-bar,
+    html[data-theme] #lgPadletInvitePopup .lg-mira-bar,
+    html[data-theme] #lgWidgetInvitePopup .lg-mira-bar,
+    html[data-theme] #collectionModal .roo-modal-header,
+    html[data-theme] #manArchivePopup .man-modal-bar,
+    html[data-theme] #rooPadletModal .roo-padlet-bar,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-bar,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-bar,
+    html[data-theme] #rooAssistantExpanded .roo-speech-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      margin: 0 !important;
+      padding: 4px 6px !important;
+      background: var(--lg-bg, #000000) repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.28) 0 1px, transparent 1px 4px) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.65) !important;
+      font: 11px/1.2 var(--lg-font) !important;
+      letter-spacing: 0.04em !important;
+      text-transform: lowercase !important;
+      position: relative !important;
+    }
+    .lg-pop-title,
+    html[data-theme] #rooDecryptModal .roo-archive-bar > span,
+    html[data-theme] #rooHudModal .roo-hud-bar > span,
+    html[data-theme] #lgUltimamenteModal .lg-ult-bar-title,
+    html[data-theme] #lgMiraEstoPopup .lg-mira-title,
+    html[data-theme] #lgPadletInvitePopup .lg-mira-title,
+    html[data-theme] #lgWidgetInvitePopup .lg-mira-title,
+    html[data-theme] #collectionModal .roo-modal-header > span:first-child,
+    html[data-theme] #manArchivePopup .man-modal-bar > span,
+    html[data-theme] #rooPadletModal .roo-padlet-bar > span,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-bar > span,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-bar > span,
+    html[data-theme] #rooAssistantExpanded .roo-speech-title-text {
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 0 !important;
+      padding: 1px 5px !important;
+      font: 11px/1.2 var(--lg-font) !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    html[data-theme] #rooAssistantExpanded .roo-speech-status-dot,
+    html[data-theme] #rooAssistantExpanded .roo-comic-tail {
+      display: none !important;
+    }
+    .lg-pop-ctl {
+      display: inline-flex !important;
+      gap: 3px !important;
+      flex-shrink: 0 !important;
+      padding: 1px !important;
+      background: var(--lg-bg, #000000) !important;
+    }
+    .lg-pop-close,
+    html[data-theme] #rooDecryptModal .roo-archive-close,
+    html[data-theme] #rooHudModal .roo-hud-close,
+    html[data-theme] #lgUltimamenteModal .lg-ult-close,
+    html[data-theme] #lgMiraEstoPopup .lg-mira-close,
+    html[data-theme] #lgPadletInvitePopup .lg-mira-close,
+    html[data-theme] #lgWidgetInvitePopup .lg-mira-close,
+    html[data-theme] #collectionModal .roo-modal-close,
+    html[data-theme] #manArchivePopup .man-modal-close,
+    html[data-theme] #rooPadletModal .roo-padlet-close,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-close-btn,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-close-btn,
+    html[data-theme] #rooAssistantExpanded .roo-speech-close {
+      position: static !important;
+      top: auto !important;
+      right: auto !important;
+      transform: none !important;
+      width: 16px !important;
+      height: 16px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.72) !important;
+      border-radius: 0 !important;
+      font: 11px/14px var(--lg-font) !important;
+      text-transform: lowercase !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+    }
+    .lg-pop-close:hover,
+    html[data-theme] #rooDecryptModal .roo-archive-close:hover,
+    html[data-theme] #rooHudModal .roo-hud-close:hover,
+    html[data-theme] #lgUltimamenteModal .lg-ult-close:hover,
+    html[data-theme] #lgMiraEstoPopup .lg-mira-close:hover,
+    html[data-theme] #lgPadletInvitePopup .lg-mira-close:hover,
+    html[data-theme] #lgWidgetInvitePopup .lg-mira-close:hover,
+    html[data-theme] #collectionModal .roo-modal-close:hover,
+    html[data-theme] #manArchivePopup .man-modal-close:hover,
+    html[data-theme] #rooPadletModal .roo-padlet-close:hover,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-close-btn:hover,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-close-btn:hover,
+    html[data-theme] #rooAssistantExpanded .roo-speech-close:hover {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+    }
+
+    /* Panel interior biselado en pop-ups y Evento Especial */
+    .lg-pop-inner,
+    html[data-theme] #rooDecryptModal .roo-archive-scroll-area,
+    html[data-theme] #rooHudModal .roo-hud-content,
+    html[data-theme] #lgUltimamenteModal .lg-ult-body,
+    html[data-theme] #lgMiraEstoPopup .lg-mira-body,
+    html[data-theme] #lgPadletInvitePopup .lg-mira-body,
+    html[data-theme] #lgWidgetInvitePopup .lg-mira-body,
+    html[data-theme] #manArchivePopup .man-modal-scroll,
+    html[data-theme] #rooPadletModal .roo-padlet-content,
+    html[data-theme] #pollPure-vibe-popup .poll-sys-content,
+    html[data-theme] #pollPure-freedom-popup .poll-sys-content,
+    html[data-theme] #rooAssistantExpanded .roo-speech-scroll {
+      margin: 6px !important;
+      padding: 8px !important;
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.55) !important;
+      box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) !important;
+      box-sizing: border-box !important;
+    }
+    [data-lg-win-decorated="1"] > .roo-close-x,
+    [data-lg-win-decorated="1"] .roo-fs-close,
+    [data-lg-win-decorated="1"] .roo-gaster-title,
+    [data-lg-win-decorated="1"] .roo-night-title,
+    [data-lg-win-decorated="1"] .roo-void-title {
+      display: none !important;
+    }
+    html[data-theme] #rooImageModal .roo-modal-content img,
+    html[data-theme] #rooFullscreenModal .roo-fs-content .roo-fs-img {
+      display: block !important;
+      max-width: 82vw !important;
+      max-height: 76vh !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 auto !important;
+    }
+    .lg-drag-handle {
+      cursor: grab !important;
+      touch-action: none !important;
+      user-select: none !important;
+    }
+    .lg-dragging .lg-drag-handle {
+      cursor: grabbing !important;
+    }
+
+    /* Títulos editoriales de fecha y entrada (distintos al marco de ventana) */
+    html[data-theme] .date-header,
+    html[data-skin="win"][data-theme] .date-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 10px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 14px 0 8px 0 !important;
+      text-align: left !important;
+    }
+    html[data-theme] .date-header span,
+    html[data-skin="win"][data-theme] .date-header span {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-muted, #cacaca) !important;
+      border: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.55) !important;
+      box-shadow: none !important;
+      padding: 2px 8px !important;
+      font: 10px/14px var(--lg-font) !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      flex: none !important;
+    }
+    html[data-theme] .date-header span::before {
+      content: "//";
+      color: var(--lg-bright, #ffffff);
+      opacity: 0.85;
+    }
+    html[data-theme] .date-header::after,
+    html[data-skin="win"][data-theme] .date-header::after {
+      content: "" !important;
+      flex: 1 1 auto !important;
+      height: 1px !important;
+      background: repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.45) 0 4px, transparent 4px 8px) !important;
+      opacity: 0.75 !important;
+      letter-spacing: 0 !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+    }
+    html[data-theme] .post-outer h3.post-title,
+    html[data-skin="win"][data-theme] .post-outer h3.post-title {
+      display: block !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-left: 3px solid var(--lg-bright, #ffffff) !important;
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.45) !important;
+      box-shadow: none !important;
+      margin: 0 0 10px 0 !important;
+      padding: 4px 54px 8px 10px !important;
+      font-family: var(--lg-title-font, var(--lg-font)) !important;
+      font-size: 16px !important;
+      line-height: 1.3 !important;
+      letter-spacing: 0.04em !important;
+      text-align: left !important;
+      box-sizing: border-box !important;
+    }
+    html[data-theme] .post-outer h3.post-title::after,
+    html[data-skin="win"] h3.post-title::after {
+      display: none !important;
+      content: none !important;
+    }
+    html[data-theme] .post-outer h3.post-title a,
+    html[data-theme] .post-outer h3.post-title a:visited {
+      color: var(--lg-text, #ffffff) !important;
+      text-decoration: none !important;
+    }
+    html[data-theme] .post-outer h3.post-title a:hover {
+      color: var(--lg-bright, #ffffff) !important;
+      text-decoration: underline dashed !important;
+      text-underline-offset: 4px !important;
+    }
+
+    /* Ocultar calendario residual en system.log (#HTML23) */
+    #HTML23 #slide-calendar,
+    #HTML23 #witch-calendar {
+      display: none !important;
+    }
+
+    /* Caja de estado por horario dentro de admin_roo.sys */
+    .roo-admin-time-box {
+      margin-top: 8px !important;
+      padding: 6px 8px !important;
+      background: var(--lg-panel, #050505) !important;
+      border: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.5) !important;
+      font-family: var(--lg-font) !important;
+      text-align: left !important;
+      position: relative !important;
+      z-index: 6 !important;
+      box-sizing: border-box !important;
+    }
+    .roo-admin-time-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding-bottom: 4px !important;
+      margin-bottom: 4px !important;
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.35) !important;
+      font-size: 9px !important;
+      line-height: 1.2 !important;
+    }
+    .roo-admin-time-label {
+      color: var(--lg-muted, #cacaca) !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+    }
+    .roo-admin-time-clock {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
+    .roo-admin-time-msg {
+      color: var(--lg-text, #ffffff) !important;
+      font-size: 10px !important;
+      font-weight: bold !important;
+      line-height: 1.3 !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    /* Caja de preguntas oraculo.exe (#lgOr -> Google Forms) */
+    #lgOr label.lgw-muted {
+      display: block !important;
+      color: var(--lg-muted, #cacaca) !important;
+      font: 10px/1.3 var(--lg-font) !important;
+      margin: 0 0 3px 0 !important;
+      text-transform: lowercase !important;
+    }
+    #lgOr input[type="text"],
+    #lgOr textarea {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      background: var(--lg-panel, #050505) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.55) !important;
+      box-shadow: inset 1px 1px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.16) !important;
+      padding: 4px 6px !important;
+      font: 11px/1.35 var(--lg-font) !important;
+      border-radius: 0 !important;
+      resize: vertical !important;
+      outline: none !important;
+    }
+    #lgOr input[type="text"]:focus,
+    #lgOr textarea:focus {
+      border-color: var(--lg-bright, #ffffff) !important;
+    }
+    #lgOr #lgOrBtn {
+      margin-top: 6px !important;
+      width: 100% !important;
+      padding: 5px 8px !important;
+      background: var(--lg-panel, #050505) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.72) !important;
+      box-shadow: 2px 2px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) !important;
+      font: bold 10.5px/1.3 var(--lg-font) !important;
+      text-transform: lowercase !important;
+      cursor: pointer !important;
+      border-radius: 0 !important;
+    }
+    #lgOr #lgOrBtn:hover:not(:disabled) {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+    }
+    #lgOr #lgOrBtn:disabled {
+      opacity: 0.6 !important;
+      cursor: wait !important;
+    }
+    #lgOr .lg-or-status {
+      margin-top: 8px !important;
+      min-height: 22px !important;
+      text-align: center !important;
+      font: 10px/1.35 var(--lg-font) !important;
+      color: var(--lg-bright, #ffffff) !important;
+    }
+
+    /* Ligera estatica CRT por encima del blog (como index.html) */
+    .roo-static-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 99960 !important;
+      opacity: 0.055 !important;
+      mix-blend-mode: screen !important;
+    }
+    .roo-static-bands {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 99961 !important;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      ) !important;
+      animation: rooScanDrift 12s linear infinite !important;
+    }
+    @keyframes rooScanDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    /* Efecto medio de linterna sobre el blog (como modo Normal de index.html) */
+    #lgBlogFlashlight.lg-blog-flashlight {
+      --fx: 50vw;
+      --fy: 50vh;
+      --r: clamp(210px, 28vw, 310px);
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 99955 !important;
+      background: radial-gradient(
+        circle var(--r, 290px) at var(--fx, 50vw) var(--fy, 50vh),
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.16) 42%,
+        rgba(0, 0, 0, 0.45) 70%,
+        rgba(0, 0, 0, 0.70) 100%
+      ) !important;
+    }
+
+    /* Interruptores de configuracion para estatica, nieve y linterna */
+    html[data-static="off"] #rooStaticCanvas,
+    html[data-static="off"] .roo-static-bands,
+    html[data-motion="off"] #rooStaticCanvas,
+    html[data-motion="off"] .roo-static-bands,
+    body#layout #rooStaticCanvas,
+    body#layout .roo-static-bands {
+      display: none !important;
+    }
+    html[data-flashlight="off"] #lgBlogFlashlight,
+    body#layout #lgBlogFlashlight {
+      display: none !important;
+    }
+    html[data-snow="off"] #rooSnowCanvas,
+    html[data-snow="off"] #rooSnowPlow,
+    html[data-motion="off"] #rooSnowPlow {
+      display: none !important;
     }
 
     /* ==========================================================================
@@ -7703,25 +8319,8 @@ head.appendChild(script);
         </b:widget>
         <b:widget id='HTML86' locked='false' title='Progreso de lectura' type='HTML'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<!-- WIDGET NUEVO: BARRA DE PROGRESO DE LECTURA (solo en entradas) -->
-<div id="lgReadBar" aria-hidden="true"><i></i></div>
-<style type="text/css">#lgReadBar{display:none;position:fixed;top:0;left:0;right:0;height:6px;z-index:99980;background:rgba(0,0,0,.6);border-bottom:1px solid var(--lg-accent);pointer-events:none}#lgReadBar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--lg-bright) 0 6px,transparent 6px 8px)}</style>
-<script>
-(function(){
-  var bar=document.getElementById('lgReadBar'); if(!bar) return;
-  var isPost=/\/\d{4}\/\d{2}\/[^\/]+\.html/.test(location.pathname)&&document.querySelector('.post-body');
-  if(!isPost) return;
-  bar.style.display='block';
-  var fill=bar.firstElementChild, ticking=false;
-  function update(){
-    var h=document.documentElement.scrollHeight-window.innerHeight;
-    var p=h>0?Math.min(1,Math.max(0,window.pageYOffset/h)):0;
-    fill.style.width=(p*100)+'%'; ticking=false;
-  }
-  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
-  window.addEventListener('resize',update); update();
-})();
-</script>]]></b:widget-setting>
+            <b:widget-setting name='content'><![CDATA[<!-- HUD DE PROGRESO DE LECTURA (gestionado desde el template) -->
+<div id="lgReadBar" aria-label="Progreso de lectura"></div>]]></b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
   <!-- only display title if it's non-empty -->
@@ -8333,6 +8932,131 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
         </b:widget>
+        <b:widget id='HTML111' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- BARRA DE TAREAS RETRO: inicio, ventanas minimizadas, reloj y contador -->
+<div id="lgTaskbar" role="toolbar" aria-label="Barra de tareas">
+  <button type="button" class="lg-b98" id="lgStartBtn" aria-haspopup="true" aria-expanded="false"><span class="lg-skull" aria-hidden="true"></span>inicio</button>
+  <span class="lg-tb-sep" aria-hidden="true"></span>
+  <div id="lgTasks" aria-label="Ventanas minimizadas"></div>
+  <div class="lg-tray"><span id="lgTrayVis" title="visitas de hoy">hoy <b id="lgTrayCount">—</b></span><span id="lgTrayClock" aria-label="Hora">--:--</span></div>
+  <div class="lg-startmenu" id="lgStartMenu" hidden>
+    <div class="lg-sm-side" aria-hidden="true"><span class="lg-gothic">Lost Girl OS</span></div>
+    <div class="lg-sm-list" id="lgStartList" role="menu"></div>
+  </div>
+</div>
+<div id="lgBg" aria-hidden="true"></div>
+<script>
+(function(){
+  var bar=document.getElementById('lgTaskbar'); if(!bar) return;
+  var $=function(i){return document.getElementById(i);}, de=document.documentElement;
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function val(p,k){ if(k==='glitch') return p.glitch===true; if(k==='motion') return p.motion===undefined?!reduce:p.motion!==false; return p[k]!==false; }
+  function applyPrefs(){
+    var p=prefs();
+    de.setAttribute('data-skin',val(p,'skin')?'win':'off'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
+    de.setAttribute('data-motion',val(p,'motion')?'on':'off'); de.setAttribute('data-glitch',val(p,'glitch')?'on':'off'); de.setAttribute('data-gore',val(p,'gore')?'on':'off');
+    de.setAttribute('data-static',val(p,'static')?'on':'off'); de.setAttribute('data-snow',val(p,'snow')?'on':'off'); de.setAttribute('data-flashlight',val(p,'flashlight')?'on':'off');
+    de.setAttribute('data-bg',p.bg||'cross');
+    Array.prototype.forEach.call(document.querySelectorAll('#lgCp input[data-k]'),function(i){ i.checked=val(p,i.getAttribute('data-k')); });
+    var bs=document.getElementById('lgBgSel'); if(bs) bs.value=p.bg||'cross';
+    try{ window.dispatchEvent(new CustomEvent('lg:prefschange')); }catch(e){}
+  }
+  function setPref(k,v){ var p=prefs(); p[k]=v; lsSet('lg_prefs',JSON.stringify(p)); applyPrefs(); }
+  /* ---- reloj ---- */
+  function tick(){ var d=new Date(); $('lgTrayClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  tick(); setInterval(tick,20000);
+  /* ---- contador de hoy (solo lectura; usa el mismo contador que contador.sys) ---- */
+  (function(){
+    var day=new Date().toISOString().slice(0,10), ck='lg_tb_cnt_'+day;
+    var cached=lsGet(ck); if(cached) $('lgTrayCount').textContent=cached;
+    fetch('https://api.counterapi.dev/v1/lostgirl-blog-v1/visits_'+day).then(function(r){ return r.json(); }).then(function(d){
+      if(d&&typeof d.count==='number'){ var s=String(d.count).padStart(4,'0'); $('lgTrayCount').textContent=s; lsSet(ck,s); }
+    }).catch(function(){});
+  })();
+  /* ---- ventanas minimizadas ---- */
+  function collapsed(){ try{ return JSON.parse(lsGet('lg_collapsed')||'[]'); }catch(e){ return []; } }
+  var tasks=$('lgTasks');
+  function renderTasks(){
+    tasks.textContent='';
+    Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget.lg-collapsed'),function(w){
+      var t=w.querySelector('h2.title .lg-wt'); var name=(t?t.textContent:(w.id||'ventana')).trim();
+      var b=document.createElement('button'); b.type='button'; b.className='lg-b98'; b.textContent=name; b.title='restaurar: '+name;
+      b.addEventListener('click',function(){
+        w.classList.remove('lg-collapsed');
+        var s=collapsed(), i=s.indexOf(w.id); if(i!==-1){ s.splice(i,1); lsSet('lg_collapsed',JSON.stringify(s)); }
+        renderTasks(); try{ w.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+      });
+      tasks.appendChild(b);
+    });
+  }
+  var obs=new MutationObserver(renderTasks);
+  function watch(){ Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ obs.observe(w,{attributes:true,attributeFilter:['class']}); }); renderTasks(); }
+  if(document.readyState!=='loading') setTimeout(watch,600); else document.addEventListener('DOMContentLoaded',function(){ setTimeout(watch,600); });
+  setTimeout(watch,2200);
+  /* ---- menú inicio ---- */
+  var menu=$('lgStartMenu'), list=$('lgStartList'), startBtn=$('lgStartBtn');
+  function item(label,fn,chk){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem');
+    var c=document.createElement('span'); c.className='chk'; c.textContent=chk===undefined?'':(chk?'✓':''); b.appendChild(c);
+    var s=document.createElement('span'); s.textContent=label; b.appendChild(s);
+    b.addEventListener('click',function(){ fn(); if(chk===undefined) close(); else build(); });
+    return b;
+  }
+  function build(){
+    list.textContent='';
+    var p=prefs();
+    Array.prototype.forEach.call(document.querySelectorAll('.lg-ftab[href]'),function(src){
+      var a=document.createElement('a'); a.href=src.href; a.setAttribute('role','menuitem');
+      var c=document.createElement('span'); c.className='chk'; c.textContent=src.classList.contains('active')?'▸':''; a.appendChild(c);
+      var s=document.createElement('span'); s.textContent=(src.textContent||'').trim(); a.appendChild(s); list.appendChild(a);
+    });
+    list.appendChild(document.createElement('hr'));
+    list.appendChild(item('entrada al azar',function(){
+      fetch('/feeds/posts/summary?alt=json&max-results=150').then(function(r){return r.json();}).then(function(d){
+        var e=(d.feed&&d.feed.entry)||[]; if(!e.length) return; var x=e[Math.floor(Math.random()*e.length)];
+        (x.link||[]).forEach(function(l){ if(l.rel==='alternate') location.href=l.href; });
+      }).catch(function(){});
+    }));
+    list.appendChild(document.createElement('hr'));
+    [['skin','ventanas retro'],['crt','filtro crt'],['motion','animaciones'],['gore','sangre y goteo'],['static','estática'],['snow','nieve'],['flashlight','linterna']].forEach(function(o){
+      list.appendChild(item(o[1],function(){ setPref(o[0],!val(prefs(),o[0])); },val(p,o[0])));
+    });
+    list.appendChild(item('cambiar fondo',function(){ var order=['cross','skull','dots','check','none','orig'], cur=prefs().bg||'cross'; setPref('bg',order[(order.indexOf(cur)+1)%order.length]); }));
+    if(window.lgToggleTheme) list.appendChild(item('cambiar estética',function(){ window.lgToggleTheme(); }));
+    list.appendChild(document.createElement('hr'));
+    list.appendChild(item('restaurar ventanas',function(){
+      lsSet('lg_collapsed','[]');
+      Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ w.classList.remove('lg-collapsed'); w.style.display=''; });
+      Array.prototype.forEach.call(document.querySelectorAll('.lg-zone-win'),function(z){ z.classList.remove('lg-zone-collapsed'); });
+      document.body.classList.remove('lg-browser-wide');
+      renderTasks();
+    }));
+  }
+  function open(){ build(); menu.hidden=false; startBtn.setAttribute('aria-expanded','true'); startBtn.classList.add('on'); }
+  function close(){ menu.hidden=true; startBtn.setAttribute('aria-expanded','false'); startBtn.classList.remove('on'); }
+  startBtn.addEventListener('click',function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
+  document.addEventListener('click',function(e){ if(!menu.hidden && !menu.contains(e.target)) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  applyPrefs();
+})();
+</script>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
         <b:widget id='HTML95' locked='false' title='' type='HTML'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- REACCIONES v3: reacciones tipo Discord en cada entrada (contadores globales vía núcleo LG) -->
@@ -8402,129 +9126,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   }
   function go(){ if(window.LG) LG.ready(init); else window.addEventListener('lg:core',function(){ LG.ready(init); }); }
   go();
-})();
-</script>]]></b:widget-setting>
-          </b:widget-settings>
-          <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-        </b:widget>
-        <b:widget id='HTML111' locked='false' title='' type='HTML'>
-          <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<!-- BARRA DE TAREAS RETRO: inicio, ventanas minimizadas, reloj y contador -->
-<div id="lgTaskbar" role="toolbar" aria-label="Barra de tareas">
-  <button type="button" class="lg-b98" id="lgStartBtn" aria-haspopup="true" aria-expanded="false"><span class="lg-skull" aria-hidden="true"></span>inicio</button>
-  <span class="lg-tb-sep" aria-hidden="true"></span>
-  <div id="lgTasks" aria-label="Ventanas minimizadas"></div>
-  <div class="lg-tray"><span id="lgTrayVis" title="visitas de hoy">hoy <b id="lgTrayCount">—</b></span><span id="lgTrayClock" aria-label="Hora">--:--</span></div>
-  <div class="lg-startmenu" id="lgStartMenu" hidden>
-    <div class="lg-sm-side" aria-hidden="true"><span class="lg-gothic">Lost Girl OS</span></div>
-    <div class="lg-sm-list" id="lgStartList" role="menu"></div>
-  </div>
-</div>
-<div id="lgBg" aria-hidden="true"></div>
-<script>
-(function(){
-  var bar=document.getElementById('lgTaskbar'); if(!bar) return;
-  var $=function(i){return document.getElementById(i);}, de=document.documentElement;
-  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-  function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function val(p,k){ if(k==='glitch') return p.glitch===true; if(k==='motion') return p.motion===undefined?!reduce:p.motion!==false; return p[k]!==false; }
-  function applyPrefs(){
-    var p=prefs();
-    de.setAttribute('data-skin',val(p,'skin')?'win':'off'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
-    de.setAttribute('data-motion',val(p,'motion')?'on':'off'); de.setAttribute('data-glitch',val(p,'glitch')?'on':'off'); de.setAttribute('data-gore',val(p,'gore')?'on':'off');
-    de.setAttribute('data-bg',p.bg||'cross');
-    Array.prototype.forEach.call(document.querySelectorAll('#lgCp input[data-k]'),function(i){ i.checked=val(p,i.getAttribute('data-k')); });
-    var bs=document.getElementById('lgBgSel'); if(bs) bs.value=p.bg||'cross';
-  }
-  function setPref(k,v){ var p=prefs(); p[k]=v; lsSet('lg_prefs',JSON.stringify(p)); applyPrefs(); }
-  /* ---- reloj ---- */
-  function tick(){ var d=new Date(); $('lgTrayClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-  tick(); setInterval(tick,20000);
-  /* ---- contador de hoy (solo lectura; usa el mismo contador que contador.sys) ---- */
-  (function(){
-    var day=new Date().toISOString().slice(0,10), ck='lg_tb_cnt_'+day;
-    var cached=lsGet(ck); if(cached) $('lgTrayCount').textContent=cached;
-    fetch('https://api.counterapi.dev/v1/lostgirl-blog-v1/visits_'+day).then(function(r){ return r.json(); }).then(function(d){
-      if(d&&typeof d.count==='number'){ var s=String(d.count).padStart(4,'0'); $('lgTrayCount').textContent=s; lsSet(ck,s); }
-    }).catch(function(){});
-  })();
-  /* ---- ventanas minimizadas ---- */
-  function collapsed(){ try{ return JSON.parse(lsGet('lg_collapsed')||'[]'); }catch(e){ return []; } }
-  var tasks=$('lgTasks');
-  function renderTasks(){
-    tasks.textContent='';
-    Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget.lg-collapsed'),function(w){
-      var t=w.querySelector('h2.title .lg-wt'); var name=(t?t.textContent:(w.id||'ventana')).trim();
-      var b=document.createElement('button'); b.type='button'; b.className='lg-b98'; b.textContent=name; b.title='restaurar: '+name;
-      b.addEventListener('click',function(){
-        w.classList.remove('lg-collapsed');
-        var s=collapsed(), i=s.indexOf(w.id); if(i!==-1){ s.splice(i,1); lsSet('lg_collapsed',JSON.stringify(s)); }
-        renderTasks(); try{ w.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
-      });
-      tasks.appendChild(b);
-    });
-  }
-  var obs=new MutationObserver(renderTasks);
-  function watch(){ Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ obs.observe(w,{attributes:true,attributeFilter:['class']}); }); renderTasks(); }
-  if(document.readyState!=='loading') setTimeout(watch,600); else document.addEventListener('DOMContentLoaded',function(){ setTimeout(watch,600); });
-  setTimeout(watch,2200);
-  /* ---- menú inicio ---- */
-  var menu=$('lgStartMenu'), list=$('lgStartList'), startBtn=$('lgStartBtn');
-  function item(label,fn,chk){
-    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem');
-    var c=document.createElement('span'); c.className='chk'; c.textContent=chk===undefined?'':(chk?'✓':''); b.appendChild(c);
-    var s=document.createElement('span'); s.textContent=label; b.appendChild(s);
-    b.addEventListener('click',function(){ fn(); if(chk===undefined) close(); else build(); });
-    return b;
-  }
-  function build(){
-    list.textContent='';
-    var p=prefs();
-    Array.prototype.forEach.call(document.querySelectorAll('.lg-ftab[href]'),function(src){
-      var a=document.createElement('a'); a.href=src.href; a.setAttribute('role','menuitem');
-      var c=document.createElement('span'); c.className='chk'; c.textContent=src.classList.contains('active')?'▸':''; a.appendChild(c);
-      var s=document.createElement('span'); s.textContent=(src.textContent||'').trim(); a.appendChild(s); list.appendChild(a);
-    });
-    list.appendChild(document.createElement('hr'));
-    list.appendChild(item('entrada al azar',function(){
-      fetch('/feeds/posts/summary?alt=json&max-results=150').then(function(r){return r.json();}).then(function(d){
-        var e=(d.feed&&d.feed.entry)||[]; if(!e.length) return; var x=e[Math.floor(Math.random()*e.length)];
-        (x.link||[]).forEach(function(l){ if(l.rel==='alternate') location.href=l.href; });
-      }).catch(function(){});
-    }));
-    list.appendChild(document.createElement('hr'));
-    [['skin','ventanas retro'],['crt','filtro crt'],['motion','animaciones'],['gore','sangre y goteo']].forEach(function(o){
-      list.appendChild(item(o[1],function(){ setPref(o[0],!val(prefs(),o[0])); },val(p,o[0])));
-    });
-    list.appendChild(item('cambiar fondo',function(){ var order=['cross','skull','dots','check','none','orig'], cur=prefs().bg||'cross'; setPref('bg',order[(order.indexOf(cur)+1)%order.length]); }));
-    if(window.lgToggleTheme) list.appendChild(item('cambiar estética',function(){ window.lgToggleTheme(); }));
-    list.appendChild(document.createElement('hr'));
-    list.appendChild(item('restaurar ventanas',function(){
-      lsSet('lg_collapsed','[]');
-      Array.prototype.forEach.call(document.querySelectorAll('.sidebar .widget'),function(w){ w.classList.remove('lg-collapsed'); w.style.display=''; });
-      Array.prototype.forEach.call(document.querySelectorAll('.lg-zone-win'),function(z){ z.classList.remove('lg-zone-collapsed'); });
-      document.body.classList.remove('lg-browser-wide');
-      renderTasks();
-    }));
-  }
-  function open(){ build(); menu.hidden=false; startBtn.setAttribute('aria-expanded','true'); startBtn.classList.add('on'); }
-  function close(){ menu.hidden=true; startBtn.setAttribute('aria-expanded','false'); startBtn.classList.remove('on'); }
-  startBtn.addEventListener('click',function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
-  document.addEventListener('click',function(e){ if(!menu.hidden && !menu.contains(e.target)) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  applyPrefs();
 })();
 </script>]]></b:widget-setting>
           </b:widget-settings>
@@ -9083,7 +9684,15 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     </b:if>
 
     <div class='post-header'>
-    <div class='post-header-line-1'/>
+    <div class='post-header-line-1'>
+      <div class='lg-post-meta-bar'>
+        <span class='lg-post-views' expr:data-post-id='data:post.id' title='Vistas de esta entrada'>
+          <span aria-hidden='true' class='lg-pv-icon'>&#9673;</span>
+          <span class='lg-pv-label'>vistas:</span>
+          <strong class='lg-pv-count'>--</strong>
+        </span>
+      </div>
+    </div>
     </div>
 
     <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
@@ -10427,37 +11036,9 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       pop.style.left = rx + 'px';
       pop.style.top = ry + 'px';
 
-      // Hacer la ventana "Mira esto" drageable desde su barra superior
-      var dragBar = pop.querySelector('.lg-mira-bar');
-      if (dragBar) {
-        var dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
-        dragBar.addEventListener('pointerdown', function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest('.lg-mira-close')) return;
-          dragging = true;
-          startX = ev.clientX;
-          startY = ev.clientY;
-          origL = parseFloat(pop.style.left) || pop.getBoundingClientRect().left;
-          origT = parseFloat(pop.style.top) || pop.getBoundingClientRect().top;
-          pop.classList.add('lg-mira-dragging');
-          if (dragBar.setPointerCapture) { try { dragBar.setPointerCapture(ev.pointerId); } catch (e) {} }
-          ev.preventDefault();
-        });
-        dragBar.addEventListener('pointermove', function (ev) {
-          if (!dragging) return;
-          var nx = origL + (ev.clientX - startX);
-          var ny = origT + (ev.clientY - startY);
-          var maxL = Math.max(8, (window.innerWidth || 1024) - (pop.offsetWidth || 340) - 8);
-          var maxT = Math.max(8, (window.innerHeight || 720) - (pop.offsetHeight || 200) - 8);
-          pop.style.left = Math.max(8, Math.min(nx, maxL)) + 'px';
-          pop.style.top = Math.max(8, Math.min(ny, maxT)) + 'px';
-        });
-        function stopDrag() {
-          if (!dragging) return;
-          dragging = false;
-          pop.classList.remove('lg-mira-dragging');
-        }
-        dragBar.addEventListener('pointerup', stopDrag);
-        dragBar.addEventListener('pointercancel', stopDrag);
+      // Hacer la ventana "Mira esto" drageable con el gestor universal
+      if (window.lgMakeDraggable) {
+        window.lgMakeDraggable(pop, pop.querySelector('.lg-mira-bar'));
       }
 
 
@@ -11657,30 +12238,141 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <script type='text/javascript'>
   //<![CDATA[
   (function () {
-    /* ---------- 1. PROGRESO DE LECTURA VERTICAL EN BORDE DERECHO ---------- */
+    /* ---------- 1. PROGRESO DE LECTURA HUD INTERACTIVO ---------- */
     function initVerticalReadBar() {
       var bar = document.getElementById('lgReadBar');
       if (!bar) {
         bar = document.createElement('div');
         bar.id = 'lgReadBar';
-        bar.setAttribute('aria-hidden', 'true');
-        bar.innerHTML = '<i></i>';
         document.body.appendChild(bar);
       }
+      if (bar.dataset.lgRbUpgraded !== '1') {
+        bar.dataset.lgRbUpgraded = '1';
+        bar.removeAttribute('aria-hidden');
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Progreso de lectura');
+        bar.innerHTML =
+          '<div class="lg-rb-head">' +
+            '<span class="lg-rb-title">rd</span>' +
+            '<button type="button" class="lg-rb-toggle" aria-label="Minimizar o expandir progreso" title="minimizar / expandir">-</button>' +
+          '</div>' +
+          '<div class="lg-rb-body">' +
+            '<button type="button" class="lg-rb-nav" data-dir="up" aria-label="Subir al inicio" title="ir arriba">&#9650;</button>' +
+            '<div class="lg-rb-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Clic para saltar a esta posición">' +
+              '<i class="lg-rb-fill"></i>' +
+            '</div>' +
+            '<span class="lg-rb-pct">0%</span>' +
+            '<span class="lg-rb-eta">top</span>' +
+            '<button type="button" class="lg-rb-nav" data-dir="down" aria-label="Ir a comentarios o abajo" title="ir a comentarios / abajo">&#9660;</button>' +
+          '</div>';
+
+        var toggleBtn = bar.querySelector('.lg-rb-toggle');
+        var upBtn = bar.querySelector('.lg-rb-nav[data-dir="up"]');
+        var downBtn = bar.querySelector('.lg-rb-nav[data-dir="down"]');
+        var track = bar.querySelector('.lg-rb-track');
+
+        try {
+          if (localStorage.getItem('lg_rb_collapsed') === '1') {
+            bar.classList.add('lg-rb-collapsed');
+            if (toggleBtn) toggleBtn.textContent = '+';
+          }
+        } catch (e) {}
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var isCol = bar.classList.toggle('lg-rb-collapsed');
+            toggleBtn.textContent = isCol ? '+' : '-';
+            try { localStorage.setItem('lg_rb_collapsed', isCol ? '1' : '0'); } catch (e) {}
+          });
+        }
+        if (upBtn) {
+          upBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        if (downBtn) {
+          downBtn.addEventListener('click', function () {
+            var cm = document.getElementById('comments') || document.querySelector('.post-footer');
+            if (cm && cm.scrollIntoView) cm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+          });
+        }
+        if (track) {
+          track.addEventListener('click', function (ev) {
+            var rect = track.getBoundingClientRect();
+            var isMob = window.innerWidth <= 768;
+            var ratio = isMob
+              ? (ev.clientX - rect.left) / (rect.width || 1)
+              : (ev.clientY - rect.top) / (rect.height || 1);
+            ratio = Math.min(1, Math.max(0, ratio));
+            var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            window.scrollTo({ top: Math.round(ratio * docH), behavior: 'smooth' });
+          });
+        }
+      }
+
       bar.style.display = 'flex';
-      var fill = bar.firstElementChild;
+      var fill = bar.querySelector('.lg-rb-fill');
+      var pctEl = bar.querySelector('.lg-rb-pct');
+      var etaEl = bar.querySelector('.lg-rb-eta');
+      var trackEl = bar.querySelector('.lg-rb-track');
+
+      var isSingle = /\/\d{4}\/\d{2}\/[^\/]+\.html/i.test(location.pathname);
+      var postBody = isSingle ? document.querySelector('.post-body') : null;
+      var totalMins = 0;
+      if (postBody) {
+        var words = (postBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        totalMins = Math.max(1, Math.round(words / 200));
+      }
+
+      var rafPending = false;
       function updateBar() {
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        var p = h > 0 ? Math.min(1, Math.max(0, window.pageYOffset / h)) : 0;
+        rafPending = false;
+        var p = 0;
+        if (isSingle && postBody) {
+          var postWrap = postBody.closest('.post') || postBody;
+          var rect = postWrap.getBoundingClientRect();
+          var startY = window.pageYOffset + rect.top - 80;
+          var endY = window.pageYOffset + rect.bottom - window.innerHeight * 0.65;
+          var span = endY - startY;
+          if (span > 40) p = Math.min(1, Math.max(0, (window.pageYOffset - startY) / span));
+          else p = 1;
+        } else {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          p = h > 0 ? Math.min(1, Math.max(0, window.pageYOffset / h)) : 0;
+        }
         var pct = Math.round(p * 100);
         if (fill) {
-          fill.style.width = '100%';
-          fill.style.height = pct + '%';
+          if (window.innerWidth <= 768) {
+            fill.style.width = pct + '%';
+            fill.style.height = '100%';
+          } else {
+            fill.style.width = '100%';
+            fill.style.height = pct + '%';
+          }
         }
-        bar.setAttribute('data-pct', pct + '%');
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
+        if (etaEl) {
+          if (pct >= 98) etaEl.textContent = 'fin';
+          else if (totalMins > 0) {
+            var rem = Math.max(1, Math.ceil(totalMins * (1 - p)));
+            etaEl.textContent = '~' + rem + 'm';
+          } else {
+            etaEl.textContent = pct <= 5 ? 'top' : (pct + '%');
+          }
+        }
       }
-      window.addEventListener('scroll', updateBar, { passive: true });
-      window.addEventListener('resize', updateBar);
+      function scheduleUpdate() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(updateBar);
+      }
+      if (bar.dataset.lgRbBound !== '1') {
+        bar.dataset.lgRbBound = '1';
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+      }
       updateBar();
     }
 
@@ -11769,7 +12461,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       wrap.className = 'lg-dlg-rabbit-wrap';
       wrap.innerHTML =
         '<button type="button" class="lg-dlg-rabbit-btn" id="lgDlgRabbitChar" title="...?" aria-label="Hablar con el personaje">' +
-          '<img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" onerror="this.onerror=null;this.src='https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';" alt="Rabbit" />' +
+          '<img src="https://chibidoll.com/B2_Lthink_Rdown_P/lost-girl.png" onerror="this.onerror=null;this.src=\'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg\';" alt="Rabbit" />' +
         '</button>';
       dlgBox.insertAdjacentElement('afterend', wrap);
 
@@ -13668,7 +14360,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   //<![CDATA[
   (function () {
     function cleanLegacyAndAccessibility() {
-      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge';
+      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge, #HTML95, .lg-react';
       var legacyNodes = document.querySelectorAll(legacySelectors);
       for (var f = 0; f < legacyNodes.length; f++) {
         if (legacyNodes[f] && legacyNodes[f].parentNode) {
@@ -13972,10 +14664,728 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       }
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanLegacyAndAccessibility);
-    else cleanLegacyAndAccessibility();
-    setTimeout(cleanLegacyAndAccessibility, 450);
-    setTimeout(cleanLegacyAndAccessibility, 1600);
+    /* ---------- CONTADOR DE VISTAS POR ENTRADA ---------- */
+    var pvQueue = [];
+    var pvBusy = false;
+    function pumpPostViews() {
+      if (pvBusy || !pvQueue.length) return;
+      pvBusy = true;
+      var job = pvQueue.shift();
+      var pid = job.pid;
+      var countEl = job.el;
+      var isHit = job.isHit;
+      var ns = 'lostgirl-blog-v1';
+      var cacheKey = 'lg_pv_' + pid;
+      var endpoint = 'https://api.counterapi.dev/v1/' + ns + '/post_' + encodeURIComponent(pid) + (isHit ? '/up' : '');
+      fetch(endpoint)
+        .then(function (r) {
+          if (r.status === 400 || r.status === 404) return { count: Number(localStorage.getItem(cacheKey) || '0') || 0 };
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          if (d && typeof d.count === 'number') {
+            countEl.textContent = String(d.count);
+            try { localStorage.setItem(cacheKey, String(d.count)); } catch (e) {}
+            return;
+          }
+          throw new Error('bad count');
+        })
+        .catch(function () {
+          if (window.LG) {
+            var p = isHit ? window.LG.hit('pv-' + pid) : window.LG.get('pv-' + pid, 300000);
+            p.then(function (v) {
+              if (typeof v === 'number') {
+                countEl.textContent = String(v);
+                try { localStorage.setItem(cacheKey, String(v)); } catch (e) {}
+              }
+            }).catch(function () {});
+          }
+        })
+        .then(function () {
+          setTimeout(function () { pvBusy = false; pumpPostViews(); }, 260);
+        });
+    }
+
+    function initPostViewCounters() {
+      if (document.body.id === 'layout') return;
+      var posts = document.querySelectorAll('.post-outer');
+      if (!posts || !posts.length) return;
+      var isSingle = /\/\d{4}\/\d{2}\/[^\/]+\.html/i.test(location.pathname) || posts.length === 1;
+
+      Array.prototype.forEach.call(posts, function (po) {
+        var badge = po.querySelector('.lg-post-views');
+        var body = po.querySelector('.post-body[id^="post-body-"]');
+        var pid = badge ? (badge.getAttribute('data-post-id') || '') : '';
+        if (!pid && body) pid = body.id.replace('post-body-', '');
+        pid = String(pid).replace(/[^A-Za-z0-9_-]/g, '');
+        if (!pid) return;
+
+        if (!badge) {
+          var wrap = document.createElement('div');
+          wrap.className = 'lg-post-meta-bar';
+          badge = document.createElement('span');
+          badge.className = 'lg-post-views';
+          badge.setAttribute('data-post-id', pid);
+          badge.title = 'Vistas de esta entrada';
+          badge.innerHTML = '<span aria-hidden="true" class="lg-pv-icon">&#9673;</span><span class="lg-pv-label">vistas:</span><strong class="lg-pv-count">--</strong>';
+          wrap.appendChild(badge);
+          var hdrLine = po.querySelector('.post-header-line-1') || po.querySelector('.post-header');
+          if (hdrLine) hdrLine.appendChild(wrap);
+          else if (body && body.parentNode) body.parentNode.insertBefore(wrap, body);
+        }
+
+        if (badge.dataset.lgPvInit === '1') return;
+        badge.dataset.lgPvInit = '1';
+
+        var countEl = badge.querySelector('.lg-pv-count');
+        if (!countEl) return;
+
+        var cached = null;
+        try { cached = localStorage.getItem('lg_pv_' + pid); } catch (e) {}
+        if (cached && /^\d+$/.test(cached)) countEl.textContent = cached;
+
+        var hitKey = 'lg_pv_hit_' + pid;
+        var alreadyHit = false;
+        try { alreadyHit = sessionStorage.getItem(hitKey) === '1'; } catch (e) {}
+        var shouldHit = !!(isSingle && !alreadyHit);
+
+        function enqueue() {
+          if (shouldHit) {
+            try { sessionStorage.setItem(hitKey, '1'); } catch (e) {}
+          }
+          pvQueue.push({ pid: pid, el: countEl, isHit: shouldHit });
+          pumpPostViews();
+        }
+
+        if (isSingle || !('IntersectionObserver' in window)) {
+          enqueue();
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                io.disconnect();
+                enqueue();
+                break;
+              }
+            }
+          }, { rootMargin: '200px' });
+          io.observe(badge);
+        }
+      });
+    }
+
+    /* ---------- GESTOR UNIVERSAL DE DRAG Y ESTÉTICA DE POP-UPS + EVENTOS ---------- */
+    var lgDragTopZ = 100200;
+    window.lgMakeDraggable = function (win, handle) {
+      if (!win || !handle || handle.dataset.lgDragBound === '1') return;
+      handle.dataset.lgDragBound = '1';
+      handle.classList.add('lg-drag-handle');
+
+      handle.addEventListener('pointerdown', function (ev) {
+        if (ev.button && ev.button !== 0) return;
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, select, textarea, .lg-pop-close, .roo-close-x, .roo-modal-close, .lg-mira-close, .lg-ult-close, .roo-archive-close, .roo-hud-close, .man-modal-close, .roo-padlet-close, .poll-sys-close-btn, .roo-speech-close')) {
+          return;
+        }
+        ev.preventDefault();
+
+        var rect = win.getBoundingClientRect();
+        var curW = Math.round(rect.width);
+        if (curW > 0 && !win.dataset.lgDragSized) {
+          win.style.width = curW + 'px';
+          win.dataset.lgDragSized = '1';
+        }
+        var curH = Math.round(rect.height) || 120;
+        var origL = rect.left;
+        var origT = rect.top;
+        var startX = ev.clientX;
+        var startY = ev.clientY;
+
+        win.style.setProperty('position', 'fixed', 'important');
+        win.style.setProperty('left', Math.round(origL) + 'px', 'important');
+        win.style.setProperty('top', Math.round(origT) + 'px', 'important');
+        win.style.setProperty('right', 'auto', 'important');
+        win.style.setProperty('bottom', 'auto', 'important');
+        win.style.setProperty('margin', '0', 'important');
+        win.style.setProperty('transform', 'none', 'important');
+
+        var curZ = parseInt(window.getComputedStyle(win).zIndex, 10) || 0;
+        if (curZ < 2000000) {
+          lgDragTopZ += 1;
+          win.style.zIndex = String(lgDragTopZ);
+        }
+        win.classList.add('lg-dragging');
+
+        function onMove(mv) {
+          var vw = window.innerWidth || 1024;
+          var vh = window.innerHeight || 720;
+          var wBox = win.offsetWidth || curW || 240;
+          var nx = origL + (mv.clientX - startX);
+          var ny = origT + (mv.clientY - startY);
+          var maxL = Math.max(8, vw - wBox - 8);
+          var maxT = Math.max(8, vh - Math.min(win.offsetHeight || curH, 64) - 38);
+          win.style.setProperty('left', Math.round(Math.max(8, Math.min(nx, maxL))) + 'px', 'important');
+          win.style.setProperty('top', Math.round(Math.max(8, Math.min(ny, maxT))) + 'px', 'important');
+        }
+        function onStop() {
+          win.classList.remove('lg-dragging');
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onStop);
+          window.removeEventListener('pointercancel', onStop);
+        }
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onStop);
+        window.addEventListener('pointercancel', onStop);
+      });
+    };
+
+    function ensurePopBar(win, titleText, closeHandler, wrapInner) {
+      if (!win) return null;
+      if (win.dataset.lgWinDecorated === '1') {
+        return win.querySelector(':scope > .lg-pop-bar');
+      }
+      win.dataset.lgWinDecorated = '1';
+      win.setAttribute('data-lg-win-decorated', '1');
+
+      if (wrapInner) {
+        var inner = document.createElement('div');
+        inner.className = 'lg-pop-inner';
+        var kids = Array.prototype.slice.call(win.childNodes);
+        for (var i = 0; i < kids.length; i++) {
+          var ch = kids[i];
+          if (ch.nodeType === 1 && (ch.classList.contains('roo-close-x') || ch.classList.contains('roo-fs-close'))) continue;
+          inner.appendChild(ch);
+        }
+        win.appendChild(inner);
+      }
+
+      var bar = document.createElement('div');
+      bar.className = 'lg-pop-bar';
+      var titleEl = document.createElement('span');
+      titleEl.className = 'lg-pop-title';
+      titleEl.textContent = titleText;
+      var ctl = document.createElement('span');
+      ctl.className = 'lg-pop-ctl';
+      var cls = document.createElement('button');
+      cls.type = 'button';
+      cls.className = 'lg-pop-close';
+      cls.setAttribute('aria-label', 'Cerrar');
+      cls.textContent = 'x';
+      cls.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (closeHandler) closeHandler();
+      });
+      ctl.appendChild(cls);
+      bar.appendChild(titleEl);
+      bar.appendChild(ctl);
+      win.insertBefore(bar, win.firstChild);
+      return bar;
+    }
+
+    function enhancePopupsAndEvents() {
+      if (document.body.id === 'layout') return;
+
+      // Eventos especiales con marco (nunca #roo-bouncing-system ni #roo-mobile-glitch-box)
+      var eventSpecs = [
+        { root: '#roo-event-gaster', win: '.roo-floating-corner-widget', title: 'gaster_prob.sys' },
+        { root: '#roo-event-night', win: '.roo-floating-corner-widget', title: 'night.log' },
+        { root: '#roo-event-void-messages', win: '.roo-floating-corner-widget', title: 'void_anomaly.sys' },
+        { root: '#roo-event-decrypt', win: '#rooDecryptWrapper', title: 'decrypt_check.exe' },
+        { root: '#roo-event-captcha', win: '#roo-troll-captcha', title: 'captcha.exe' }
+      ];
+      eventSpecs.forEach(function (spec) {
+        var rEl = document.querySelector(spec.root);
+        var wEl = rEl ? rEl.querySelector(spec.win) : null;
+        if (!wEl) return;
+        var bar = ensurePopBar(wEl, spec.title, function () { rEl.style.display = 'none'; }, true);
+        window.lgMakeDraggable(wEl, bar);
+      });
+
+      // Pop-ups con barra propia existente
+      var existingBarPopups = [
+        ['#rooDecryptModal .roo-glitch-window', '.roo-archive-bar'],
+        ['#rooHudModal .roo-hud-window', '.roo-hud-bar'],
+        ['#lgUltimamenteModal', '.lg-ult-bar'],
+        ['#lgMiraEstoPopup', '.lg-mira-bar'],
+        ['#lgPadletInvitePopup', '.lg-mira-bar'],
+        ['#lgWidgetInvitePopup', '.lg-mira-bar'],
+        ['#collectionModal .roo-modal-box', '.roo-modal-header'],
+        ['#manArchivePopup .man-modal-window', '.man-modal-bar'],
+        ['#rooPadletModal .roo-padlet-window', '.roo-padlet-bar'],
+        ['#pollPure-vibe-popup .poll-sys-window', '.poll-sys-bar'],
+        ['#pollPure-freedom-popup .poll-sys-window', '.poll-sys-bar'],
+        ['#rooAssistantExpanded', '.roo-speech-header']
+      ];
+      existingBarPopups.forEach(function (pair) {
+        var wEl = document.querySelector(pair[0]);
+        var hEl = wEl ? wEl.querySelector(pair[1]) : null;
+        if (wEl && hEl) window.lgMakeDraggable(wEl, hEl);
+      });
+
+      // Pop-ups sin barra propia (inyectar .lg-pop-bar + bisel interior)
+      var injectedSpecs = [
+        {
+          win: '#lgFriendAskBox',
+          title: 'friend_ask.exe',
+          close: function () { var ov = document.getElementById('lgFriendAskOverlay'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); }
+        },
+        {
+          win: '#lgDeskAskBox',
+          title: 'desk_ask.exe',
+          close: function () { var ov = document.getElementById('lgDeskAskOverlay'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); }
+        },
+        {
+          win: '#rooImageModal .roo-modal-content',
+          title: 'img_viewer.exe',
+          close: function () { var m = document.getElementById('rooImageModal'); if (m) m.style.display = 'none'; }
+        },
+        {
+          win: '#rooFullscreenModal .roo-fs-content',
+          title: 'img_viewer.exe',
+          close: function () { var m = document.getElementById('rooFullscreenModal'); if (m) m.style.display = 'none'; }
+        }
+      ];
+      injectedSpecs.forEach(function (sp) {
+        var wEl = document.querySelector(sp.win);
+        if (!wEl) return;
+        var bar = ensurePopBar(wEl, sp.title, sp.close, true);
+        window.lgMakeDraggable(wEl, bar);
+      });
+    }
+
+    /* ---------- ELIMINAR CALENDARIO RESIDUAL DE SYSTEM.LOG (#HTML23) ---------- */
+    function removeSystemLogCalendar() {
+      var w = document.getElementById('HTML23');
+      if (!w) return;
+      ['#slide-calendar', '#witch-calendar'].forEach(function (sel) {
+        var nodes = w.querySelectorAll(sel);
+        for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i] && nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+        }
+      });
+
+      var hops = 0;
+      function skipCalendarSlot() {
+        var titleEl = document.getElementById('logCountThoughtCalendarSliderTitle');
+        var bodyEl = w.querySelector('.roo-slider-body');
+        var activePanel = w.querySelector('.roo-slide-panel.active');
+        var isCalTitle = titleEl && /calendar/i.test(titleEl.textContent || '');
+        if ((isCalTitle || !activePanel) && hops < 6) {
+          var nextBtn = document.getElementById('logCountThoughtCalendarNextBtn');
+          if (nextBtn && isCalTitle) {
+            hops += 1;
+            nextBtn.click();
+            return;
+          }
+          var fallbackPanel = w.querySelector('.roo-slide-panel');
+          if (fallbackPanel) {
+            fallbackPanel.classList.add('active');
+            if (titleEl && isCalTitle) titleEl.textContent = 'LOGROS_SISTEMA.LOG';
+          }
+        } else if (!isCalTitle) {
+          hops = 0;
+        }
+      }
+      skipCalendarSlot();
+
+      var titleNode = document.getElementById('logCountThoughtCalendarSliderTitle');
+      if (titleNode && !titleNode.dataset.lgCalGuard && window.MutationObserver) {
+        titleNode.dataset.lgCalGuard = '1';
+        var calObs = new MutationObserver(skipCalendarSlot);
+        calObs.observe(titleNode, { childList: true, characterData: true, subtree: true });
+      }
+    }
+
+    /* ---------- ESTADO POR HORARIO EN ADMIN_ROO.SYS ---------- */
+    function getMexicoTimeParts() {
+      var h = 0, m = 0;
+      try {
+        var fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'America/Mexico_City',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        var parts = fmt.formatToParts(new Date());
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'hour') h = parseInt(parts[i].value, 10) || 0;
+          if (parts[i].type === 'minute') m = parseInt(parts[i].value, 10) || 0;
+        }
+        if (h === 24) h = 0;
+      } catch (e) {
+        var now = new Date();
+        h = now.getHours();
+        m = now.getMinutes();
+      }
+      return { h: h, m: m, mins: h * 60 + m };
+    }
+
+    function formatClock12(h, m) {
+      var suffix = h >= 12 ? 'pm' : 'am';
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      var mm = m < 10 ? '0' + m : String(m);
+      return h12 + ':' + mm + ' ' + suffix;
+    }
+
+    function getAdminScheduleStatus(mins) {
+      if (mins >= 330 && mins < 420) return '\u2600 inicio del d\u00eda';
+      if (mins >= 420 && mins < 540) return '\uD83D\uDE8C en transporte';
+      if (mins >= 540 && mins < 900) return '\uD83D\uDCBC en el trabajo';
+      if (mins >= 900 && mins < 1020) return '\uD83D\uDE8C en transporte';
+      return '\u2726 Freedom';
+    }
+
+    var adminScheduleTimerStarted = false;
+    function updateAdminScheduleDOM() {
+      var screens = document.querySelectorAll('.roo-admin-system .roo-admin-screen');
+      if (!screens.length) return;
+      var t = getMexicoTimeParts();
+      var clockStr = formatClock12(t.h, t.m);
+      var msgStr = getAdminScheduleStatus(t.mins);
+
+      for (var i = 0; i < screens.length; i++) {
+        var sc = screens[i];
+        var box = sc.querySelector('.roo-admin-time-box');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'roo-admin-time-box';
+          box.innerHTML =
+            '<div class="roo-admin-time-head">' +
+              '<span class="roo-admin-time-label">HORA ADMIN</span>' +
+              '<span class="roo-admin-time-clock">--:--</span>' +
+            '</div>' +
+            '<div class="roo-admin-time-msg"></div>';
+          var infoBox = sc.querySelector('.roo-admin-info-box');
+          if (infoBox && infoBox.nextSibling) sc.insertBefore(box, infoBox.nextSibling);
+          else sc.appendChild(box);
+        }
+        var cEl = box.querySelector('.roo-admin-time-clock');
+        var mEl = box.querySelector('.roo-admin-time-msg');
+        if (cEl) cEl.textContent = clockStr;
+        if (mEl) mEl.textContent = msgStr;
+      }
+    }
+
+    function initAdminSchedule() {
+      if (document.body.id === 'layout') return;
+      updateAdminScheduleDOM();
+      if (!adminScheduleTimerStarted) {
+        adminScheduleTimerStarted = true;
+        setInterval(updateAdminScheduleDOM, 30000);
+      }
+    }
+
+    /* ---------- CAJA DE PREGUNTAS ORACULO.EXE -> GOOGLE FORMS ---------- */
+    function initOracleQuestionBox() {
+      if (document.body.id === 'layout') return;
+      var box = document.getElementById('lgOr');
+      if (!box) return;
+
+      var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfw2uJg2_eAcb88yUm6GNXIkwbG9lERoetE1-ifidUBl3pMxg/formResponse';
+      var ENTRY_USER = 'entry.703758507';
+      var ENTRY_Q = 'entry.1304922100';
+
+      if (box.dataset.lgOrForm !== '1') {
+        box.dataset.lgOrForm = '1';
+        delete box.dataset.lgOrBound;
+        var host = box.querySelector('.lgw-inset') || box;
+        host.innerHTML =
+          '<label for="lgOrU" class="lgw-muted">usuario (opcional):</label>' +
+          '<input type="text" id="lgOrU" maxlength="40" autocomplete="off" placeholder="an\u00f3nimo"/>' +
+          '<label for="lgOrQ" class="lgw-muted" style="margin-top:6px;display:block">tu pregunta:</label>' +
+          '<textarea id="lgOrQ" rows="3" maxlength="500" placeholder="escribe tu pregunta..."></textarea>' +
+          '<button type="button" id="lgOrBtn" style="margin-top:6px;width:100%">enviar pregunta</button>' +
+          '<div id="lgOrA" aria-live="polite" class="lg-or-status"></div>';
+      }
+
+      if (box.dataset.lgOrBound === '1') return;
+      box.dataset.lgOrBound = '1';
+
+      var uEl = box.querySelector('#lgOrU');
+      var qEl = box.querySelector('#lgOrQ');
+      var btn = box.querySelector('#lgOrBtn');
+      var out = box.querySelector('#lgOrA');
+      if (!qEl || !btn || !out) return;
+
+      var sending = false;
+      function sendQuestion() {
+        if (sending) return;
+        var qTxt = (qEl.value || '').trim();
+        if (!qTxt) {
+          out.textContent = '* escribe una pregunta primero.';
+          qEl.focus();
+          return;
+        }
+        var uTxt = uEl ? (uEl.value || '').trim() : '';
+        sending = true;
+        btn.disabled = true;
+        btn.textContent = 'enviando...';
+        out.textContent = '...';
+
+        var fd = new FormData();
+        fd.append(ENTRY_USER, uTxt || 'An\u00f3nimo');
+        fd.append(ENTRY_Q, qTxt);
+
+        fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd })
+          .then(function () {
+            qEl.value = '';
+            out.textContent = '* pregunta enviada al abismo \u2713';
+            out.classList.remove('lg-shake');
+            void out.offsetWidth;
+            out.classList.add('lg-shake');
+            setTimeout(function () {
+              sending = false;
+              btn.disabled = false;
+              btn.textContent = 'enviar pregunta';
+            }, 6000);
+          })
+          .catch(function () {
+            sending = false;
+            btn.disabled = false;
+            btn.textContent = 'enviar pregunta';
+            out.textContent = '* no se pudo enviar, intenta de nuevo.';
+          });
+      }
+
+      btn.addEventListener('click', sendQuestion);
+      qEl.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+          ev.preventDefault();
+          sendQuestion();
+        }
+      });
+    }
+
+    /* ---------- ESTÁTICA CRT LEVE, LINTERNA MEDIA Y CONTROLES ---------- */
+    function initAtmosphereEffects() {
+      if (document.body.id === 'layout' || window.__lgAtmoInit) return;
+      window.__lgAtmoInit = true;
+      var de = document.documentElement;
+
+      // 1. Estática CRT leve + bandas de escaneo (como index.html)
+      var canvas = document.getElementById('rooStaticCanvas');
+      if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.id = 'rooStaticCanvas';
+        canvas.className = 'roo-static-overlay';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+      }
+      if (!document.querySelector('.roo-static-bands')) {
+        var bands = document.createElement('div');
+        bands.className = 'roo-static-bands';
+        bands.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bands);
+      }
+
+      var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+      if (ctx) {
+        var W = 160, H = 100, NUM_FRAMES = 8, frames = [];
+        for (var f = 0; f < NUM_FRAMES; f++) {
+          var off = document.createElement('canvas');
+          off.width = W;
+          off.height = H;
+          var offCtx = off.getContext('2d');
+          var imgData = offCtx.createImageData(W, H);
+          var data = new Uint32Array(imgData.data.buffer);
+          var barY = Math.floor((f / NUM_FRAMES) * H);
+          for (var y = 0; y < H; y++) {
+            var inBar = Math.abs(y - barY) < 6;
+            var isScan = (y % 2 === 0);
+            for (var x = 0; x < W; x++) {
+              var idx = y * W + x;
+              var r = Math.random();
+              if (r > 0.86 || (inBar && r > 0.6)) {
+                var v = Math.floor(Math.random() * 100 + 155);
+                data[idx] = (255 << 24) | (v << 16) | (v << 8) | v;
+              } else if (isScan && r > 0.45) {
+                data[idx] = 0x14ffffff;
+              } else {
+                data[idx] = 0x00000000;
+              }
+            }
+          }
+          offCtx.putImageData(imgData, 0, 0);
+          frames.push(off);
+        }
+
+        function resizeStatic() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resizeStatic();
+        window.addEventListener('resize', resizeStatic, { passive: true });
+
+        var frameIndex = 0;
+        var lastTime = 0;
+        var staticRaf = 0;
+        var interval = 1000 / 18;
+
+        function shouldRunStatic() {
+          return !document.hidden &&
+            de.getAttribute('data-static') !== 'off' &&
+            de.getAttribute('data-motion') !== 'off';
+        }
+
+        function staticLoop(now) {
+          staticRaf = 0;
+          if (!shouldRunStatic()) return;
+          staticRaf = requestAnimationFrame(staticLoop);
+          if (now - lastTime < interval) return;
+          lastTime = now;
+          frameIndex = (frameIndex + 1) % NUM_FRAMES;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(frames[frameIndex], 0, 0, canvas.width, canvas.height);
+        }
+
+        function wakeStatic() {
+          if (shouldRunStatic() && !staticRaf) {
+            staticRaf = requestAnimationFrame(staticLoop);
+          }
+        }
+        wakeStatic();
+        document.addEventListener('visibilitychange', wakeStatic);
+        window.addEventListener('lg:prefschange', wakeStatic);
+        if (window.MutationObserver) {
+          var attrObs = new MutationObserver(wakeStatic);
+          attrObs.observe(de, { attributes: true, attributeFilter: ['data-static', 'data-motion'] });
+        }
+      }
+
+      // 2. Efecto medio de linterna (como modo Normal de index.html)
+      var flashEl = document.getElementById('lgBlogFlashlight');
+      if (!flashEl) {
+        flashEl = document.createElement('div');
+        flashEl.id = 'lgBlogFlashlight';
+        flashEl.className = 'lg-blog-flashlight';
+        flashEl.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(flashEl);
+      }
+
+      var fx = Math.round((window.innerWidth || 1024) * 0.5);
+      var fy = Math.round((window.innerHeight || 720) * 0.45);
+      var flashPending = false;
+      function applyFlashPos() {
+        flashPending = false;
+        flashEl.style.setProperty('--fx', fx + 'px');
+        flashEl.style.setProperty('--fy', fy + 'px');
+      }
+      applyFlashPos();
+
+      function moveFlash(cx, cy) {
+        if (de.getAttribute('data-flashlight') === 'off') return;
+        fx = cx;
+        fy = cy;
+        if (!flashPending) {
+          flashPending = true;
+          requestAnimationFrame(applyFlashPos);
+        }
+      }
+      window.addEventListener('mousemove', function (ev) {
+        moveFlash(ev.clientX, ev.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', function (ev) {
+        var t = ev.touches && ev.touches[0];
+        if (t) moveFlash(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchstart', function (ev) {
+        var t = ev.touches && ev.touches[0];
+        if (t) moveFlash(t.clientX, t.clientY);
+      }, { passive: true });
+    }
+
+    function ensureControlPanelToggles() {
+      if (document.body.id === 'layout') return;
+      var box = document.getElementById('lgCp');
+      if (!box) return;
+      var inset = box.querySelector('.lgw-inset') || box;
+      var palLabel = inset.querySelector('label[for="lgPalSel"]');
+      var de = document.documentElement;
+
+      function readPrefs() {
+        try { return JSON.parse(localStorage.getItem('lg_prefs') || '{}') || {}; } catch (e) { return {}; }
+      }
+      function isPrefOn(p, k) {
+        return p[k] !== false;
+      }
+      function syncBoxes() {
+        var p = readPrefs();
+        Array.prototype.forEach.call(inset.querySelectorAll('input[data-k]'), function (inp) {
+          var k = inp.getAttribute('data-k');
+          if (k === 'glitch') inp.checked = p.glitch === true;
+          else if (k === 'motion') inp.checked = p.motion !== false;
+          else inp.checked = isPrefOn(p, k);
+        });
+      }
+
+      var extraDefs = [
+        ['static', 'est\u00e1tica'],
+        ['snow', 'nieve'],
+        ['flashlight', 'linterna']
+      ];
+      var pNow = readPrefs();
+      extraDefs.forEach(function (def) {
+        var k = def[0], txt = def[1];
+        var existing = inset.querySelector('input[data-k="' + k + '"]');
+        if (!existing) {
+          var lbl = document.createElement('label');
+          lbl.style.cssText = 'display:flex;gap:6px;align-items:center;margin:2px 0';
+          var chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.setAttribute('data-k', k);
+          chk.checked = isPrefOn(pNow, k);
+          lbl.appendChild(chk);
+          lbl.appendChild(document.createTextNode(' ' + txt));
+          if (palLabel && palLabel.parentNode === inset) inset.insertBefore(lbl, palLabel);
+          else inset.appendChild(lbl);
+          chk.dataset.lgExtraBound = '1';
+          chk.addEventListener('change', function () {
+            var pr = readPrefs();
+            pr[k] = chk.checked;
+            try { localStorage.setItem('lg_prefs', JSON.stringify(pr)); } catch (e) {}
+            de.setAttribute('data-' + k, chk.checked ? 'on' : 'off');
+            try { window.dispatchEvent(new CustomEvent('lg:prefschange')); } catch (e) {}
+          });
+        }
+      });
+
+      if (box.dataset.lgPrefsSync !== '1') {
+        box.dataset.lgPrefsSync = '1';
+        window.addEventListener('lg:prefschange', syncBoxes);
+      }
+      syncBoxes();
+    }
+
+    function runPostLegacyEnhancements() {
+      cleanLegacyAndAccessibility();
+      removeSystemLogCalendar();
+      initAdminSchedule();
+      initOracleQuestionBox();
+      initPostViewCounters();
+      enhancePopupsAndEvents();
+      initAtmosphereEffects();
+      ensureControlPanelToggles();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runPostLegacyEnhancements);
+    else runPostLegacyEnhancements();
+    setTimeout(runPostLegacyEnhancements, 450);
+    setTimeout(runPostLegacyEnhancements, 1600);
+
+    if (window.MutationObserver && document.body && !document.body.dataset.lgPopObs) {
+      document.body.dataset.lgPopObs = '1';
+      var popRaf = 0;
+      var bodyObs = new MutationObserver(function () {
+        if (popRaf) return;
+        popRaf = requestAnimationFrame(function () {
+          popRaf = 0;
+          enhancePopupsAndEvents();
+        });
+      });
+      bodyObs.observe(document.body, { childList: true, subtree: true });
+    }
   })();
   //]]>
   </script>
@@ -14032,8 +15442,11 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="motion" /> animaciones</label>
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="glitch" /> texto glitch</label>
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="gore" /> sangre y goteo</label>
+    <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="static" /> estática</label>
+    <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="snow" /> nieve</label>
+    <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="flashlight" /> linterna</label>
     <label for="lgPalSel" style="display:block;margin:6px 0 2px" class="lgw-muted">paleta</label>
-    <select id="lgPalSel" style="width:100%;box-sizing:border-box;font:inherit;color:var(--lg-text);background:var(--lg-bg);border:1px solid var(--lg-accent);border-radius:0;padding:2px"><option value="bw">1-bit b/n</option><option value="blood">sangre crt</option><option value="green">fósforo</option><option value="classic">clásico (rojo/vino)</option></select>
+    <select id="lgPalSel" style="width:100%;box-sizing:border-box;font:inherit;color:var(--lg-text);background:var(--lg-bg);border:1px solid var(--lg-accent);border-radius:0;padding:2px"><option value="bw" />1-bit b/n<option value="blood" />sangre crt<option value="green" />fósforo<option value="classic" />clásico (rojo/vino)</select>
   </div>
 </div>
 <script>
@@ -14046,10 +15459,12 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   function apply(){
     de.setAttribute('data-skin',val('skin')?'win':'off'); de.setAttribute('data-crt',val('crt')?'on':'off');
     de.setAttribute('data-motion',val('motion')?'on':'off'); de.setAttribute('data-glitch',val('glitch')?'on':'off'); de.setAttribute('data-gore',val('gore')?'on':'off');
+    de.setAttribute('data-static',val('static')?'on':'off'); de.setAttribute('data-snow',val('snow')?'on':'off'); de.setAttribute('data-flashlight',val('flashlight')?'on':'off');
+    try{ window.dispatchEvent(new CustomEvent('lg:prefschange')); }catch(e){}
   }
   Array.prototype.forEach.call(box.querySelectorAll('input[data-k]'),function(i){
     i.checked=val(i.getAttribute('data-k'));
-    i.addEventListener('change',function(){ p[i.getAttribute('data-k')]=i.checked; try{localStorage.setItem('lg_prefs',JSON.stringify(p));}catch(e){} apply(); });
+    i.addEventListener('change',function(){ try{p=JSON.parse(localStorage.getItem('lg_prefs')||'{}')||{};}catch(e){} p[i.getAttribute('data-k')]=i.checked; try{localStorage.setItem('lg_prefs',JSON.stringify(p));}catch(e){} apply(); });
   });
   var ps=document.getElementById('lgPalSel');
   if(ps){
@@ -14083,40 +15498,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     <data:content/>
   </div>
 
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML110' locked='false' title='weather.sys' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-wx-wrap" id="rooWeatherWidget">
-  <div class="roo-wx-top">
-    <span class="roo-wx-city" id="rooWxCity">Detectando...</span>
-    <span class="roo-wx-acts">
-      <button type="button" class="roo-wx-btn" id="rooWxSearchBtn" title="Cambiar ciudad" aria-label="Cambiar ciudad">&#9998;</button>
-      <button type="button" class="roo-wx-btn" id="rooWxLocateBtn" title="Detectar mi ubicación" aria-label="Detectar mi ubicación">&#9678;</button>
-    </span>
-  </div>
-  <div class="roo-wx-main">
-    <div class="roo-wx-icon" id="rooWxIcon">&#9729;</div>
-    <div class="roo-wx-info">
-      <div class="roo-wx-temp" id="rooWxTemp" title="Clic para cambiar °C / °F">--°</div>
-      <div class="roo-wx-cond" id="rooWxCond">cargando clima...</div>
-    </div>
-  </div>
-  <div class="roo-wx-stats">
-    <div class="roo-wx-stat">sens.<strong id="rooWxFeels">--°</strong></div>
-    <div class="roo-wx-stat">hum.<strong id="rooWxHum">--%</strong></div>
-    <div class="roo-wx-stat">viento<strong id="rooWxWind">--</strong></div>
-  </div>
-  <form class="roo-wx-search" id="rooWxForm">
-    <input type="text" id="rooWxInput" placeholder="ciudad (ej. Monterrey)" />
-    <button type="submit">OK</button>
-  </form>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -15360,6 +16741,40 @@ function showrecentpostswiththumbs(json) {
     <data:content/>
   </div>
 
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML110' locked='false' title='weather.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-wx-wrap" id="rooWeatherWidget">
+  <div class="roo-wx-top">
+    <span class="roo-wx-city" id="rooWxCity">Detectando...</span>
+    <span class="roo-wx-acts">
+      <button type="button" class="roo-wx-btn" id="rooWxSearchBtn" title="Cambiar ciudad" aria-label="Cambiar ciudad">&#9998;</button>
+      <button type="button" class="roo-wx-btn" id="rooWxLocateBtn" title="Detectar mi ubicación" aria-label="Detectar mi ubicación">&#9678;</button>
+    </span>
+  </div>
+  <div class="roo-wx-main">
+    <div class="roo-wx-icon" id="rooWxIcon">&#9729;</div>
+    <div class="roo-wx-info">
+      <div class="roo-wx-temp" id="rooWxTemp" title="Clic para cambiar °C / °F">--°</div>
+      <div class="roo-wx-cond" id="rooWxCond">cargando clima...</div>
+    </div>
+  </div>
+  <div class="roo-wx-stats">
+    <div class="roo-wx-stat">sens.<strong id="rooWxFeels">--°</strong></div>
+    <div class="roo-wx-stat">hum.<strong id="rooWxHum">--%</strong></div>
+    <div class="roo-wx-stat">viento<strong id="rooWxWind">--</strong></div>
+  </div>
+  <form class="roo-wx-search" id="rooWxForm">
+    <input type="text" id="rooWxInput" placeholder="ciudad (ej. Monterrey)" />
+    <button type="submit">OK</button>
+  </form>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -17873,6 +19288,47 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML93' locked='false' title='carta_del_dia.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- carta_del_dia.exe: una carta distinta cada día para cada visitante -->
+<div class="lgw" id="lgCard">
+  <div class="lgw-inset" style="text-align:center">
+    <div id="lgCardG" aria-hidden="true" style="font-size:40px;line-height:1.1;margin:4px 0">?</div>
+    <div id="lgCardN" style="font-weight:bold">carta del día</div>
+    <div id="lgCardT" class="lgw-muted" style="margin-top:4px;min-height:48px">pulsa para revelar tu carta de hoy.</div>
+    <button type="button" id="lgCardBtn" style="margin-top:6px;width:100%">revelar</button>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lgCard'); if(!box) return;
+  var C=[['☠','la calavera','algo termina hoy para que otra cosa pueda empezar.'],['☾','la luna','confía en lo que sientes aunque no puedas explicarlo.'],['♥','el alma','hoy te toca cuidar de ti. sin excusas.'],['☼','el sol','buen día para mostrar eso que has estado guardando.'],['✞','la puerta','una oportunidad se abre. no la ignores.'],['👁','el ojo','alguien te observa. quizá es solo curiosidad.'],['⚑','la bandera','marca un objetivo pequeño y cúmplelo.'],['☁','la niebla','no tienes que ver todo el camino para avanzar.'],['✦','la estrella','tu idea rara es mejor de lo que crees.'],['☂','el paraguas','prepárate: la calma es temporal, la tormenta también.'],['♜','la torre','construye despacio, pero no dejes de construir.'],['⌛','el reloj','hoy el tiempo está de tu lado. úsalo.']];
+  var btn=document.getElementById('lgCardBtn');
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){} return null; }
+  var vid=ls('lg_vid'); if(!vid){ vid=String(Math.random()).slice(2,10); ls('lg_vid',vid); }
+  var day=(window.LG?LG.today():new Date().toISOString().slice(0,10).replace(/-/g,''));
+  function hash(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Math.abs(h); }
+  var card=C[hash(day+vid)%C.length];
+  function reveal(){
+    document.getElementById('lgCardG').textContent=card[0]; document.getElementById('lgCardN').textContent=card[1];
+    document.getElementById('lgCardT').textContent='* '+card[2]; btn.disabled=true; btn.textContent='vuelve mañana'; ls('lg_card_day',day);
+  }
+  if(ls('lg_card_day')===day) reveal(); else btn.addEventListener('click',reveal);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML75' locked='false' title='mbti_scan.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: MBTI_CORE.EXE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -18329,22 +19785,6 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='Text4' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
-    <b:widget-settings>
-      <b:widget-setting name='content'/>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
 </b:section-contents><b:section-contents id='sidebar-right-1'>
   <b:widget id='HTML26' locked='false' title='' type='HTML'>
     <b:widget-settings>
@@ -18664,6 +20104,13 @@ document.addEventListener("DOMContentLoaded", function() {
       <p class="roo-admin-item">(2006) she/her</p>
       <p class="roo-admin-item">spa/eng</p>
       <p class="roo-admin-item">cannibal blogger & theorist</p>
+    </div>
+    <div class="roo-admin-time-box" id="rooAdminTimeBox">
+      <div class="roo-admin-time-head">
+        <span class="roo-admin-time-label">HORA ADMIN</span>
+        <span class="roo-admin-time-clock" id="rooAdminClock">--:--</span>
+      </div>
+      <div class="roo-admin-time-msg" id="rooAdminTimeMsg">cargando...</div>
     </div>
   </div>
   <!-- Pie de página con Badge de Status Cafe -->
@@ -20266,6 +21713,63 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML92' locked='false' title='oraculo.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- oraculo.exe: caja de preguntas conectada a Google Forms -->
+<div class="lgw" id="lgOr" data-lg-or-form="1">
+  <div class="lgw-inset">
+    <label for="lgOrU" class="lgw-muted">usuario (opcional):</label>
+    <input type="text" id="lgOrU" maxlength="40" autocomplete="off" placeholder="anónimo"/>
+    <label for="lgOrQ" class="lgw-muted" style="margin-top:6px;display:block">tu pregunta:</label>
+    <textarea id="lgOrQ" rows="3" maxlength="500" placeholder="escribe tu pregunta..."></textarea>
+    <button type="button" id="lgOrBtn" style="margin-top:6px;width:100%">enviar pregunta</button>
+    <div id="lgOrA" aria-live="polite" class="lg-or-status"></div>
+  </div>
+</div>
+<style type="text/css">@keyframes lgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.lg-shake{animation:lgShake .4s steps(4,end) 2}</style>
+<script>
+(function(){
+  var box=document.getElementById('lgOr'); if(!box || box.dataset.lgOrBound==='1') return;
+  box.dataset.lgOrBound='1';
+  var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSfw2uJg2_eAcb88yUm6GNXIkwbG9lERoetE1-ifidUBl3pMxg/formResponse';
+  var ENTRY_USER='entry.703758507', ENTRY_Q='entry.1304922100';
+  var uEl=document.getElementById('lgOrU'), qEl=document.getElementById('lgOrQ'), btn=document.getElementById('lgOrBtn'), out=document.getElementById('lgOrA');
+  var sending=false;
+  function send(){
+    if(sending) return;
+    var qTxt=(qEl&&qEl.value||'').trim();
+    if(!qTxt){ out.textContent='* escribe una pregunta primero.'; if(qEl) qEl.focus(); return; }
+    var uTxt=(uEl&&uEl.value||'').trim();
+    sending=true; btn.disabled=true; btn.textContent='enviando...'; out.textContent='...';
+    var fd=new FormData();
+    fd.append(ENTRY_USER, uTxt || 'Anónimo');
+    fd.append(ENTRY_Q, qTxt);
+    fetch(FORM_URL,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+      qEl.value=''; out.textContent='* pregunta enviada al abismo ✓';
+      out.classList.remove('lg-shake'); void out.offsetWidth; out.classList.add('lg-shake');
+      setTimeout(function(){ sending=false; btn.disabled=false; btn.textContent='enviar pregunta'; },6000);
+    }).catch(function(){
+      sending=false; btn.disabled=false; btn.textContent='enviar pregunta';
+      out.textContent='* no se pudo enviar, intenta de nuevo.';
+    });
+  }
+  if(btn) btn.addEventListener('click',send);
+  if(qEl) qEl.addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send(); } });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML17' locked='false' title='chat_void.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: CHAT.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -20769,7 +22273,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <button id="logCountThoughtCalendarNextBtn" aria-label="Siguiente">▶</button>
   </div>
 </div>
-<style type="text/css">.roo-outer-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font)}.roo-slider-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;color:#d5d5d5;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-slider-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-slider-widget:hover .multi-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.multi-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiBlink 1.5s infinite alternate}@keyframes multiBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-slider-body{min-height:190px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-slider-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-slide-panel{display:none;position:relative;z-index:2}.roo-slide-panel.active{display:block}.roo-achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0}.achiev{aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;font-size:13px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);cursor:help;position:relative;transition:transform 0.2s ease,border-color 0.2s ease,background 0.2s ease}.achiev.locked{filter:grayscale(1) opacity(0.3);border-color:rgba(var(--lg-accent-rgb),0.2);background:#070707}.achiev:hover{transform:scale(1.1);z-index:50;border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.08);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6)}.achiev.locked:hover{filter:grayscale(0.3) opacity(0.8)}.achiev::after{content:attr(data-tooltip);position:absolute;bottom:125%;left:50%;transform:translateX(-50%) scale(0.95);background:var(--lg-panel);color:#ffffff;border:1px solid var(--lg-bright);padding:4px 6px;border-radius:var(--lg-radius-sm);font-size:8.5px;font-weight:bold;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.5);z-index:9999}.achiev:hover::after{opacity:1;transform:translateX(-50%) scale(1)}.roo-countdown-widget-inner{text-align:center}.roo-countdown-sub-title{font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:8px;letter-spacing:1px}.roo-countdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.roo-countdown-grid div{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-md);padding:4px 2px;box-sizing:border-box}.roo-countdown-grid span{display:block;font-size:12px;font-weight:bold;color:#ffffff;line-height:1.2}.roo-countdown-grid small{color:var(--lg-accent);font-size:7.5px;font-weight:bold;letter-spacing:0.5px;display:block;margin-top:2px}.roo-slider-widget:hover .roo-countdown-grid small{color:var(--lg-bright)}.roo-countdown-footer{margin-top:8px;font-size:8px;font-weight:bold;letter-spacing:1.5px;color:#666666}.roo-thought-widget-inner{text-align:center}.roo-thought-screen{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),.4);border-radius:var(--lg-radius-md);padding:10px;color:#d5d5d5;font-size:9.5px;line-height:1.35;text-align:center;font-style:italic;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5));transition:filter 0.3s ease}.roo-slider-widget:hover .roo-thought-screen{filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb),0.8))}.roo-thought-footer{margin-top:8px;text-align:center;font-size:8px;color:#666;letter-spacing:1px}#witch-calendar{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;padding:0 2px}.calendar-header button{width:18px;height:18px;border:none;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);color:#ffffff;border-radius:var(--lg-radius-sm);cursor:pointer;font-size:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease}.calendar-header button:hover{background:var(--lg-bright);border-color:var(--lg-bright);box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}#monthYear{color:#ffffff;font-size:9.5px;font-weight:bold;letter-spacing:0.5px}#witch-calendar table{width:100%;border-collapse:collapse}#witch-calendar th{color:var(--lg-accent);padding-bottom:3px;font-size:8.5px;font-weight:bold}#witch-calendar td{text-align:center;height:18px;color:#aaaaaa;font-size:9px;font-weight:bold;border-radius:var(--lg-radius-sm);cursor:pointer;transition:all 0.2s ease}#witch-calendar td:hover{background:rgba(var(--lg-bright-rgb),0.15);color:#ffffff}.today{background:var(--lg-accent) !important;color:#ffffff !important}.event-day{border:1px solid rgba(var(--lg-accent-rgb),0.8);color:#ffb6b6 !important}#event-box{margin-top:6px;min-height:34px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);padding:5px;color:#d5d5d5;font-size:8.5px;line-height:1.25;box-sizing:border-box;text-align:left}.roo-rabbit-archive{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.roo-data-row{display:flex;justify-content:space-between;gap:4px;padding:4px 3px;border-bottom:1px dashed rgba(var(--lg-accent-rgb),.3);font-size:8.5px;color:#d5d5d5}.roo-data-row:last-child{border-bottom:none}.roo-data-row:hover{background:rgba(var(--lg-bright-rgb),.12);border-radius:var(--lg-radius-sm)}.roo-data-row span:first-child{color:#888}.roo-data-row span:last-child{color:#ffffff;font-weight:bold}.roo-skills-inner-widget{width:100%;box-sizing:border-box;text-align:left}.roo-skill-item{margin-bottom:6px}.roo-skill-item:last-child{margin-bottom:0}.roo-skill-name{color:#ffffff;font-size:9px;font-weight:bold;margin-bottom:2px;letter-spacing:0.5px}.roo-skill-bar{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);height:12px;overflow:hidden;border-radius:var(--lg-radius-sm);box-sizing:border-box}.roo-slider-widget:hover .roo-skill-bar{border-color:rgba(var(--lg-bright-rgb),0.6)}.roo-skill-fill{height:100%;width:0;background:linear-gradient( 90deg,var(--lg-accent),#ab2a31,var(--lg-bright) );color:#ffffff;font-size:7.5px;font-weight:bold;text-align:right;padding-right:4px;line-height:10px;box-sizing:border-box;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}.roo-audio-archive-inner{width:100%;box-sizing:border-box;text-align:left}.roo-track{padding:4px 6px;font-size:9.5px;color:#a5a5a5;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),color 0.2s,background-color 0.2s}.roo-track:last-child{border-bottom:none}.roo-slider-widget:hover .roo-track{border-bottom-color:rgba(var(--lg-bright-rgb),0.3)}.roo-track:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);border-radius:var(--lg-radius-sm);cursor:pointer;transform:translateX(4px);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}.log-count-thought-calendar-nav-buttons{margin-top:10px;display:flex;justify-content:center;gap:10px}.log-count-thought-calendar-nav-buttons button{width:50px;height:28px;background:var(--lg-surface-alt);color:#ffffff;border:1px solid var(--lg-accent);cursor:pointer;border-radius:var(--lg-radius-md);font-size:11px;font-family:var(--lg-font);font-weight:bold;box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.3);transition:all 0.2s ease}.log-count-thought-calendar-nav-buttons button:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}</style>
+<style type="text/css">.roo-outer-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font)}.roo-slider-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;color:#d5d5d5;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-slider-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-slider-widget:hover .multi-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.multi-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiBlink 1.5s infinite alternate}@keyframes multiBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-slider-body{min-height:190px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-slider-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-slide-panel{display:none;position:relative;z-index:2}.roo-slide-panel.active{display:block}.roo-achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0}.achiev{aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;font-size:13px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);cursor:help;position:relative;transition:transform 0.2s ease,border-color 0.2s ease,background 0.2s ease}.achiev.locked{filter:grayscale(1) opacity(0.3);border-color:rgba(var(--lg-accent-rgb),0.2);background:#070707}.achiev:hover{transform:scale(1.1);z-index:50;border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.08);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6)}.achiev.locked:hover{filter:grayscale(0.3) opacity(0.8)}.achiev::after{content:attr(data-tooltip);position:absolute;bottom:125%;left:50%;transform:translateX(-50%) scale(0.95);background:var(--lg-panel);color:#ffffff;border:1px solid var(--lg-bright);padding:4px 6px;border-radius:var(--lg-radius-sm);font-size:8.5px;font-weight:bold;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.5);z-index:9999}.achiev:hover::after{opacity:1;transform:translateX(-50%) scale(1)}.roo-countdown-widget-inner{text-align:center}.roo-countdown-sub-title{font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:8px;letter-spacing:1px}.roo-countdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.roo-countdown-grid div{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-md);padding:4px 2px;box-sizing:border-box}.roo-countdown-grid span{display:block;font-size:12px;font-weight:bold;color:#ffffff;line-height:1.2}.roo-countdown-grid small{color:var(--lg-accent);font-size:7.5px;font-weight:bold;letter-spacing:0.5px;display:block;margin-top:2px}.roo-slider-widget:hover .roo-countdown-grid small{color:var(--lg-bright)}.roo-countdown-footer{margin-top:8px;font-size:8px;font-weight:bold;letter-spacing:1.5px;color:#666666}.roo-thought-widget-inner{text-align:center}.roo-thought-screen{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),.4);border-radius:var(--lg-radius-md);padding:10px;color:#d5d5d5;font-size:9.5px;line-height:1.35;text-align:center;font-style:italic;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5));transition:filter 0.3s ease}.roo-slider-widget:hover .roo-thought-screen{filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb),0.8))}.roo-thought-footer{margin-top:8px;text-align:center;font-size:8px;color:#666;letter-spacing:1px}.roo-rabbit-archive{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.roo-data-row{display:flex;justify-content:space-between;gap:4px;padding:4px 3px;border-bottom:1px dashed rgba(var(--lg-accent-rgb),.3);font-size:8.5px;color:#d5d5d5}.roo-data-row:last-child{border-bottom:none}.roo-data-row:hover{background:rgba(var(--lg-bright-rgb),.12);border-radius:var(--lg-radius-sm)}.roo-data-row span:first-child{color:#888}.roo-data-row span:last-child{color:#ffffff;font-weight:bold}.roo-skills-inner-widget{width:100%;box-sizing:border-box;text-align:left}.roo-skill-item{margin-bottom:6px}.roo-skill-item:last-child{margin-bottom:0}.roo-skill-name{color:#ffffff;font-size:9px;font-weight:bold;margin-bottom:2px;letter-spacing:0.5px}.roo-skill-bar{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);height:12px;overflow:hidden;border-radius:var(--lg-radius-sm);box-sizing:border-box}.roo-slider-widget:hover .roo-skill-bar{border-color:rgba(var(--lg-bright-rgb),0.6)}.roo-skill-fill{height:100%;width:0;background:linear-gradient( 90deg,var(--lg-accent),#ab2a31,var(--lg-bright) );color:#ffffff;font-size:7.5px;font-weight:bold;text-align:right;padding-right:4px;line-height:10px;box-sizing:border-box;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}.roo-audio-archive-inner{width:100%;box-sizing:border-box;text-align:left}.roo-track{padding:4px 6px;font-size:9.5px;color:#a5a5a5;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),color 0.2s,background-color 0.2s}.roo-track:last-child{border-bottom:none}.roo-slider-widget:hover .roo-track{border-bottom-color:rgba(var(--lg-bright-rgb),0.3)}.roo-track:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);border-radius:var(--lg-radius-sm);cursor:pointer;transform:translateX(4px);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}.log-count-thought-calendar-nav-buttons{margin-top:10px;display:flex;justify-content:center;gap:10px}.log-count-thought-calendar-nav-buttons button{width:50px;height:28px;background:var(--lg-surface-alt);color:#ffffff;border:1px solid var(--lg-accent);cursor:pointer;border-radius:var(--lg-radius-md);font-size:11px;font-family:var(--lg-font);font-weight:bold;box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.3);transition:all 0.2s ease}.log-count-thought-calendar-nav-buttons button:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}</style>
 <script>
 (function() {
   document.addEventListener("DOMContentLoaded", function() {
@@ -20882,118 +22386,51 @@ document.addEventListener("DOMContentLoaded", function() {
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
-    // --- LÓGICA DE SYSTEM.CALENDAR ---
-    const events = {
-      "2026-03-26": "🎂 ARCHIVO 03: Cumpleaños",
-      "2026-06-20": "🎪 ARCHIVO 04: Final The Amazing Digital Circus",
-      "2026-06-24": "🃏 ARCHIVO 05: Capítulo 5 Deltarune",
-      "2026-08-11": "🎉 ARCHIVO 07: Cumpleaños Jafet",
-      "2026-10-04": "🎼 ARCHIVO 06: Concierto Undertale",
-      "2026-11-02": "🎂 ARCHIVO 08: Cumpleaños Mich",
-      "2026-11-15": "💖 ARCHIVO 09: Aniversario",
-      "2027-01-01": "🎆 ARCHIVO 01: Año Nuevo"
-    };
-
-    const monthNames = [
-      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
-    ];
-
-    let currentDate = new Date();
-
-    function renderCalendar() {
-      const year = currentDate.getFullYear();
-      const month = currentDate.getMonth();
-      const monthYearEl = document.getElementById("monthYear");
-      const tbody = document.getElementById("calendar-body");
-      const eventBox = document.getElementById("event-box");
-
-      if (!monthYearEl || !tbody || !eventBox) return;
-
-      monthYearEl.textContent = monthNames[month] + " " + year;
-
-      const firstDay = new Date(year, month, 1);
-      const lastDay = new Date(year, month + 1, 0);
-
-      let startDay = firstDay.getDay();
-      startDay = startDay === 0 ? 6 : startDay - 1;
-
-      tbody.innerHTML = "";
-      let date = 1;
-
-      for (let i = 0; i < 6; i++) {
-        if (date > lastDay.getDate()) break;
-
-        const row = document.createElement("tr");
-        let rowHasData = false;
-
-        for (let j = 0; j < 7; j++) {
-          const cell = document.createElement("td");
-
-          if ((i === 0 && j < startDay) || date > lastDay.getDate()) {
-            cell.innerHTML = "";
-          } else {
-            rowHasData = true;
-            const currentDay = date;
-            cell.textContent = currentDay;
-
-            const monthString = String(month + 1).padStart(2, "0");
-            const dayString = String(currentDay).padStart(2, "0");
-            const dateKey = `${year}-${monthString}-${dayString}`;
-
-            const today = new Date();
-            if (
-              currentDay === today.getDate() &&
-              month === today.getMonth() &&
-              year === today.getFullYear()
-            ) {
-              cell.classList.add("today");
-            }
-
-            if (events[dateKey]) {
-              cell.classList.add("event-day");
-            }
-
-            cell.addEventListener("click", () => {
-              const formattedDate = `<strong>[ ${dayString}/${monthString}/${year} ]</strong><br><br>`;
-              if (events[dateKey]) {
-                eventBox.innerHTML = formattedDate + events[dateKey];
-              } else {
-                eventBox.innerHTML = formattedDate + "<span style='color:#777;'>LOGS EMPTY</span>";
-              }
-            });
-
-            date++;
-          }
-          row.appendChild(cell);
-        }
-        if (rowHasData) tbody.appendChild(row);
-      }
-    }
-
-    const prevMonthBtn = document.getElementById("prevMonth");
-    const nextMonthBtn = document.getElementById("nextMonth");
-
-    if (prevMonthBtn) {
-      prevMonthBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        currentDate.setMonth(currentDate.getMonth() - 1);
-        renderCalendar();
-      });
-    }
-
-    if (nextMonthBtn) {
-      nextMonthBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        currentDate.setMonth(currentDate.getMonth() + 1);
-        renderCalendar();
-      });
-    }
-
-    renderCalendar();
-
   });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML94' locked='false' title='calendario.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- calendario.exe: calendario pixel con el día de hoy marcado -->
+<div class="lgw" id="lgCal">
+  <div class="lgw-inset">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <button type="button" id="lgCalPrev" aria-label="Mes anterior">◂</button>
+      <b id="lgCalTitle" aria-live="polite"></b>
+      <button type="button" id="lgCalNext" aria-label="Mes siguiente">▸</button>
+    </div>
+    <div id="lgCalGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;font-size:12px"></div>
+  </div>
+</div>
+<style type="text/css">#lgCalGrid span{padding:2px 0;border:1px solid transparent}#lgCalGrid .lg-cal-h{color:var(--lg-muted)}#lgCalGrid .lg-cal-today{background:var(--lg-bright);color:var(--lg-bg);font-weight:bold}</style>
+<script>
+(function(){
+  var g=document.getElementById('lgCalGrid'); if(!g) return;
+  var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], D=['L','M','M','J','V','S','D'];
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  function draw(){
+    document.getElementById('lgCalTitle').textContent=M[m]+' '+y; g.textContent='';
+    D.forEach(function(d){ var s=document.createElement('span'); s.className='lg-cal-h'; s.textContent=d; g.appendChild(s); });
+    var first=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+    for(var i=0;i<first;i++) g.appendChild(document.createElement('span'));
+    for(var d=1;d<=days;d++){ var s=document.createElement('span'); s.textContent=d; if(d===now.getDate()&&m===now.getMonth()&&y===now.getFullYear()) s.className='lg-cal-today'; g.appendChild(s); }
+  }
+  document.getElementById('lgCalPrev').addEventListener('click',function(){ m--; if(m<0){m=11;y--;} draw(); });
+  document.getElementById('lgCalNext').addEventListener('click',function(){ m++; if(m>11){m=0;y++;} draw(); });
+  draw();
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
@@ -22780,87 +24217,6 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
       }
     </style>
   </b:includable>
-  </b:widget>
-  <b:widget id='HTML108' locked='false' title='instagram_demo.exe' type='HTML' version='1'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooIgPreview">
-  <div class="roo-demo-head"><span>INSTAGRAM.EXE</span><span class="roo-demo-pill">DEMO</span></div>
-  <div class="roo-demo-body">
-    <div class="roo-igp-top">
-      <img class="roo-igp-av" src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="Instagram avatar" loading="lazy" />
-      <div class="roo-igp-meta">
-        <div class="roo-igp-handle">@chaoticca_roo</div>
-        <div class="roo-igp-stats">6 posts · feed visual</div>
-      </div>
-      <a class="roo-igp-btn" href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener noreferrer">Seguir ↗</a>
-    </div>
-    <div class="roo-igp-grid">
-      <button type="button" class="roo-igp-tile is-sel" data-cap="archivo 01 // noches de teoría y café ♡" data-likes="142"><img src="https://i.imgur.com/T6nnvhu.jpeg" alt="IG preview 1" loading="lazy" /><span class="roo-igp-ov">♥ 142</span></button>
-      <button type="button" class="roo-igp-tile" data-cap="archivo 02 // screenshots del dark world" data-likes="98"><img src="https://i.imgur.com/Cg1WTtr.jpeg" alt="IG preview 2" loading="lazy" /><span class="roo-igp-ov">♥ 98</span></button>
-      <button type="button" class="roo-igp-tile" data-cap="archivo 03 // pixel diary · 03:14 am" data-likes="215"><img src="https://i.imgur.com/iQvOLhx.jpeg" alt="IG preview 3" loading="lazy" /><span class="roo-igp-ov">♥ 215</span></button>
-      <button type="button" class="roo-igp-tile" data-cap="archivo 04 // playlist de madrugada" data-likes="167"><img src="https://i.imgur.com/GD04K1U.jpeg" alt="IG preview 4" loading="lazy" /><span class="roo-igp-ov">♥ 167</span></button>
-      <button type="button" class="roo-igp-tile" data-cap="archivo 05 // apuntes perdidos" data-likes="124"><img src="https://i.imgur.com/Z7PbRqK.jpeg" alt="IG preview 5" loading="lazy" /><span class="roo-igp-ov">♥ 124</span></button>
-      <button type="button" class="roo-igp-tile" data-cap="archivo 06 // lost_girl.exe activo" data-likes="189"><img src="https://i.imgur.com/ki0Rvr2.jpeg" alt="IG preview 6" loading="lazy" /><span class="roo-igp-ov">♥ 189</span></button>
-    </div>
-    <div class="roo-igp-cap" id="rooIgPreviewCap">♥ 142 · archivo 01 // noches de teoría y café ♡</div>
-    <div class="roo-demo-note">vista previa · conectable vía Behold / embed</div>
-  </div>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML109' locked='false' title='tiktok_demo.exe' type='HTML' version='1'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooTkPreview">
-  <div class="roo-demo-head"><span>TIKTOK.EXE</span><span class="roo-demo-pill">DEMO</span></div>
-  <div class="roo-demo-body">
-    <div class="roo-tkp-stage" id="rooTkPreviewStage">
-      <div class="roo-tkp-top"><span>@chaoticca_roo</span><span id="rooTkCounter">1/3</span></div>
-      <div class="roo-tkp-play" id="rooTkPlayIcon">▶</div>
-      <div class="roo-tkp-rail">
-        <div>♥<br/><span id="rooTkLikes">1.2k</span></div>
-        <div>💬<br/><span id="rooTkComs">48</span></div>
-        <div>↗</div>
-      </div>
-      <div class="roo-tkp-info">
-        <div id="rooTkClipTitle">teoría rápida de deltarune en 30s 🦌</div>
-        <div class="roo-tkp-audio" id="rooTkClipAudio">♫ BitChord — Twilight Loop</div>
-      </div>
-    </div>
-    <div class="roo-tkp-ctrl">
-      <button type="button" id="rooTkPrev" aria-label="Clip anterior">◂</button>
-      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-      <button type="button" id="rooTkNext" aria-label="Siguiente clip">▸</button>
-    </div>
-    <div class="roo-demo-note">vista previa · listo para embed oficial</div>
-  </div>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='Text7' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
-    <b:widget-settings>
-      <b:widget-setting name='content'/>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
   </b:widget>
 </b:section-contents><b:section-contents id='footer-1'>
   <b:widget id='HTML42' locked='false' title='' type='HTML'>
