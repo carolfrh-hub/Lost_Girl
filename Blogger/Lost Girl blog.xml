@@ -7185,7 +7185,15 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       display: none !important;
     }
     html[data-flashlight="off"] #lgBlogFlashlight,
+    html[data-tour-pending="1"] #lgBlogFlashlight,
+    html[data-tour-active="1"] #lgBlogFlashlight,
     body#layout #lgBlogFlashlight {
+      display: none !important;
+    }
+    #HTML108,
+    #HTML109,
+    #rooIgPreview,
+    #rooTkPreview {
       display: none !important;
     }
     html[data-snow="off"] #rooSnowCanvas,
@@ -7714,6 +7722,9 @@ head.appendChild(script);
       return val === today;
     } catch(e) { return false; }
   }
+  if (!checkNeverShow()) {
+    document.documentElement.setAttribute('data-tour-pending', '1');
+  }
 
   var root, ui = {}, scenes = [], cur = null, idx = -1;
   var running = false, typing = false, first = true, mobile = false;
@@ -7978,6 +7989,7 @@ head.appendChild(script);
     clearTimeout(hideT);
     scenes = KG.scenes;
     running = true; first = true; idx = -1; token++;
+    document.documentElement.setAttribute('data-tour-active', '1');
     root.classList.add('kg-on', 'kg-boot');
     root.classList.remove('kg-show', 'kg-enter');
     collapseSpot();
@@ -7987,6 +7999,9 @@ head.appendChild(script);
   }
 
   function finish() {
+    document.documentElement.removeAttribute('data-tour-pending');
+    document.documentElement.removeAttribute('data-tour-active');
+    try { window.dispatchEvent(new CustomEvent('lg:tourdone')); } catch (e) {}
     if (!running) return;
     running = false; token++;
     clearInterval(typeT); clearTimeout(arriveT);
@@ -13783,21 +13798,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       ring.appendChild(sign);
     }
 
-    /* ---------- 4. GITHUB CONTRIBUTIONS (carolfrh-hub) + PREVIEWS IG / TIKTOK ---------- */
+    /* ---------- 4. GITHUB CONTRIBUTIONS (carolfrh-hub) ---------- */
     var GITHUB_USER = 'carolfrh-hub';
-    var IG_DEMO_TILES = [
-      { img: 'https://i.imgur.com/T6nnvhu.jpeg', likes: '142', cap: 'archivo 01 // noches de teoría y café ♡' },
-      { img: 'https://i.imgur.com/Cg1WTtr.jpeg', likes: '98', cap: 'archivo 02 // screenshots del dark world' },
-      { img: 'https://i.imgur.com/iQvOLhx.jpeg', likes: '215', cap: 'archivo 03 // pixel diary · 03:14 am' },
-      { img: 'https://i.imgur.com/GD04K1U.jpeg', likes: '167', cap: 'archivo 04 // playlist de madrugada' },
-      { img: 'https://i.imgur.com/Z7PbRqK.jpeg', likes: '124', cap: 'archivo 05 // apuntes perdidos' },
-      { img: 'https://i.imgur.com/ki0Rvr2.jpeg', likes: '189', cap: 'archivo 06 // lost_girl.exe activo' }
-    ];
-    var TK_DEMO_CLIPS = [
-      { title: 'teoría rápida de deltarune en 30s 🦌', audio: '♫ BitChord — Twilight Loop', likes: '1.2k', coms: '48' },
-      { title: 'rediseñando mi blog estilo win98 crt ✦', audio: '♫ Plastic Tree — Track 01', likes: '890', coms: '31' },
-      { title: 'cosas raras escondidas en los widgets 👀', audio: '♫ Lost Girl — Menu Theme', likes: '2.4k', coms: '95' }
-    ];
 
     function summarizeGithubContributions(data, weeksToShow) {
       var weeks = weeksToShow || 16;
@@ -14001,263 +14003,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
               renderGithubFallback(box);
             });
         });
-    }
-
-    function bindSocialPreviewInteractions() {
-      var ig = document.getElementById('rooIgPreview');
-      if (ig && ig.dataset.demoBound !== '1') {
-        ig.dataset.demoBound = '1';
-        var cap = document.getElementById('rooIgPreviewCap');
-        var tiles = ig.querySelectorAll('.roo-igp-tile');
-        for (var i = 0; i < tiles.length; i++) {
-          (function (tile) {
-            tile.addEventListener('click', function () {
-              for (var j = 0; j < tiles.length; j++) tiles[j].classList.remove('is-sel');
-              tile.classList.add('is-sel');
-              if (cap) {
-                var cTxt = tile.getAttribute('data-cap') || '';
-                var lk = tile.getAttribute('data-likes') || '0';
-                cap.textContent = '♥ ' + lk + ' · ' + cTxt;
-              }
-            });
-          })(tiles[i]);
-        }
-      }
-
-      var tk = document.getElementById('rooTkPreview');
-      if (tk && tk.dataset.demoBound !== '1') {
-        tk.dataset.demoBound = '1';
-        var idx = 0;
-        var playing = false;
-        var stage = document.getElementById('rooTkPreviewStage');
-        var prev = document.getElementById('rooTkPrev');
-        var next = document.getElementById('rooTkNext');
-        var playBtn = document.getElementById('rooTkPlayIcon');
-        var titleEl = document.getElementById('rooTkClipTitle');
-        var audioEl = document.getElementById('rooTkClipAudio');
-        var likesEl = document.getElementById('rooTkLikes');
-        var comsEl = document.getElementById('rooTkComs');
-        var counterEl = document.getElementById('rooTkCounter');
-
-        function paintClip() {
-          var clip = TK_DEMO_CLIPS[idx];
-          if (titleEl) titleEl.textContent = clip.title;
-          if (audioEl) audioEl.textContent = clip.audio;
-          if (likesEl) likesEl.textContent = clip.likes;
-          if (comsEl) comsEl.textContent = clip.coms;
-          if (counterEl) counterEl.textContent = (idx + 1) + '/' + TK_DEMO_CLIPS.length;
-        }
-        if (stage) {
-          stage.addEventListener('click', function () {
-            playing = !playing;
-            if (playBtn) playBtn.textContent = playing ? '❚❚' : '▶';
-          });
-        }
-        if (prev) {
-          prev.addEventListener('click', function () {
-            idx = (idx - 1 + TK_DEMO_CLIPS.length) % TK_DEMO_CLIPS.length;
-            paintClip();
-          });
-        }
-        if (next) {
-          next.addEventListener('click', function () {
-            idx = (idx + 1) % TK_DEMO_CLIPS.length;
-            paintClip();
-          });
-        }
-        paintClip();
-      }
-    }
-
-    function createDemoShell(headTitle, pillText) {
-      var win = document.createElement('div');
-      win.className = 'roo-demo-win';
-      var head = document.createElement('div');
-      head.className = 'roo-demo-head';
-      var t = document.createElement('span');
-      t.textContent = headTitle;
-      var p = document.createElement('span');
-      p.className = 'roo-demo-pill';
-      p.textContent = pillText;
-      head.appendChild(t);
-      head.appendChild(p);
-      win.appendChild(head);
-      return win;
-    }
-
-    function ensureSocialPreviewWidgets() {
-      var container = document.getElementById('sidebar-right-1') ||
-        document.querySelector('.column-right-inner .sidebar') ||
-        document.querySelector('.column-right-inner');
-      if (!container) return;
-
-      if (!document.getElementById('rooIgPreview')) {
-        var igWin = createDemoShell('INSTAGRAM.EXE', 'DEMO');
-        igWin.id = 'rooIgPreview';
-        var body = document.createElement('div');
-        body.className = 'roo-demo-body';
-
-        var top = document.createElement('div');
-        top.className = 'roo-igp-top';
-        var av = document.createElement('img');
-        av.className = 'roo-igp-av';
-        av.alt = 'Instagram avatar';
-        av.loading = 'lazy';
-        av.src = 'https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg';
-        var meta = document.createElement('div');
-        meta.className = 'roo-igp-meta';
-        var hdl = document.createElement('div');
-        hdl.className = 'roo-igp-handle';
-        hdl.textContent = '@chaoticca_roo';
-        var sts = document.createElement('div');
-        sts.className = 'roo-igp-stats';
-        sts.textContent = '6 posts · feed visual';
-        meta.appendChild(hdl);
-        meta.appendChild(sts);
-        var btn = document.createElement('a');
-        btn.className = 'roo-igp-btn';
-        btn.href = 'https://www.instagram.com/chaoticca_roo/';
-        btn.target = '_blank';
-        btn.rel = 'noopener noreferrer';
-        btn.textContent = 'Seguir ↗';
-        top.appendChild(av);
-        top.appendChild(meta);
-        top.appendChild(btn);
-        body.appendChild(top);
-
-        var grid = document.createElement('div');
-        grid.className = 'roo-igp-grid';
-        for (var i = 0; i < IG_DEMO_TILES.length; i++) {
-          var item = IG_DEMO_TILES[i];
-          var tile = document.createElement('button');
-          tile.type = 'button';
-          tile.className = 'roo-igp-tile' + (i === 0 ? ' is-sel' : '');
-          tile.setAttribute('data-cap', item.cap);
-          tile.setAttribute('data-likes', item.likes);
-          var im = document.createElement('img');
-          im.src = item.img;
-          im.alt = 'IG preview ' + (i + 1);
-          im.loading = 'lazy';
-          var ov = document.createElement('span');
-          ov.className = 'roo-igp-ov';
-          ov.textContent = '♥ ' + item.likes;
-          tile.appendChild(im);
-          tile.appendChild(ov);
-          grid.appendChild(tile);
-        }
-        body.appendChild(grid);
-
-        var cap = document.createElement('div');
-        cap.id = 'rooIgPreviewCap';
-        cap.className = 'roo-igp-cap';
-        cap.textContent = '♥ ' + IG_DEMO_TILES[0].likes + ' · ' + IG_DEMO_TILES[0].cap;
-        body.appendChild(cap);
-
-        var note = document.createElement('div');
-        note.className = 'roo-demo-note';
-        note.textContent = 'vista previa · conectable vía Behold / embed';
-        body.appendChild(note);
-
-        igWin.appendChild(body);
-        container.appendChild(igWin);
-      }
-
-      if (!document.getElementById('rooTkPreview')) {
-        var tkWin = createDemoShell('TIKTOK.EXE', 'DEMO');
-        tkWin.id = 'rooTkPreview';
-        var tBody = document.createElement('div');
-        tBody.className = 'roo-demo-body';
-
-        var stage = document.createElement('div');
-        stage.id = 'rooTkPreviewStage';
-        stage.className = 'roo-tkp-stage';
-
-        var sTop = document.createElement('div');
-        sTop.className = 'roo-tkp-top';
-        var sUser = document.createElement('span');
-        sUser.textContent = '@chaoticca_roo';
-        var sCnt = document.createElement('span');
-        sCnt.id = 'rooTkCounter';
-        sCnt.textContent = '1/3';
-        sTop.appendChild(sUser);
-        sTop.appendChild(sCnt);
-        stage.appendChild(sTop);
-
-        var play = document.createElement('div');
-        play.id = 'rooTkPlayIcon';
-        play.className = 'roo-tkp-play';
-        play.textContent = '▶';
-        stage.appendChild(play);
-
-        var rail = document.createElement('div');
-        rail.className = 'roo-tkp-rail';
-        var r1 = document.createElement('div');
-        r1.appendChild(document.createTextNode('♥'));
-        r1.appendChild(document.createElement('br'));
-        var lkSp = document.createElement('span');
-        lkSp.id = 'rooTkLikes';
-        lkSp.textContent = '1.2k';
-        r1.appendChild(lkSp);
-        var r2 = document.createElement('div');
-        r2.appendChild(document.createTextNode('💬'));
-        r2.appendChild(document.createElement('br'));
-        var cmSp = document.createElement('span');
-        cmSp.id = 'rooTkComs';
-        cmSp.textContent = '48';
-        r2.appendChild(cmSp);
-        var r3 = document.createElement('div');
-        r3.textContent = '↗';
-        rail.appendChild(r1);
-        rail.appendChild(r2);
-        rail.appendChild(r3);
-        stage.appendChild(rail);
-
-        var info = document.createElement('div');
-        info.className = 'roo-tkp-info';
-        var cTitle = document.createElement('div');
-        cTitle.id = 'rooTkClipTitle';
-        cTitle.textContent = TK_DEMO_CLIPS[0].title;
-        var cAudio = document.createElement('div');
-        cAudio.id = 'rooTkClipAudio';
-        cAudio.className = 'roo-tkp-audio';
-        cAudio.textContent = TK_DEMO_CLIPS[0].audio;
-        info.appendChild(cTitle);
-        info.appendChild(cAudio);
-        stage.appendChild(info);
-        tBody.appendChild(stage);
-
-        var ctrl = document.createElement('div');
-        ctrl.className = 'roo-tkp-ctrl';
-        var pBtn = document.createElement('button');
-        pBtn.type = 'button';
-        pBtn.id = 'rooTkPrev';
-        pBtn.setAttribute('aria-label', 'Clip anterior');
-        pBtn.textContent = '◂';
-        var tkLink = document.createElement('a');
-        tkLink.href = 'https://www.tiktok.com/';
-        tkLink.target = '_blank';
-        tkLink.rel = 'noopener noreferrer';
-        tkLink.textContent = 'TikTok ↗';
-        var nBtn = document.createElement('button');
-        nBtn.type = 'button';
-        nBtn.id = 'rooTkNext';
-        nBtn.setAttribute('aria-label', 'Siguiente clip');
-        nBtn.textContent = '▸';
-        ctrl.appendChild(pBtn);
-        ctrl.appendChild(tkLink);
-        ctrl.appendChild(nBtn);
-        tBody.appendChild(ctrl);
-
-        var tNote = document.createElement('div');
-        tNote.className = 'roo-demo-note';
-        tNote.textContent = 'vista previa · listo para embed oficial';
-        tBody.appendChild(tNote);
-
-        tkWin.appendChild(tBody);
-        container.appendChild(tkWin);
-      }
-
-      bindSocialPreviewInteractions();
     }
 
     function syncControlPanelSelect() {
@@ -14781,7 +14526,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       ensureStatusCafeWidget();
       ensureWeatherWidget();
       ensureWebringOutOfOrder();
-      ensureSocialPreviewWidgets();
       ensureLivePanel();
       fetchStatusCafe();
       fetchLastfm();
@@ -14805,7 +14549,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         ensureStatusCafeWidget();
         ensureWeatherWidget();
         ensureWebringOutOfOrder();
-        ensureSocialPreviewWidgets();
         if (!document.getElementById('rooLiveActivity')) {
           ensureLivePanel();
           renderLivePanel();
@@ -14832,7 +14575,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   //<![CDATA[
   (function () {
     function cleanLegacyAndAccessibility() {
-      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge, #HTML95, .lg-react, .lg-post-meta-bar, .lg-post-views';
+      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge, #HTML95, .lg-react, .lg-post-meta-bar, .lg-post-views, #HTML108, #HTML109, #rooIgPreview, #rooTkPreview';
       var legacyNodes = document.querySelectorAll(legacySelectors);
       for (var f = 0; f < legacyNodes.length; f++) {
         if (legacyNodes[f] && legacyNodes[f].parentNode) {
@@ -15845,6 +15588,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 
         function triggerRandomFlicker() {
           if (isFlickering || document.hidden ||
+              de.getAttribute('data-tour-pending') === '1' ||
+              de.getAttribute('data-tour-active') === '1' ||
               de.getAttribute('data-flashlight') === 'off' ||
               de.getAttribute('data-motion') === 'off') {
             scheduleNextFlicker();
@@ -17578,8 +17323,11 @@ function showrecentpostswiththumbs(json) {
       09 DIC 2026
     </div>
     <div class="roo-update-log">
+      <div class="roo-update-entry">+ Estética 1-bit retro CRT en banner, navegador central, pop-ups, eventos, TV Time y barra inferior</div>
+      <div class="roo-update-entry">+ Todos los pop-ups drageables, títulos editoriales renovados y oraculo.exe conectado a Google Forms</div>
+      <div class="roo-update-entry">+ Estática CRT y linterna interactiva (post-tour y apagada por default en celular) + HUD de lectura y posts no leídos con "!"</div>
       <div class="roo-update-entry">+ Control de radio de linterna en control_panel.exe y parpadeos aleatorios en la linterna.</div>
-      <div class="roo-update-entry">+ Mystic Messenger Spaceship (3 horas) con recompensas ♥, ⏳ y 🪙(camino sinusoidal, sprites y mensajes de 707). </div></div>
+      <div class="roo-update-entry">+ Mystic Messenger Spaceship (3 horas) con recompensas ♥, ⏳ y 🪙(camino sinusoidal, sprites y mensajes de 707).</div>
       <div class="roo-update-entry">+ Rediseño de las ventanas de los widgets estilo ventana de navegador.</div>
       <div class="roo-update-entry">+ Configuración: Ventanas retro fijas, opción de sangre eliminada, Jack activo por defecto, animaciones/nieve/linterna mejoradas</div>
       <div class="roo-update-entry">+ Cambio de colores ya funciona correctamente </div>
