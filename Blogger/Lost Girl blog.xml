@@ -37,6 +37,7 @@
       try {
         var lgp = JSON.parse(localStorage.getItem('lg_prefs') || '{}') || {};
         var lgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lgMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
         var de = document.documentElement;
         de.setAttribute('data-skin', 'win');
         de.setAttribute('data-crt', lgp.crt === false ? 'off' : 'on');
@@ -45,13 +46,13 @@
         de.setAttribute('data-gore', 'off');
         de.setAttribute('data-static', lgp.static === false ? 'off' : 'on');
         de.setAttribute('data-snow', lgp.snow === false ? 'off' : 'on');
-        de.setAttribute('data-flashlight', lgp.flashlight === false ? 'off' : 'on');
+        de.setAttribute('data-flashlight', (lgp.flashlight === undefined ? !lgMobile : lgp.flashlight !== false) ? 'on' : 'off');
         var lgR = parseInt(lgp.flashRadius, 10);
         if (!isNaN(lgR)) {
           lgR = Math.max(70, Math.min(420, lgR));
           de.style.setProperty('--lg-flash-r', lgR + 'px');
         }
-      } catch (e) { document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-crt', 'on'); document.documentElement.setAttribute('data-motion', 'on'); document.documentElement.setAttribute('data-glitch', 'on'); document.documentElement.setAttribute('data-gore', 'off'); document.documentElement.setAttribute('data-static', 'on'); document.documentElement.setAttribute('data-snow', 'on'); document.documentElement.setAttribute('data-flashlight', 'on'); }
+      } catch (e) { var lgMobFb = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches; document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-crt', 'on'); document.documentElement.setAttribute('data-motion', 'on'); document.documentElement.setAttribute('data-glitch', 'on'); document.documentElement.setAttribute('data-gore', 'off'); document.documentElement.setAttribute('data-static', 'on'); document.documentElement.setAttribute('data-snow', 'on'); document.documentElement.setAttribute('data-flashlight', lgMobFb ? 'off' : 'on'); }
       window.lgSetPalette = function (pal) {
         var p = (pal === 'blood' || pal === 'green') ? pal : 'bw';
         var de = document.documentElement;
@@ -5759,7 +5760,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
 
     /* Ocultar TODAS las barras de título internas redundantes dentro de ventanas */
     html[data-skin="win"][data-theme] .sidebar .widget:not(.Text):not(.Image):not(.Followers):not(.lg-img-only):has(> h2.title) :is(
-      .vp-sys-header, .prt-sys-header, .prt-titlebar, .roo-timer-header-bar, .roo-audio-header,
+      .vp-sys-header, .prt-sys-header, .roo-timer-header-bar, .roo-audio-header,
       .roo-update-header, .roo-stats-header, .roo-ws-header, .roo-fixation-header, .roo-card-header,
       .guestbook-sys-header, .roo-sub-header, .arcade-sys-header, .gacha-sys-header, .paint-window-bar,
       .pet-sys-header, .alma-quiz-header, .roo-mbti-bar-title, .roo-mood-header, .roo-about-header-bar,
@@ -6710,39 +6711,6 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       display: none !important;
     }
 
-    /* Contador de vistas por entrada (.lg-post-views) */
-    .lg-post-meta-bar {
-      display: flex !important;
-      align-items: center !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      margin: 4px 0 8px !important;
-    }
-    .lg-post-views {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 5px !important;
-      padding: 2px 8px !important;
-      background: var(--lg-bg, #000000) !important;
-      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.65) !important;
-      box-shadow: 2px 2px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.22) !important;
-      border-radius: 0 !important;
-      color: var(--lg-muted, #cacaca) !important;
-      font: 10px/14px var(--lg-font) !important;
-      letter-spacing: 0.04em !important;
-      text-transform: lowercase !important;
-      user-select: none !important;
-    }
-    .lg-post-views .lg-pv-icon {
-      color: var(--lg-bright, #ffffff) !important;
-      font-size: 9px !important;
-      line-height: 1 !important;
-    }
-    .lg-post-views .lg-pv-count {
-      color: var(--lg-text, #ffffff) !important;
-      font-weight: bold !important;
-    }
-
     /* Estetica 1-bit retro CRT compartida para Evento Especial (solo con marco) y TODOS los pop-ups */
     html[data-theme] #roo-event-gaster .roo-floating-corner-widget,
     html[data-theme] #roo-event-night .roo-floating-corner-widget,
@@ -7226,6 +7194,88 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       display: none !important;
     }
 
+    /* Entradas no leidas: brillo sutil + badge "!" animado en esquina del marco */
+    html[data-theme] .post-outer.lg-post-unread {
+      border-color: var(--lg-bright, #ffffff) !important;
+      box-shadow: 0 0 14px rgba(var(--lg-bright-rgb, 255, 255, 255), 0.34), 5px 5px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.26) !important;
+    }
+    .lg-unread-bang {
+      position: absolute !important;
+      top: -9px !important;
+      left: -9px !important;
+      width: 20px !important;
+      height: 20px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: var(--lg-bright, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+      border: 1px solid var(--lg-bg, #000000) !important;
+      outline: 1px solid var(--lg-bright, #ffffff) !important;
+      box-shadow: 0 0 10px rgba(var(--lg-bright-rgb, 255, 255, 255), 0.75) !important;
+      font: bold 13px/1 var(--lg-font) !important;
+      z-index: 9 !important;
+      pointer-events: none !important;
+      user-select: none !important;
+      animation: lgUnreadBob 1.1s ease-in-out infinite !important;
+    }
+    @keyframes lgUnreadBob {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg) scale(1); }
+      50% { transform: translate(0, -4px) rotate(6deg) scale(1.1); }
+    }
+    html[data-motion="off"] .lg-unread-bang {
+      animation: none !important;
+    }
+
+    /* Restaurar formato ventana en TV Time (#HTML56 y su modal .prt-window) */
+    html[data-theme] #HTML56 .prt-window {
+      background: var(--lg-bg, #000000) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.78) !important;
+      box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.24) !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    html[data-theme] #HTML56 .prt-titlebar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      margin: 0 !important;
+      padding: 4px 6px !important;
+      background: var(--lg-bg, #000000) repeating-linear-gradient(90deg, rgba(var(--lg-accent-rgb, 255, 255, 255), 0.28) 0 1px, transparent 1px 4px) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.65) !important;
+    }
+    html[data-theme] #HTML56 .prt-heading {
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      padding: 1px 5px !important;
+      font: 11px/1.2 var(--lg-font) !important;
+    }
+    html[data-theme] #HTML56 .prt-status-dot {
+      display: none !important;
+    }
+    html[data-theme] #HTML56 .prt-close {
+      position: static !important;
+      width: 16px !important;
+      height: 16px !important;
+      padding: 0 !important;
+      background: var(--lg-bg, #000000) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.72) !important;
+      border-radius: 0 !important;
+      font: 11px/14px var(--lg-font) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+    }
+    html[data-theme] #HTML56 .prt-close:hover {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+    }
+
     /* ==========================================================================
        NOTA: Los widgets de imagenes NO llevan marco
        ========================================================================== */
@@ -7236,8 +7286,8 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
     html[data-skin="win"] .widget.Image > .widget-content,
     .sidebar .widget.lg-img-only,
     .sidebar .widget.lg-img-only > .widget-content,
-    .sidebar .widget:not(:has(> h2.title)),
-    .sidebar .widget:not(:has(> h2.title)) > .widget-content,
+    .sidebar .widget:not(:has(> h2.title)):not(#HTML56),
+    .sidebar .widget:not(:has(> h2.title)):not(#HTML56) > .widget-content,
     .sidebar .widget.HTML:has([class*="roo-random-widget"]),
     .sidebar .widget.HTML:has([class*="roo-random-widget"]) > .widget-content,
     .sidebar .widget.HTML:has(> .widget-content > img:only-child),
@@ -9294,7 +9344,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function val(p,k){ return p[k]!==false; }
+  var lgMob=window.matchMedia&&window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  function val(p,k){ if(k==='flashlight') return p.flashlight===undefined?!lgMob:p.flashlight!==false; return p[k]!==false; }
   function applyPrefs(){
     var p=prefs();
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
@@ -10024,15 +10075,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     </b:if>
 
     <div class='post-header'>
-    <div class='post-header-line-1'>
-      <div class='lg-post-meta-bar'>
-        <span class='lg-post-views' expr:data-post-id='data:post.id' title='Vistas de esta entrada'>
-          <span aria-hidden='true' class='lg-pv-icon'>&#9673;</span>
-          <span class='lg-pv-label'>vistas:</span>
-          <strong class='lg-pv-count'>--</strong>
-        </span>
-      </div>
-    </div>
+    <div class='post-header-line-1'/>
     </div>
 
     <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
@@ -14789,7 +14832,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   //<![CDATA[
   (function () {
     function cleanLegacyAndAccessibility() {
-      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge, #HTML95, .lg-react';
+      var legacySelectors = '#HTML59, .roo-findher-container, .roo-findher-btn, a[href*="lost-girl.neocities.org"], #HTML8, .roo-trigger-container, #rooMediaOverlay, #lgCbAppBar, #lgCbQuoteBar, #lgRetroTaskbar, .lg-cb-echo, .lg-cb-sysbadge, #HTML95, .lg-react, .lg-post-meta-bar, .lg-post-views';
       var legacyNodes = document.querySelectorAll(legacySelectors);
       for (var f = 0; f < legacyNodes.length; f++) {
         if (legacyNodes[f] && legacyNodes[f].parentNode) {
@@ -15130,115 +15173,111 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       }
     }
 
-    /* ---------- CONTADOR DE VISTAS POR ENTRADA ---------- */
-    var pvQueue = [];
-    var pvBusy = false;
-    function pumpPostViews() {
-      if (pvBusy || !pvQueue.length) return;
-      pvBusy = true;
-      var job = pvQueue.shift();
-      var pid = job.pid;
-      var countEl = job.el;
-      var isHit = job.isHit;
-      var ns = 'lostgirl-blog-v1';
-      var cacheKey = 'lg_pv_' + pid;
-      var endpoint = 'https://api.counterapi.dev/v1/' + ns + '/post_' + encodeURIComponent(pid) + (isHit ? '/up' : '');
-      fetch(endpoint)
-        .then(function (r) {
-          if (r.status === 400 || r.status === 404) return { count: Number(localStorage.getItem(cacheKey) || '0') || 0 };
-          if (!r.ok) throw new Error('http ' + r.status);
-          return r.json();
-        })
-        .then(function (d) {
-          if (d && typeof d.count === 'number') {
-            countEl.textContent = String(d.count);
-            try { localStorage.setItem(cacheKey, String(d.count)); } catch (e) {}
-            return;
-          }
-          throw new Error('bad count');
-        })
-        .catch(function () {
-          if (window.LG) {
-            var p = isHit ? window.LG.hit('pv-' + pid) : window.LG.get('pv-' + pid, 300000);
-            p.then(function (v) {
-              if (typeof v === 'number') {
-                countEl.textContent = String(v);
-                try { localStorage.setItem(cacheKey, String(v)); } catch (e) {}
-              }
-            }).catch(function () {});
-          }
-        })
-        .then(function () {
-          setTimeout(function () { pvBusy = false; pumpPostViews(); }, 260);
-        });
-    }
-
-    function initPostViewCounters() {
+    /* ---------- MARCADOR DE ENTRADAS NO LEÍDAS (BRILLO + "!" EN ESQUINA) ---------- */
+    function initUnreadPostMarkers() {
       if (document.body.id === 'layout') return;
       var posts = document.querySelectorAll('.post-outer');
       if (!posts || !posts.length) return;
+      var STORE_KEY = 'lg_read_posts_v1';
+      var readMap = {};
+      try { readMap = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { readMap = {}; }
+      function saveReadMap() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(readMap)); } catch (e) {}
+      }
       var isSingle = /\/\d{4}\/\d{2}\/[^\/]+\.html/i.test(location.pathname) || posts.length === 1;
 
       Array.prototype.forEach.call(posts, function (po) {
-        var badge = po.querySelector('.lg-post-views');
+        var metaId = po.querySelector('meta[itemprop="postId"]');
         var body = po.querySelector('.post-body[id^="post-body-"]');
-        var pid = badge ? (badge.getAttribute('data-post-id') || '') : '';
+        var titleLink = po.querySelector('h3.post-title a, .jump-link a');
+        var pid = metaId ? (metaId.getAttribute('content') || '') : '';
         if (!pid && body) pid = body.id.replace('post-body-', '');
-        pid = String(pid).replace(/[^A-Za-z0-9_-]/g, '');
+        if (!pid && titleLink && titleLink.href) {
+          pid = String(titleLink.href).replace(/^https?:\/\//i, '').replace(/#.*$/, '').replace(/\?.*$/, '');
+        }
+        pid = String(pid).trim();
         if (!pid) return;
 
-        if (!badge) {
-          var wrap = document.createElement('div');
-          wrap.className = 'lg-post-meta-bar';
-          badge = document.createElement('span');
-          badge.className = 'lg-post-views';
-          badge.setAttribute('data-post-id', pid);
-          badge.title = 'Vistas de esta entrada';
-          badge.innerHTML = '<span aria-hidden="true" class="lg-pv-icon">&#9673;</span><span class="lg-pv-label">vistas:</span><strong class="lg-pv-count">--</strong>';
-          wrap.appendChild(badge);
-          var hdrLine = po.querySelector('.post-header-line-1') || po.querySelector('.post-header');
-          if (hdrLine) hdrLine.appendChild(wrap);
-          else if (body && body.parentNode) body.parentNode.insertBefore(wrap, body);
-        }
-
-        if (badge.dataset.lgPvInit === '1') return;
-        badge.dataset.lgPvInit = '1';
-
-        var countEl = badge.querySelector('.lg-pv-count');
-        if (!countEl) return;
-
-        var cached = null;
-        try { cached = localStorage.getItem('lg_pv_' + pid); } catch (e) {}
-        if (cached && /^\d+$/.test(cached)) countEl.textContent = cached;
-
-        var hitKey = 'lg_pv_hit_' + pid;
-        var alreadyHit = false;
-        try { alreadyHit = sessionStorage.getItem(hitKey) === '1'; } catch (e) {}
-        var shouldHit = !!(isSingle && !alreadyHit);
-
-        function enqueue() {
-          if (shouldHit) {
-            try { sessionStorage.setItem(hitKey, '1'); } catch (e) {}
+        if (isSingle) {
+          if (!readMap[pid]) {
+            readMap[pid] = 1;
+            saveReadMap();
           }
-          pvQueue.push({ pid: pid, el: countEl, isHit: shouldHit });
-          pumpPostViews();
+          po.classList.remove('lg-post-unread');
+          var curBang = po.querySelector(':scope > .lg-unread-bang');
+          if (curBang && curBang.parentNode) curBang.parentNode.removeChild(curBang);
+          return;
         }
 
-        if (isSingle || !('IntersectionObserver' in window)) {
-          enqueue();
+        if (!readMap[pid]) {
+          po.classList.add('lg-post-unread');
+          if (!po.querySelector(':scope > .lg-unread-bang')) {
+            var bang = document.createElement('span');
+            bang.className = 'lg-unread-bang';
+            bang.setAttribute('aria-label', 'Entrada no leída');
+            bang.title = 'Entrada nueva / no leída';
+            bang.textContent = '!';
+            po.appendChild(bang);
+          }
+          if (po.dataset.lgUnreadBound !== '1') {
+            po.dataset.lgUnreadBound = '1';
+            var links = po.querySelectorAll('h3.post-title a, .jump-link a');
+            Array.prototype.forEach.call(links, function (lnk) {
+              lnk.addEventListener('click', function () {
+                readMap[pid] = 1;
+                saveReadMap();
+                po.classList.remove('lg-post-unread');
+                var bEl = po.querySelector(':scope > .lg-unread-bang');
+                if (bEl && bEl.parentNode) bEl.parentNode.removeChild(bEl);
+              });
+            });
+          }
         } else {
-          var io = new IntersectionObserver(function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-              if (entries[i].isIntersecting) {
-                io.disconnect();
-                enqueue();
-                break;
-              }
-            }
-          }, { rootMargin: '200px' });
-          io.observe(badge);
+          po.classList.remove('lg-post-unread');
+          var oldBang = po.querySelector(':scope > .lg-unread-bang');
+          if (oldBang && oldBang.parentNode) oldBang.parentNode.removeChild(oldBang);
         }
       });
+    }
+
+    /* ---------- ASEGURAR VENTANA EN TV TIME (#HTML56) ---------- */
+    function ensureTvTimeWindow() {
+      var tv = document.getElementById('HTML56');
+      if (!tv) return;
+      tv.classList.remove('lg-img-only');
+      var h2 = tv.querySelector(':scope > h2.title');
+      if (!h2) {
+        h2 = document.createElement('h2');
+        h2.className = 'title';
+        h2.textContent = 'tv_time.exe';
+        tv.insertBefore(h2, tv.firstChild);
+      } else if (!(h2.textContent || '').trim()) {
+        h2.textContent = 'tv_time.exe';
+      }
+      if (!h2.getAttribute('data-lg-wc')) {
+        h2.setAttribute('data-lg-wc', '1');
+        var label = document.createElement('span');
+        label.className = 'lg-wt';
+        while (h2.firstChild) label.appendChild(h2.firstChild);
+        h2.appendChild(label);
+        var ctl = document.createElement('span');
+        ctl.className = 'lg-wc';
+        var b1 = document.createElement('button');
+        b1.type = 'button';
+        b1.textContent = '-';
+        b1.setAttribute('aria-label', 'Minimizar o restaurar ventana');
+        b1.title = 'minimizar / restaurar';
+        var b2 = document.createElement('button');
+        b2.type = 'button';
+        b2.textContent = 'x';
+        b2.setAttribute('aria-label', 'Cerrar ventana hasta recargar');
+        b2.title = 'cerrar (vuelve al recargar)';
+        ctl.appendChild(b1);
+        ctl.appendChild(b2);
+        h2.appendChild(ctl);
+        b1.addEventListener('click', function () { tv.classList.toggle('lg-collapsed'); });
+        b2.addEventListener('click', function () { tv.style.display = 'none'; });
+      }
     }
 
     /* ---------- GESTOR UNIVERSAL DE DRAG Y ESTÉTICA DE POP-UPS + EVENTOS ---------- */
@@ -15380,7 +15419,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         ['#rooPadletModal .roo-padlet-window', '.roo-padlet-bar'],
         ['#pollPure-vibe-popup .poll-sys-window', '.poll-sys-bar'],
         ['#pollPure-freedom-popup .poll-sys-window', '.poll-sys-bar'],
-        ['#rooAssistantExpanded', '.roo-speech-header']
+        ['#rooAssistantExpanded', '.roo-speech-header'],
+        ['#HTML56 .prt-window', '.prt-titlebar']
       ];
       existingBarPopups.forEach(function (pair) {
         var wEl = document.querySelector(pair[0]);
@@ -15878,7 +15918,9 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       function readPrefs() {
         try { return JSON.parse(localStorage.getItem('lg_prefs') || '{}') || {}; } catch (e) { return {}; }
       }
+      var lgMobCp = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       function isPrefOn(p, k) {
+        if (k === 'flashlight') return p.flashlight === undefined ? !lgMobCp : p.flashlight !== false;
         return p[k] !== false;
       }
       function syncBoxes() {
@@ -15929,10 +15971,11 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 
     function runPostLegacyEnhancements() {
       cleanLegacyAndAccessibility();
+      ensureTvTimeWindow();
       removeSystemLogCalendar();
       initAdminSchedule();
       initOracleQuestionBox();
-      initPostViewCounters();
+      initUnreadPostMarkers();
       enhancePopupsAndEvents();
       initAtmosphereEffects();
       ensureControlPanelToggles();
@@ -16024,7 +16067,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   var p={}; try{ p=JSON.parse(localStorage.getItem('lg_prefs')||'{}')||{}; }catch(e){}
   var de=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function val(k){ return p[k]!==false; }
+  var lgMobCp = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  function val(k){ if(k==='flashlight') return p.flashlight===undefined?!lgMobCp:p.flashlight!==false; return p[k]!==false; }
   function apply(){
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val('crt')?'on':'off');
     de.setAttribute('data-motion',val('motion')?'on':'off'); de.setAttribute('data-glitch',val('glitch')?'on':'off'); de.setAttribute('data-gore','off');
@@ -17367,6 +17411,24 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML100' locked='false' title='luna_fase.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
+  <div class="roo-ws-header">
+    <span>MOON.SYS</span>
+    <span class="roo-ws-status-dot">&#9679;</span>
+  </div>
+  <div class="roo-ws-screen">
+    <ws-widget type="moon" iid="34373" embed="iframe"></ws-widget>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML9' locked='false' title='audio_blog.wav' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET AUDIO.LOG (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -17513,29 +17575,25 @@ function showrecentpostswiththumbs(json) {
   </div>
   <div class="roo-update-screen">
     <div class="roo-update-date">
-      08 DIC 2026
+      09 DIC 2026
     </div>
     <div class="roo-update-log">
-      <div class="roo-update-entry">+ Control de radio de linterna en control_panel.exe y parpadeos aleatorios en la linterna</div>
-      <div class="roo-update-entry">+ Space Station estilo Mystic Messenger original (camino sinusoidal, sprites Nave/Papas/Premio/Fuego/Tap y mensajes rojos de Seven) + marco en dialogo.txt</div>
-      <div class="roo-update-entry">+ Centrado de sobre_mi, link_me y oráculo, pestañas restauradas en multimedia.log, GitHub verde, texto glitch y linterna ajustada con todo activo por defecto</div>
-      <div class="roo-update-entry">+ Ventanas retro fijas, opción de sangre eliminada, Jack activo por defecto, flechas en pestañas, lectura solo en posts, animaciones/nieve/linterna mejoradas y GitHub @carolfrh-hub</div>
-      <div class="roo-update-entry">+ Paleta monocroma en tonos de blanco, gris y negro restaurada junto con avatar chibi pixelado</div>
-      <div class="roo-update-entry">+ Rediseño Y2K Cyber-Gothic (sin fondo cuadriculado, carpetas con texto legibles, botones reparados y limpieza de widgets finales)</div>
-      <div class="roo-update-entry">+ Botón oficial 88x31 actualizado en link_me.html</div>
-      <div class="roo-update-entry">+ Rediseño híbrido retro Y2K / Win98 CRT completo (tapiz pixelado, 3 columnas biseladas, widgets remodelados, barra Start y mejoras globales)</div>
-      <div class="roo-update-entry">+ Rediseño híbrido Crybaby.moe × Lost Girl (ventanas Win98 CRT oscuras)</div>
-      <div class="roo-update-entry">+ Mystic Messenger Spaceship (3 horas) con recompensas ♥, ⏳ y 🪙</div>
-      <div class="roo-update-entry">+ Guestbook integrado en el blog y todas las ventanas drageables</div>
-      <div class="roo-update-entry">+ Visitor Card con ♥, ⏳, 🪙 y contador de visitas de hoy</div>
-      <div class="roo-update-entry">+ Perfil unificado, actividad automática y estética Clásica en control_panel.exe</div>
+      <div class="roo-update-entry">+ Control de radio de linterna en control_panel.exe y parpadeos aleatorios en la linterna.</div>
+      <div class="roo-update-entry">+ Mystic Messenger Spaceship (3 horas) con recompensas ♥, ⏳ y 🪙(camino sinusoidal, sprites y mensajes de 707). </div></div>
+      <div class="roo-update-entry">+ Rediseño de las ventanas de los widgets estilo ventana de navegador.</div>
+      <div class="roo-update-entry">+ Configuración: Ventanas retro fijas, opción de sangre eliminada, Jack activo por defecto, animaciones/nieve/linterna mejoradas</div>
+      <div class="roo-update-entry">+ Cambio de colores ya funciona correctamente </div>
+      <div class="roo-update-entry">+ Botón oficial 88x31 actualizado en link_me.html</div> 
+      <div class="roo-update-entry">+ Guestbook integrado en el blog</div>
+      <div class="roo-update-entry">+ Visitor Card y punto de guardado con ♥, ⏳, 🪙</div>
+      <div class="roo-update-entry">+ Perfil unificado y actividad automática </div>
       <div class="roo-update-entry">+ Carpetas compactas, progreso lateral y diálogo interactivo con personaje</div>
     </div>
     <div class="roo-update-footer">
       — FIN DEL REGISTRO —
     </div>
   </div>
-</div>
+
 <style>.roo-update-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);margin:20px auto;color:#ffffff;font-family:var(--lg-font);box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-update-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10.5px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease;font-weight:bold}.roo-update-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:updateBlink 1.5s infinite alternate}@keyframes updateBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-update-screen{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-update-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-update-screen>*{position:relative;z-index:2}.roo-update-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-update-widget:hover .roo-update-header{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-update-date{color:var(--lg-accent);font-weight:bold;font-size:10.5px;margin-bottom:8px;border-bottom:none;padding-bottom:2px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-date{color:var(--lg-bright)}.roo-update-log{display:flex;flex-direction:column;gap:6px}.roo-update-entry{font-size:10px;line-height:1.35;text-align:left;word-wrap:break-word;padding:3px 6px;border-radius:var(--lg-radius-sm);color:#d5d5d5;transition:transform 0.2s ease,color 0.2s ease,background-color 0.2s ease}.roo-update-entry:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);transform:translateX(4px);text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.6)}.roo-update-entry.font-italic{font-style:italic;color:#888888}.roo-update-entry.font-italic:hover{color:#d5d5d5}.roo-update-footer{text-align:center;margin-top:10px;color:#777777;font-size:8.5px;letter-spacing:1px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-footer{color:#aaaaaa}</style>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
@@ -17719,24 +17777,6 @@ function showrecentpostswiththumbs(json) {
     <data:content/>
   </div>
 
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML100' locked='false' title='luna_fase.sys' type='HTML' version='1'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
-  <div class="roo-ws-header">
-    <span>MOON.SYS</span>
-    <span class="roo-ws-status-dot">&#9679;</span>
-  </div>
-  <div class="roo-ws-screen">
-    <ws-widget type="moon" iid="34373" embed="iframe"></ws-widget>
-  </div>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -23679,7 +23719,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
   show();
 })();
-</script></button>]]></b:widget-setting>
+</script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
