@@ -53,6 +53,12 @@
           de.style.setProperty('--lg-flash-r', lgR + 'px');
         }
       } catch (e) { var lgMobFb = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches; document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-crt', 'on'); document.documentElement.setAttribute('data-motion', 'on'); document.documentElement.setAttribute('data-glitch', 'on'); document.documentElement.setAttribute('data-gore', 'off'); document.documentElement.setAttribute('data-static', 'on'); document.documentElement.setAttribute('data-snow', 'on'); document.documentElement.setAttribute('data-flashlight', lgMobFb ? 'off' : 'on'); }
+      window.lgIsUnlocked = function (key) {
+        try {
+          var u = JSON.parse(localStorage.getItem('lg_shop_unlocks_v1') || '{}') || {};
+          return !!u[key];
+        } catch (e) { return false; }
+      };
       window.lgSetPalette = function (pal) {
         var p = (pal === 'blood' || pal === 'green') ? pal : 'bw';
         var de = document.documentElement;
@@ -7284,6 +7290,328 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       color: var(--lg-bg, #000000) !important;
     }
 
+    /* Widget notas_futuro.txt (#HTML113) */
+    #lgRoadmap {
+      font-family: var(--lg-font) !important;
+      color: var(--lg-text, #ffffff) !important;
+      text-align: left !important;
+      font-size: 10px !important;
+      line-height: 1.35 !important;
+    }
+    .roo-roadmap-sub {
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 9px !important;
+      margin-bottom: 6px !important;
+      padding-bottom: 4px !important;
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.35) !important;
+    }
+    .roo-roadmap-list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+    }
+    .roo-roadmap-item {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 5px !important;
+      padding: 2px 3px !important;
+      color: var(--lg-text, #ffffff) !important;
+    }
+    .roo-roadmap-item .roo-rm-chk {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .roo-roadmap-item.is-done {
+      color: var(--lg-muted, #888888) !important;
+      opacity: 0.72 !important;
+    }
+    .roo-roadmap-item.is-done .roo-rm-txt {
+      text-decoration: line-through !important;
+    }
+
+    /* Widget top_tracks.sys (#HTML114) */
+    #rooTopTracks {
+      font-family: var(--lg-font) !important;
+      color: var(--lg-text, #ffffff) !important;
+      text-align: left !important;
+      font-size: 10px !important;
+    }
+    .roo-tt-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 4px !important;
+      padding-bottom: 4px !important;
+      margin-bottom: 6px !important;
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.4) !important;
+      font-size: 9px !important;
+      color: var(--lg-muted, #cacaca) !important;
+    }
+    .roo-tt-head b {
+      color: var(--lg-bright, #ffffff) !important;
+    }
+    .roo-tt-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 5px !important;
+    }
+    .roo-tt-row {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 5px !important;
+      padding: 3px 4px !important;
+      background: var(--lg-panel, #050505) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.35) !important;
+      text-decoration: none !important;
+      color: var(--lg-text, #ffffff) !important;
+    }
+    .roo-tt-row:hover {
+      border-color: var(--lg-bright, #ffffff) !important;
+      background: rgba(var(--lg-accent-rgb, 255, 255, 255), 0.1) !important;
+    }
+    .roo-tt-rank {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+      font-size: 9.5px !important;
+      flex-shrink: 0 !important;
+      min-width: 14px !important;
+    }
+    .roo-tt-meta {
+      flex: 1 !important;
+      min-width: 0 !important;
+    }
+    .roo-tt-name {
+      display: block !important;
+      color: var(--lg-text, #ffffff) !important;
+      font-weight: bold !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .roo-tt-artist {
+      display: block !important;
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 9px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .roo-tt-plays {
+      flex-shrink: 0 !important;
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 8.5px !important;
+      white-space: nowrap !important;
+    }
+    .roo-tt-foot {
+      margin-top: 6px !important;
+      text-align: right !important;
+      font-size: 8.5px !important;
+    }
+    .roo-tt-foot a {
+      color: var(--lg-muted, #cacaca) !important;
+      text-decoration: underline dashed !important;
+    }
+
+    /* Widget radio_void.fm (#HTML9) */
+    #lgRadioVoid {
+      font-family: var(--lg-font) !important;
+      color: var(--lg-text, #ffffff) !important;
+      text-align: left !important;
+      font-size: 10px !important;
+    }
+    .roo-rv-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding-bottom: 5px !important;
+      margin-bottom: 6px !important;
+      border-bottom: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.4) !important;
+      font-size: 9px !important;
+    }
+    .roo-rv-live {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+    }
+    .roo-rv-live.is-playing {
+      text-shadow: 0 0 6px rgba(var(--lg-bright-rgb, 255, 255, 255), 0.7) !important;
+    }
+    .roo-rv-track {
+      padding: 6px !important;
+      background: var(--lg-panel, #050505) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.45) !important;
+      margin-bottom: 6px !important;
+    }
+    .roo-rv-title {
+      font-weight: bold !important;
+      color: var(--lg-text, #ffffff) !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .roo-rv-sub {
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 9px !important;
+      margin-top: 2px !important;
+    }
+    .roo-rv-ctrl {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    .roo-rv-btn {
+      padding: 3px 8px !important;
+      background: var(--lg-panel, #050505) !important;
+      color: var(--lg-text, #ffffff) !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.72) !important;
+      font: bold 10px/1.2 var(--lg-font) !important;
+      cursor: pointer !important;
+      border-radius: 0 !important;
+    }
+    .roo-rv-btn:hover {
+      background: var(--lg-accent, #ffffff) !important;
+      color: var(--lg-bg, #000000) !important;
+    }
+    .roo-rv-vol {
+      flex: 1 !important;
+      min-width: 0 !important;
+      accent-color: var(--lg-bright, #ffffff) !important;
+    }
+
+    /* Widget online_now.sys (#HTML115) */
+    #lgOnlineNow {
+      font-family: var(--lg-font) !important;
+      color: var(--lg-text, #ffffff) !important;
+      font-size: 10.5px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding: 4px 2px !important;
+    }
+    .roo-on-dot {
+      color: var(--lg-bright, #ffffff) !important;
+      font-size: 9px !important;
+      margin-right: 4px !important;
+    }
+    .roo-on-count {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+      font-size: 12px !important;
+    }
+
+    /* Widgets AniList.sys (#HTML116) & cinema_log.sys (#HTML117) */
+    .roo-media-card {
+      display: flex !important;
+      gap: 8px !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+      font-family: var(--lg-font) !important;
+      font-size: 10px !important;
+    }
+    .roo-media-cover {
+      width: 44px !important;
+      height: 62px !important;
+      object-fit: cover !important;
+      flex-shrink: 0 !important;
+      border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.5) !important;
+      background: var(--lg-panel, #050505) !important;
+    }
+    .roo-media-info {
+      flex: 1 !important;
+      min-width: 0 !important;
+    }
+    .roo-media-title {
+      display: block !important;
+      font-weight: bold !important;
+      color: var(--lg-text, #ffffff) !important;
+      text-decoration: none !important;
+      line-height: 1.25 !important;
+      margin-bottom: 3px !important;
+    }
+    .roo-media-title:hover {
+      text-decoration: underline dashed !important;
+    }
+    .roo-media-meta {
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 9px !important;
+      line-height: 1.35 !important;
+    }
+
+    /* Widget respuestas_oraculo.log (#HTML118) */
+    #lgOracleWall {
+      font-family: var(--lg-font) !important;
+      text-align: left !important;
+      font-size: 10px !important;
+      max-height: 220px !important;
+      overflow-y: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+    .roo-ow-item {
+      padding: 5px 6px !important;
+      background: var(--lg-panel, #050505) !important;
+      border: 1px dashed rgba(var(--lg-accent-rgb, 255, 255, 255), 0.42) !important;
+    }
+    .roo-ow-q {
+      color: var(--lg-muted, #cacaca) !important;
+      font-size: 9.5px !important;
+      margin-bottom: 3px !important;
+    }
+    .roo-ow-q b {
+      color: var(--lg-text, #ffffff) !important;
+    }
+    .roo-ow-a {
+      color: var(--lg-bright, #ffffff) !important;
+      font-weight: bold !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Widget pixel_collab.exe (#HTML119) */
+    #lgPixelCollab { font-family: var(--lg-font) !important; text-align: center !important; }
+    .roo-pc-grid { display: grid !important; grid-template-columns: repeat(16, 1fr) !important; gap: 1px !important; background: rgba(var(--lg-accent-rgb,255,255,255),0.2) !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.6) !important; padding: 1px !important; margin-bottom: 6px !important; }
+    .roo-pc-cell { aspect-ratio: 1 / 1 !important; cursor: crosshair !important; background: #000000; }
+    .roo-pc-pal { display: flex !important; justify-content: center !important; gap: 5px !important; margin-bottom: 4px !important; }
+    .roo-pc-sw { width: 16px !important; height: 16px !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.6) !important; padding: 0 !important; cursor: pointer !important; }
+    .roo-pc-sw.is-on { outline: 2px solid var(--lg-bright, #ffffff) !important; outline-offset: 1px !important; }
+    .roo-pc-note { font-size: 8.5px !important; color: var(--lg-muted, #cacaca) !important; }
+
+    /* Widget void_button.sys (#HTML120) */
+    #lgVoidButtonWrap { font-family: var(--lg-font) !important; text-align: center !important; }
+    .roo-vb-btn { width: 100% !important; padding: 8px 6px !important; background: var(--lg-panel, #050505) !important; color: var(--lg-bright, #ffffff) !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.8) !important; box-shadow: 2px 2px 0 rgba(var(--lg-accent-rgb,255,255,255),0.25) !important; font: bold 11px/1.2 var(--lg-font) !important; cursor: pointer !important; text-transform: uppercase !important; }
+    .roo-vb-btn:hover { background: var(--lg-accent, #ffffff) !important; color: var(--lg-bg, #000000) !important; }
+    .roo-vb-stat { margin-top: 6px !important; font-size: 9.5px !important; color: var(--lg-muted, #cacaca) !important; }
+    .roo-vb-stat b { color: var(--lg-bright, #ffffff) !important; }
+    @keyframes lgVoidFlash { 0%,100%{filter:none} 20%{filter:invert(1) contrast(1.8)} 45%{filter:hue-rotate(140deg) contrast(2)} 70%{filter:invert(1)} }
+    html.lg-void-anomaly body { animation: lgVoidFlash 0.9s steps(2) 2 !important; }
+
+    /* Widget ip_trace.exe (#HTML121) & github_log.sys (#HTML122) */
+    .roo-term-log { font-family: var(--lg-font) !important; text-align: left !important; font-size: 9.5px !important; line-height: 1.35 !important; display: flex !important; flex-direction: column !important; gap: 4px !important; }
+    .roo-term-line { padding: 3px 4px !important; background: var(--lg-panel, #050505) !important; border-left: 2px solid var(--lg-bright, #ffffff) !important; color: var(--lg-text, #ffffff) !important; word-break: break-word !important; }
+    .roo-term-line small { display: block !important; color: var(--lg-muted, #cacaca) !important; font-size: 8.5px !important; margin-top: 1px !important; }
+
+    /* Widget tienda.exe (#HTML123) */
+    #lgShop { font-family: var(--lg-font) !important; color: var(--lg-text, #ffffff) !important; text-align: left !important; font-size: 10px !important; }
+    .roo-shop-bal { display: flex !important; justify-content: space-between !important; gap: 4px !important; padding: 4px 5px !important; margin-bottom: 6px !important; background: var(--lg-panel, #050505) !important; border: 1px dashed rgba(var(--lg-accent-rgb,255,255,255),0.5) !important; font-size: 9.5px !important; }
+    .roo-shop-list { max-height: 220px !important; overflow-y: auto !important; display: flex !important; flex-direction: column !important; gap: 5px !important; margin-bottom: 6px !important; }
+    .roo-shop-item { padding: 4px 5px !important; background: var(--lg-panel, #050505) !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.35) !important; display: flex !important; flex-direction: column !important; gap: 3px !important; }
+    .roo-shop-item.is-owned { opacity: 0.72 !important; border-style: dashed !important; }
+    .roo-shop-name { font-weight: bold !important; color: var(--lg-text, #ffffff) !important; }
+    .roo-shop-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 4px !important; }
+    .roo-shop-cost { color: var(--lg-muted, #cacaca) !important; font-size: 9px !important; }
+    .roo-shop-btn { padding: 2px 6px !important; background: var(--lg-bg, #000000) !important; color: var(--lg-bright, #ffffff) !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.75) !important; font: bold 9px/1.2 var(--lg-font) !important; cursor: pointer !important; }
+    .roo-shop-btn:hover:not(:disabled) { background: var(--lg-accent, #ffffff) !important; color: var(--lg-bg, #000000) !important; }
+    .roo-shop-btn:disabled { opacity: 0.5 !important; cursor: default !important; }
+    .roo-shop-admin { display: flex !important; gap: 4px !important; margin-top: 4px !important; }
+    .roo-shop-admin input { flex: 1 !important; min-width: 0 !important; background: var(--lg-panel, #050505) !important; color: var(--lg-text, #ffffff) !important; border: 1px solid rgba(var(--lg-accent-rgb,255,255,255),0.5) !important; padding: 3px 5px !important; font: 9.5px/1.2 var(--lg-font) !important; }
+    .roo-shop-msg { margin-top: 4px !important; font-size: 9px !important; color: var(--lg-bright, #ffffff) !important; min-height: 12px !important; text-align: center !important; }
+
     /* ==========================================================================
        NOTA: Los widgets de imagenes NO llevan marco
        ========================================================================== */
@@ -7711,7 +8039,7 @@ head.appendChild(script);
         text: "𖦹 Este blog existe porque me gusta crear cosas raras, guardar teorías y perderme entre archivos que probablemente nadie debería encontrar.\nGracias por visitar Lost Girl. \nPásatela bien :b." },
 
       { id: 'step13', action: 'scrollToTop', pos: { fx: 0.5, fy: 0.5 }, dlg: 'below', anim: 'wiggle',
-        text: "𖦹  Eso es todo por ahora!\nexplora con total libertad y diviértete descubriendo los secretos del blog." }
+        text: "𖦹  Eso es todo por ahora!\nexplora con total libertad y diviértete descubriendo los secretos del blog.\n\n♥ Aquí tienes 100 corazones para empezar (úsalos en tienda.exe)." }
     ]
   };
 
@@ -7999,6 +8327,15 @@ head.appendChild(script);
   }
 
   function finish() {
+    try {
+      if (localStorage.getItem('lg_tour_bonus_100') !== '1') {
+        localStorage.setItem('lg_tour_bonus_100', '1');
+        var curH = parseInt(localStorage.getItem('lg_mm_hearts_v1'), 10) || 0;
+        localStorage.setItem('lg_mm_hearts_v1', String(curH + 100));
+        if (typeof window.lgAddCoins === 'function') window.lgAddCoins(0);
+        window.dispatchEvent(new CustomEvent('lg:statschange'));
+      }
+    } catch (e) {}
     document.documentElement.removeAttribute('data-tour-pending');
     document.documentElement.removeAttribute('data-tour-active');
     try { window.dispatchEvent(new CustomEvent('lg:tourdone')); } catch (e) {}
@@ -12047,6 +12384,10 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 
     window.lgOpenCreativeDesk = openCreativeDesk;
     function openCreativeDesk() {
+      if (typeof window.lgIsUnlocked === 'function' && !window.lgIsUnlocked('room_key')) {
+        alert('🔒 Necesitas comprar la "Llave del Cuarto" (50 ⏳ + 50 🪙) en tienda.exe para entrar.');
+        return;
+      }
       var old = document.getElementById('lgCreativeDeskOverlay');
       if (old) old.remove();
 
@@ -14031,7 +14372,14 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       if (ps.dataset.lgPalBound !== '1') {
         ps.dataset.lgPalBound = '1';
         ps.addEventListener('change', function () {
-          if (ps.value === 'classic') {
+          var chosen = ps.value;
+          if ((chosen === 'blood' || chosen === 'green' || chosen === 'classic') &&
+              typeof window.lgIsUnlocked === 'function' && !window.lgIsUnlocked(chosen)) {
+            alert('🔒 Tema "' + chosen + '" bloqueado. Desbloquéalo en tienda.exe.');
+            syncVal();
+            return;
+          }
+          if (chosen === 'classic') {
             if (window.lgSetTheme) window.lgSetTheme('classic');
           } else {
             if (window.lgSetPalette) window.lgSetPalette(ps.value);
@@ -15827,7 +16175,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   }
   Array.prototype.forEach.call(box.querySelectorAll('input[data-k]'),function(i){
     i.checked=val(i.getAttribute('data-k'));
-    i.addEventListener('change',function(){ try{p=JSON.parse(localStorage.getItem('lg_prefs')||'{}')||{};}catch(e){} p[i.getAttribute('data-k')]=i.checked; try{localStorage.setItem('lg_prefs',JSON.stringify(p));}catch(e){} apply(); });
+    i.addEventListener('change',function(){ var k=i.getAttribute('data-k'); if(!i.checked && (k==='flashlight'||k==='crt'||k==='motion'||k==='glitch'||k==='snow') && typeof window.lgIsUnlocked==='function' && !window.lgIsUnlocked('unlock_'+k)){ i.checked=true; alert('🔒 Compra el permiso para desactivar "'+k+'" en tienda.exe.'); return; } try{p=JSON.parse(localStorage.getItem('lg_prefs')||'{}')||{};}catch(e){} p[k]=i.checked; try{localStorage.setItem('lg_prefs',JSON.stringify(p));}catch(e){} apply(); });
   });
   var frInput=document.getElementById('lgFlashR'), frVal=document.getElementById('lgFlashRVal');
   if(frInput){
@@ -16017,6 +16365,61 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     <data:content/>
   </div>
 
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML115' locked='false' title='online_now.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- VISITANTES EN VIVO (Firebase Realtime Database) -->
+<div id="lgOnlineNow">
+  <span><span class="roo-on-dot">●</span>almas conectadas</span>
+  <span class="roo-on-count" id="lgOnlineCount">1</span>
+</div>
+<script>
+(function(){
+  var DB = 'https://personas-activas-default-rtdb.firebaseio.com';
+  var countEl = document.getElementById('lgOnlineCount');
+  if (!countEl) return;
+
+  var sid = '';
+  try { sid = sessionStorage.getItem('lg_on_sid') || ''; } catch (e) {}
+  if (!sid) {
+    sid = 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    try { sessionStorage.setItem('lg_on_sid', sid); } catch (e) {}
+  }
+
+  function beat() {
+    fetch(DB + '/online/' + encodeURIComponent(sid) + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ts: Date.now() })
+    }).then(function(){
+      return fetch(DB + '/online.json');
+    }).then(function(r){ return r.json(); }).then(function(data){
+      if (!data || typeof data !== 'object') return;
+      var now = Date.now();
+      var active = 0;
+      Object.keys(data).forEach(function(k){
+        var item = data[k];
+        if (item && typeof item.ts === 'number' && (now - item.ts) < 65000) active++;
+      });
+      countEl.textContent = String(Math.max(1, active));
+    }).catch(function(){});
+  }
+
+  beat();
+  setInterval(beat, 25000);
+  window.addEventListener('pagehide', function(){
+    try {
+      fetch(DB + '/online/' + encodeURIComponent(sid) + '.json', { method: 'DELETE', keepalive: true });
+    } catch (e) {}
+  });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -17065,6 +17468,106 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML9' locked='false' title='radio_void.fm' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- RADIO_VOID.FM (DEMO SINCRONIZADA UNDERTALE / DELTARUNE) -->
+<div id="lgRadioVoid">
+  <div class="roo-rv-top">
+    <span class="roo-rv-live" id="rvLiveBadge">● EN VIVO [DEMO]</span>
+    <span id="rvFreq">99.7 MHz</span>
+  </div>
+  <div class="roo-rv-track">
+    <div class="roo-rv-title" id="rvTrackTitle">cargando frecuencia...</div>
+    <div class="roo-rv-sub" id="rvTrackSub">OST Undertale / Deltarune</div>
+  </div>
+  <div class="roo-rv-ctrl">
+    <button type="button" class="roo-rv-btn" id="rvPlayBtn">▶</button>
+    <input type="range" class="roo-rv-vol" id="rvVol" min="0" max="100" value="35" aria-label="Volumen radio" />
+  </div>
+  <audio id="rvAudio" preload="none"></audio>
+</div>
+<script>
+(function(){
+  var PLAYLIST = [
+    { title: 'Undertale / Void Demo 01', sub: 'frecuencia 01 · demo catbox', src: 'https://files.catbox.moe/vkpd5s.mp3', dur: 145 },
+    { title: 'THE WORLD REVOLVING (Demo)', sub: 'deltarune · ost demo', src: 'https://files.catbox.moe/ymmtio.mp3', dur: 101 },
+    { title: 'BIG SHOT (Demo)', sub: 'deltarune · ost demo', src: 'https://files.catbox.moe/bz0pg6.mp3', dur: 142 }
+  ];
+  var audio = document.getElementById('rvAudio');
+  var playBtn = document.getElementById('rvPlayBtn');
+  var volEl = document.getElementById('rvVol');
+  var titleEl = document.getElementById('rvTrackTitle');
+  var subEl = document.getElementById('rvTrackSub');
+  var badgeEl = document.getElementById('rvLiveBadge');
+  if (!audio || !playBtn) return;
+
+  var totalDur = PLAYLIST.reduce(function(s, t){ return s + t.dur; }, 0) || 300;
+  function getLiveSlot() {
+    var sec = Math.floor(Date.now() / 1000) % totalDur;
+    var acc = 0;
+    for (var i = 0; i < PLAYLIST.length; i++) {
+      if (sec < acc + PLAYLIST[i].dur) {
+        return { index: i, track: PLAYLIST[i], offset: sec - acc };
+      }
+      acc += PLAYLIST[i].dur;
+    }
+    return { index: 0, track: PLAYLIST[0], offset: 0 };
+  }
+
+  function paintSlot(slot) {
+    if (titleEl) titleEl.textContent = slot.track.title;
+    if (subEl) subEl.textContent = slot.track.sub;
+  }
+  paintSlot(getLiveSlot());
+
+  audio.volume = (Number(volEl && volEl.value) || 35) / 100;
+  if (volEl) {
+    volEl.addEventListener('input', function(){
+      audio.volume = Math.max(0, Math.min(1, Number(volEl.value) / 100));
+    });
+  }
+
+  function tuneLive() {
+    var slot = getLiveSlot();
+    paintSlot(slot);
+    if (audio.src !== slot.track.src) audio.src = slot.track.src;
+    try { audio.currentTime = slot.offset; } catch (e) {}
+    return audio.play();
+  }
+
+  playBtn.addEventListener('click', function(){
+    if (audio.paused) {
+      var p = tuneLive();
+      if (p && p.then) {
+        p.then(function(){
+          playBtn.textContent = '❚❚';
+          if (badgeEl) badgeEl.classList.add('is-playing');
+        }).catch(function(){});
+      }
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+      if (badgeEl) badgeEl.classList.remove('is-playing');
+    }
+  });
+  audio.addEventListener('ended', function(){
+    if (!audio.paused) tuneLive();
+  });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML4' locked='false' title='tiempo_void.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: SYSTEM.ACTIVE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -17174,79 +17677,6 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML9' locked='false' title='audio_blog.wav' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET AUDIO.LOG (ESTÁNDAR CONTENEDOR LOST GIRL) -->
-<div class="roo-audio-log-widget" id="rooAudioWidget">
-  <div class="roo-audio-header">
-    <span class="roo-audio-title-text">AUDIO.LOG</span>
-    <span class="roo-audio-status-dot" id="audioStatusDot">●</span>
-  </div>
-  <div class="roo-audio-screen">
-    <img
-      id="musicDisc"
-      class="roo-music-disc"
-      src="https://i.pinimg.com/originals/e9/39/15/e93915de0f13d4f47c8ddeecabe8a163.gif"
-      alt="Disco de transmisión" loading="lazy" />
-  </img
-></div>
-  <div class="roo-music-status" id="musicStatus">
-    ▶ RECUPERAR TRANSMISIÓN
-  </div>
-  <audio id="musicAudio" loop>
-    <source src="https://files.catbox.moe/vkpd5s.mp3" type="audio/mpeg" />
-  </source></audio>
-</div>
-<style type="text/css">.roo-audio-log-widget{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;font-family:var(--lg-font);box-sizing:border-box;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-audio-log-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-audio-log-widget:hover .roo-audio-header{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-audio-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease}.roo-audio-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:audioBlink 1.5s infinite alternate}@keyframes audioBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-audio-screen{width:100%;background:#000000;display:flex;justify-content:center;align-items:center;padding:12px 0;position:relative;overflow:hidden}.roo-audio-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-music-disc{width:90px;height:90px;cursor:pointer;display:block;position:relative;z-index:2;transition:transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275),filter 0.3s ease;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5))}.roo-music-disc:hover{transform:scale(1.06);filter:drop-shadow(0 0 10px rgba(var(--lg-bright-rgb),0.8))}.roo-music-disc.playing{animation:rooSpinDisc 4s linear infinite;filter:drop-shadow(0 0 10px rgba(var(--lg-bright-rgb),0.8))}.roo-music-disc.playing:hover{transform:scale(1.06)}.roo-music-status{color:#ffffff;font-size:9px;font-weight:bold;letter-spacing:0.5px;cursor:pointer;padding:8px 4px;background:var(--lg-panel);border-top:none;opacity:0.9;transition:opacity 0.2s ease,color 0.2s ease,background 0.3s ease}.roo-music-status:hover{opacity:1;color:var(--lg-bright)}.roo-audio-log-widget.transmitting{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-audio-log-widget.transmitting .roo-audio-header{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-audio-log-widget.transmitting .roo-music-status{color:#02c726 !important;text-shadow:0 0 6px rgba(2,199,38,0.6);opacity:1}@keyframes rooSpinDisc{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
-<script>
-(function() {
-  const widget = document.getElementById("rooAudioWidget");
-  const disc = document.getElementById("musicDisc");
-  const audio = document.getElementById("musicAudio");
-  const status = document.getElementById("musicStatus");
-
-  if (!disc || !audio || !status || !widget) return;
-
-  function toggleAudioLog() {
-    if (audio.paused) {
-      audio.play().then(() => {
-        disc.classList.add("playing");
-        widget.classList.add("transmitting");
-        status.innerHTML = "♫ TRANSMISIÓN ACTIVA";
-      }).catch(err => {
-        console.log("Interacción previa requerida por el navegador:", err);
-      });
-    } else {
-      audio.pause();
-      disc.classList.remove("playing");
-      widget.classList.remove("transmitting");
-      status.innerHTML = "▶ RECUPERAR TRANSMISIÓN";
-    }
-  }
-
-  audio.addEventListener("pause", function() {
-    disc.classList.remove("playing");
-    widget.classList.remove("transmitting");
-    status.innerHTML = "▶ RECUPERAR TRANSMISIÓN";
-  });
-
-  disc.addEventListener("click", toggleAudioLog);
-  status.addEventListener("click", toggleAudioLog);
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='HTML28' locked='false' title='' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 3: IMAGEN ALEATORIA ADAPTATIVA -->
@@ -17342,7 +17772,7 @@ function showrecentpostswiththumbs(json) {
     </div>
   </div>
 
-<style>.roo-update-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);margin:20px auto;color:#ffffff;font-family:var(--lg-font);box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-update-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10.5px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease;font-weight:bold}.roo-update-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:updateBlink 1.5s infinite alternate}@keyframes updateBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-update-screen{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-update-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-update-screen>*{position:relative;z-index:2}.roo-update-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-update-widget:hover .roo-update-header{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-update-date{color:var(--lg-accent);font-weight:bold;font-size:10.5px;margin-bottom:8px;border-bottom:none;padding-bottom:2px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-date{color:var(--lg-bright)}.roo-update-log{display:flex;flex-direction:column;gap:6px}.roo-update-entry{font-size:10px;line-height:1.35;text-align:left;word-wrap:break-word;padding:3px 6px;border-radius:var(--lg-radius-sm);color:#d5d5d5;transition:transform 0.2s ease,color 0.2s ease,background-color 0.2s ease}.roo-update-entry:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);transform:translateX(4px);text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.6)}.roo-update-entry.font-italic{font-style:italic;color:#888888}.roo-update-entry.font-italic:hover{color:#d5d5d5}.roo-update-footer{text-align:center;margin-top:10px;color:#777777;font-size:8.5px;letter-spacing:1px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-footer{color:#aaaaaa}</style>]]></b:widget-setting>
+<style>.roo-update-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);margin:20px auto;color:#ffffff;font-family:var(--lg-font);box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-update-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10.5px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;transition:color 0.3s ease,border-bottom-color 0.3s ease;font-weight:bold}.roo-update-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:updateBlink 1.5s infinite alternate}@keyframes updateBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-update-screen{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-update-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.roo-update-screen>*{position:relative;z-index:2}.roo-update-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-update-widget:hover .roo-update-header{color:var(--lg-bright);border-bottom-color:rgba(var(--lg-bright-rgb),0.6)}.roo-update-date{color:var(--lg-accent);font-weight:bold;font-size:10.5px;margin-bottom:8px;border-bottom:none;padding-bottom:2px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-date{color:var(--lg-bright)}.roo-update-log{display:flex;flex-direction:column;gap:6px}.roo-update-entry{font-size:10px;line-height:1.35;text-align:left;word-wrap:break-word;padding:3px 6px;border-radius:var(--lg-radius-sm);color:#d5d5d5;transition:transform 0.2s ease,color 0.2s ease,background-color 0.2s ease}.roo-update-entry:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);transform:translateX(4px);text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.6)}.roo-update-entry.font-italic{font-style:italic;color:#888888}.roo-update-entry.font-italic:hover{color:#d5d5d5}.roo-update-footer{text-align:center;margin-top:10px;color:#777777;font-size:8.5px;letter-spacing:1px;transition:color 0.3s ease}.roo-update-widget:hover .roo-update-footer{color:#aaaaaa}</style></div>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
@@ -17353,6 +17783,35 @@ function showrecentpostswiththumbs(json) {
     <data:content/>
   </div>
 
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML113' locked='false' title='notas_futuro.txt' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- NOTAS / ROADMAP DE FUTUROS WIDGETS Y MEJORAS -->
+<div id="lgRoadmap">
+  <div class="roo-roadmap-sub">// pendientes por implementar:</div>
+  <ul class="roo-roadmap-list">
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Top 5 de Last.fm (top_tracks.sys)</span></li>
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Último anime/manga (AniList.sys)</span></li>
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Última película (cinema_log.sys)</span></li>
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Radio Undertale/Deltarune (radio_void.fm)</span></li>
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Visitantes en vivo (online_now.sys)</span></li>
+    <li class="roo-roadmap-item is-done"><span class="roo-rm-chk">[✓]</span><span class="roo-rm-txt">Muro de respuestas de oraculo.exe</span></li>
+    <li class="roo-roadmap-item"><span class="roo-rm-chk">[ ]</span><span class="roo-rm-txt">Último post de Bluesky / Mastodon</span></li>
+    <li class="roo-roadmap-item"><span class="roo-rm-chk">[ ]</span><span class="roo-rm-txt">Widget conectado a Notion</span></li>
+    <li class="roo-roadmap-item"><span class="roo-rm-chk">[ ]</span><span class="roo-rm-txt">Mejoras en cuarto (escritorio)</span></li>
+    <li class="roo-roadmap-item"><span class="roo-rm-chk">[ ]</span><span class="roo-rm-txt">Mejoras en Here Come the Cats</span></li>
+  </ul>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -20356,45 +20815,6 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML105' locked='false' title='currently.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- currently.exe: lo que estás haciendo ahora (edita la lista ROWS) -->
-<div class="lgw" id="lgNow">
-  <div class="lgw-inset" id="lgNowList"></div>
-</div>
-<script>
-(function(){
-  /* ====== EDITA AQUÍ: [etiqueta, valor] ====== */
-  var ROWS=[
-    ['escuchando','Meet me on the dance floor'],
-    ['jugando','Petit Planet'],
-    ['leyendo','Nada aún'],
-    ['viendo','My hero academia'],
-    ['obsesión','Editar el blog']
-  ];
-  var box=document.getElementById('lgNowList'); if(!box) return;
-  ROWS.forEach(function(r){
-    var row=document.createElement('div'); row.style.cssText='display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted rgba(var(--lg-accent-rgb),.35)';
-    var k=document.createElement('span'); k.className='lg-now-k'; k.textContent=r[0];
-    var v=document.createElement('span'); v.style.cssText='text-align:right;min-width:0;overflow-wrap:anywhere'; v.textContent=r[1];
-    row.appendChild(k); row.appendChild(v); box.appendChild(row);
-  });
-  if(box.lastChild) box.lastChild.style.borderBottom='0';
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='HTML90' locked='false' title='discord.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- discord.exe: tu perfil y estado de Discord en vivo (usa Lanyard, gratuito) -->
@@ -20453,6 +20873,45 @@ document.addEventListener("DOMContentLoaded", function() {
     }).catch(function(){ note('no se pudo cargar el estado'); });
   }
   load(); setInterval(load,60000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML105' locked='false' title='currently.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- currently.exe: lo que estás haciendo ahora (edita la lista ROWS) -->
+<div class="lgw" id="lgNow">
+  <div class="lgw-inset" id="lgNowList"></div>
+</div>
+<script>
+(function(){
+  /* ====== EDITA AQUÍ: [etiqueta, valor] ====== */
+  var ROWS=[
+    ['escuchando','Meet me on the dance floor'],
+    ['jugando','Petit Planet'],
+    ['leyendo','Nada aún'],
+    ['viendo','My hero academia'],
+    ['obsesión','Editar el blog']
+  ];
+  var box=document.getElementById('lgNowList'); if(!box) return;
+  ROWS.forEach(function(r){
+    var row=document.createElement('div'); row.style.cssText='display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted rgba(var(--lg-accent-rgb),.35)';
+    var k=document.createElement('span'); k.className='lg-now-k'; k.textContent=r[0];
+    var v=document.createElement('span'); v.style.cssText='text-align:right;min-width:0;overflow-wrap:anywhere'; v.textContent=r[1];
+    row.appendChild(k); row.appendChild(v); box.appendChild(row);
+  });
+  if(box.lastChild) box.lastChild.style.borderBottom='0';
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
@@ -20839,7 +21298,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML47' locked='false' title='' type='HTML'>
+<b:widget id='HTML47' locked='false' title='' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET INTERACTIVO: EL HOMBRE DETRÁS DEL ÁRBOL (CON APAGÓN TOTAL) -->
 <div class="man-tree-wrapper">
@@ -22148,6 +22607,537 @@ document.addEventListener("DOMContentLoaded", function() {
     <data:content/>
   </div>
 
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML118' locked='false' title='respuestas_oraculo.log' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- MURO DE RESPUESTAS DE ORACULO.EXE (Google Sheets CSV) -->
+<div id="lgOracleWall">
+  <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">cargando respuestas...</div>
+</div>
+<script>
+(function(){
+  var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vScQiM3fHZvO2LMSIC9E2E1R4ozpdehqLINw7Y4Cu_ROU8n-Gqd9h4SkltRsEhQ_9FM9dFF2jTZURFR/pub?output=csv';
+  var wall = document.getElementById('lgOracleWall');
+  if (!wall) return;
+
+  function parseCsv(text) {
+    var rows = [], row = [], cur = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cur += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ',') { row.push(cur); cur = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+          row.push(cur); rows.push(row); row = []; cur = '';
+        } else cur += ch;
+      }
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  fetch(CSV_URL).then(function(r){ return r.text(); }).then(function(csv){
+    var rows = parseCsv(csv || '');
+    wall.textContent = '';
+    if (rows.length < 2) {
+      wall.textContent = 'aún no hay respuestas publicadas.';
+      return;
+    }
+    var hdr = rows[0].map(function(h){ return (h || '').trim().toLowerCase(); });
+    var iU = hdr.findIndex(function(h){ return /usuario|user|nombre/.test(h); });
+    var iQ = hdr.findIndex(function(h){ return /pregunta|question/.test(h); });
+    var iA = hdr.findIndex(function(h){ return /respuesta|answer/.test(h); });
+    var iP = hdr.findIndex(function(h){ return /publicar|mostrar|show|publish/.test(h); });
+    if (iQ === -1) iQ = 2;
+    if (iU === -1) iU = 1;
+
+    var shown = [];
+    for (var r = 1; r < rows.length; r++) {
+      var cols = rows[r];
+      var qTxt = (cols[iQ] || '').trim();
+      var aTxt = iA !== -1 ? (cols[iA] || '').trim() : '';
+      var pubTxt = iP !== -1 ? (cols[iP] || '').trim().toUpperCase() : 'SI';
+      if (!qTxt || !aTxt) continue;
+      if (iP !== -1 && !/^(SI|SÍ|YES|1|TRUE|X)$/.test(pubTxt)) continue;
+      shown.push({ user: (cols[iU] || '').trim() || 'Anónimo', q: qTxt, a: aTxt });
+    }
+
+    if (!shown.length) {
+      var emp = document.createElement('div');
+      emp.style.cssText = 'color:var(--lg-muted,#cacaca);font-size:9.5px';
+      emp.textContent = 'aún no hay respuestas marcadas para mostrar.';
+      wall.appendChild(emp);
+      return;
+    }
+    shown.slice(-8).reverse().forEach(function(it){
+      var card = document.createElement('div');
+      card.className = 'roo-ow-item';
+      var qEl = document.createElement('div');
+      qEl.className = 'roo-ow-q';
+      var uB = document.createElement('b');
+      uB.textContent = it.user + ': ';
+      qEl.appendChild(uB);
+      qEl.appendChild(document.createTextNode(it.q));
+      var aEl = document.createElement('div');
+      aEl.className = 'roo-ow-a';
+      aEl.textContent = '↳ ' + it.a;
+      card.appendChild(qEl);
+      card.appendChild(aEl);
+      wall.appendChild(card);
+    });
+  }).catch(function(){
+    wall.textContent = 'no se pudieron cargar las respuestas.';
+  });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML119' locked='false' title='pixel_collab.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- PIZARRA COLABORATIVA EN VIVO (Firebase RTDB) -->
+<div id="lgPixelCollab">
+  <div class="roo-pc-grid" id="lgPcGrid"></div>
+  <div class="roo-pc-pal" id="lgPcPal"></div>
+  <div class="roo-pc-note">pizarra en vivo · compartido con todos</div>
+</div>
+<script>
+(function(){
+  var DB = 'https://personas-activas-default-rtdb.firebaseio.com/pixel_collab.json';
+  var COLORS = ['#ffffff', '#999999', '#000000', '#ff2238', '#33ff66'];
+  var grid = document.getElementById('lgPcGrid');
+  var pal = document.getElementById('lgPcPal');
+  if (!grid || !pal) return;
+
+  var curColor = COLORS[0];
+  var cells = [];
+  var board = [];
+
+  COLORS.forEach(function(c, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'roo-pc-sw' + (idx === 0 ? ' is-on' : '');
+    b.style.background = c;
+    b.setAttribute('aria-label', 'Color ' + c);
+    b.addEventListener('click', function(){
+      curColor = c;
+      Array.prototype.forEach.call(pal.children, function(x){ x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+    });
+    pal.appendChild(b);
+  });
+
+  for (var i = 0; i < 256; i++) {
+    board[i] = '#000000';
+    (function(idx){
+      var d = document.createElement('div');
+      d.className = 'roo-pc-cell';
+      d.addEventListener('click', function(){
+        board[idx] = curColor;
+        d.style.background = curColor;
+        fetch('https://personas-activas-default-rtdb.firebaseio.com/pixel_collab/' + idx + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(curColor)
+        }).catch(function(){});
+      });
+      cells.push(d);
+      grid.appendChild(d);
+    })(i);
+  }
+
+  function syncBoard() {
+    fetch(DB).then(function(r){ return r.json(); }).then(function(data){
+      if (!data) return;
+      for (var k = 0; k < 256; k++) {
+        var col = Array.isArray(data) ? data[k] : data[String(k)];
+        if (typeof col === 'string' && /^#[0-9a-fA-F]{3,6}$/.test(col)) {
+          board[k] = col;
+          cells[k].style.background = col;
+        }
+      }
+    }).catch(function(){});
+  }
+  syncBoard();
+  setInterval(syncBoard, 4500);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML120' locked='false' title='void_button.sys' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- BOTÓN GLOBAL DEL PÁNICO (Firebase RTDB) -->
+<div id="lgVoidButtonWrap">
+  <button type="button" class="roo-vb-btn" id="lgVoidBtn">[ NO PULSAR ]</button>
+  <div class="roo-vb-stat">clics globales: <b id="lgVoidCount">0</b> · anomalía cada 25</div>
+</div>
+<script>
+(function(){
+  var URL = 'https://personas-activas-default-rtdb.firebaseio.com/void_button.json';
+  var btn = document.getElementById('lgVoidBtn');
+  var cntEl = document.getElementById('lgVoidCount');
+  if (!btn || !cntEl) return;
+  var lastSeenEvt = 0;
+
+  function triggerAnomaly() {
+    document.documentElement.classList.add('lg-void-anomaly');
+    setTimeout(function(){ document.documentElement.classList.remove('lg-void-anomaly'); }, 1900);
+  }
+
+  function loadState() {
+    fetch(URL).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || typeof d !== 'object') return;
+      var c = Number(d.count) || 0;
+      cntEl.textContent = String(c);
+      if (d.lastEvent && d.lastEvent > lastSeenEvt) {
+        if (lastSeenEvt !== 0) triggerAnomaly();
+        lastSeenEvt = d.lastEvent;
+      }
+    }).catch(function(){});
+  }
+
+  btn.addEventListener('click', function(){
+    fetch(URL).then(function(r){ return r.json(); }).then(function(d){
+      var cur = (d && typeof d.count === 'number') ? d.count : (Number(cntEl.textContent) || 0);
+      var next = cur + 1;
+      var evt = (next % 25 === 0) ? Date.now() : (d && d.lastEvent ? d.lastEvent : 0);
+      cntEl.textContent = String(next);
+      if (next % 25 === 0) triggerAnomaly();
+      return fetch(URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ count: next, lastEvent: evt })
+      });
+    }).catch(function(){});
+  });
+
+  loadState();
+  setInterval(loadState, 5000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML121' locked='false' title='ip_trace.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- MAPA DE SEÑALES ANÓNIMO (GeoJS + Firebase RTDB) -->
+<div class="roo-term-log" id="lgIpTrace">
+  <div class="roo-term-line">&gt; rastreando señales...</div>
+</div>
+<script>
+(function(){
+  var DB = 'https://personas-activas-default-rtdb.firebaseio.com/ip_trace.json';
+  var box = document.getElementById('lgIpTrace');
+  if (!box) return;
+
+  function timeAgo(ts) {
+    var m = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    if (m < 1) return 'ahora';
+    if (m < 60) return 'hace ' + m + ' min';
+    return 'hace ' + Math.floor(m / 60) + ' h';
+  }
+
+  function render(items) {
+    box.textContent = '';
+    if (!items.length) {
+      var d = document.createElement('div');
+      d.className = 'roo-term-line';
+      d.textContent = '> sin señales recientes';
+      box.appendChild(d);
+      return;
+    }
+    items.slice(-4).reverse().forEach(function(it){
+      var d = document.createElement('div');
+      d.className = 'roo-term-line';
+      d.appendChild(document.createTextNode('> [CONEXIÓN]: ' + (it.loc || 'Desconocido')));
+      var sm = document.createElement('small');
+      sm.textContent = timeAgo(it.ts || Date.now());
+      d.appendChild(sm);
+      box.appendChild(d);
+    });
+  }
+
+  function loadLogs() {
+    fetch(DB).then(function(r){ return r.json(); }).then(function(data){
+      if (!data || typeof data !== 'object') { render([]); return; }
+      var arr = Object.keys(data).map(function(k){ return data[k]; }).filter(function(x){ return x && x.loc; });
+      arr.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+      render(arr);
+    }).catch(function(){});
+  }
+
+  var sent = false;
+  try { sent = sessionStorage.getItem('lg_trace_sent') === '1'; } catch (e) {}
+  if (!sent) {
+    try { sessionStorage.setItem('lg_trace_sent', '1'); } catch (e) {}
+    fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){ return r.json(); }).then(function(g){
+      var loc = [g && g.city, g && g.country_code].filter(Boolean).join(', ') || (g && g.country) || '';
+      if (!loc) return;
+      return fetch(DB, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ loc: loc, ts: Date.now() })
+      });
+    }).then(loadLogs).catch(loadLogs);
+  } else {
+    loadLogs();
+  }
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML122' locked='false' title='github_log.sys' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ÚLTIMOS COMMITS DE GITHUB (carolfrh-hub) -->
+<div class="roo-term-log" id="lgGithubLog">
+  <div class="roo-term-line">&gt; leyendo commits...</div>
+</div>
+<script>
+(function(){
+  var USER = 'carolfrh-hub';
+  var CACHE_KEY = 'lg_gh_commits_' + USER + '_v1';
+  var box = document.getElementById('lgGithubLog');
+  if (!box) return;
+
+  function render(items) {
+    box.textContent = '';
+    if (!items || !items.length) {
+      var d = document.createElement('div');
+      d.className = 'roo-term-line';
+      d.textContent = '> sin commits públicos recientes';
+      box.appendChild(d);
+      return;
+    }
+    items.slice(0, 3).forEach(function(it){
+      var d = document.createElement('div');
+      d.className = 'roo-term-line';
+      d.appendChild(document.createTextNode('> [' + it.repo + '] ' + it.msg));
+      var sm = document.createElement('small');
+      sm.textContent = it.date || '';
+      d.appendChild(sm);
+      box.appendChild(d);
+    });
+  }
+
+  try {
+    var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (c && Array.isArray(c.items) && c.items.length) {
+      render(c.items);
+      if (Date.now() - (c.t || 0) < 1800000) return;
+    }
+  } catch (e) {}
+
+  fetch('https://api.github.com/users/' + encodeURIComponent(USER) + '/events/public?per_page=15')
+    .then(function(r){ return r.json(); })
+    .then(function(evts){
+      if (!Array.isArray(evts)) return;
+      var out = [];
+      for (var i = 0; i < evts.length && out.length < 3; i++) {
+        var e = evts[i];
+        if (e && e.type === 'PushEvent' && e.payload && Array.isArray(e.payload.commits) && e.payload.commits.length) {
+          var repo = (e.repo && e.repo.name || '').replace(USER + '/', '');
+          var msg = (e.payload.commits[0].message || '').split('\n')[0];
+          var dStr = '';
+          try { dStr = new Date(e.created_at).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }); } catch (err) {}
+          out.push({ repo: repo, msg: msg, date: dStr });
+        }
+      }
+      if (out.length) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: out })); } catch (err) {}
+      }
+      render(out);
+    }).catch(function(){});
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- TIENDA DEL VOID (corazones, relojes de arena y monedas) -->
+<div id="lgShop">
+  <div class="roo-shop-bal" id="lgShopBal">
+    <span>♥ <b id="lgShH">0</b></span>
+    <span>⏳ <b id="lgShG">0</b></span>
+    <span>🪙 <b id="lgShC">0</b></span>
+  </div>
+  <div class="roo-shop-list" id="lgShopList"></div>
+  <div class="roo-shop-admin">
+    <input type="password" id="lgShopPass" placeholder="clave admin..." autocomplete="off" />
+    <button type="button" class="roo-shop-btn" id="lgShopPassBtn">todo</button>
+  </div>
+  <div class="roo-shop-msg" id="lgShopMsg" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var ADMIN_PASS = 'lostgirl_admin2026';
+  var UNLOCK_KEY = 'lg_shop_unlocks_v1';
+  var ITEMS = [
+    { id: 'blood', name: 'Tema: Sangre CRT', h: 500, g: 2, c: 0 },
+    { id: 'green', name: 'Tema: Fósforo', h: 1500, g: 7, c: 0 },
+    { id: 'classic', name: 'Tema: Clásico', h: 2000, g: 12, c: 25 },
+    { id: 'unlock_flashlight', name: 'Quitar Linterna', h: 100, g: 0, c: 0 },
+    { id: 'unlock_crt', name: 'Quitar Filtro CRT', h: 150, g: 0, c: 0 },
+    { id: 'unlock_motion', name: 'Quitar Animaciones', h: 150, g: 0, c: 0 },
+    { id: 'unlock_glitch', name: 'Quitar Texto Glitch', h: 150, g: 0, c: 0 },
+    { id: 'unlock_snow', name: 'Quitar Nieve', h: 150, g: 0, c: 0 },
+    { id: 'room_key', name: 'Llave del Cuarto', h: 0, g: 50, c: 50 },
+    { id: 'demo_sticker', name: 'Sticker exclusivo [DEMO]', h: 50, g: 0, c: 0 },
+    { id: 'demo_vip', name: 'Insignia VIP del Void [DEMO]', h: 200, g: 0, c: 5 },
+    { id: 'demo_bg', name: 'Fondo secreto [DEMO]', h: 300, g: 3, c: 0 },
+    { id: 'demo_title', name: 'Título personalizado [DEMO]', h: 150, g: 0, c: 10 }
+  ];
+
+  var listEl = document.getElementById('lgShopList');
+  var msgEl = document.getElementById('lgShopMsg');
+  var hEl = document.getElementById('lgShH');
+  var gEl = document.getElementById('lgShG');
+  var cEl = document.getElementById('lgShC');
+  var passIn = document.getElementById('lgShopPass');
+  var passBtn = document.getElementById('lgShopPassBtn');
+  if (!listEl) return;
+
+  function getBal() {
+    var h = 0, g = 0, c = 0;
+    try {
+      h = parseInt(localStorage.getItem('lg_mm_hearts_v1'), 10) || 0;
+      g = parseInt(localStorage.getItem('lg_mm_hg_v1'), 10) || 0;
+      c = parseInt(localStorage.getItem('lg_coins_v1'), 10) || 0;
+    } catch (e) {}
+    return { h: h, g: g, c: c };
+  }
+
+  function setBal(b) {
+    try {
+      localStorage.setItem('lg_mm_hearts_v1', String(Math.max(0, b.h)));
+      localStorage.setItem('lg_mm_hg_v1', String(Math.max(0, b.g)));
+      localStorage.setItem('lg_coins_v1', String(Math.max(0, b.c)));
+    } catch (e) {}
+    if (typeof window.lgAddCoins === 'function') window.lgAddCoins(0);
+  }
+
+  function getUnlocks() {
+    try { return JSON.parse(localStorage.getItem(UNLOCK_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveUnlocks(u) {
+    try { localStorage.setItem(UNLOCK_KEY, JSON.stringify(u)); } catch (e) {}
+  }
+
+  function costStr(it) {
+    var p = [];
+    if (it.h) p.push(it.h + '♥');
+    if (it.g) p.push(it.g + '⏳');
+    if (it.c) p.push(it.c + '🪙');
+    return p.join(' ');
+  }
+
+  function render() {
+    var b = getBal();
+    var u = getUnlocks();
+    if (hEl) hEl.textContent = String(b.h);
+    if (gEl) gEl.textContent = String(b.g);
+    if (cEl) cEl.textContent = String(b.c);
+    listEl.textContent = '';
+
+    ITEMS.forEach(function (it) {
+      var owned = !!u[it.id];
+      var row = document.createElement('div');
+      row.className = 'roo-shop-item' + (owned ? ' is-owned' : '');
+
+      var nm = document.createElement('div');
+      nm.className = 'roo-shop-name';
+      nm.textContent = (owned ? '✓ ' : '') + it.name;
+
+      var bot = document.createElement('div');
+      bot.className = 'roo-shop-row';
+
+      var cs = document.createElement('span');
+      cs.className = 'roo-shop-cost';
+      cs.textContent = owned ? 'desbloqueado' : costStr(it);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'roo-shop-btn';
+      btn.textContent = owned ? 'listo' : 'comprar';
+      btn.disabled = owned;
+      btn.addEventListener('click', function () {
+        var curB = getBal();
+        if (curB.h < it.h || curB.g < it.g || curB.c < it.c) {
+          if (msgEl) msgEl.textContent = 'Saldo insuficiente (' + costStr(it) + ')';
+          return;
+        }
+        curB.h -= it.h;
+        curB.g -= it.g;
+        curB.c -= it.c;
+        setBal(curB);
+        var curU = getUnlocks();
+        curU[it.id] = true;
+        saveUnlocks(curU);
+        if (msgEl) msgEl.textContent = '✓ Compraste: ' + it.name;
+        render();
+      });
+
+      bot.appendChild(cs);
+      bot.appendChild(btn);
+      row.appendChild(nm);
+      row.appendChild(bot);
+      listEl.appendChild(row);
+    });
+  }
+
+  if (passBtn && passIn) {
+    passBtn.addEventListener('click', function () {
+      if ((passIn.value || '').trim() === ADMIN_PASS) {
+        var u = getUnlocks();
+        ITEMS.forEach(function (it) { u[it.id] = true; });
+        saveUnlocks(u);
+        passIn.value = '';
+        if (msgEl) msgEl.textContent = '★ Tienda desbloqueada por admin';
+        render();
+      } else {
+        if (msgEl) msgEl.textContent = 'Clave incorrecta';
+      }
+    });
+  }
+
+  render();
+  window.addEventListener('lg:statschange', render);
+  setInterval(render, 8000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -24156,6 +25146,76 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML20' locked='false' title='recomendado.dat' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: RECOMENDACIÓN (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-recommend-widget">
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="roo-recommend-header">
+    <span class="roo-recommend-title-text">RECOMENDACIÓN</span>
+    <span class="roo-recommend-status-dot">●</span>
+  </div>
+  <div class="roo-recommend-screen-container">
+    <button type="button" id="rooRecomBtn" class="roo-recommend-btn">
+      Generar archivo
+  +
+    <div id="roo-resultado-recom" class="roo-recom-screen">
+      Haz clic para escanear
+    </div>
+  </button></div>
+</div>
+<style type="text/css">.roo-recommend-widget{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);font-family:var(--lg-font);box-sizing:border-box;user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease;overflow:hidden}.roo-recommend-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-recommend-widget:hover .roo-recommend-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-recommend-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.roo-recommend-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:recomBlink 1.5s infinite alternate}@keyframes recomBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-recommend-screen-container{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-recommend-screen-container::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-recommend-btn{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);color:#ffffff;padding:8px 10px;border-radius:var(--lg-radius-md);cursor:pointer;font-family:var(--lg-font);font-size:9.5px;font-weight:bold;letter-spacing:0.5px;width:100%;box-sizing:border-box;transition:all 0.2s ease;box-shadow:0 0 6px rgba(var(--lg-accent-rgb),0.3);position:relative;z-index:6}.roo-recommend-btn:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}.roo-recom-screen{margin-top:10px;padding:10px 6px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);color:#d5d5d5;font-weight:bold;font-size:10px;min-height:36px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.35;position:relative;z-index:6;transition:border-color 0.3s ease}.roo-recommend-widget:hover .roo-recom-screen{border-color:rgba(var(--lg-bright-rgb),0.5)}.roo-recom-screen.active-glitch{border-color:var(--lg-bright);animation:rooGlitchAnim 0.4s steps(2)}@keyframes rooGlitchAnim{0%{opacity:0;transform:translateX(-4px);text-shadow:1.5px 0 #ff0000,-1.5px 0 #00ffff}25%{transform:translateX(4px)}50%{transform:translateX(-2px);text-shadow:-1.5px 0 #ff0000,1.5px 0 #00ffff}75%{transform:translateX(2px)}100%{opacity:1;transform:translateX(0);text-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8);color:#ffffff}}</style>
+<script>
+(function() {
+  const archivos = [
+    "Cyberpunk Edgerunners",
+    "She-Ra and the Princesses of Power",
+    "Undertale",
+    "Deltarune",
+    "Inside Job",
+    "My Hero Academia",
+    "Bungou Stray Dogs",
+    "Doki Doki Literature Club",
+    "The Amazing Digital Circus",
+    "The Handmaid's Tale",
+    "Kamisama Hajimemashita",
+    "Sweetpea",
+    "Helluva Boss",
+    "Hazbin Hotel",
+    "Próximamente más archivos..."
+  ];
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("rooRecomBtn");
+    const resultado = document.getElementById("roo-resultado-recom");
+
+    if (!btn || !resultado) return;
+
+    btn.addEventListener("click", function() {
+      const r = archivos[Math.floor(Math.random() * archivos.length)];
+
+      resultado.classList.remove("active-glitch");
+      void resultado.offsetWidth;
+
+      resultado.textContent = r;
+      resultado.classList.add("active-glitch");
+    });
+  });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML70' locked='false' title='multimedia.log' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: MULTIMEDIA_LOG.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -24330,73 +25390,400 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML20' locked='false' title='recomendado.dat' type='HTML'>
+  <b:widget id='HTML116' locked='false' title='AniList.sys' type='HTML' version='1'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: RECOMENDACIÓN (ESTÁNDAR CONTENEDOR LOST GIRL) -->
-<div class="roo-recommend-widget">
-  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
-  <div class="roo-recommend-header">
-    <span class="roo-recommend-title-text">RECOMENDACIÓN</span>
-    <span class="roo-recommend-status-dot">●</span>
-  </div>
-  <div class="roo-recommend-screen-container">
-    <button type="button" id="rooRecomBtn" class="roo-recommend-btn">
-      Generar archivo
-  +
-    <div id="roo-resultado-recom" class="roo-recom-screen">
-      Haz clic para escanear
-    </div>
-  </button></div>
+      <b:widget-setting name='content'><![CDATA[<!-- ANILIST EN VIVO (bunnywasd) -->
+<div id="lgAniList" class="roo-media-card">
+  <div class="roo-media-meta">cargando AniList...</div>
 </div>
-<style type="text/css">.roo-recommend-widget{width:190px;margin:20px auto;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);font-family:var(--lg-font);box-sizing:border-box;user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease;overflow:hidden}.roo-recommend-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-recommend-widget:hover .roo-recommend-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-recommend-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.roo-recommend-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:recomBlink 1.5s infinite alternate}@keyframes recomBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-recommend-screen-container{background:#000000;padding:12px 10px;position:relative;overflow:hidden}.roo-recommend-screen-container::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-recommend-btn{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);color:#ffffff;padding:8px 10px;border-radius:var(--lg-radius-md);cursor:pointer;font-family:var(--lg-font);font-size:9.5px;font-weight:bold;letter-spacing:0.5px;width:100%;box-sizing:border-box;transition:all 0.2s ease;box-shadow:0 0 6px rgba(var(--lg-accent-rgb),0.3);position:relative;z-index:6}.roo-recommend-btn:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}.roo-recom-screen{margin-top:10px;padding:10px 6px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);color:#d5d5d5;font-weight:bold;font-size:10px;min-height:36px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.35;position:relative;z-index:6;transition:border-color 0.3s ease}.roo-recommend-widget:hover .roo-recom-screen{border-color:rgba(var(--lg-bright-rgb),0.5)}.roo-recom-screen.active-glitch{border-color:var(--lg-bright);animation:rooGlitchAnim 0.4s steps(2)}@keyframes rooGlitchAnim{0%{opacity:0;transform:translateX(-4px);text-shadow:1.5px 0 #ff0000,-1.5px 0 #00ffff}25%{transform:translateX(4px)}50%{transform:translateX(-2px);text-shadow:-1.5px 0 #ff0000,1.5px 0 #00ffff}75%{transform:translateX(2px)}100%{opacity:1;transform:translateX(0);text-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8);color:#ffffff}}</style>
 <script>
-(function() {
-  const archivos = [
-    "Cyberpunk Edgerunners",
-    "She-Ra and the Princesses of Power",
-    "Undertale",
-    "Deltarune",
-    "Inside Job",
-    "My Hero Academia",
-    "Bungou Stray Dogs",
-    "Doki Doki Literature Club",
-    "The Amazing Digital Circus",
-    "The Handmaid's Tale",
-    "Kamisama Hajimemashita",
-    "Sweetpea",
-    "Helluva Boss",
-    "Hazbin Hotel",
-    "Próximamente más archivos..."
-  ];
+(function(){
+  var USER = 'bunnywasd';
+  var CACHE_KEY = 'lg_anilist_' + USER + '_v1';
+  var box = document.getElementById('lgAniList');
+  if (!box) return;
 
-  document.addEventListener("DOMContentLoaded", function() {
-    const btn = document.getElementById("rooRecomBtn");
-    const resultado = document.getElementById("roo-resultado-recom");
+  function render(entry) {
+    box.textContent = '';
+    if (!entry || !entry.media) {
+      var m = document.createElement('div');
+      m.className = 'roo-media-meta';
+      m.textContent = 'sin actividad reciente en AniList';
+      box.appendChild(m);
+      return;
+    }
+    var media = entry.media;
+    var title = (media.title && (media.title.romaji || media.title.english || media.title.native)) || 'Título';
+    if (media.coverImage && media.coverImage.medium) {
+      var img = document.createElement('img');
+      img.className = 'roo-media-cover';
+      img.src = media.coverImage.medium;
+      img.alt = title;
+      img.loading = 'lazy';
+      box.appendChild(img);
+    }
+    var info = document.createElement('div');
+    info.className = 'roo-media-info';
+    var a = document.createElement('a');
+    a.className = 'roo-media-title';
+    a.href = media.siteUrl || ('https://anilist.co/user/' + USER);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = title;
+    var meta = document.createElement('div');
+    meta.className = 'roo-media-meta';
+    var kind = media.type === 'MANGA' ? 'manga' : 'anime';
+    var unit = media.type === 'MANGA' ? 'cap' : 'ep';
+    var total = media.episodes || media.chapters || '?';
+    var stMap = { CURRENT: 'viendo', PLANNING: 'planeado', COMPLETED: 'completado', PAUSED: 'pausado', DROPPED: 'dejado' };
+    var lines = [kind + ' · ' + (stMap[entry.status] || (entry.status || '').toLowerCase())];
+    lines.push(unit + ' ' + (entry.progress || 0) + ' / ' + total);
+    if (entry.score) lines.push('nota: ' + entry.score + '/10');
+    meta.textContent = lines.join(' · ');
+    info.appendChild(a);
+    info.appendChild(meta);
+    box.appendChild(info);
+  }
 
-    if (!btn || !resultado) return;
+  try {
+    var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (c && c.entry) {
+      render(c.entry);
+      if (Date.now() - (c.t || 0) < 900000) return;
+    }
+  } catch (e) {}
 
-    btn.addEventListener("click", function() {
-      const r = archivos[Math.floor(Math.random() * archivos.length)];
-
-      resultado.classList.remove("active-glitch");
-      void resultado.offsetWidth;
-
-      resultado.textContent = r;
-      resultado.classList.add("active-glitch");
-    });
-  });
+  var query = 'query($u:String){ MediaListCollection(userName:$u, type:ANIME, sort:UPDATED_TIME_DESC){ lists{ entries{ status progress score updatedAt media{ title{romaji english} episodes type siteUrl coverImage{medium} } } } } }';
+  fetch('https://graphql.anilist.co', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ query: query, variables: { u: USER } })
+  }).then(function(r){ return r.json(); }).then(function(d){
+    var lists = d && d.data && d.data.MediaListCollection && d.data.MediaListCollection.lists || [];
+    var all = [];
+    lists.forEach(function(l){ if (Array.isArray(l.entries)) all = all.concat(l.entries); });
+    all.sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    var picked = all.find(function(e){ return e.status === 'CURRENT'; }) || all[0] || null;
+    if (picked) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), entry: picked })); } catch (e) {}
+    }
+    render(picked);
+  }).catch(function(){});
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML117' locked='false' title='cinema_log.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- LETTERBOXD EN VIVO (bunny_wasd) -->
+<div id="lgCinemaLog" class="roo-media-card">
+  <div class="roo-media-meta">leyendo Letterboxd...</div>
+</div>
+<script>
+(function(){
+  var USER = 'bunny_wasd';
+  var CACHE_KEY = 'lg_lboxd_' + USER + '_v1';
+  var box = document.getElementById('lgCinemaLog');
+  if (!box) return;
+
+  function render(item) {
+    box.textContent = '';
+    if (!item || !item.title) {
+      var m = document.createElement('div');
+      m.className = 'roo-media-meta';
+      m.textContent = 'sin películas recientes';
+      box.appendChild(m);
+      return;
+    }
+    if (item.img) {
+      var img = document.createElement('img');
+      img.className = 'roo-media-cover';
+      img.src = item.img;
+      img.alt = item.title;
+      img.loading = 'lazy';
+      box.appendChild(img);
+    }
+    var info = document.createElement('div');
+    info.className = 'roo-media-info';
+    var a = document.createElement('a');
+    a.className = 'roo-media-title';
+    a.href = item.link || ('https://letterboxd.com/' + USER + '/');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = item.title;
+    var meta = document.createElement('div');
+    meta.className = 'roo-media-meta';
+    meta.textContent = item.date || '@bunny_wasd';
+    info.appendChild(a);
+    info.appendChild(meta);
+    box.appendChild(info);
+  }
+
+  try {
+    var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (c && c.item) {
+      render(c.item);
+      if (Date.now() - (c.t || 0) < 1800000) return;
+    }
+  } catch (e) {}
+
+  var rssUrl = 'https://letterboxd.com/' + USER + '/rss/';
+  function parseXml(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+    var first = doc.querySelector('item');
+    if (!first) return null;
+    var titleEl = first.querySelector('title');
+    var linkEl = first.querySelector('link');
+    var descEl = first.querySelector('description');
+    var dateEl = first.querySelector('pubDate');
+    var img = '';
+    if (descEl && descEl.textContent) {
+      var m = descEl.textContent.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (m) img = m[1];
+    }
+    var dStr = '';
+    if (dateEl && dateEl.textContent) {
+      try { dStr = new Date(dateEl.textContent).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }); } catch (e) {}
+    }
+    return {
+      title: titleEl ? titleEl.textContent.trim() : '',
+      link: linkEl ? linkEl.textContent.trim() : '',
+      img: img,
+      date: dStr
+    };
+  }
+
+  fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var item = parseXml(d && d.contents || '');
+      if (!item) throw new Error('empty');
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), item: item })); } catch (e) {}
+      render(item);
+    })
+    .catch(function(){
+      fetch('https://corsproxy.io/?' + encodeURIComponent(rssUrl))
+        .then(function(r){ return r.text(); })
+        .then(function(txt){
+          var item = parseXml(txt);
+          if (item) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), item: item })); } catch (e) {}
+            render(item);
+          }
+        }).catch(function(){});
+    });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LAST.FM: bunny-wasd) -->
+<div id="rooTopTracks">
+  <div class="roo-tt-head">
+    <span id="rooTopTracksPeriod">// últimos 7 días</span>
+    <b>@bunny-wasd</b>
+  </div>
+  <div class="roo-tt-list" id="rooTopTracksList">
+    <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">leyendo top tracks...</div>
+  </div>
+  <div class="roo-tt-foot">
+    <a href="https://www.last.fm/user/bunny-wasd/library/tracks?date_preset=LAST_7_DAYS" target="_blank" rel="noopener noreferrer">ver en last.fm ↗</a>
+  </div>
+</div>
+<script>
+(function(){
+  var USER = 'bunny-wasd';
+  var LASTFM_API_KEY = '';
+  var CACHE_KEY = 'lg_top_tracks_bunny_v2';
+  var listEl = document.getElementById('rooTopTracksList');
+  var periodEl = document.getElementById('rooTopTracksPeriod');
+  if (!listEl) return;
+
+  function renderTracks(tracks, periodLabel) {
+    if (periodEl && periodLabel) periodEl.textContent = periodLabel;
+    listEl.textContent = '';
+    if (!tracks || !tracks.length) {
+      var empty = document.createElement('div');
+      empty.style.cssText = 'color:var(--lg-muted,#cacaca);font-size:9.5px';
+      empty.textContent = 'sin reproducciones recientes';
+      listEl.appendChild(empty);
+      return;
+    }
+    for (var i = 0; i < Math.min(5, tracks.length); i++) {
+      var tr = tracks[i];
+      var a = document.createElement('a');
+      a.className = 'roo-tt-row';
+      a.href = tr.url || ('https://www.last.fm/user/' + encodeURIComponent(USER));
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      var rk = document.createElement('span');
+      rk.className = 'roo-tt-rank';
+      rk.textContent = '#' + (i + 1);
+
+      var meta = document.createElement('span');
+      meta.className = 'roo-tt-meta';
+      var nm = document.createElement('span');
+      nm.className = 'roo-tt-name';
+      nm.textContent = tr.name || 'Track';
+      var ar = document.createElement('span');
+      ar.className = 'roo-tt-artist';
+      ar.textContent = tr.artist || 'Unknown';
+      meta.appendChild(nm);
+      meta.appendChild(ar);
+
+      a.appendChild(rk);
+      a.appendChild(meta);
+      if (tr.plays) {
+        var pl = document.createElement('span');
+        pl.className = 'roo-tt-plays';
+        pl.textContent = tr.plays + '×';
+        a.appendChild(pl);
+      }
+      listEl.appendChild(a);
+    }
+  }
+
+  var cachedObj = null;
+  try {
+    cachedObj = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cachedObj && Array.isArray(cachedObj.tracks) && cachedObj.tracks.length) {
+      renderTracks(cachedObj.tracks, cachedObj.label || '// últimos 7 días');
+      if (Date.now() - (cachedObj.t || 0) < 1800000) return;
+    }
+  } catch (e) {}
+
+  function saveCache(tracks, label) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), tracks: tracks, label: label })); } catch (e) {}
+  }
+
+  function parseChartHtml(html) {
+    if (!html) return [];
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var rows = doc.querySelectorAll('.chartlist-row');
+    var out = [];
+    for (var i = 0; i < rows.length && out.length < 5; i++) {
+      var nEl = rows[i].querySelector('.chartlist-name a');
+      var aEl = rows[i].querySelector('.chartlist-artist a');
+      var pEl = rows[i].querySelector('.chartlist-count-bar-value');
+      if (!nEl) continue;
+      var href = nEl.getAttribute('href') || '';
+      if (href && href.indexOf('http') !== 0) href = 'https://www.last.fm' + href;
+      var pTxt = pEl ? (pEl.textContent || '').replace(/[^\d]/g, '') : '';
+      out.push({
+        name: (nEl.textContent || '').trim(),
+        artist: aEl ? (aEl.textContent || '').trim() : '',
+        plays: pTxt,
+        url: href
+      });
+    }
+    return out;
+  }
+
+  function fetchPreset(preset) {
+    var targetUrl = 'https://www.last.fm/user/' + encodeURIComponent(USER) + '/library/tracks?date_preset=' + preset;
+    return fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl))
+      .then(function (r) { if (!r.ok) throw new Error('ao'); return r.json(); })
+      .then(function (d) {
+        var list = parseChartHtml(d && d.contents);
+        if (!list.length) throw new Error('empty');
+        return list;
+      })
+      .catch(function () {
+        return fetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl))
+          .then(function (r) { if (!r.ok) throw new Error('ct'); return r.text(); })
+          .then(function (html) {
+            var list = parseChartHtml(html);
+            if (!list.length) throw new Error('empty_ct');
+            return list;
+          });
+      })
+      .catch(function () {
+        return fetch('https://corsproxy.io/?' + encodeURIComponent(targetUrl))
+          .then(function (r) { if (!r.ok) throw new Error('cp'); return r.text(); })
+          .then(function (html) {
+            var list = parseChartHtml(html);
+            if (!list.length) throw new Error('empty_cp');
+            return list;
+          });
+      });
+  }
+
+  function loadTopTracks() {
+    if (LASTFM_API_KEY) {
+      return fetch('https://ws.audioscrobbler.com/2.0/?method=user.gettoptracks&user=' + encodeURIComponent(USER) + '&period=7day&limit=5&api_key=' + encodeURIComponent(LASTFM_API_KEY) + '&format=json')
+        .then(function (r) { if (!r.ok) throw new Error('lfm'); return r.json(); })
+        .then(function (d) {
+          var arr = d && d.toptracks && d.toptracks.track;
+          if (!Array.isArray(arr) || !arr.length) throw new Error('noapi');
+          return {
+            tracks: arr.slice(0, 5).map(function (t) {
+              return {
+                name: t.name || '',
+                artist: (t.artist && (t.artist.name || t.artist['#text'])) || '',
+                plays: t.playcount ? String(t.playcount) : '',
+                url: t.url || ''
+              };
+            }),
+            label: '// últimos 7 días'
+          };
+        });
+    }
+    return fetchPreset('LAST_7_DAYS').then(function (list7) {
+      if (list7.length >= 5) return { tracks: list7, label: '// últimos 7 días' };
+      return fetchPreset('LAST_30_DAYS').then(function (list30) {
+        return list30.length > list7.length
+          ? { tracks: list30, label: '// últimos 30 días' }
+          : { tracks: list7, label: '// últimos 7 días' };
+      }).catch(function () {
+        return { tracks: list7, label: '// últimos 7 días' };
+      });
+    });
+  }
+
+  loadTopTracks()
+    .then(function (res) {
+      saveCache(res.tracks, res.label);
+      renderTracks(res.tracks, res.label);
+    })
+    .catch(function () {
+      if (cachedObj && Array.isArray(cachedObj.tracks) && cachedObj.tracks.length) return;
+      fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(USER) + '/latest-song')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var tr = d && (d.track || d);
+          if (tr && tr.name) {
+            var artist = typeof tr.artist === 'string' ? tr.artist : (tr.artist && (tr.artist['#text'] || tr.artist.name)) || '';
+            renderTracks([{ name: tr.name, artist: artist, plays: '', url: tr.url || '' }], '// última escuchada');
+          } else {
+            renderTracks([], '// sin datos');
+          }
+        })
+        .catch(function () {
+          renderTracks([], '// sin conexión');
+        });
+    });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
   </b:if>
   <div class='widget-content'>
     <data:content/>
   </div>
-
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
