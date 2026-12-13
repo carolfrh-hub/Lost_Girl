@@ -9086,7 +9086,7 @@ head.appendChild(script);
   <b:include name='quickedit'/>
 </b:includable>
         </b:widget>
-        <b:widget id='HTML87' locked='false' title='' type='HTML'>
+        <b:widget id='HTML87' locked='false' title='multimedia.log' type='HTML'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- NÚCLEO v3: contadores globales (Abacus), ventanas colapsables y preferencias -->
 <script>
@@ -10887,7 +10887,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
         </b:widget>
-        <b:widget id='HTML53' locked='false' title='' type='HTML'>
+        <b:widget id='HTML53' locked='false' title='admin_roo.sys' type='HTML'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<style type="text/css">#rooCursorCanvas{position:fixed;inset:0;pointer-events:none;z-index:999999}</style>
 <canvas id="rooCursorCanvas"></canvas>
@@ -16227,7 +16227,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML62' locked='false' title='' type='HTML'>
+  <b:widget id='HTML62' locked='false' title='pixel_collab.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 13: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-13">
@@ -17403,7 +17403,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML44' locked='false' title='' type='HTML'>
+  <b:widget id='HTML44' locked='false' title='carta_del_dia.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 10: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-10">
@@ -17677,7 +17677,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML28' locked='false' title='' type='HTML'>
+  <b:widget id='HTML28' locked='false' title='luna_fase.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 3: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-3">
@@ -17860,7 +17860,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML50' locked='false' title='' type='HTML'>
+  <b:widget id='HTML50' locked='false' title='galeria_ig.img' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 12: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-12">
@@ -19745,24 +19745,6 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML102' locked='false' title='migu_pet.dat' type='HTML' version='1'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
-  <div class="roo-ws-header">
-    <span>MIGU.DAT</span>
-    <span class="roo-ws-status-dot">&#9679;</span>
-  </div>
-  <div class="roo-ws-screen">
-    <ws-widget type="migu" iid="34378" embed="iframe"></ws-widget>
-  </div>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='Text8' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
     <b:widget-settings>
       <b:widget-setting name='content'/>
@@ -19779,7 +19761,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML15' locked='false' title='' type='HTML'>
+  <b:widget id='HTML15' locked='false' title='suscripcion.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 5: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-5">
@@ -20572,7 +20554,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML36' locked='false' title='' type='HTML'>
+  <b:widget id='HTML36' locked='false' title='tv_time.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 7: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-7">
@@ -20625,8 +20607,42 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML102' locked='false' title='migu_pet.dat' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
+  <div class="roo-ws-header">
+    <span>MIGU.DAT</span>
+    <span class="roo-ws-status-dot">&#9679;</span>
+  </div>
+  <div class="roo-ws-screen">
+    <ws-widget type="migu" iid="34378" embed="iframe"></ws-widget>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='Text4' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
 </b:section-contents><b:section-contents id='sidebar-right-1'>
-  <b:widget id='HTML26' locked='false' title='' type='HTML'>
+  <b:widget id='HTML26' locked='false' title='tiempo_void.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 1: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-1">
@@ -21298,7 +21314,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-<b:widget id='HTML47' locked='false' title='' type='HTML'>
+  <b:widget id='HTML47' locked='false' title='' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET INTERACTIVO: EL HOMBRE DETRÁS DEL ÁRBOL (CON APAGÓN TOTAL) -->
 <div class="man-tree-wrapper">
@@ -22485,7 +22501,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML27' locked='false' title='' type='HTML'>
+  <b:widget id='HTML27' locked='false' title='weather.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 2: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-2">
@@ -22704,284 +22720,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML119' locked='false' title='pixel_collab.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- PIZARRA COLABORATIVA EN VIVO (Firebase RTDB) -->
-<div id="lgPixelCollab">
-  <div class="roo-pc-grid" id="lgPcGrid"></div>
-  <div class="roo-pc-pal" id="lgPcPal"></div>
-  <div class="roo-pc-note">pizarra en vivo · compartido con todos</div>
-</div>
-<script>
-(function(){
-  var DB = 'https://personas-activas-default-rtdb.firebaseio.com/pixel_collab.json';
-  var COLORS = ['#ffffff', '#999999', '#000000', '#ff2238', '#33ff66'];
-  var grid = document.getElementById('lgPcGrid');
-  var pal = document.getElementById('lgPcPal');
-  if (!grid || !pal) return;
-
-  var curColor = COLORS[0];
-  var cells = [];
-  var board = [];
-
-  COLORS.forEach(function(c, idx){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'roo-pc-sw' + (idx === 0 ? ' is-on' : '');
-    b.style.background = c;
-    b.setAttribute('aria-label', 'Color ' + c);
-    b.addEventListener('click', function(){
-      curColor = c;
-      Array.prototype.forEach.call(pal.children, function(x){ x.classList.remove('is-on'); });
-      b.classList.add('is-on');
-    });
-    pal.appendChild(b);
-  });
-
-  for (var i = 0; i < 256; i++) {
-    board[i] = '#000000';
-    (function(idx){
-      var d = document.createElement('div');
-      d.className = 'roo-pc-cell';
-      d.addEventListener('click', function(){
-        board[idx] = curColor;
-        d.style.background = curColor;
-        fetch('https://personas-activas-default-rtdb.firebaseio.com/pixel_collab/' + idx + '.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(curColor)
-        }).catch(function(){});
-      });
-      cells.push(d);
-      grid.appendChild(d);
-    })(i);
-  }
-
-  function syncBoard() {
-    fetch(DB).then(function(r){ return r.json(); }).then(function(data){
-      if (!data) return;
-      for (var k = 0; k < 256; k++) {
-        var col = Array.isArray(data) ? data[k] : data[String(k)];
-        if (typeof col === 'string' && /^#[0-9a-fA-F]{3,6}$/.test(col)) {
-          board[k] = col;
-          cells[k].style.background = col;
-        }
-      }
-    }).catch(function(){});
-  }
-  syncBoard();
-  setInterval(syncBoard, 4500);
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML120' locked='false' title='void_button.sys' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- BOTÓN GLOBAL DEL PÁNICO (Firebase RTDB) -->
-<div id="lgVoidButtonWrap">
-  <button type="button" class="roo-vb-btn" id="lgVoidBtn">[ NO PULSAR ]</button>
-  <div class="roo-vb-stat">clics globales: <b id="lgVoidCount">0</b> · anomalía cada 25</div>
-</div>
-<script>
-(function(){
-  var URL = 'https://personas-activas-default-rtdb.firebaseio.com/void_button.json';
-  var btn = document.getElementById('lgVoidBtn');
-  var cntEl = document.getElementById('lgVoidCount');
-  if (!btn || !cntEl) return;
-  var lastSeenEvt = 0;
-
-  function triggerAnomaly() {
-    document.documentElement.classList.add('lg-void-anomaly');
-    setTimeout(function(){ document.documentElement.classList.remove('lg-void-anomaly'); }, 1900);
-  }
-
-  function loadState() {
-    fetch(URL).then(function(r){ return r.json(); }).then(function(d){
-      if (!d || typeof d !== 'object') return;
-      var c = Number(d.count) || 0;
-      cntEl.textContent = String(c);
-      if (d.lastEvent && d.lastEvent > lastSeenEvt) {
-        if (lastSeenEvt !== 0) triggerAnomaly();
-        lastSeenEvt = d.lastEvent;
-      }
-    }).catch(function(){});
-  }
-
-  btn.addEventListener('click', function(){
-    fetch(URL).then(function(r){ return r.json(); }).then(function(d){
-      var cur = (d && typeof d.count === 'number') ? d.count : (Number(cntEl.textContent) || 0);
-      var next = cur + 1;
-      var evt = (next % 25 === 0) ? Date.now() : (d && d.lastEvent ? d.lastEvent : 0);
-      cntEl.textContent = String(next);
-      if (next % 25 === 0) triggerAnomaly();
-      return fetch(URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ count: next, lastEvent: evt })
-      });
-    }).catch(function(){});
-  });
-
-  loadState();
-  setInterval(loadState, 5000);
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML121' locked='false' title='ip_trace.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- MAPA DE SEÑALES ANÓNIMO (GeoJS + Firebase RTDB) -->
-<div class="roo-term-log" id="lgIpTrace">
-  <div class="roo-term-line">&gt; rastreando señales...</div>
-</div>
-<script>
-(function(){
-  var DB = 'https://personas-activas-default-rtdb.firebaseio.com/ip_trace.json';
-  var box = document.getElementById('lgIpTrace');
-  if (!box) return;
-
-  function timeAgo(ts) {
-    var m = Math.max(0, Math.floor((Date.now() - ts) / 60000));
-    if (m < 1) return 'ahora';
-    if (m < 60) return 'hace ' + m + ' min';
-    return 'hace ' + Math.floor(m / 60) + ' h';
-  }
-
-  function render(items) {
-    box.textContent = '';
-    if (!items.length) {
-      var d = document.createElement('div');
-      d.className = 'roo-term-line';
-      d.textContent = '> sin señales recientes';
-      box.appendChild(d);
-      return;
-    }
-    items.slice(-4).reverse().forEach(function(it){
-      var d = document.createElement('div');
-      d.className = 'roo-term-line';
-      d.appendChild(document.createTextNode('> [CONEXIÓN]: ' + (it.loc || 'Desconocido')));
-      var sm = document.createElement('small');
-      sm.textContent = timeAgo(it.ts || Date.now());
-      d.appendChild(sm);
-      box.appendChild(d);
-    });
-  }
-
-  function loadLogs() {
-    fetch(DB).then(function(r){ return r.json(); }).then(function(data){
-      if (!data || typeof data !== 'object') { render([]); return; }
-      var arr = Object.keys(data).map(function(k){ return data[k]; }).filter(function(x){ return x && x.loc; });
-      arr.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
-      render(arr);
-    }).catch(function(){});
-  }
-
-  var sent = false;
-  try { sent = sessionStorage.getItem('lg_trace_sent') === '1'; } catch (e) {}
-  if (!sent) {
-    try { sessionStorage.setItem('lg_trace_sent', '1'); } catch (e) {}
-    fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){ return r.json(); }).then(function(g){
-      var loc = [g && g.city, g && g.country_code].filter(Boolean).join(', ') || (g && g.country) || '';
-      if (!loc) return;
-      return fetch(DB, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ loc: loc, ts: Date.now() })
-      });
-    }).then(loadLogs).catch(loadLogs);
-  } else {
-    loadLogs();
-  }
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML122' locked='false' title='github_log.sys' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- ÚLTIMOS COMMITS DE GITHUB (carolfrh-hub) -->
-<div class="roo-term-log" id="lgGithubLog">
-  <div class="roo-term-line">&gt; leyendo commits...</div>
-</div>
-<script>
-(function(){
-  var USER = 'carolfrh-hub';
-  var CACHE_KEY = 'lg_gh_commits_' + USER + '_v1';
-  var box = document.getElementById('lgGithubLog');
-  if (!box) return;
-
-  function render(items) {
-    box.textContent = '';
-    if (!items || !items.length) {
-      var d = document.createElement('div');
-      d.className = 'roo-term-line';
-      d.textContent = '> sin commits públicos recientes';
-      box.appendChild(d);
-      return;
-    }
-    items.slice(0, 3).forEach(function(it){
-      var d = document.createElement('div');
-      d.className = 'roo-term-line';
-      d.appendChild(document.createTextNode('> [' + it.repo + '] ' + it.msg));
-      var sm = document.createElement('small');
-      sm.textContent = it.date || '';
-      d.appendChild(sm);
-      box.appendChild(d);
-    });
-  }
-
-  try {
-    var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (c && Array.isArray(c.items) && c.items.length) {
-      render(c.items);
-      if (Date.now() - (c.t || 0) < 1800000) return;
-    }
-  } catch (e) {}
-
-  fetch('https://api.github.com/users/' + encodeURIComponent(USER) + '/events/public?per_page=15')
-    .then(function(r){ return r.json(); })
-    .then(function(evts){
-      if (!Array.isArray(evts)) return;
-      var out = [];
-      for (var i = 0; i < evts.length && out.length < 3; i++) {
-        var e = evts[i];
-        if (e && e.type === 'PushEvent' && e.payload && Array.isArray(e.payload.commits) && e.payload.commits.length) {
-          var repo = (e.repo && e.repo.name || '').replace(USER + '/', '');
-          var msg = (e.payload.commits[0].message || '').split('\n')[0];
-          var dStr = '';
-          try { dStr = new Date(e.created_at).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }); } catch (err) {}
-          out.push({ repo: repo, msg: msg, date: dStr });
-        }
-      }
-      if (out.length) {
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: out })); } catch (err) {}
-      }
-      render(out);
-    }).catch(function(){});
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML'>
+  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML' version='1'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- TIENDA DEL VOID (corazones, relojes de arena y monedas) -->
 <div id="lgShop">
@@ -23242,7 +22981,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML34' locked='false' title='' type='HTML'>
+  <b:widget id='HTML34' locked='false' title='creditos_mich.txt' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 6: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-6">
@@ -25084,7 +24823,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML39' locked='false' title='' type='HTML'>
+  <b:widget id='HTML39' locked='false' title='pixel_paint.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 9: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-9">
@@ -25586,7 +25325,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML'>
+  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML' version='1'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LAST.FM: bunny-wasd) -->
 <div id="rooTopTracks">
@@ -25787,7 +25526,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML38' locked='false' title='' type='HTML'>
+  <b:widget id='HTML38' locked='false' title='gacha_drop.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 8: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-8">
@@ -25987,6 +25726,87 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
     </style>
   </b:includable>
   </b:widget>
+  <b:widget id='HTML108' locked='false' title='instagram_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooIgPreview">
+  <div class="roo-demo-head"><span>INSTAGRAM.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-igp-top">
+      <img class="roo-igp-av" src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="Instagram avatar" loading="lazy" />
+      <div class="roo-igp-meta">
+        <div class="roo-igp-handle">@chaoticca_roo</div>
+        <div class="roo-igp-stats">6 posts · feed visual</div>
+      </div>
+      <a class="roo-igp-btn" href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener noreferrer">Seguir ↗</a>
+    </div>
+    <div class="roo-igp-grid">
+      <button type="button" class="roo-igp-tile is-sel" data-cap="archivo 01 // noches de teoría y café ♡" data-likes="142"><img src="https://i.imgur.com/T6nnvhu.jpeg" alt="IG preview 1" loading="lazy" /><span class="roo-igp-ov">♥ 142</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 02 // screenshots del dark world" data-likes="98"><img src="https://i.imgur.com/Cg1WTtr.jpeg" alt="IG preview 2" loading="lazy" /><span class="roo-igp-ov">♥ 98</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 03 // pixel diary · 03:14 am" data-likes="215"><img src="https://i.imgur.com/iQvOLhx.jpeg" alt="IG preview 3" loading="lazy" /><span class="roo-igp-ov">♥ 215</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 04 // playlist de madrugada" data-likes="167"><img src="https://i.imgur.com/GD04K1U.jpeg" alt="IG preview 4" loading="lazy" /><span class="roo-igp-ov">♥ 167</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 05 // apuntes perdidos" data-likes="124"><img src="https://i.imgur.com/Z7PbRqK.jpeg" alt="IG preview 5" loading="lazy" /><span class="roo-igp-ov">♥ 124</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 06 // lost_girl.exe activo" data-likes="189"><img src="https://i.imgur.com/ki0Rvr2.jpeg" alt="IG preview 6" loading="lazy" /><span class="roo-igp-ov">♥ 189</span></button>
+    </div>
+    <div class="roo-igp-cap" id="rooIgPreviewCap">♥ 142 · archivo 01 // noches de teoría y café ♡</div>
+    <div class="roo-demo-note">vista previa · conectable vía Behold / embed</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML109' locked='false' title='tiktok_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooTkPreview">
+  <div class="roo-demo-head"><span>TIKTOK.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-tkp-stage" id="rooTkPreviewStage">
+      <div class="roo-tkp-top"><span>@chaoticca_roo</span><span id="rooTkCounter">1/3</span></div>
+      <div class="roo-tkp-play" id="rooTkPlayIcon">▶</div>
+      <div class="roo-tkp-rail">
+        <div>♥<br/><span id="rooTkLikes">1.2k</span></div>
+        <div>💬<br/><span id="rooTkComs">48</span></div>
+        <div>↗</div>
+      </div>
+      <div class="roo-tkp-info">
+        <div id="rooTkClipTitle">teoría rápida de deltarune en 30s 🦌</div>
+        <div class="roo-tkp-audio" id="rooTkClipAudio">♫ BitChord — Twilight Loop</div>
+      </div>
+    </div>
+    <div class="roo-tkp-ctrl">
+      <button type="button" id="rooTkPrev" aria-label="Clip anterior">◂</button>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      <button type="button" id="rooTkNext" aria-label="Siguiente clip">▸</button>
+    </div>
+    <div class="roo-demo-note">vista previa · listo para embed oficial</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='Text7' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
 </b:section-contents><b:section-contents id='footer-1'>
   <b:widget id='HTML42' locked='false' title='' type='HTML'>
     <b:widget-settings>
@@ -26074,7 +25894,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML22' locked='false' title='' type='HTML'>
+  <b:widget id='HTML22' locked='false' title='posts_logs.dir' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<h2 class='title'>proggress</h2>
 <div class='widget-content'>
