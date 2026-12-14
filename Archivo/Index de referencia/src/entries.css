@@ -1,0 +1,53 @@
+@charset "UTF-8";
+/* ==========================================================================
+   LOST GIRL — APARTADO DE ENTRADAS (PORTAL STANDALONE DESDE Lost Girl blog.xml)
+   Monta entradas.html a pantalla completa dentro de #lgEntriesPortal.
+   ========================================================================== */
+
+/* Ocultar el contenedor hero y overlays de index.html cuando estamos en Entradas
+   para evitar duplicados con el Neko, cursor, barra de lectura, estática y Jack
+   propios de entradas.html */
+body.lg-entries-mode {
+  overflow: hidden !important;
+}
+
+body.lg-entries-mode .content,
+body.lg-entries-mode #rooHud,
+body.lg-entries-mode #scrollBarWrapper,
+body.lg-entries-mode #idleBox,
+body.lg-entries-mode #peekCreature,
+body.lg-entries-mode #rooCursorCanvas,
+body.lg-entries-mode #rooStaticCanvas,
+body.lg-entries-mode .roo-static-bands,
+body.lg-entries-mode .lg-vignette,
+body.lg-entries-mode #roo-event-neko,
+body.lg-entries-mode #rooMusicWidgetContainer,
+body.lg-entries-mode .roo-special-event {
+  display: none !important;
+}
+
+/* Contenedor principal del portal de entradas */
+#lgEntriesPortal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: 999990;
+  background: #000000;
+}
+
+body.lg-entries-mode #lgEntriesPortal {
+  display: block;
+}
+
+#lgEntriesFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000000;
+}

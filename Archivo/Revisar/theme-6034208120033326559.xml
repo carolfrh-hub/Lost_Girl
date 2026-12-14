@@ -9086,7 +9086,7 @@ head.appendChild(script);
   <b:include name='quickedit'/>
 </b:includable>
         </b:widget>
-        <b:widget id='HTML87' locked='false' title='' type='HTML'>
+        <b:widget id='HTML87' locked='false' title='multimedia.log' type='HTML'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- NÚCLEO v3: contadores globales (Abacus), ventanas colapsables y preferencias -->
 <script>
@@ -10887,7 +10887,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
         </b:widget>
-        <b:widget id='HTML53' locked='false' title='' type='HTML'>
+        <b:widget id='HTML53' locked='false' title='admin_roo.sys' type='HTML'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<style type="text/css">#rooCursorCanvas{position:fixed;inset:0;pointer-events:none;z-index:999999}</style>
 <canvas id="rooCursorCanvas"></canvas>
@@ -16227,7 +16227,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML62' locked='false' title='' type='HTML'>
+  <b:widget id='HTML62' locked='false' title='pixel_collab.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 13: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-13">
@@ -17403,7 +17403,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML44' locked='false' title='' type='HTML'>
+  <b:widget id='HTML44' locked='false' title='carta_del_dia.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 10: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-10">
@@ -17677,7 +17677,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML28' locked='false' title='' type='HTML'>
+  <b:widget id='HTML28' locked='false' title='luna_fase.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 3: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-3">
@@ -17860,7 +17860,7 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML50' locked='false' title='' type='HTML'>
+  <b:widget id='HTML50' locked='false' title='galeria_ig.img' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 12: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-12">
@@ -19761,7 +19761,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML15' locked='false' title='' type='HTML'>
+  <b:widget id='HTML15' locked='false' title='suscripcion.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 5: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-5">
@@ -20554,7 +20554,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML36' locked='false' title='' type='HTML'>
+  <b:widget id='HTML36' locked='false' title='tv_time.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 7: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-7">
@@ -20607,8 +20607,42 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML102' locked='false' title='migu_pet.dat' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
+  <div class="roo-ws-header">
+    <span>MIGU.DAT</span>
+    <span class="roo-ws-status-dot">&#9679;</span>
+  </div>
+  <div class="roo-ws-screen">
+    <ws-widget type="migu" iid="34378" embed="iframe"></ws-widget>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='Text4' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
 </b:section-contents><b:section-contents id='sidebar-right-1'>
-  <b:widget id='HTML26' locked='false' title='' type='HTML'>
+  <b:widget id='HTML26' locked='false' title='tiempo_void.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 1: IMAGEN ALEATORIA (PURO) -->
 <div class="roo-random-widget-1">
@@ -21280,7 +21314,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-<b:widget id='HTML47' locked='false' title='' type='HTML'>
+  <b:widget id='HTML47' locked='false' title='' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET INTERACTIVO: EL HOMBRE DETRÁS DEL ÁRBOL (CON APAGÓN TOTAL) -->
 <div class="man-tree-wrapper">
@@ -22467,7 +22501,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML27' locked='false' title='' type='HTML'>
+  <b:widget id='HTML27' locked='false' title='weather.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 2: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-2">
@@ -22686,7 +22720,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML'>
+  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML' version='1'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- TIENDA DEL VOID (corazones, relojes de arena y monedas) -->
 <div id="lgShop">
@@ -22947,7 +22981,7 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML34' locked='false' title='' type='HTML'>
+  <b:widget id='HTML34' locked='false' title='creditos_mich.txt' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 6: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-6">
@@ -24789,7 +24823,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML39' locked='false' title='' type='HTML'>
+  <b:widget id='HTML39' locked='false' title='pixel_paint.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 9: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-9">
@@ -25291,7 +25325,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML'>
+  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML' version='1'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LAST.FM: bunny-wasd) -->
 <div id="rooTopTracks">
@@ -25492,7 +25526,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML38' locked='false' title='' type='HTML'>
+  <b:widget id='HTML38' locked='false' title='gacha_drop.exe' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 8: IMAGEN ALEATORIA ADAPTATIVA -->
 <div class="roo-random-widget-8">
@@ -25692,6 +25726,87 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
     </style>
   </b:includable>
   </b:widget>
+  <b:widget id='HTML108' locked='false' title='instagram_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooIgPreview">
+  <div class="roo-demo-head"><span>INSTAGRAM.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-igp-top">
+      <img class="roo-igp-av" src="https://i.pinimg.com/736x/e2/e5/db/e2e5db4663364b227c2ac13fb8ad637c.jpg" alt="Instagram avatar" loading="lazy" />
+      <div class="roo-igp-meta">
+        <div class="roo-igp-handle">@chaoticca_roo</div>
+        <div class="roo-igp-stats">6 posts · feed visual</div>
+      </div>
+      <a class="roo-igp-btn" href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener noreferrer">Seguir ↗</a>
+    </div>
+    <div class="roo-igp-grid">
+      <button type="button" class="roo-igp-tile is-sel" data-cap="archivo 01 // noches de teoría y café ♡" data-likes="142"><img src="https://i.imgur.com/T6nnvhu.jpeg" alt="IG preview 1" loading="lazy" /><span class="roo-igp-ov">♥ 142</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 02 // screenshots del dark world" data-likes="98"><img src="https://i.imgur.com/Cg1WTtr.jpeg" alt="IG preview 2" loading="lazy" /><span class="roo-igp-ov">♥ 98</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 03 // pixel diary · 03:14 am" data-likes="215"><img src="https://i.imgur.com/iQvOLhx.jpeg" alt="IG preview 3" loading="lazy" /><span class="roo-igp-ov">♥ 215</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 04 // playlist de madrugada" data-likes="167"><img src="https://i.imgur.com/GD04K1U.jpeg" alt="IG preview 4" loading="lazy" /><span class="roo-igp-ov">♥ 167</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 05 // apuntes perdidos" data-likes="124"><img src="https://i.imgur.com/Z7PbRqK.jpeg" alt="IG preview 5" loading="lazy" /><span class="roo-igp-ov">♥ 124</span></button>
+      <button type="button" class="roo-igp-tile" data-cap="archivo 06 // lost_girl.exe activo" data-likes="189"><img src="https://i.imgur.com/ki0Rvr2.jpeg" alt="IG preview 6" loading="lazy" /><span class="roo-igp-ov">♥ 189</span></button>
+    </div>
+    <div class="roo-igp-cap" id="rooIgPreviewCap">♥ 142 · archivo 01 // noches de teoría y café ♡</div>
+    <div class="roo-demo-note">vista previa · conectable vía Behold / embed</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML109' locked='false' title='tiktok_demo.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-demo-win" id="rooTkPreview">
+  <div class="roo-demo-head"><span>TIKTOK.EXE</span><span class="roo-demo-pill">DEMO</span></div>
+  <div class="roo-demo-body">
+    <div class="roo-tkp-stage" id="rooTkPreviewStage">
+      <div class="roo-tkp-top"><span>@chaoticca_roo</span><span id="rooTkCounter">1/3</span></div>
+      <div class="roo-tkp-play" id="rooTkPlayIcon">▶</div>
+      <div class="roo-tkp-rail">
+        <div>♥<br/><span id="rooTkLikes">1.2k</span></div>
+        <div>💬<br/><span id="rooTkComs">48</span></div>
+        <div>↗</div>
+      </div>
+      <div class="roo-tkp-info">
+        <div id="rooTkClipTitle">teoría rápida de deltarune en 30s 🦌</div>
+        <div class="roo-tkp-audio" id="rooTkClipAudio">♫ BitChord — Twilight Loop</div>
+      </div>
+    </div>
+    <div class="roo-tkp-ctrl">
+      <button type="button" id="rooTkPrev" aria-label="Clip anterior">◂</button>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      <button type="button" id="rooTkNext" aria-label="Siguiente clip">▸</button>
+    </div>
+    <div class="roo-demo-note">vista previa · listo para embed oficial</div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='Text7' locked='false' title='──₊ ⊹₍ᐢᐢ₎ ᰔᩚ ──' type='Text'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
 </b:section-contents><b:section-contents id='footer-1'>
   <b:widget id='HTML42' locked='false' title='' type='HTML'>
     <b:widget-settings>
@@ -25779,7 +25894,7 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML22' locked='false' title='' type='HTML'>
+  <b:widget id='HTML22' locked='false' title='posts_logs.dir' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<h2 class='title'>proggress</h2>
 <div class='widget-content'>
