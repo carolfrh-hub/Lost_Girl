@@ -38,21 +38,25 @@
         var lgp = JSON.parse(localStorage.getItem('lg_prefs') || '{}') || {};
         var lgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var lgMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+        if (!lgp._v2) {
+          lgp = { _v2: 1, motion: true, flashlight: !lgMobile, crt: false, glitch: false, static: false, snow: false, bg: lgp.bg || 'cross', flashRadius: lgp.flashRadius || 150 };
+          try { localStorage.setItem('lg_prefs', JSON.stringify(lgp)); } catch (e2) {}
+        }
         var de = document.documentElement;
         de.setAttribute('data-skin', 'win');
-        de.setAttribute('data-crt', lgp.crt === false ? 'off' : 'on');
+        de.setAttribute('data-crt', lgp.crt === true ? 'on' : 'off');
         de.setAttribute('data-motion', lgp.motion === false ? 'off' : 'on');
-        de.setAttribute('data-glitch', lgp.glitch === false ? 'off' : 'on');
+        de.setAttribute('data-glitch', lgp.glitch === true ? 'on' : 'off');
         de.setAttribute('data-gore', 'off');
-        de.setAttribute('data-static', lgp.static === false ? 'off' : 'on');
-        de.setAttribute('data-snow', lgp.snow === false ? 'off' : 'on');
-        de.setAttribute('data-flashlight', (lgp.flashlight === undefined ? !lgMobile : lgp.flashlight !== false) ? 'on' : 'off');
+        de.setAttribute('data-static', lgp.static === true ? 'on' : 'off');
+        de.setAttribute('data-snow', lgp.snow === true ? 'on' : 'off');
+        de.setAttribute('data-flashlight', (lgp.flashlight === undefined ? !lgMobile : lgp.flashlight === true) ? 'on' : 'off');
         var lgR = parseInt(lgp.flashRadius, 10);
         if (!isNaN(lgR)) {
           lgR = Math.max(70, Math.min(420, lgR));
           de.style.setProperty('--lg-flash-r', lgR + 'px');
         }
-      } catch (e) { var lgMobFb = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches; document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-crt', 'on'); document.documentElement.setAttribute('data-motion', 'on'); document.documentElement.setAttribute('data-glitch', 'on'); document.documentElement.setAttribute('data-gore', 'off'); document.documentElement.setAttribute('data-static', 'on'); document.documentElement.setAttribute('data-snow', 'on'); document.documentElement.setAttribute('data-flashlight', lgMobFb ? 'off' : 'on'); }
+      } catch (e) { var lgMobFb = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches; document.documentElement.setAttribute('data-skin', 'win'); document.documentElement.setAttribute('data-crt', 'off'); document.documentElement.setAttribute('data-motion', 'on'); document.documentElement.setAttribute('data-glitch', 'off'); document.documentElement.setAttribute('data-gore', 'off'); document.documentElement.setAttribute('data-static', 'off'); document.documentElement.setAttribute('data-snow', 'off'); document.documentElement.setAttribute('data-flashlight', lgMobFb ? 'off' : 'on'); }
       window.lgIsUnlocked = function (key) {
         try {
           return true;
@@ -6763,7 +6767,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       width: 100vw !important;
       height: 100vh !important;
       pointer-events: none !important;
-      z-index: 9015 !important;
+      z-index: 2147483615 !important;
       opacity: 0.032 !important;
       mix-blend-mode: screen !important;
     }
@@ -6773,7 +6777,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       width: 100vw !important;
       height: 100vh !important;
       pointer-events: none !important;
-      z-index: 9016 !important;
+      z-index: 2147483616 !important;
       background: repeating-linear-gradient(
         0deg,
         rgba(255, 255, 255, 0.011) 0px,
@@ -6803,7 +6807,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       position: fixed !important;
       inset: 0 !important;
       pointer-events: none !important;
-      z-index: 9010 !important;
+      z-index: 2147483610 !important;
       opacity: 1;
       transition: opacity 0.22s ease;
       background: radial-gradient(
@@ -7160,14 +7164,19 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
 .lg-ws-rating-wrap,
 ws-widget[type="reactions"] {
   position: relative !important;
-  z-index: 9500 !important;
+  z-index: 50 !important;
   overflow: visible !important;
   pointer-events: auto !important;
 }
 .post-outer:hover,
 .post-outer:focus-within {
   position: relative !important;
-  z-index: 9500 !important;
+  z-index: 50 !important;
+}
+#HTML123, #lg-shop-invite-popup, #lgShop {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
     /* ==========================================================================
@@ -9255,7 +9264,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lgMob=window.matchMedia&&window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  function val(p,k){ if(k==='flashlight') return p.flashlight===undefined?!lgMob:p.flashlight!==false; return p[k]!==false; }
+  function val(p,k){ if(k==='motion') return p.motion!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMob:p.flashlight===true; return p[k]===true; }
   function applyPrefs(){
     var p=prefs();
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
@@ -15515,7 +15524,8 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   var de=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lgMobCp = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  function val(k){ if(k==='flashlight') return p.flashlight===undefined?!lgMobCp:p.flashlight!==false; return p[k]!==false; }
+  function val(k){ if(k==='motion') return p.motion!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMobCp:p.flashlight===true; return p[k]===true; }
+  ['HTML123','lg-shop-invite-popup'].forEach(function(id){ var el=document.getElementById(id); if(el&&el.parentNode) el.parentNode.removeChild(el); });
   function apply(){
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val('crt')?'on':'off');
     de.setAttribute('data-motion',val('motion')?'on':'off'); de.setAttribute('data-glitch',val('glitch')?'on':'off'); de.setAttribute('data-gore','off');
@@ -22196,7 +22206,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </b:widget>
 <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML'>
 <b:widget-settings>
-<b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LAST.FM: bunny-wasd) -->
+<b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LISTENBRAINZ: bunny_wasd) -->
 <style>
 #rooTopTracks{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);text-align:left;font-size:10px;}
 .roo-tt-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;margin-bottom:6px;border-bottom:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.35);font-size:9px;color:var(--lg-muted,#cacaca);}
@@ -22214,20 +22224,21 @@ document.addEventListener('DOMContentLoaded', () => {
 </style>
 <div id="rooTopTracks">
   <div class="roo-tt-head">
-    <span id="rooTopTracksPeriod">// últimos 7 días</span>
-    <b>@bunny-wasd</b>
+    <span id="rooTopTracksPeriod">// top 5 semanal</span>
+    <b>@bunny_wasd</b>
   </div>
   <div class="roo-tt-list" id="rooTopTracksList">
-    <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">cargando top 5 de last.fm...</div>
+    <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">cargando top 5 de listenbrainz...</div>
   </div>
   <div class="roo-tt-foot">
-    <a href="https://www.last.fm/user/bunny-wasd/library/tracks?date_preset=LAST_7_DAYS" target="_blank" rel="noopener noreferrer">ver en last.fm ↗</a>
+    <a href="https://listenbrainz.org/user/bunny_wasd/" target="_blank" rel="noopener noreferrer">ver en listenbrainz ↗</a>
   </div>
 </div>
 <script>
 (function(){
-  var USER = 'bunny-wasd';
-  var CACHE_KEY = 'lg_top_tracks_bunny_v4';
+  var LB_USER = 'bunny_wasd';
+  var LFM_USER = 'bunny-wasd';
+  var CACHE_KEY = 'lg_top_tracks_lb_v1';
   var listEl = document.getElementById('rooTopTracksList');
   var periodEl = document.getElementById('rooTopTracksPeriod');
   if (!listEl) return;
@@ -22238,7 +22249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tracks || !tracks.length) {
       var empty = document.createElement('div');
       empty.style.cssText = 'color:var(--lg-muted,#cacaca);font-size:9.5px';
-      empty.textContent = 'sin datos recientes en last.fm';
+      empty.textContent = 'sincronizando escuchas...';
       listEl.appendChild(empty);
       return;
     }
@@ -22246,7 +22257,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var tr = tracks[i];
       var a = document.createElement('a');
       a.className = 'roo-tt-row';
-      a.href = tr.url || ('https://www.last.fm/user/' + encodeURIComponent(USER));
+      a.href = tr.url || ('https://listenbrainz.org/user/' + encodeURIComponent(LB_USER) + '/');
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       var rk = document.createElement('span');
@@ -22274,68 +22285,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function parseLastFmHtml(html) {
-    var doc = new DOMParser().parseFromString(html, 'text/html');
-    var rows = doc.querySelectorAll('tr.chartlist-row');
-    var out = [];
-    for (var i = 0; i < rows.length && out.length < 5; i++) {
-      var r = rows[i];
-      var nameA = r.querySelector('.chartlist-name a');
-      var artA = r.querySelector('.chartlist-artist a');
-      var barEl = r.querySelector('.chartlist-count-bar-value');
-      if (!nameA) continue;
-      var href = nameA.getAttribute('href') || '';
-      var plays = barEl ? (barEl.textContent.match(/\d+/) || [''])[0] : '';
-      out.push({
-        name: nameA.textContent.trim(),
-        artist: artA ? artA.textContent.trim() : '',
-        plays: plays,
-        url: href.indexOf('http') === 0 ? href : ('https://www.last.fm' + href)
+  function trackUrl(name, artist, mbid) {
+    if (mbid) return 'https://musicbrainz.org/recording/' + encodeURIComponent(mbid);
+    return 'https://www.last.fm/search?q=' + encodeURIComponent((artist ? artist + ' ' : '') + (name || ''));
+  }
+
+  function fetchStats(range, label) {
+    var u = 'https://api.listenbrainz.org/1/stats/user/' + encodeURIComponent(LB_USER) + '/recordings?range=' + range + '&count=5';
+    return fetch(u).then(function(r) {
+      if (r.status === 204 || !r.ok) throw new Error('no-stats');
+      return r.json();
+    }).then(function(d) {
+      var recs = d && d.payload && d.payload.recordings;
+      if (!recs || !recs.length) throw new Error('empty');
+      return {
+        label: label,
+        tracks: recs.slice(0, 5).map(function(x) {
+          return {
+            name: x.track_name || 'Track',
+            artist: x.artist_name || '',
+            plays: x.listen_count || '',
+            url: trackUrl(x.track_name, x.artist_name, x.recording_mbid)
+          };
+        })
+      };
+    });
+  }
+
+  function fetchFromRecentListens() {
+    var u = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(LB_USER) + '/listens?count=100';
+    return fetch(u).then(function(r) {
+      if (!r.ok) throw new Error('http');
+      return r.json();
+    }).then(function(d) {
+      var listens = d && d.payload && d.payload.listens;
+      if (!listens || !listens.length) throw new Error('empty');
+      var map = {};
+      listens.forEach(function(item) {
+        var m = item && item.track_metadata;
+        if (!m || !m.track_name) return;
+        var key = (m.artist_name || '').toLowerCase() + '||' + m.track_name.toLowerCase();
+        if (!map[key]) {
+          map[key] = {
+            name: m.track_name,
+            artist: m.artist_name || '',
+            plays: 0,
+            url: trackUrl(m.track_name, m.artist_name, m.mbid_mapping && m.mbid_mapping.recording_mbid)
+          };
+        }
+        map[key].plays += 1;
       });
-    }
-    return out;
+      var arr = Object.keys(map).map(function(k){ return map[k]; });
+      arr.sort(function(a, b){ return b.plays - a.plays; });
+      if (!arr.length) throw new Error('empty');
+      return { label: '// top 5 reciente', tracks: arr.slice(0, 5) };
+    });
   }
 
   try {
     var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (c && c.tracks && c.tracks.length && (Date.now() - c.ts) < 1800000) {
-      renderTracks(c.tracks, c.label || '// últimos 7 días');
+    if (c && c.tracks && c.tracks.length && (Date.now() - c.ts) < 900000) {
+      renderTracks(c.tracks, c.label || '// top 5 semanal');
     }
   } catch (e) {}
 
-  var target7 = 'https://www.last.fm/user/' + encodeURIComponent(USER) + '/library/tracks?date_preset=LAST_7_DAYS';
-  var targetAll = 'https://www.last.fm/user/' + encodeURIComponent(USER) + '/library/tracks?date_preset=ALL';
-  var proxies = [
-    function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
-    function(u){ return 'https://corsproxy.io/?' + encodeURIComponent(u); }
-  ];
-
-  function tryFetch(url, label) {
-    var p = Promise.reject();
-    proxies.forEach(function(mk) {
-      p = p.catch(function() {
-        return fetch(mk(url)).then(function(r) {
-          if (!r.ok) throw new Error('http');
-          return r.text();
-        }).then(function(html) {
-          var tracks = parseLastFmHtml(html);
-          if (!tracks.length) throw new Error('empty');
-          return { tracks: tracks, label: label };
-        });
-      });
-    });
-    return p;
-  }
-
-  tryFetch(target7, '// últimos 7 días')
-    .catch(function() { return tryFetch(targetAll, '// más escuchadas'); })
+  fetchStats('week', '// últimos 7 días')
+    .catch(function(){ return fetchStats('all_time', '// más escuchadas'); })
+    .catch(function(){ return fetchFromRecentListens(); })
     .then(function(res) {
       renderTracks(res.tracks, res.label);
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), tracks: res.tracks, label: res.label })); } catch (e) {}
     })
     .catch(function() {
-      fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(USER) + '/latest-song')
-        .then(function(r) { return r.json(); })
+      fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(LFM_USER) + '/latest-song')
+        .then(function(r){ return r.json(); })
         .then(function(d) {
           if (d && d.track && d.track.name) {
             renderTracks([{
@@ -22344,10 +22367,10 @@ document.addEventListener('DOMContentLoaded', () => {
               url: d.track.url || ''
             }], '// última escuchada');
           } else {
-            renderTracks([], '// últimos 7 días');
+            renderTracks([], '// sincronizando');
           }
         })
-        .catch(function() { renderTracks([], '// señal perdida'); });
+        .catch(function(){ renderTracks([], '// señal perdida'); });
     });
 })();
 </script>]]></b:widget-setting>
