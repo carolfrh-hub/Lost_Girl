@@ -7345,6 +7345,17 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       text-decoration: line-through !important;
     }
 
+    /* Asegurar que steam_status.exe (#HTML101) muestre todos los juegos sin recortar */
+    #HTML101 > .widget-content,
+    #HTML101 .roo-ws-widget,
+    #HTML101 .roo-ws-screen,
+    #HTML101 ws-widget,
+    #HTML101 ws-widget iframe {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
     /* Widget top_tracks.sys (#HTML114) */
     #rooTopTracks {
       font-family: var(--lg-font) !important;
@@ -13504,18 +13515,17 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 
       // Orden exacto pedido:
       // 1) sobre_mi.txt (#HTML7 - ya es el host)
-      // 2) discord.exe (#HTML90)
-      // 3) galeria_ig.img (#HTML10)
-      // 4) currently.exe (#HTML105)
-      // 5) admin_roo.sys (#HTML49)
-      // 6) feed_diario.log (#HTML12)
-      // 7) mood_actual.exe (#HTML55)
+      // 2) admin_roo.sys (#HTML49)
+      // 3) feed_diario.log (#HTML12)
+      // 4) mood_actual.exe (#HTML55)
+      // 5) discord.exe (#HTML90)
+      // 6) galeria_ig.img (#HTML10)
       var order = [
-        { id: 'HTML90', label: 'discord.exe' },
-        { id: 'HTML10', label: 'galeria_ig.img' },
         { id: 'HTML49', label: 'admin_roo.sys' },
         { id: 'HTML12', label: 'feed_diario.log' },
-        { id: 'HTML55', label: 'mood_actual.exe' }
+        { id: 'HTML55', label: 'mood_actual.exe' },
+        { id: 'HTML90', label: 'discord.exe' },
+        { id: 'HTML10', label: 'galeria_ig.img' }
       ];
 
       order.forEach(function (item) {
@@ -16398,6 +16408,66 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   window.addEventListener('lg:statschange', render);
   setInterval(render, 8000);
 })();
+</script>
+<style>
+#lg-shop-invite-popup{position:fixed;bottom:52px;right:20px;width:270px;background:#0a0a0a;border:2px solid #fff;box-shadow:4px 4px 0 #000,0 0 18px rgba(0,0,0,.85);z-index:99990;display:none;font-family:monospace;color:#fff;}
+#lg-shop-invite-bar{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;border-bottom:1px solid #fff;padding:4px 8px;cursor:move;user-select:none;font-size:11px;font-weight:bold;}
+#lg-shop-invite-close{background:#000;color:#fff;border:1px solid #fff;cursor:pointer;font-size:10px;line-height:1;padding:1px 5px;}
+#lg-shop-invite-body{padding:10px;font-size:11px;line-height:1.45;text-align:center;}
+#lg-shop-invite-go{margin-top:8px;background:#fff;color:#000;border:1px solid #fff;padding:5px 10px;font-family:monospace;font-size:11px;font-weight:bold;cursor:pointer;width:100%;}
+#lg-shop-invite-go:hover{background:#ff4d6d;color:#fff;border-color:#ff4d6d;}
+</style>
+<div id='lg-shop-invite-popup'>
+  <div id='lg-shop-invite-bar'>
+    <span>tienda_promo.exe</span>
+    <button type='button' id='lg-shop-invite-close'>x</button>
+  </div>
+  <div id='lg-shop-invite-body'>
+    <div>&#9829; &#161;Pasa por <b>tienda.exe</b>!</div>
+    <div style='opacity:.85;margin-top:4px;'>Canjea tus corazones, relojes y monedas por temas, filtros y secretos.</div>
+    <button type='button' id='lg-shop-invite-go'>Ir a la tienda &rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('lg-shop-invite-popup');
+  var bar=document.getElementById('lg-shop-invite-bar');
+  var cls=document.getElementById('lg-shop-invite-close');
+  var go=document.getElementById('lg-shop-invite-go');
+  if(!pop||!bar)return;
+  if(!sessionStorage.getItem('lg_shop_invite_seen')){
+    setTimeout(function(){pop.style.display='block';},5500);
+  }
+  cls.addEventListener('click',function(){
+    pop.style.display='none';
+    sessionStorage.setItem('lg_shop_invite_seen','1');
+  });
+  go.addEventListener('click',function(){
+    pop.style.display='none';
+    sessionStorage.setItem('lg_shop_invite_seen','1');
+    var target=document.getElementById('HTML123');
+    if(target){target.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  var dx=0,dy=0,drag=false;
+  function startDrag(cx,cy){
+    drag=true;
+    var r=pop.getBoundingClientRect();
+    pop.style.right='auto';pop.style.bottom='auto';
+    pop.style.left=r.left+'px';pop.style.top=r.top+'px';
+    dx=cx-r.left;dy=cy-r.top;
+  }
+  function moveDrag(cx,cy){
+    if(!drag)return;
+    pop.style.left=(cx-dx)+'px';
+    pop.style.top=(cy-dy)+'px';
+  }
+  bar.addEventListener('mousedown',function(e){if(e.target===cls)return;startDrag(e.clientX,e.clientY);});
+  document.addEventListener('mousemove',function(e){moveDrag(e.clientX,e.clientY);});
+  document.addEventListener('mouseup',function(){drag=false;});
+  bar.addEventListener('touchstart',function(e){if(e.target===cls)return;var t=e.touches[0];startDrag(t.clientX,t.clientY);},{passive:true});
+  document.addEventListener('touchmove',function(e){if(!drag)return;var t=e.touches[0];moveDrag(t.clientX,t.clientY);},{passive:true});
+  document.addEventListener('touchend',function(){drag=false;});
+})();
 </script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
@@ -16406,6 +16476,46 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+<b:widget id='HTML124' locked='false' title='ruta_bus.sys' type='HTML' version='1'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<style>
+.lg-bus-sign{background:#050505;border:2px solid #333;padding:8px 10px;cursor:pointer;user-select:none;text-align:center;box-shadow:inset 0 0 12px rgba(0,0,0,.9);transition:border-color .2s;}
+.lg-bus-sign:hover{border-color:#ffb000;}
+.lg-bus-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1px;color:#888;border-bottom:1px dashed #2a2a2a;padding-bottom:4px;margin-bottom:6px;font-family:monospace;}
+.lg-bus-badge{background:#ffb000;color:#000;font-weight:bold;padding:1px 5px;font-size:9px;}
+.lg-bus-display{font-family:monospace;font-size:15px;font-weight:bold;letter-spacing:1.2px;color:#ffb000;text-shadow:0 0 8px rgba(255,176,0,.75);min-height:22px;line-height:22px;text-transform:uppercase;}
+.lg-bus-hint{font-size:9px;color:#666;margin-top:5px;font-family:monospace;}
+</style>
+<div class='lg-bus-sign' id='lg-bus-sign' title='Click para cambiar ruta'>
+  <div class='lg-bus-top'>
+    <span class='lg-bus-badge'>RUTA</span>
+    <span id='lg-bus-idx'>1 / 7</span>
+  </div>
+  <div class='lg-bus-display' id='lg-bus-text'>Green Indians</div>
+  <div class='lg-bus-hint'>[ click para cambiar destino ]</div>
+</div>
+<script>
+(function(){
+  var routes=['Green Indians','Goodsee','The Walker','The jew','San Felipe de Jesus','Nezahualcóyotl','La pradera'];
+  var idx=0;
+  var box=document.getElementById('lg-bus-sign');
+  var txt=document.getElementById('lg-bus-text');
+  var num=document.getElementById('lg-bus-idx');
+  if(!box||!txt||!num)return;
+  box.addEventListener('click',function(){
+    idx=(idx+1)%routes.length;
+    txt.textContent=routes[idx];
+    num.textContent=(idx+1)+' / '+routes.length;
+  });
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+<b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+<div class='widget-content'><data:content/></div>
+<b:include name='quickedit'/>
+</b:includable>
+</b:widget>
   <b:widget id='HTML27' locked='false' title='imagen2' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 2: IMAGEN ALEATORIA ADAPTATIVA -->
@@ -20143,174 +20253,6 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML10' locked='false' title='galeria_ig.img' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: IG_FEED.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
-<div class="roo-cyber-window">
-  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
-  <div class="ig-sys-header">
-    <span class="ig-sys-title-text">IG_FEED.SYS</span>
-    <span class="ig-sys-status-dot">●</span>
-  </div>
-  <!-- Cuerpo -->
-  <div class="roo-cyber-content">
-    <a href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener" style="text-decoration: none;">
-      <div class="roo-user-info">
-        
-        <span class="roo-username">@chaoticca_roo</span>
-      </div>
-    </a>
-    <div class="roo-cyber-grid" id="rooGalleryGrid"></div>
-  </div>
-</div>
-<!-- MODAL VISOR DE IMAGEN A TAMAÑO COMPLETO -->
-<div id="rooImageModal" class="roo-modal-overlay">
-  <div class="roo-modal-content">
-    <img id="rooModalImg" src="" alt="Expanded Post" loading="lazy" />
-  </div>
-</div>
-<style type="text/css">.roo-cyber-window{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);font-family:var(--lg-font);margin:20px auto;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden;user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-cyber-window:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-cyber-window:hover .ig-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.ig-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.ig-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:igBlink 1.5s infinite alternate}@keyframes igBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-cyber-content{padding:10px;background:#000000;position:relative;overflow:hidden}.roo-cyber-content::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-user-info{display:flex;align-items:center;margin-bottom:8px;color:#ffffff;padding:4px;border-radius:var(--lg-radius-md);position:relative;z-index:6;transition:background 0.2s ease}.roo-user-info:hover{background:rgba(var(--lg-bright-rgb),0.15)}.roo-avatar{width:28px;height:28px;border:1px solid var(--lg-accent);border-radius:50%;object-fit:cover;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-cyber-window:hover .roo-avatar{border-color:var(--lg-bright);box-shadow:0 0 6px var(--lg-bright)}.roo-username{margin-left:8px;font-weight:bold;font-size:10px;color:#d5d5d5;transition:color 0.3s ease,text-shadow 0.3s ease}.roo-user-info:hover .roo-username{color:#ffffff;text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.8)}.roo-cyber-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative;z-index:6}.roo-cyber-grid img{width:100%;height:50px;object-fit:cover;border:1px solid rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-sm);display:block;cursor:pointer;transition:transform 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease}.roo-cyber-grid img:hover{transform:scale(1.08);border-color:var(--lg-bright);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8);z-index:10;position:relative}.roo-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99999999;justify-content:center;align-items:center;cursor:pointer;backdrop-filter:blur(4px)}.roo-modal-content{max-width:90vw;max-height:90vh;display:flex;justify-content:center;align-items:center;padding:10px;background:var(--lg-surface-alt);border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);box-shadow:0 0 25px rgba(var(--lg-bright-rgb),0.7);animation:rooModalPop 0.25s cubic-bezier(0.175,0.885,0.32,1.275) forwards}.roo-modal-content img{max-width:85vw;max-height:85vh;object-fit:contain;display:block;border-radius:var(--lg-radius-sm)}@keyframes rooModalPop{0%{transform:scale(0.8);opacity:0}100%{transform:scale(1);opacity:1}}</style>
-<script>
-(function() {
-  const images = [
-    "https://i.imgur.com/T6nnvhu.jpeg", "https://i.imgur.com/Cg1WTtr.jpeg",
-    "https://i.imgur.com/iQvOLhx.jpeg", "https://i.imgur.com/GD04K1U.jpeg", "https://i.imgur.com/Z7PbRqK.jpeg",
-    "https://i.imgur.com/ki0Rvr2.jpeg", "https://i.imgur.com/Pxo9Web.jpeg", "https://i.imgur.com/opRtD59.jpeg",
-    "https://i.imgur.com/zTG6h8c.jpeg", "https://i.imgur.com/Tzk4aQT.jpeg", "https://i.imgur.com/FPYHK2W.jpeg",
-    "https://i.imgur.com/NwtlpjE.jpeg", "https://i.imgur.com/VRkUneg.jpeg", "https://i.imgur.com/Tuu0BDz.jpeg",
-    "https://i.imgur.com/WhyXkUH.jpeg", "https://i.imgur.com/BKdF1p4.jpeg", "https://i.imgur.com/4nnrDWE.jpeg",
-    "https://i.imgur.com/sdMhiWP.jpeg", "https://i.imgur.com/8Xj1G04.jpeg", "https://i.imgur.com/gfjz60w.jpeg",
-    "https://i.imgur.com/OZGkTDK.jpeg", "https://i.imgur.com/yBV6Dmy.jpeg", "https://i.imgur.com/z5XflZL.png",
-    "https://i.imgur.com/At3fm4k.png", "https://i.imgur.com/ZtA0x9s.jpeg", "https://i.imgur.com/oJYzVSk.jpeg",
-    "https://i.imgur.com/BC1OSHv.jpeg", "https://i.imgur.com/1U24LZN.jpeg", "https://i.imgur.com/3UCsI7i.jpeg",
-    "https://i.imgur.com/rlnhGTj.jpeg", "https://i.imgur.com/32xPaZr.jpeg", "https://i.imgur.com/gbGr8J5.jpeg",
-    "https://i.imgur.com/mF4xQp4.jpeg", "https://i.imgur.com/KHqM8Wx.jpeg", "https://i.imgur.com/bR8C0Zm.jpeg",
-    "https://i.imgur.com/DPDgV0g.jpeg", "https://i.imgur.com/QR5Ve0E.jpeg", "https://i.imgur.com/nciGVAZ.jpeg",
-    "https://i.imgur.com/l01eYsW.jpeg", "https://i.imgur.com/jDi0br5.jpeg", "https://i.imgur.com/wrZnacw.jpeg",
-    "https://i.imgur.com/Z5qWCy9.jpeg", "https://i.imgur.com/X0VRvSA.jpeg", "https://i.imgur.com/s5dqcre.jpeg",
-    "https://i.imgur.com/Cy1cbT2.jpeg", "https://i.imgur.com/KCobRKC.jpeg", "https://i.imgur.com/RVHhfV0.jpeg",
-    "https://i.imgur.com/rjrauZo.jpeg", "https://i.imgur.com/wZlGXz1.jpeg", "https://i.imgur.com/BRK2xkG.jpeg",
-    "https://i.imgur.com/6uYJ4fD.jpeg", "https://i.imgur.com/QMyV41J.jpeg", "https://i.imgur.com/U1hz6z1.jpeg",
-    "https://i.imgur.com/go3m2jC.jpeg", "https://i.imgur.com/E0mjzWO.jpeg", "https://i.imgur.com/xYgAdbx.jpeg",
-    "https://i.imgur.com/0krUyJO.jpeg", "https://i.imgur.com/OEaPw6e.jpeg", "https://i.imgur.com/3bRnPZ9.jpeg",
-    "https://i.imgur.com/EiRTS5e.jpeg", "https://i.imgur.com/zGGYSEY.jpeg", "https://i.imgur.com/QylzkSE.jpeg",
-    "https://i.imgur.com/I2vGNmI.jpeg"
-  ];
-
-  const grid = document.getElementById('rooGalleryGrid');
-  const modal = document.getElementById('rooImageModal');
-  const modalImg = document.getElementById('rooModalImg');
-
-  if (grid && modal && modalImg) {
-    const randomImages = images.sort(() => 0.5 - Math.random()).slice(0, 9);
-
-    randomImages.forEach(src => {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = "Instagram Post";
-
-      img.addEventListener('click', function(e) {
-        e.stopPropagation();
-        modalImg.src = src;
-        modal.style.display = 'flex';
-      });
-
-      grid.appendChild(img);
-    });
-
-    modal.addEventListener('click', function() {
-      modal.style.display = 'none';
-      modalImg.src = '';
-    });
-  }
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML90' locked='false' title='discord.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- discord.exe: tu perfil y estado de Discord en vivo (usa Lanyard, gratuito) -->
-<div class="lgw" id="lgDc">
-  <div class="lgw-inset" style="display:flex;gap:8px;align-items:center">
-    <div style="position:relative;flex:none;width:48px;height:48px">
-      <img id="lgDcAv" alt="Avatar de Discord" width="48" height="48" style="display:block;width:48px;height:48px;border:1px solid var(--lg-accent);image-rendering:pixelated;background:var(--lg-surface-alt)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/>
-      <span id="lgDcDot" title="offline" style="position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border:2px solid var(--lg-bg);background:#747f8d"></span>
-    </div>
-    <div style="min-width:0">
-      <div id="lgDcName" style="font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">discord</div>
-      <div id="lgDcUser" class="lgw-muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
-      <div id="lgDcSt" class="lgw-muted">cargando…</div>
-    </div>
-  </div>
-  <div class="lgw-inset" id="lgDcAct" style="margin-top:6px;display:none"></div>
-  <a id="lgDcLink" class="lgw-muted" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;text-align:center" href="https://discord.com">ver perfil ↗</a>
-</div>
-<script>
-(function(){
-  /* ====== CONFIGURACIÓN ======
-     1) Pon aquí tu ID de usuario de Discord (modo desarrollador → clic derecho en tu perfil → Copiar ID).
-     2) Entra una vez al servidor de Lanyard (discord.gg/lanyard) para que tu estado sea público. */
-  var DISCORD_ID='937882267039186986';
-  var box=document.getElementById('lgDc'); if(!box) return;
-  var $=function(i){return document.getElementById(i);};
-  var COL={online:'#3ba55d',idle:'#faa81a',dnd:'#ed4245',offline:'#747f8d'};
-  var TXT={online:'en línea',idle:'ausente',dnd:'no molestar',offline:'desconectado'};
-  function note(t){ $('lgDcSt').textContent=t; }
-  if(!/^\d{15,22}$/.test(DISCORD_ID)){ $('lgDcName').textContent='discord'; note('sin configurar: falta tu ID (edita este widget)'); return; }
-  $('lgDcLink').href='https://discord.com/users/'+DISCORD_ID;
-  function paint(d){
-    var u=d.discord_user||{}, st=d.discord_status||'offline';
-    $('lgDcName').textContent=u.global_name||u.display_name||u.username||'usuario';
-    $('lgDcUser').textContent=u.username?('@'+u.username):'';
-    if(u.avatar) $('lgDcAv').src='https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+'.png?size=96';
-    $('lgDcDot').style.background=COL[st]||COL.offline; $('lgDcDot').title=TXT[st]||st;
-    note(TXT[st]||st);
-    var acts=d.activities||[], custom=null, game=null, listen=null;
-    acts.forEach(function(a){
-      if(a.type===4) custom=a;
-      else if(a.type===2&&!listen) listen=a;
-      else if(a.type===0&&!game) game=a;
-    });
-    var lines=[];
-    if(listen){ lines.push('♪ '+(listen.details||listen.name)+(listen.state?(' — '+listen.state):'')); }
-    else if(d.listening_to_spotify&&d.spotify){ lines.push('♪ '+d.spotify.song+' — '+d.spotify.artist); }
-    if(game){ lines.push('▶ '+game.name+(game.details?(' · '+game.details):'')); }
-    if(!lines.length&&custom&&(custom.state||custom.emoji)){ lines.push(((custom.emoji&&custom.emoji.name)?custom.emoji.name+' ':'')+(custom.state||'')); }
-    var act=$('lgDcAct'); if(lines.length){ act.style.display='block'; act.textContent=lines.join('  |  '); } else { act.style.display='none'; }
-  }
-  function load(){
-    if(document.hidden) return;
-    fetch('https://api.lanyard.rest/v1/users/'+DISCORD_ID).then(function(r){return r.json();}).then(function(j){
-      if(j&&j.success&&j.data) paint(j.data); else note('únete al servidor de Lanyard para activar tu estado');
-    }).catch(function(){ note('no se pudo cargar el estado'); });
-  }
-  load(); setInterval(load,60000);
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='HTML49' locked='false' title='admin_roo.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: PERFIL ADMINISTRADOR (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -20324,15 +20266,10 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="roo-admin-screen">
     <div class="roo-admin-status-text">● activo</div>
     <div class="roo-admin-info-box">
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> stalking</p>
+      <p class="roo-admin-item"><span class="roo-bullet">▸</span> zona de stalking</p>
       <p class="roo-admin-item">(2006) she/her</p>
       <p class="roo-admin-item">spa/eng</p>
       <p class="roo-admin-item">cannibal blogger & theorist</p>
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> escuchando: Meet me on the dance floor</p>
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> jugando: Petit Planet</p>
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> leyendo: Nada aún</p>
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> viendo: My hero academia</p>
-      <p class="roo-admin-item"><span class="roo-bullet">▸</span> obsesión: Editar el blog</p>
     </div>
     <div class="roo-admin-time-box" id="rooAdminTimeBox">
       <div class="roo-admin-time-head">
@@ -20625,6 +20562,174 @@ document.addEventListener('DOMContentLoaded', () => {
     moodExeCurrentSlide = (moodExeCurrentSlide + 1) % moodExeSlides.length;
     moodExeShowSlide(moodExeCurrentSlide);
   }, 3000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML90' locked='false' title='discord.exe' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- discord.exe: tu perfil y estado de Discord en vivo (usa Lanyard, gratuito) -->
+<div class="lgw" id="lgDc">
+  <div class="lgw-inset" style="display:flex;gap:8px;align-items:center">
+    <div style="position:relative;flex:none;width:48px;height:48px">
+      <img id="lgDcAv" alt="Avatar de Discord" width="48" height="48" style="display:block;width:48px;height:48px;border:1px solid var(--lg-accent);image-rendering:pixelated;background:var(--lg-surface-alt)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/>
+      <span id="lgDcDot" title="offline" style="position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border:2px solid var(--lg-bg);background:#747f8d"></span>
+    </div>
+    <div style="min-width:0">
+      <div id="lgDcName" style="font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">discord</div>
+      <div id="lgDcUser" class="lgw-muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+      <div id="lgDcSt" class="lgw-muted">cargando…</div>
+    </div>
+  </div>
+  <div class="lgw-inset" id="lgDcAct" style="margin-top:6px;display:none"></div>
+  <a id="lgDcLink" class="lgw-muted" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;text-align:center" href="https://discord.com">ver perfil ↗</a>
+</div>
+<script>
+(function(){
+  /* ====== CONFIGURACIÓN ======
+     1) Pon aquí tu ID de usuario de Discord (modo desarrollador → clic derecho en tu perfil → Copiar ID).
+     2) Entra una vez al servidor de Lanyard (discord.gg/lanyard) para que tu estado sea público. */
+  var DISCORD_ID='937882267039186986';
+  var box=document.getElementById('lgDc'); if(!box) return;
+  var $=function(i){return document.getElementById(i);};
+  var COL={online:'#3ba55d',idle:'#faa81a',dnd:'#ed4245',offline:'#747f8d'};
+  var TXT={online:'en línea',idle:'ausente',dnd:'no molestar',offline:'desconectado'};
+  function note(t){ $('lgDcSt').textContent=t; }
+  if(!/^\d{15,22}$/.test(DISCORD_ID)){ $('lgDcName').textContent='discord'; note('sin configurar: falta tu ID (edita este widget)'); return; }
+  $('lgDcLink').href='https://discord.com/users/'+DISCORD_ID;
+  function paint(d){
+    var u=d.discord_user||{}, st=d.discord_status||'offline';
+    $('lgDcName').textContent=u.global_name||u.display_name||u.username||'usuario';
+    $('lgDcUser').textContent=u.username?('@'+u.username):'';
+    if(u.avatar) $('lgDcAv').src='https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+'.png?size=96';
+    $('lgDcDot').style.background=COL[st]||COL.offline; $('lgDcDot').title=TXT[st]||st;
+    note(TXT[st]||st);
+    var acts=d.activities||[], custom=null, game=null, listen=null;
+    acts.forEach(function(a){
+      if(a.type===4) custom=a;
+      else if(a.type===2&&!listen) listen=a;
+      else if(a.type===0&&!game) game=a;
+    });
+    var lines=[];
+    if(listen){ lines.push('♪ '+(listen.details||listen.name)+(listen.state?(' — '+listen.state):'')); }
+    else if(d.listening_to_spotify&&d.spotify){ lines.push('♪ '+d.spotify.song+' — '+d.spotify.artist); }
+    if(game){ lines.push('▶ '+game.name+(game.details?(' · '+game.details):'')); }
+    if(!lines.length&&custom&&(custom.state||custom.emoji)){ lines.push(((custom.emoji&&custom.emoji.name)?custom.emoji.name+' ':'')+(custom.state||'')); }
+    var act=$('lgDcAct'); if(lines.length){ act.style.display='block'; act.textContent=lines.join('  |  '); } else { act.style.display='none'; }
+  }
+  function load(){
+    if(document.hidden) return;
+    fetch('https://api.lanyard.rest/v1/users/'+DISCORD_ID).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.success&&j.data) paint(j.data); else note('únete al servidor de Lanyard para activar tu estado');
+    }).catch(function(){ note('no se pudo cargar el estado'); });
+  }
+  load(); setInterval(load,60000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML10' locked='false' title='galeria_ig.img' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: IG_FEED.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
+<div class="roo-cyber-window">
+  <!-- Cabecera superior centrada con título en gris leve y línea punteada muy leve -->
+  <div class="ig-sys-header">
+    <span class="ig-sys-title-text">IG_FEED.SYS</span>
+    <span class="ig-sys-status-dot">●</span>
+  </div>
+  <!-- Cuerpo -->
+  <div class="roo-cyber-content">
+    <a href="https://www.instagram.com/chaoticca_roo/" target="_blank" rel="noopener" style="text-decoration: none;">
+      <div class="roo-user-info">
+        
+        <span class="roo-username">@chaoticca_roo</span>
+      </div>
+    </a>
+    <div class="roo-cyber-grid" id="rooGalleryGrid"></div>
+  </div>
+</div>
+<!-- MODAL VISOR DE IMAGEN A TAMAÑO COMPLETO -->
+<div id="rooImageModal" class="roo-modal-overlay">
+  <div class="roo-modal-content">
+    <img id="rooModalImg" src="" alt="Expanded Post" loading="lazy" />
+  </div>
+</div>
+<style type="text/css">.roo-cyber-window{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);font-family:var(--lg-font);margin:20px auto;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);overflow:hidden;user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-cyber-window:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-cyber-window:hover .ig-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.ig-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.ig-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:igBlink 1.5s infinite alternate}@keyframes igBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-cyber-content{padding:10px;background:#000000;position:relative;overflow:hidden}.roo-cyber-content::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}.roo-user-info{display:flex;align-items:center;margin-bottom:8px;color:#ffffff;padding:4px;border-radius:var(--lg-radius-md);position:relative;z-index:6;transition:background 0.2s ease}.roo-user-info:hover{background:rgba(var(--lg-bright-rgb),0.15)}.roo-avatar{width:28px;height:28px;border:1px solid var(--lg-accent);border-radius:50%;object-fit:cover;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-cyber-window:hover .roo-avatar{border-color:var(--lg-bright);box-shadow:0 0 6px var(--lg-bright)}.roo-username{margin-left:8px;font-weight:bold;font-size:10px;color:#d5d5d5;transition:color 0.3s ease,text-shadow 0.3s ease}.roo-user-info:hover .roo-username{color:#ffffff;text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.8)}.roo-cyber-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative;z-index:6}.roo-cyber-grid img{width:100%;height:50px;object-fit:cover;border:1px solid rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-sm);display:block;cursor:pointer;transition:transform 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease}.roo-cyber-grid img:hover{transform:scale(1.08);border-color:var(--lg-bright);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8);z-index:10;position:relative}.roo-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99999999;justify-content:center;align-items:center;cursor:pointer;backdrop-filter:blur(4px)}.roo-modal-content{max-width:90vw;max-height:90vh;display:flex;justify-content:center;align-items:center;padding:10px;background:var(--lg-surface-alt);border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);box-shadow:0 0 25px rgba(var(--lg-bright-rgb),0.7);animation:rooModalPop 0.25s cubic-bezier(0.175,0.885,0.32,1.275) forwards}.roo-modal-content img{max-width:85vw;max-height:85vh;object-fit:contain;display:block;border-radius:var(--lg-radius-sm)}@keyframes rooModalPop{0%{transform:scale(0.8);opacity:0}100%{transform:scale(1);opacity:1}}</style>
+<script>
+(function() {
+  const images = [
+    "https://i.imgur.com/T6nnvhu.jpeg", "https://i.imgur.com/Cg1WTtr.jpeg",
+    "https://i.imgur.com/iQvOLhx.jpeg", "https://i.imgur.com/GD04K1U.jpeg", "https://i.imgur.com/Z7PbRqK.jpeg",
+    "https://i.imgur.com/ki0Rvr2.jpeg", "https://i.imgur.com/Pxo9Web.jpeg", "https://i.imgur.com/opRtD59.jpeg",
+    "https://i.imgur.com/zTG6h8c.jpeg", "https://i.imgur.com/Tzk4aQT.jpeg", "https://i.imgur.com/FPYHK2W.jpeg",
+    "https://i.imgur.com/NwtlpjE.jpeg", "https://i.imgur.com/VRkUneg.jpeg", "https://i.imgur.com/Tuu0BDz.jpeg",
+    "https://i.imgur.com/WhyXkUH.jpeg", "https://i.imgur.com/BKdF1p4.jpeg", "https://i.imgur.com/4nnrDWE.jpeg",
+    "https://i.imgur.com/sdMhiWP.jpeg", "https://i.imgur.com/8Xj1G04.jpeg", "https://i.imgur.com/gfjz60w.jpeg",
+    "https://i.imgur.com/OZGkTDK.jpeg", "https://i.imgur.com/yBV6Dmy.jpeg", "https://i.imgur.com/z5XflZL.png",
+    "https://i.imgur.com/At3fm4k.png", "https://i.imgur.com/ZtA0x9s.jpeg", "https://i.imgur.com/oJYzVSk.jpeg",
+    "https://i.imgur.com/BC1OSHv.jpeg", "https://i.imgur.com/1U24LZN.jpeg", "https://i.imgur.com/3UCsI7i.jpeg",
+    "https://i.imgur.com/rlnhGTj.jpeg", "https://i.imgur.com/32xPaZr.jpeg", "https://i.imgur.com/gbGr8J5.jpeg",
+    "https://i.imgur.com/mF4xQp4.jpeg", "https://i.imgur.com/KHqM8Wx.jpeg", "https://i.imgur.com/bR8C0Zm.jpeg",
+    "https://i.imgur.com/DPDgV0g.jpeg", "https://i.imgur.com/QR5Ve0E.jpeg", "https://i.imgur.com/nciGVAZ.jpeg",
+    "https://i.imgur.com/l01eYsW.jpeg", "https://i.imgur.com/jDi0br5.jpeg", "https://i.imgur.com/wrZnacw.jpeg",
+    "https://i.imgur.com/Z5qWCy9.jpeg", "https://i.imgur.com/X0VRvSA.jpeg", "https://i.imgur.com/s5dqcre.jpeg",
+    "https://i.imgur.com/Cy1cbT2.jpeg", "https://i.imgur.com/KCobRKC.jpeg", "https://i.imgur.com/RVHhfV0.jpeg",
+    "https://i.imgur.com/rjrauZo.jpeg", "https://i.imgur.com/wZlGXz1.jpeg", "https://i.imgur.com/BRK2xkG.jpeg",
+    "https://i.imgur.com/6uYJ4fD.jpeg", "https://i.imgur.com/QMyV41J.jpeg", "https://i.imgur.com/U1hz6z1.jpeg",
+    "https://i.imgur.com/go3m2jC.jpeg", "https://i.imgur.com/E0mjzWO.jpeg", "https://i.imgur.com/xYgAdbx.jpeg",
+    "https://i.imgur.com/0krUyJO.jpeg", "https://i.imgur.com/OEaPw6e.jpeg", "https://i.imgur.com/3bRnPZ9.jpeg",
+    "https://i.imgur.com/EiRTS5e.jpeg", "https://i.imgur.com/zGGYSEY.jpeg", "https://i.imgur.com/QylzkSE.jpeg",
+    "https://i.imgur.com/I2vGNmI.jpeg"
+  ];
+
+  const grid = document.getElementById('rooGalleryGrid');
+  const modal = document.getElementById('rooImageModal');
+  const modalImg = document.getElementById('rooModalImg');
+
+  if (grid && modal && modalImg) {
+    const randomImages = images.sort(() => 0.5 - Math.random()).slice(0, 9);
+
+    randomImages.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = "Instagram Post";
+
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        modalImg.src = src;
+        modal.style.display = 'flex';
+      });
+
+      grid.appendChild(img);
+    });
+
+    modal.addEventListener('click', function() {
+      modal.style.display = 'none';
+      modalImg.src = '';
+    });
+  }
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
@@ -22698,6 +22803,207 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- TOP CANCIONES MAS ESCUCHADAS EN LAST.FM (bunny-wasd) -->
+<div id="rooTopTracks">
+  <div class="roo-tt-head">
+    <span>TOP CANCIONES</span>
+    <span id="rooTtPeriodBtns" style="display:inline-flex;gap:3px">
+      <button type="button" class="roo-tt-pbtn active" data-period="overall" style="font-size:8px;padding:1px 4px">siempre</button>
+      <button type="button" class="roo-tt-pbtn" data-period="1month" style="font-size:8px;padding:1px 4px">mes</button>
+      <button type="button" class="roo-tt-pbtn" data-period="7day" style="font-size:8px;padding:1px 4px">7d</button>
+    </span>
+  </div>
+  <div class="roo-tt-list" id="rooTtList">
+    <div style="text-align:center;padding:8px 0;color:var(--lg-muted,#cacaca)">cargando Last.fm...</div>
+  </div>
+  <div class="roo-tt-foot">
+    <a href="https://www.last.fm/user/bunny-wasd" target="_blank" rel="noopener noreferrer">last.fm/user/bunny-wasd &#8599;</a>
+  </div>
+</div>
+<style type="text/css">
+  #rooTopTracks .roo-tt-pbtn{background:var(--lg-panel,#050505);color:var(--lg-muted,#cacaca);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),0.45);cursor:pointer}
+  #rooTopTracks .roo-tt-pbtn.active,#rooTopTracks .roo-tt-pbtn:hover{background:var(--lg-bright,#ffffff);color:var(--lg-bg,#000000);border-color:var(--lg-bright,#ffffff)}
+</style>
+<script>
+(function(){
+  var USER = 'bunny-wasd';
+  var LASTFM_API_KEY = ''; // Pega aquí tu API key gratuita de https://www.last.fm/api/account/create
+  var listEl = document.getElementById('rooTtList');
+  var btnsEl = document.getElementById('rooTtPeriodBtns');
+  if (!listEl) return;
+
+  function render(tracks) {
+    listEl.textContent = '';
+    if (!tracks || !tracks.length) {
+      var empty = document.createElement('div');
+      empty.style.cssText = 'text-align:center;padding:8px 0;color:var(--lg-muted,#cacaca)';
+      empty.textContent = 'sin reproducciones aún';
+      listEl.appendChild(empty);
+      return;
+    }
+    tracks.slice(0, 6).forEach(function(tr, idx) {
+      var a = document.createElement('a');
+      a.className = 'roo-tt-row';
+      a.href = tr.url || ('https://www.last.fm/user/' + USER);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      var rk = document.createElement('span');
+      rk.className = 'roo-tt-rank';
+      rk.textContent = '#' + (idx + 1);
+
+      var meta = document.createElement('span');
+      meta.className = 'roo-tt-meta';
+      var nm = document.createElement('span');
+      nm.className = 'roo-tt-name';
+      nm.textContent = tr.name || 'Track';
+      var ar = document.createElement('span');
+      ar.className = 'roo-tt-artist';
+      ar.textContent = tr.artist || '';
+      meta.appendChild(nm);
+      meta.appendChild(ar);
+
+      var pl = document.createElement('span');
+      pl.className = 'roo-tt-plays';
+      pl.textContent = tr.playcount ? ('\u25b6 ' + tr.playcount) : '\u266a';
+
+      a.appendChild(rk);
+      a.appendChild(meta);
+      a.appendChild(pl);
+      listEl.appendChild(a);
+    });
+  }
+
+  function parseLastfmLibraryHtml(html) {
+    if (!html || html.indexOf('chartlist-row') === -1) return [];
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var rows = doc.querySelectorAll('.chartlist-row');
+    var out = [];
+    for (var i = 0; i < rows.length && out.length < 6; i++) {
+      var r = rows[i];
+      var nameEl = r.querySelector('.chartlist-name a');
+      var artEl = r.querySelector('.chartlist-artist a');
+      var cntEl = r.querySelector('.chartlist-count-bar-value');
+      var name = nameEl ? nameEl.textContent.trim() : '';
+      if (!name) continue;
+      var href = nameEl ? (nameEl.getAttribute('href') || '') : '';
+      if (href && href.indexOf('/') === 0) href = 'https://www.last.fm' + href;
+      var cntRaw = cntEl ? cntEl.textContent.replace(/[^\d]/g, '') : '';
+      out.push({
+        name: name,
+        artist: artEl ? artEl.textContent.trim() : '',
+        url: href || ('https://www.last.fm/user/' + USER),
+        playcount: cntRaw || '1'
+      });
+    }
+    return out;
+  }
+
+  function load(period) {
+    var cacheKey = 'lg_top_tracks_bunny_v4_' + period;
+    try {
+      var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && cached.ts && (Date.now() - cached.ts) < 900000 && Array.isArray(cached.tracks) && cached.tracks.length) {
+        render(cached.tracks);
+        return;
+      }
+    } catch (e) {}
+
+    listEl.textContent = '';
+    var ld = document.createElement('div');
+    ld.style.cssText = 'text-align:center;padding:8px 0;color:var(--lg-muted,#cacaca)';
+    ld.textContent = 'cargando Last.fm...';
+    listEl.appendChild(ld);
+
+    if (LASTFM_API_KEY) {
+      var apiUrl = 'https://ws.audioscrobbler.com/2.0/?method=user.gettoptracks&user=' + encodeURIComponent(USER) +
+        '&api_key=' + encodeURIComponent(LASTFM_API_KEY) + '&period=' + encodeURIComponent(period) + '&limit=6&format=json';
+      fetch(apiUrl)
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d){
+          var raw = d && d.toptracks && d.toptracks.track;
+          var arr = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+          var list = arr.slice(0, 6).map(function(tr){
+            return {
+              name: tr.name || 'Track',
+              artist: (tr.artist && (tr.artist.name || tr.artist['#text'])) || '',
+              url: tr.url || ('https://www.last.fm/user/' + USER),
+              playcount: tr.playcount ? String(tr.playcount) : ''
+            };
+          });
+          if (!list.length) throw new Error('empty');
+          try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), tracks: list })); } catch (e) {}
+          render(list);
+        })
+        .catch(function(){ render([]); });
+      return;
+    }
+
+    var preset = period === '7day' ? 'LAST_7_DAYS' : (period === '1month' ? 'LAST_30_DAYS' : 'ALL');
+    var targetUrl = 'https://www.last.fm/user/' + encodeURIComponent(USER) + '/library/tracks?date_preset=' + preset;
+    var proxies = [
+      { type: 'text', url: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) },
+      { type: 'text', url: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl) },
+      { type: 'allorigins-json', url: 'https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl) },
+      { type: 'text', url: 'https://corsproxy.io/?' + encodeURIComponent(targetUrl) }
+    ];
+
+    function tryNext(idx) {
+      if (idx >= proxies.length) {
+        fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(USER) + '/latest-song')
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            var tr = j && j.track;
+            if (tr && tr.name) {
+              var art = tr.artist ? (typeof tr.artist === 'string' ? tr.artist : (tr.artist['#text'] || tr.artist.name || '')) : '';
+              render([{ name: tr.name, artist: art, url: tr.url || ('https://www.last.fm/user/' + USER), playcount: '' }]);
+            } else {
+              render([]);
+            }
+          }).catch(function(){ render([]); });
+        return;
+      }
+      var p = proxies[idx];
+      fetch(p.url)
+        .then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return p.type === 'allorigins-json' ? r.json() : r.text();
+        })
+        .then(function(res){
+          var html = (p.type === 'allorigins-json') ? (res && res.contents || '') : res;
+          var list = parseLastfmLibraryHtml(html);
+          if (!list.length) throw new Error('empty');
+          try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), tracks: list })); } catch (e) {}
+          render(list);
+        })
+        .catch(function(){ tryNext(idx + 1); });
+    }
+    tryNext(0);
+  }
+
+  if (btnsEl) {
+    btnsEl.addEventListener('click', function(ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.roo-tt-pbtn') : null;
+      if (!b) return;
+      var p = b.getAttribute('data-period') || 'overall';
+      Array.prototype.forEach.call(btnsEl.querySelectorAll('.roo-tt-pbtn'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      load(p);
+    });
+  }
+
+  load('overall');
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML101' locked='false' title='steam_status.exe' type='HTML' version='1'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
@@ -22859,7 +23165,11 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   var rssUrl = 'https://letterboxd.com/' + USER + '/rss/';
+  function cleanTitle(raw) {
+    return String(raw || '').replace(/\s+/g, ' ').trim();
+  }
   function parseXml(xmlText) {
+    if (!xmlText || xmlText.indexOf('<item') === -1) return null;
     var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
     var first = doc.querySelector('item');
     if (!first) return null;
@@ -22876,33 +23186,87 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dateEl && dateEl.textContent) {
       try { dStr = new Date(dateEl.textContent).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }); } catch (e) {}
     }
+    var ttl = titleEl ? cleanTitle(titleEl.textContent) : '';
+    if (!ttl) return null;
     return {
-      title: titleEl ? titleEl.textContent.trim() : '',
+      title: ttl,
       link: linkEl ? linkEl.textContent.trim() : '',
       img: img,
       date: dStr
     };
   }
 
-  fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl))
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var item = parseXml(d && d.contents || '');
-      if (!item) throw new Error('empty');
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), item: item })); } catch (e) {}
-      render(item);
-    })
-    .catch(function(){
-      fetch('https://corsproxy.io/?' + encodeURIComponent(rssUrl))
-        .then(function(r){ return r.text(); })
-        .then(function(txt){
-          var item = parseXml(txt);
-          if (item) {
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), item: item })); } catch (e) {}
-            render(item);
+  function applyItem(item) {
+    if (!item || !item.title) return false;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), item: item })); } catch (e) {}
+    render(item);
+    return true;
+  }
+
+  function showLinkFallback() {
+    box.textContent = '';
+    var info = document.createElement('div');
+    info.className = 'roo-media-info';
+    var a = document.createElement('a');
+    a.className = 'roo-media-title';
+    a.href = 'https://letterboxd.com/' + USER + '/';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '@' + USER + ' en Letterboxd \u2197';
+    var meta = document.createElement('div');
+    meta.className = 'roo-media-meta';
+    meta.textContent = 'ver diario de cine';
+    info.appendChild(a);
+    info.appendChild(meta);
+    box.appendChild(info);
+  }
+
+  function tryProxies(list, idx) {
+    if (idx >= list.length) {
+      showLinkFallback();
+      return;
+    }
+    var step = list[idx];
+    fetch(step.url)
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return step.type === 'json' ? r.json() : r.text();
+      })
+      .then(function(res) {
+        var item = null;
+        if (step.type === 'rss2json') {
+          var first = res && res.status === 'ok' && Array.isArray(res.items) && res.items[0];
+          if (first && first.title) {
+            var img = first.thumbnail || '';
+            if (!img && first.description) {
+              var m = first.description.match(/<img[^>]+src=["']([^"']+)["']/i);
+              if (m) img = m[1];
+            }
+            var dStr = '';
+            if (first.pubDate) {
+              try { dStr = new Date(first.pubDate.replace(' ', 'T') + 'Z').toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }); } catch (e) {}
+            }
+            item = { title: cleanTitle(first.title), link: first.link || '', img: img, date: dStr };
           }
-        }).catch(function(){});
-    });
+        } else if (step.type === 'allorigins-json') {
+          item = parseXml(res && res.contents || '');
+        } else {
+          item = parseXml(res);
+        }
+        if (!applyItem(item)) throw new Error('empty');
+      })
+      .catch(function() {
+        tryProxies(list, idx + 1);
+      });
+  }
+
+  tryProxies([
+    { type: 'rss2json', url: 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl) },
+    { type: 'xml', url: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(rssUrl) },
+    { type: 'xml', url: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl) },
+    { type: 'allorigins-json', url: 'https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl) },
+    { type: 'xml', url: 'https://corsproxy.io/?' + encodeURIComponent(rssUrl) }
+  ], 0);
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
@@ -23029,9 +23393,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="slide-thought" class="roo-slide-panel">
         <div class="roo-thought-widget-inner">
           <div class="roo-thought-screen">
-            "Asriel no es el caballero ptm"
+            "Si ves esto seguramente ando depresiva"
           </div>
-          <div class="roo-thought-footer">LAST UPDATED: 15/09/26</div>
+          <div class="roo-thought-footer">LAST UPDATED: 17/12/26</div>
         </div>
       </div>
 
@@ -23050,11 +23414,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="roo-data-row">
             <span>CURRENT FEAR</span>
-            <span>PHONE CALLS</span>
-          </div>
-          <div class="roo-data-row">
-            <span>STATUS</span>
-            <span>MURIENDO POR DENTRO</span>
+            <span>LA DE CAPACITACIÓN</span>
           </div>
           <div class="roo-data-row">
             <span>LAST FIXATION</span>
@@ -23062,7 +23422,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="roo-data-row">
             <span>TEMPERAMENT</span>
-            <span>CAOTIC</span>
+            <span>GUAPO</span>
           </div>
         </div>
       </div>
@@ -23074,31 +23434,26 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="roo-skill-item">
             <div class="roo-skill-name">Bloggear</div>
             <div class="roo-skill-bar">
-              <div class="roo-skill-fill" data-width="45%">45%</div>
+              <div class="roo-skill-fill" data-width="90%">90%</div>
             </div>
           </div>
           <div class="roo-skill-item">
             <div class="roo-skill-name">Leer yaoi</div>
             <div class="roo-skill-bar">
-              <div class="roo-skill-fill" data-width="95%">95%</div>
+              <div class="roo-skill-fill" data-width="100%">100%</div>
             </div>
           </div>
           <div class="roo-skill-item">
             <div class="roo-skill-name">Bailar</div>
             <div class="roo-skill-bar">
-              <div class="roo-skill-fill" data-width="70%">70%</div>
+              <div class="roo-skill-fill" data-width="100%">100%</div>
             </div>
           </div>
           <div class="roo-skill-item">
             <div class="roo-skill-name">Leer fanfics</div>
             <div class="roo-skill-bar">
-              <div class="roo-skill-fill" data-width="95%">95%</div>
+              <div class="roo-skill-fill" data-width="45%">45%</div>
             </div>
-          </div>
-          <div class="roo-skill-item">
-            <div class="roo-skill-name">Invocar creepypastas</div>
-            <div class="roo-skill-bar">
-              <div class="roo-skill-fill" data-width="75%">75%</div>
             </div>
           </div>
           <div class="roo-skill-item">
@@ -23114,11 +23469,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- ========================================== -->
       <div id="slide-audio" class="roo-slide-panel">
         <div class="roo-audio-archive-inner">
-          <div class="roo-track">♫ Pretty little pyscho - ni puta idea</div>
-          <div class="roo-track">♫ Saucin - NEXZ</div>
-          <div class="roo-track">♫ Uno - Little Big</div>
-          <div class="roo-track">♫ WET - JYP</div>
-          <div class="roo-track">♫ Animal - Katseye</div>
+          <div class="roo-track">♫ Pendiente</div>
+          <div class="roo-track">♫ Pendiente</div>
+          <div class="roo-track">♫ Pendiente</div>
+          <div class="roo-track">♫ Pendiente</div>
+          <div class="roo-track">♫ Pendiente</div>
         </div>
       </div>
     </div>
@@ -23128,7 +23483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <button id="logCountThoughtCalendarPrevBtn" aria-label="Anterior">◀</button>
     <button id="logCountThoughtCalendarNextBtn" aria-label="Siguiente">▶</button>
   </div>
-</div>
+
 <style type="text/css">.roo-outer-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font)}.roo-slider-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;color:#d5d5d5;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-slider-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-slider-widget:hover .multi-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.multi-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiBlink 1.5s infinite alternate}@keyframes multiBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-slider-body{min-height:190px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-slider-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-slide-panel{display:none;position:relative;z-index:2}.roo-slide-panel.active{display:block}.roo-achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0}.achiev{aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;font-size:13px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);cursor:help;position:relative;transition:transform 0.2s ease,border-color 0.2s ease,background 0.2s ease}.achiev.locked{filter:grayscale(1) opacity(0.3);border-color:rgba(var(--lg-accent-rgb),0.2);background:#070707}.achiev:hover{transform:scale(1.1);z-index:50;border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.08);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6)}.achiev.locked:hover{filter:grayscale(0.3) opacity(0.8)}.achiev::after{content:attr(data-tooltip);position:absolute;bottom:125%;left:50%;transform:translateX(-50%) scale(0.95);background:var(--lg-panel);color:#ffffff;border:1px solid var(--lg-bright);padding:4px 6px;border-radius:var(--lg-radius-sm);font-size:8.5px;font-weight:bold;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.5);z-index:9999}.achiev:hover::after{opacity:1;transform:translateX(-50%) scale(1)}.roo-countdown-widget-inner{text-align:center}.roo-countdown-sub-title{font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:8px;letter-spacing:1px}.roo-countdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.roo-countdown-grid div{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-md);padding:4px 2px;box-sizing:border-box}.roo-countdown-grid span{display:block;font-size:12px;font-weight:bold;color:#ffffff;line-height:1.2}.roo-countdown-grid small{color:var(--lg-accent);font-size:7.5px;font-weight:bold;letter-spacing:0.5px;display:block;margin-top:2px}.roo-slider-widget:hover .roo-countdown-grid small{color:var(--lg-bright)}.roo-countdown-footer{margin-top:8px;font-size:8px;font-weight:bold;letter-spacing:1.5px;color:#666666}.roo-thought-widget-inner{text-align:center}.roo-thought-screen{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),.4);border-radius:var(--lg-radius-md);padding:10px;color:#d5d5d5;font-size:9.5px;line-height:1.35;text-align:center;font-style:italic;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5));transition:filter 0.3s ease}.roo-slider-widget:hover .roo-thought-screen{filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb),0.8))}.roo-thought-footer{margin-top:8px;text-align:center;font-size:8px;color:#666;letter-spacing:1px}.roo-rabbit-archive{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.roo-data-row{display:flex;justify-content:space-between;gap:4px;padding:4px 3px;border-bottom:1px dashed rgba(var(--lg-accent-rgb),.3);font-size:8.5px;color:#d5d5d5}.roo-data-row:last-child{border-bottom:none}.roo-data-row:hover{background:rgba(var(--lg-bright-rgb),.12);border-radius:var(--lg-radius-sm)}.roo-data-row span:first-child{color:#888}.roo-data-row span:last-child{color:#ffffff;font-weight:bold}.roo-skills-inner-widget{width:100%;box-sizing:border-box;text-align:left}.roo-skill-item{margin-bottom:6px}.roo-skill-item:last-child{margin-bottom:0}.roo-skill-name{color:#ffffff;font-size:9px;font-weight:bold;margin-bottom:2px;letter-spacing:0.5px}.roo-skill-bar{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);height:12px;overflow:hidden;border-radius:var(--lg-radius-sm);box-sizing:border-box}.roo-slider-widget:hover .roo-skill-bar{border-color:rgba(var(--lg-bright-rgb),0.6)}.roo-skill-fill{height:100%;width:0;background:linear-gradient( 90deg,var(--lg-accent),#ab2a31,var(--lg-bright) );color:#ffffff;font-size:7.5px;font-weight:bold;text-align:right;padding-right:4px;line-height:10px;box-sizing:border-box;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}.roo-audio-archive-inner{width:100%;box-sizing:border-box;text-align:left}.roo-track{padding:4px 6px;font-size:9.5px;color:#a5a5a5;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),color 0.2s,background-color 0.2s}.roo-track:last-child{border-bottom:none}.roo-slider-widget:hover .roo-track{border-bottom-color:rgba(var(--lg-bright-rgb),0.3)}.roo-track:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);border-radius:var(--lg-radius-sm);cursor:pointer;transform:translateX(4px);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}.log-count-thought-calendar-nav-buttons{margin-top:10px;display:flex;justify-content:center;gap:10px}.log-count-thought-calendar-nav-buttons button{width:50px;height:28px;background:var(--lg-surface-alt);color:#ffffff;border:1px solid var(--lg-accent);cursor:pointer;border-radius:var(--lg-radius-md);font-size:11px;font-family:var(--lg-font);font-weight:bold;box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.3);transition:all 0.2s ease}.log-count-thought-calendar-nav-buttons button:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}</style>
 <script>
 (function() {
@@ -23286,9 +23641,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <!-- Registro 1: Película seleccionada -->
         <div class="roo-multi-slide movie-slide">
           <div class="roo-multi-poster">
-            <img src="https://m.media-amazon.com/images/M/MV5BNzc4ODk1MDAtNzY2OC00YjA2LWI5MDEtMzkzODFjN2U1MGJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Hermanastras" loading="lazy" />
+            <img src="https://m.media-amazon.com/images/M/MV5BNzc4ODk1MDAtNzY2OC00YjA2LWI5MDEtMzkzODFjN2U1MGJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Hércules" loading="lazy" />
           </div>
-          <h3>Hermanastras</h3>
+          <h3>Hércules</h3>
           <div class="roo-multi-tag">FAVORITAS</div>
         </div>
       </div>
@@ -23356,67 +23711,62 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
 </div>
-<style type="text/css">#roo-multimedia-widget,#roo-multimedia-widget *{box-sizing:border-box !important}#roo-multimedia-widget{width:190px;margin:20px auto;background-color:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);overflow:hidden;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);text-align:center;font-family:var(--lg-font);user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease}#roo-multimedia-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}#roo-multimedia-widget:hover .multi-sys-header-top{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-multi-header{background-color:var(--lg-surface);display:flex;flex-direction:column}.multi-sys-header-top{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiSysBlink 1.5s infinite alternate}@keyframes multiSysBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-multi-tabs{display:flex;justify-content:space-between;gap:3px;padding:6px 8px;background:var(--lg-panel)}.roo-m-tab{background:var(--lg-surface-alt);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-sm);color:#888888;font-size:11px;padding:3px 0;flex:1;cursor:pointer;transition:all 0.2s ease}.roo-m-tab:hover{border-color:var(--lg-bright);color:#ffffff}.roo-m-tab.active{background:var(--lg-accent);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.6)}.roo-multi-body{padding:12px 10px;background-color:#000000;min-height:220px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-multi-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-multi-panel{display:none;position:relative;z-index:2}.roo-multi-panel.active{display:block}.roo-multi-category-title{font-size:8.5px;font-weight:bold;color:#777777;letter-spacing:1px;margin-bottom:8px}.roo-multi-carousel{display:grid}.roo-multi-slide{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity 0.6s ease,visibility 0.6s ease;z-index:1}.roo-multi-slide.active-slide{opacity:1;visibility:visible;z-index:2}.roo-multi-poster{width:100%;aspect-ratio:2 / 3;border-radius:var(--lg-radius-md);overflow:hidden;border:1px solid rgba(var(--lg-accent-rgb),0.6);background-color:var(--lg-panel);margin-bottom:8px;box-shadow:0 0 8px rgba(0,0,0,0.6);transition:border-color 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;justify-content:center}#roo-multimedia-widget:hover .roo-multi-poster{border-color:rgba(var(--lg-bright-rgb),0.7);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.4)}.roo-multi-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s ease}.roo-multi-poster:hover img{transform:scale(1.03)}.roo-multi-slide h3{margin:0 0 6px 0;color:#ffffff;font-size:10.5px;font-weight:bold;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 4px rgba(255,255,255,0.2)}.roo-multi-tag{background-color:var(--lg-panel);color:var(--lg-bright);padding:3px 8px;border-radius:var(--lg-radius-md);display:inline-block;font-size:8px;font-weight:bold;border:1px solid rgba(var(--lg-accent-rgb),0.6);letter-spacing:0.5px;text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.4)}#roo-multimedia-widget:hover .roo-multi-tag{border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.1)}.roo-book-author{margin:0 0 6px 0;font-size:9px;font-weight:bold;color:#888888;transition:color 0.3s ease}#roo-multimedia-widget:hover .roo-book-author{color:#aaaaaa}.roo-book-progress-container{width:100%}.roo-book-progress-wrapper{background-color:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-sm);height:5px;width:100%;overflow:hidden;margin-bottom:4px}.roo-book-progress-fill{background-color:var(--lg-bright);height:100%;width:0%;box-shadow:0 0 6px var(--lg-bright);transition:width 0.6s cubic-bezier(0.075,0.82,0.165,1)}.roo-book-progress-text{font-size:8px;font-weight:bold;color:var(--lg-bright);text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.4)}</style>
+<style type="text/css">#roo-multimedia-widget,#roo-multimedia-widget *{box-sizing:border-box !important}#roo-multimedia-widget{width:190px;margin:20px auto;background-color:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);overflow:hidden;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);text-align:center;font-family:var(--lg-font);user-select:none;transition:border-color 0.3s ease,box-shadow 0.3s ease}#roo-multimedia-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}#roo-multimedia-widget:hover .multi-sys-header-top{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.roo-multi-header{background-color:var(--lg-surface);display:flex;flex-direction:column}.multi-sys-header-top{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiSysBlink 1.5s infinite alternate}@keyframes multiSysBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-multi-tabs{display:flex;justify-content:space-between;gap:3px;padding:6px 8px;background:var(--lg-panel);position:relative;z-index:12}.roo-m-tab{background:var(--lg-surface-alt);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-sm);color:#888888;font-size:11px;padding:3px 0;flex:1;cursor:pointer;position:relative;z-index:12;pointer-events:auto !important;transition:all 0.2s ease}.roo-m-tab:hover{border-color:var(--lg-bright);color:#ffffff}.roo-m-tab.active{background:var(--lg-accent);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.6)}.roo-multi-body{padding:12px 10px;background-color:#000000;min-height:220px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-multi-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-multi-panel{display:none;position:relative;z-index:2}.roo-multi-panel.active{display:block}.roo-multi-category-title{font-size:8.5px;font-weight:bold;color:#777777;letter-spacing:1px;margin-bottom:8px}.roo-multi-carousel{display:grid}.roo-multi-slide{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity 0.6s ease,visibility 0.6s ease;z-index:1}.roo-multi-slide.active-slide{opacity:1;visibility:visible;z-index:2}.roo-multi-poster{width:100%;aspect-ratio:2 / 3;border-radius:var(--lg-radius-md);overflow:hidden;border:1px solid rgba(var(--lg-accent-rgb),0.6);background-color:var(--lg-panel);margin-bottom:8px;box-shadow:0 0 8px rgba(0,0,0,0.6);transition:border-color 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;justify-content:center}#roo-multimedia-widget:hover .roo-multi-poster{border-color:rgba(var(--lg-bright-rgb),0.7);box-shadow:0 0 10px rgba(var(--lg-bright-rgb),0.4)}.roo-multi-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s ease}.roo-multi-poster:hover img{transform:scale(1.03)}.roo-multi-slide h3{margin:0 0 6px 0;color:#ffffff;font-size:10.5px;font-weight:bold;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 4px rgba(255,255,255,0.2)}.roo-multi-tag{background-color:var(--lg-panel);color:var(--lg-bright);padding:3px 8px;border-radius:var(--lg-radius-md);display:inline-block;font-size:8px;font-weight:bold;border:1px solid rgba(var(--lg-accent-rgb),0.6);letter-spacing:0.5px;text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.4)}#roo-multimedia-widget:hover .roo-multi-tag{border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.1)}.roo-book-author{margin:0 0 6px 0;font-size:9px;font-weight:bold;color:#888888;transition:color 0.3s ease}#roo-multimedia-widget:hover .roo-book-author{color:#aaaaaa}.roo-book-progress-container{width:100%}.roo-book-progress-wrapper{background-color:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-sm);height:5px;width:100%;overflow:hidden;margin-bottom:4px}.roo-book-progress-fill{background-color:var(--lg-bright);height:100%;width:0%;box-shadow:0 0 6px var(--lg-bright);transition:width 0.6s cubic-bezier(0.075,0.82,0.165,1)}.roo-book-progress-text{font-size:8px;font-weight:bold;color:var(--lg-bright);text-shadow:0 0 4px rgba(var(--lg-bright-rgb),0.4)}</style>
 <script>
 (function() {
-  document.addEventListener("DOMContentLoaded", function() {
+  function initMultiWidget() {
+    var root = document.getElementById('roo-multimedia-widget');
+    if (!root || root.dataset.lgMultiReady === '1') return;
+    root.dataset.lgMultiReady = '1';
 
-    // 1. Control de Pestañas Superiores
-    const tabs = document.querySelectorAll('#roo-multimedia-widget .roo-m-tab');
-    const panels = document.querySelectorAll('#roo-multimedia-widget .roo-multi-panel');
+    var tabs = root.querySelectorAll('.roo-m-tab');
+    var panels = root.querySelectorAll('.roo-multi-panel');
 
-    tabs.forEach(tab => {
-      tab.addEventListener("click", function() {
-        const targetId = this.getAttribute("data-target");
-
-        tabs.forEach(t => t.classList.remove("active"));
-        panels.forEach(p => p.classList.remove("active"));
-
-        this.classList.add("active");
-        const activePanel = document.getElementById(targetId);
-        if (activePanel) activePanel.classList.add("active");
-      });
+    root.addEventListener('click', function(ev) {
+      var tab = ev.target && ev.target.closest ? ev.target.closest('.roo-m-tab') : null;
+      if (!tab || !root.contains(tab)) return;
+      var targetId = tab.getAttribute('data-target');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      for (var j = 0; j < panels.length; j++) panels[j].classList.remove('active');
+      tab.classList.add('active');
+      var activePanel = document.getElementById(targetId);
+      if (activePanel) activePanel.classList.add('active');
     });
 
-    // 2. Carruseles independientes por categoría (Cine, Anime, Series)
-    const categoryPanels = ['panel-movies', 'panel-anime', 'panel-series'];
-
-    categoryPanels.forEach(panelId => {
-      const panel = document.getElementById(panelId);
+    var categoryPanels = ['panel-movies', 'panel-anime', 'panel-series'];
+    categoryPanels.forEach(function(panelId) {
+      var panel = document.getElementById(panelId);
       if (!panel) return;
-
-      const slides = panel.querySelectorAll('.roo-multi-slide');
+      var slides = panel.querySelectorAll('.roo-multi-slide');
       if (slides.length <= 1) {
         if (slides.length === 1) slides[0].classList.add('active-slide');
         return;
       }
-
-      let currentIndex = 0;
+      var currentIndex = 0;
       slides[0].classList.add('active-slide');
-
-      setInterval(() => {
+      setInterval(function() {
         slides[currentIndex].classList.remove('active-slide');
         currentIndex = (currentIndex + 1) % slides.length;
         slides[currentIndex].classList.add('active-slide');
       }, 4000);
     });
 
-    // 3. Mostrar slide inicial de libros y calcular barra de progreso
-    const bookSlide = document.querySelector('#panel-books .roo-multi-slide');
+    var bookSlide = root.querySelector('#panel-books .roo-multi-slide');
     if (bookSlide) bookSlide.classList.add('active-slide');
 
-    const progressBar = document.getElementById('rooBookProgressBar');
+    var progressBar = document.getElementById('rooBookProgressBar');
     if (progressBar) {
-      const current = parseInt(progressBar.getAttribute('data-current'), 10);
-      const total = parseInt(progressBar.getAttribute('data-total'), 10);
-
-      if (total > 0) {
-        const percentage = (current / total) * 100;
-        progressBar.style.width = percentage + '%';
-      }
+      var current = parseInt(progressBar.getAttribute('data-current'), 10);
+      var total = parseInt(progressBar.getAttribute('data-total'), 10);
+      if (total > 0) progressBar.style.width = ((current / total) * 100) + '%';
     }
+  }
 
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMultiWidget);
+  } else {
+    initMultiWidget();
+  }
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
@@ -24442,9 +24792,36 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
       <a href="https://lemonie.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
         <span>lemonie</span>
       </a>
+      <a href="https://byvsen.se" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>byvsen.se</span>
+      </a>
+      <a href="https://bugkisser.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>bugkisser</span>
+      </a>
+      <a href="https://lazer-bunny.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>lazer-bunny</span>
+      </a>
+      <a href="https://strawbebby228.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>strawbebby228</span>
+      </a>
+      <a href="https://ginder.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>ginder</span>
+      </a>
+      <a href="https://flarom.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>flarom</span>
+      </a>
+      <a href="https://calzonie.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>calzonie</span>
+      </a>
+      <a href="https://oliverspace.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>oliverspace</span>
+      </a>
+      <a href="https://sickvicsick.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>sickvicsick</span>
+      </a>
     </div>
     <div class="roo-blogroll-footer">
-      frecuencias enlazadas
+      Visítenlos están muy chidos
     </div>
   </div>
 </div>

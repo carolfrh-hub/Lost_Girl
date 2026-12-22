@@ -2593,10 +2593,10 @@ body.reduce-motion #rooHandDrawnBorder feTurbulence animate {
 }
 
 .hero-mode-btn:hover {
-  color: #ffffff !important;
-  background: rgba(255, 40, 40, 0.26) !important;
-  text-shadow: 0 0 14px #ffffff, 0 0 24px #ff0000 !important;
-  filter: drop-shadow(0 0 20px #ff3333) !important;
+  color: #000000 !important;
+  background: #ffffff !important;
+  text-shadow: none !important;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.55)) !important;
 }
 
 /* ============================================================
