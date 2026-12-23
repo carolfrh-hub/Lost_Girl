@@ -29,7 +29,7 @@
       try { savedPal = localStorage.getItem('lg_pixel_palette') || 'bw'; } catch (e) {}
       var theme = (saved === 'pixel' || saved === 'classic') ? saved : window.LG_DEFAULT_THEME;
       document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'pixel' && (savedPal === 'blood' || savedPal === 'green')) {
+      if (theme === 'pixel' && /^(blood|green|blue|orange|purple|darkblue|yellow|pink)$/.test(savedPal || '')) {
         document.documentElement.setAttribute('data-palette', savedPal);
       } else {
         document.documentElement.removeAttribute('data-palette');
@@ -51,6 +51,7 @@
         de.setAttribute('data-static', lgp.static === true ? 'on' : 'off');
         de.setAttribute('data-snow', lgp.snow === true ? 'on' : 'off');
         de.setAttribute('data-flashlight', (lgp.flashlight === undefined ? !lgMobile : lgp.flashlight === true) ? 'on' : 'off');
+        de.setAttribute('data-cursor-trail', lgp.cursorTrail === false ? 'off' : 'on');
         var lgR = parseInt(lgp.flashRadius, 10);
         if (!isNaN(lgR)) {
           lgR = Math.max(70, Math.min(420, lgR));
@@ -63,7 +64,7 @@
         } catch (e) { return false; }
       };
       window.lgSetPalette = function (pal) {
-        var p = (pal === 'blood' || pal === 'green') ? pal : 'bw';
+        var p = /^(blood|green|blue|orange|purple|darkblue|yellow|pink)$/.test(pal || '') ? pal : 'bw';
         var de = document.documentElement;
         if (p === 'bw') de.removeAttribute('data-palette');
         else de.setAttribute('data-palette', p);
@@ -2539,6 +2540,61 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       text-shadow: 3px 3px 0 #000, 6px 6px 0 #0e4a1f, 0 0 20px rgba(51, 255, 102, 0.55) !important;
     }
 
+    html[data-theme="pixel"][data-palette="blue"] {
+      --lg-bg: #020810; --lg-panel: #020810; --lg-surface: #04111f; --lg-surface-alt: #071b30; --lg-tint: #0a2542;
+      --lg-text: #38bdf8; --lg-muted: #7dd3fc; --lg-accent: #38bdf8; --lg-accent-rgb: 56, 189, 248;
+      --lg-bright: #38bdf8; --lg-bright-rgb: 56, 189, 248; --lg-link: #bae6fd; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="blue"] body { background-color: #020810 !important; }
+    html[data-theme="pixel"][data-palette="blue"] .content-outer { box-shadow: 0 0 0 4px #020810, 0 0 0 8px #0c4a6e, 0 0 32px rgba(56, 189, 248, 0.25) !important; }
+    html[data-theme="pixel"][data-palette="blue"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #0c4a6e, 0 0 20px rgba(56, 189, 248, 0.55) !important; }
+
+    html[data-theme="pixel"][data-palette="orange"] {
+      --lg-bg: #100702; --lg-panel: #100702; --lg-surface: #1c0d04; --lg-surface-alt: #2b1406; --lg-tint: #3a1c08;
+      --lg-text: #fb923c; --lg-muted: #fdba74; --lg-accent: #f97316; --lg-accent-rgb: 249, 115, 22;
+      --lg-bright: #fb923c; --lg-bright-rgb: 251, 146, 60; --lg-link: #fed7aa; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="orange"] body { background-color: #100702 !important; }
+    html[data-theme="pixel"][data-palette="orange"] .content-outer { box-shadow: 0 0 0 4px #100702, 0 0 0 8px #7c2d12, 0 0 32px rgba(249, 115, 22, 0.25) !important; }
+    html[data-theme="pixel"][data-palette="orange"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #7c2d12, 0 0 20px rgba(249, 115, 22, 0.55) !important; }
+
+    html[data-theme="pixel"][data-palette="purple"] {
+      --lg-bg: #0b0312; --lg-panel: #0b0312; --lg-surface: #140721; --lg-surface-alt: #1f0b33; --lg-tint: #2b1047;
+      --lg-text: #c084fc; --lg-muted: #d8b4fe; --lg-accent: #a855f7; --lg-accent-rgb: 168, 85, 247;
+      --lg-bright: #c084fc; --lg-bright-rgb: 192, 132, 252; --lg-link: #e9d5ff; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="purple"] body { background-color: #0b0312 !important; }
+    html[data-theme="pixel"][data-palette="purple"] .content-outer { box-shadow: 0 0 0 4px #0b0312, 0 0 0 8px #581c87, 0 0 32px rgba(168, 85, 247, 0.25) !important; }
+    html[data-theme="pixel"][data-palette="purple"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #581c87, 0 0 20px rgba(168, 85, 247, 0.55) !important; }
+
+    html[data-theme="pixel"][data-palette="darkblue"] {
+      --lg-bg: #020512; --lg-panel: #020512; --lg-surface: #050c24; --lg-surface-alt: #09153b; --lg-tint: #0e2054;
+      --lg-text: #60a5fa; --lg-muted: #93c5fd; --lg-accent: #2563eb; --lg-accent-rgb: 37, 99, 235;
+      --lg-bright: #60a5fa; --lg-bright-rgb: 96, 165, 250; --lg-link: #bfdbfe; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="darkblue"] body { background-color: #020512 !important; }
+    html[data-theme="pixel"][data-palette="darkblue"] .content-outer { box-shadow: 0 0 0 4px #020512, 0 0 0 8px #1e3a8a, 0 0 32px rgba(37, 99, 235, 0.28) !important; }
+    html[data-theme="pixel"][data-palette="darkblue"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #1e3a8a, 0 0 20px rgba(37, 99, 235, 0.55) !important; }
+
+    html[data-theme="pixel"][data-palette="yellow"] {
+      --lg-bg: #0f0d02; --lg-panel: #0f0d02; --lg-surface: #1c1804; --lg-surface-alt: #2b2506; --lg-tint: #3a3208;
+      --lg-text: #facc15; --lg-muted: #fde047; --lg-accent: #eab308; --lg-accent-rgb: 234, 179, 8;
+      --lg-bright: #facc15; --lg-bright-rgb: 250, 204, 21; --lg-link: #fef08a; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="yellow"] body { background-color: #0f0d02 !important; }
+    html[data-theme="pixel"][data-palette="yellow"] .content-outer { box-shadow: 0 0 0 4px #0f0d02, 0 0 0 8px #713f12, 0 0 32px rgba(250, 204, 21, 0.24) !important; }
+    html[data-theme="pixel"][data-palette="yellow"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #713f12, 0 0 20px rgba(250, 204, 21, 0.55) !important; }
+
+    html[data-theme="pixel"][data-palette="pink"] {
+      --lg-bg: #12030c; --lg-panel: #12030c; --lg-surface: #210716; --lg-surface-alt: #330b22; --lg-tint: #47102f;
+      --lg-text: #f472b6; --lg-muted: #f9a8d4; --lg-accent: #ec4899; --lg-accent-rgb: 236, 72, 153;
+      --lg-bright: #f472b6; --lg-bright-rgb: 244, 114, 182; --lg-link: #fbcfe8; --lg-link-hover: #ffffff;
+    }
+    html[data-theme="pixel"][data-palette="pink"] body { background-color: #12030c !important; }
+    html[data-theme="pixel"][data-palette="pink"] .content-outer { box-shadow: 0 0 0 4px #12030c, 0 0 0 8px #831843, 0 0 32px rgba(236, 72, 153, 0.25) !important; }
+    html[data-theme="pixel"][data-palette="pink"] .lg-pixel-banner-title { text-shadow: 3px 3px 0 #000, 6px 6px 0 #831843, 0 0 20px rgba(236, 72, 153, 0.55) !important; }
+
+
 
 
     /* ---------- ELEMENTOS DEL PORTAL DE index.html (SOLO VISIBLES EN MODO PIXEL) ---------- */
@@ -3002,70 +3058,7 @@ html[data-theme="pixel"] .lg-ws-post-widgets {
       color: #000000 !important;
     }
 
-    /* Escenario del juego HERE COME THE CATS a pantalla completa sobre el blog oscurecido */
-    #lgHctcOverlay {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 999995 !important;
-      background: rgba(0, 0, 0, 0.72) !important;
-      backdrop-filter: blur(2px) !important;
-      font-family: "Courier New", var(--lg-font), monospace !important;
-      color: var(--lg-text, var(--lg-accent, #ffffff)) !important;
-      user-select: none !important;
-      cursor: none !important;
-      overflow: hidden !important;
-    }
-    #lgHctcOverlay canvas {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      background: transparent !important;
-      image-rendering: pixelated !important;
-      touch-action: none !important;
-      display: block !important;
-      cursor: none !important;
-    }
-    .lg-hctc-bar {
-      position: fixed !important;
-      top: 14px !important;
-      left: 14px !important;
-      z-index: 2 !important;
-      display: flex !important;
-      gap: 8px !important;
-      cursor: auto !important;
-    }
-    .lg-hctc-bar button {
-      font-family: "Courier New", var(--lg-font), monospace !important;
-      font-size: 12px !important;
-      font-weight: bold !important;
-      background: rgba(0, 0, 0, 0.85) !important;
-      color: #ffd800 !important;
-      border: 2px solid #ffd800 !important;
-      padding: 8px 14px !important;
-      cursor: pointer !important;
-      touch-action: manipulation !important;
-    }
-    .lg-hctc-bar button:hover,
-    .lg-hctc-bar button:active {
-      background: #ffd800 !important;
-      color: #000000 !important;
-    }
-    .lg-hctc-help {
-      position: fixed !important;
-      bottom: 6px !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      z-index: 2 !important;
-      font-size: 11px !important;
-      opacity: 0.8 !important;
-      text-align: center !important;
-      white-space: nowrap !important;
-      pointer-events: none !important;
-      color: #e5e5e5 !important;
-    }
-
-    html.lg-fun-mode-active #lgMiraEstoPopup,
+html.lg-fun-mode-active #lgMiraEstoPopup,
     html.lg-fun-mode-active #lgPadletInvitePopup,
     html.lg-fun-mode-active #lgWidgetInvitePopup,
     html.lg-fun-mode-active #lgUltimamenteOverlay,
@@ -9264,12 +9257,12 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   function prefs(){ try{ return JSON.parse(lsGet('lg_prefs')||'{}')||{}; }catch(e){ return {}; } }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lgMob=window.matchMedia&&window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  function val(p,k){ if(k==='motion') return p.motion!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMob:p.flashlight===true; return p[k]===true; }
+  function val(p,k){ if(k==='motion'||k==='cursorTrail') return p[k]!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMob:p.flashlight===true; return p[k]===true; }
   function applyPrefs(){
     var p=prefs();
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val(p,'crt')?'on':'off');
     de.setAttribute('data-motion',val(p,'motion')?'on':'off'); de.setAttribute('data-glitch',val(p,'glitch')?'on':'off'); de.setAttribute('data-gore','off');
-    de.setAttribute('data-static',val(p,'static')?'on':'off'); de.setAttribute('data-snow',val(p,'snow')?'on':'off'); de.setAttribute('data-flashlight',val(p,'flashlight')?'on':'off');
+    de.setAttribute('data-static',val(p,'static')?'on':'off'); de.setAttribute('data-snow',val(p,'snow')?'on':'off'); de.setAttribute('data-flashlight',val(p,'flashlight')?'on':'off'); de.setAttribute('data-cursor-trail',val(p,'cursorTrail')?'on':'off');
     de.setAttribute('data-bg',p.bg||'cross');
     Array.prototype.forEach.call(document.querySelectorAll('#lgCp input[data-k]'),function(i){ i.checked=val(p,i.getAttribute('data-k')); });
     var bs=document.getElementById('lgBgSel'); if(bs) bs.value=p.bg||'cross';
@@ -10456,7 +10449,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         </b:widget>
         <b:widget id='HTML53' locked='false' title='' type='HTML'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<style type="text/css">#rooCursorCanvas{position:fixed;inset:0;pointer-events:none;z-index:999999}</style>
+            <b:widget-setting name='content'><![CDATA[<style type="text/css">#rooCursorCanvas{position:fixed;inset:0;pointer-events:none;z-index:999999}html[data-cursor-trail="off"] #rooCursorCanvas{display:none!important}</style>
 <canvas id="rooCursorCanvas"></canvas>
 <script type="text/javascript">
 (function() {
@@ -15511,10 +15504,11 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="static" /> estática</label>
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="snow" /> nieve</label>
     <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="flashlight" /> linterna</label>
+    <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-k="cursorTrail" /> estela cursor</label>
     <label for="lgFlashR" style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 1px;font-size:10px" class="lgw-muted"><span>radio linterna</span><span id="lgFlashRVal">150px</span></label>
     <input type="range" id="lgFlashR" min="70" max="420" step="10" value="150" style="width:100%;margin:0 0 4px 0;box-sizing:border-box;accent-color:var(--lg-accent);cursor:pointer" />
     <label for="lgPalSel" style="display:block;margin:6px 0 2px" class="lgw-muted">paleta</label>
-    <select id="lgPalSel" style="width:100%;box-sizing:border-box;font:inherit;color:var(--lg-text);background:var(--lg-bg);border:1px solid var(--lg-accent);border-radius:0;padding:2px"><option value="bw" />1-bit b/n<option value="blood" />sangre crt<option value="green" />fósforo<option value="classic" />clásico (rojo/vino)</select>
+    <select id="lgPalSel" style="width:100%;box-sizing:border-box;font:inherit;color:var(--lg-text);background:var(--lg-bg);border:1px solid var(--lg-accent);border-radius:0;padding:2px"><option value="bw" />1-bit b/n<option value="blood" />sangre crt<option value="green" />fósforo<option value="blue" />azul<option value="orange" />naranja<option value="purple" />morado<option value="darkblue" />azul oscuro<option value="yellow" />amarillo<option value="pink" />rosa<option value="classic" />clásico (rojo/vino)</select>
   </div>
 </div>
 <script>
@@ -15524,12 +15518,12 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   var de=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lgMobCp = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  function val(k){ if(k==='motion') return p.motion!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMobCp:p.flashlight===true; return p[k]===true; }
+  function val(k){ if(k==='motion'||k==='cursorTrail') return p[k]!==false; if(k==='flashlight') return p.flashlight===undefined?!lgMobCp:p.flashlight===true; return p[k]===true; }
   ['HTML123','lg-shop-invite-popup'].forEach(function(id){ var el=document.getElementById(id); if(el&&el.parentNode) el.parentNode.removeChild(el); });
   function apply(){
     de.setAttribute('data-skin','win'); de.setAttribute('data-crt',val('crt')?'on':'off');
     de.setAttribute('data-motion',val('motion')?'on':'off'); de.setAttribute('data-glitch',val('glitch')?'on':'off'); de.setAttribute('data-gore','off');
-    de.setAttribute('data-static',val('static')?'on':'off'); de.setAttribute('data-snow',val('snow')?'on':'off'); de.setAttribute('data-flashlight',val('flashlight')?'on':'off');
+    de.setAttribute('data-static',val('static')?'on':'off'); de.setAttribute('data-snow',val('snow')?'on':'off'); de.setAttribute('data-flashlight',val('flashlight')?'on':'off'); de.setAttribute('data-cursor-trail',val('cursorTrail')?'on':'off');
     var fr=parseInt(p.flashRadius,10); if(isNaN(fr)) fr=150; fr=Math.max(70,Math.min(420,fr));
     de.style.setProperty('--lg-flash-r', fr+'px');
     var frInput=document.getElementById('lgFlashR'), frVal=document.getElementById('lgFlashRVal');
@@ -15593,35 +15587,496 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   </b:widget>
   <b:widget id='HTML124' locked='false' title='ruta_bus.sys' type='HTML' version='1'>
 <b:widget-settings>
-<b:widget-setting name='content'><![CDATA[<style>
-.lg-bus-sign{background:#050505;border:2px solid #333;padding:8px 10px;cursor:pointer;user-select:none;text-align:center;box-shadow:inset 0 0 12px rgba(0,0,0,.9);transition:border-color .2s;}
-.lg-bus-sign:hover{border-color:#ffb000;}
-.lg-bus-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1px;color:#888;border-bottom:1px dashed #2a2a2a;padding-bottom:4px;margin-bottom:6px;font-family:monospace;}
-.lg-bus-badge{background:#ffb000;color:#000;font-weight:bold;padding:1px 5px;font-size:9px;}
-.lg-bus-display{font-family:monospace;font-size:15px;font-weight:bold;letter-spacing:1.2px;color:#ffb000;text-shadow:0 0 8px rgba(255,176,0,.75);min-height:22px;line-height:22px;text-transform:uppercase;}
-.lg-bus-hint{font-size:9px;color:#666;margin-top:5px;font-family:monospace;}
+<b:widget-setting name='content'><![CDATA[<!-- ruta_bus.sys: rutas en vivo, ventana pantalla completa, mini chat, reacciones, estereo y pasajeros -->
+<style>
+.lg-bus-sign{background:#050505;border:2px solid var(--lg-route-color,#ffb000);padding:8px;user-select:none;text-align:center;box-shadow:inset 0 0 14px rgba(0,0,0,.92);transition:border-color .35s;font-family:var(--lg-font,monospace);position:relative;overflow:hidden;}
+.lg-bus-top{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;letter-spacing:.7px;color:#999;border-bottom:1px dashed #2a2a2a;padding-bottom:4px;margin-bottom:6px;}
+.lg-bus-badge{background:var(--lg-route-color,#ffb000);color:#000;font-weight:bold;padding:1px 5px;font-size:8.5px;}
+.lg-bus-display{font-size:14px;font-weight:bold;letter-spacing:1.1px;color:var(--lg-route-color,#ffb000);text-shadow:0 0 8px var(--lg-route-color,#ffb000);min-height:20px;line-height:20px;text-transform:uppercase;cursor:pointer;}
+.lg-bus-sign.is-3am .lg-bus-display{animation:lgBusGlitch .28s steps(2) infinite;}
+@keyframes lgBusGlitch{0%{transform:translate(0,0)}50%{transform:translate(-2px,1px);opacity:.75}100%{transform:translate(2px,-1px)}}
+.lg-bus-float-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;}
+.lg-bus-float-emoji{position:absolute;bottom:8px;font-size:20px;animation:lgBusFloatUp 1.6s ease-out forwards;text-shadow:0 0 6px #000;}
+@keyframes lgBusFloatUp{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-110px) scale(1.3);opacity:0}}
+.lg-bus-reacts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;}
+.lg-bus-rbtn{background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.22);padding:3px 0;font-size:12px;cursor:pointer;line-height:1.1;}
+.lg-bus-rbtn:hover:not(:disabled){border-color:var(--lg-route-color,#ffb000);background:#151515;}
+.lg-bus-rbtn:disabled{opacity:.35;cursor:default;}
+.lg-bus-meta{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;color:#ccc;margin-top:6px;padding-top:4px;border-top:1px dashed #262626;}
+.lg-bus-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lg-route-color,#ffb000);margin-right:4px;box-shadow:0 0 6px var(--lg-route-color,#ffb000);}
+.lg-bus-passengers{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;justify-content:flex-start;}
+.lg-bus-pax{font-size:8px;padding:1px 5px;background:#0d0d0d;border:1px solid #333;color:#ddd;cursor:pointer;}
+.lg-bus-pax.is-me{border-color:var(--lg-route-color,#ffb000);color:var(--lg-route-color,#ffb000);cursor:default;}
+.lg-bus-pax:not(.is-me):hover{background:var(--lg-route-color,#ffb000);color:#000;}
+.lg-bus-lore{margin-top:5px;padding:4px 5px;font-size:8.5px;color:#d8d8d8;background:#0c0c0c;border-left:2px solid var(--lg-route-color,#ffb000);text-align:left;line-height:1.3;}
+.lg-bus-chat{margin-top:5px;background:#080808;border:1px dashed #333;padding:4px 5px;text-align:left;}
+.lg-bus-chat-title{font-size:8px;color:var(--lg-route-color,#ffb000);letter-spacing:.6px;margin-bottom:3px;text-transform:uppercase;}
+.lg-bus-chat-log{max-height:76px;overflow-y:auto;font-size:8.5px;color:#ddd;line-height:1.35;margin-bottom:4px;user-select:text;}
+.lg-bus-chat-msg{margin-bottom:2px;word-break:break-word;}
+.lg-bus-chat-msg b{color:var(--lg-route-color,#ffb000);}
+.lg-bus-chat-form{display:flex;gap:3px;}
+.lg-bus-chat-in{flex:1;min-width:0;background:#000;color:#fff;border:1px solid #444;padding:3px 4px;font-family:inherit;font-size:8.5px;}
+.lg-bus-chat-send{background:#111;color:#fff;border:1px solid var(--lg-route-color,#ffb000);padding:2px 6px;font-family:inherit;font-size:8.5px;cursor:pointer;}
+.lg-bus-chat-send:hover:not(:disabled){background:var(--lg-route-color,#ffb000);color:#000;font-weight:bold;}
+.lg-bus-toast{margin-top:4px;font-size:8.5px;color:var(--lg-route-color,#ffb000);min-height:12px;}
+.lg-bus-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px;}
+.lg-bus-btn{background:#0b0b0b;color:#fff;border:1px solid var(--lg-route-color,#ffb000);padding:3px 4px;font-family:inherit;font-size:8.5px;cursor:pointer;text-align:center;}
+.lg-bus-btn:hover:not(:disabled){background:var(--lg-route-color,#ffb000);color:#000;font-weight:bold;}
+.lg-bus-btn:disabled{opacity:.4;cursor:default;}
+.lg-bus-btn-full{grid-column:1 / -1;}
+/* Modal pantalla completa con marco de ventana de autobus */
+#lgBusWindowModal{position:fixed;inset:0;z-index:2147483520;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:var(--lg-font,monospace);}
+#lgBusWindowModal.is-open{display:flex;}
+.lg-bw-frame{position:relative;width:100%;max-width:960px;height:86vh;background:#0a0a0a;border:10px solid #1b1b1b;border-radius:18px;box-shadow:0 0 0 2px var(--lg-route-color,#ffb000),0 0 36px rgba(0,0,0,.95),inset 0 0 24px rgba(0,0,0,.9);display:flex;flex-direction:column;overflow:hidden;}
+.lg-bw-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#111;border-bottom:2px solid var(--lg-route-color,#ffb000);color:var(--lg-route-color,#ffb000);font-size:11px;font-weight:bold;letter-spacing:1px;}
+.lg-bw-close{background:#000;color:#fff;border:1px solid var(--lg-route-color,#ffb000);padding:2px 8px;font-family:inherit;font-size:11px;cursor:pointer;}
+.lg-bw-close:hover{background:var(--lg-route-color,#ffb000);color:#000;}
+.lg-bw-glass{position:relative;flex:1;min-height:0;background:#000;overflow:hidden;}
+.lg-bw-glass img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.9);}
+.lg-bw-glass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px),radial-gradient(circle at 50% 50%,transparent 58%,rgba(0,0,0,.6) 100%);pointer-events:none;}
+.lg-bw-foot{padding:7px 12px;background:#0b0b0b;border-top:1px dashed #333;color:#ddd;font-size:10.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
 </style>
-<div class='lg-bus-sign' id='lg-bus-sign' title='Click para cambiar ruta'>
-  <div class='lg-bus-top'>
-    <span class='lg-bus-badge'>RUTA</span>
-    <span id='lg-bus-idx'>1 / 7</span>
+<div class="lg-bus-sign" id="lg-bus-sign">
+  <div class="lg-bus-float-layer" id="lg-bus-floats"></div>
+  <div class="lg-bus-top">
+    <span class="lg-bus-badge" id="lg-bus-badge">RUTA 1/7</span>
+    <span id="lg-bus-folio">BOLETO #0000</span>
   </div>
-  <div class='lg-bus-display' id='lg-bus-text'>Green Indians</div>
-  <div class='lg-bus-hint'>[ click para cambiar destino ]</div>
+  <div class="lg-bus-display" id="lg-bus-text" title="Click para transbordar">Green Indians</div>
+  <button type="button" class="lg-bus-btn lg-bus-btn-full" id="lg-bus-look" style="margin-top:6px;padding:5px 6px;">🪟 Mirar por la ventana</button>
+  <div class="lg-bus-reacts">
+    <button type="button" class="lg-bus-rbtn" data-em="👋" title="Saludar a la ruta">👋</button>
+    <button type="button" class="lg-bus-rbtn" data-em="👀" title="Mirar por la ventana">👀</button>
+    <button type="button" class="lg-bus-rbtn" data-em="💀" title="Modo void">💀</button>
+    <button type="button" class="lg-bus-rbtn" data-em="⭐" title="Buen viaje">⭐</button>
+  </div>
+  <div class="lg-bus-meta">
+    <span><i class="lg-bus-dot"></i><span id="lg-bus-count">1 pasajero aquí</span></span>
+    <span id="lg-bus-theme-lbl" style="font-size:8.5px;color:#aaa"></span>
+  </div>
+  <div class="lg-bus-passengers" id="lg-bus-pax-list"></div>
+  <div class="lg-bus-lore" id="lg-bus-lore"></div>
+  <div class="lg-bus-chat">
+    <div class="lg-bus-chat-title">✎ escribir en la ventana (esta ruta)</div>
+    <div class="lg-bus-chat-log" id="lg-bus-chat-log"></div>
+    <form class="lg-bus-chat-form" id="lg-bus-chat-form">
+      <input type="text" class="lg-bus-chat-in" id="lg-bus-chat-in" maxlength="60" placeholder="escribe en el vidrio..." autocomplete="off"/>
+      <button type="submit" class="lg-bus-chat-send" id="lg-bus-chat-send">enviar</button>
+    </form>
+  </div>
+  <div class="lg-bus-toast" id="lg-bus-toast"></div>
+  <div class="lg-bus-actions">
+    <button type="button" class="lg-bus-btn" id="lg-bus-bell">🔔 timbre</button>
+    <button type="button" class="lg-bus-btn" id="lg-bus-next">🚌 Transbordar</button>
+    <button type="button" class="lg-bus-btn" id="lg-bus-stereo">♫ estéreo: OFF</button>
+    <button type="button" class="lg-bus-btn" id="lg-bus-off">🚶 No tomar bus</button>
+  </div>
 </div>
 <script>
 (function(){
-  var routes=['Green Indians','Goodsee','The Walker','The jew','San Felipe de Jesus','Nezahualcóyotl','La pradera'];
-  var idx=0;
-  var box=document.getElementById('lg-bus-sign');
-  var txt=document.getElementById('lg-bus-text');
-  var num=document.getElementById('lg-bus-idx');
-  if(!box||!txt||!num)return;
-  box.addEventListener('click',function(){
-    idx=(idx+1)%routes.length;
-    txt.textContent=routes[idx];
-    num.textContent=(idx+1)+' / '+routes.length;
+  var DB = 'https://personas-activas-default-rtdb.firebaseio.com';
+  var ROUTES = [
+    { name: 'Green Indians',       color: '#33ff66', pal: 'green',    palName: 'fósforo',     freq: [196, 247, 294], img: 'https://i.pinimg.com/736x/06/67/60/0667601a900ff56cbcbbd62cfb201c75.jpg', lore: 'Ventana empañada: alguien dibujó una carita triste.' },
+    { name: 'Parque Hundido',             color: '#38bdf8', pal: 'blue',     palName: 'azul',        freq: [220, 261, 330], img: 'https://i.pinimg.com/736x/ed/7a/3a/ed7a3ae17625cca251a60516a4a66adc.jpg', lore: 'Se escucha música lejana desde el último asiento.' },
+    { name: 'Deportivo 18 de Marzo',          color: '#fb923c', pal: 'orange',   palName: 'naranja',     freq: [174, 220, 261], img: 'https://i.pinimg.com/736x/f9/d8/e2/f9d8e29eaaeb1c068592d4f9f95687b1.jpg', lore: 'Pasos lentos en el pasillo... nadie está de pie.' },
+    { name: 'Martin Carrera',           color: '#c084fc', pal: 'purple',   palName: 'morado',      freq: [247, 294, 370], img: 'https://i.pinimg.com/736x/dd/67/a9/dd67a94dcc395462b734dece5b6b370d.jpg', lore: 'Un boleto antiguo cayó debajo del asiento.' },
+    { name: 'San Felipe de Jesus', color: '#60a5fa', pal: 'darkblue', palName: 'azul oscuro', freq: [164, 196, 247], img: 'https://i.pinimg.com/736x/4f/14/e0/4f14e05e3eaef05e48bb5b17d30f0184.jpg', lore: 'Las luces del camión parpadean al pasar el puente.' },
+    { name: 'Nezahualcóyotl',      color: '#facc15', pal: 'yellow',   palName: 'amarillo',    freq: [261, 330, 392], img: 'https://i.pinimg.com/736x/b2/92/df/b292dfced30238de09fef2ef5cfa571f.jpg', lore: 'El chofer subió el volumen de la radio.' },
+    { name: 'La pradera',          color: '#f472b6', pal: 'pink',     palName: 'rosa',        freq: [294, 349, 440], img: 'https://i.pinimg.com/736x/6f/e1/02/6fe10249625f375ae9a329e5474f26fe.jpg', lore: 'Huele a lluvia recién caída por la ventanilla.' },
+    { name: 'Mogeko',              color: '#ff1e2d', pal: 'blood',    palName: 'rojo',        freq: [110, 116, 155], img: 'https://i.pinimg.com/1200x/84/d2/cb/84d2cb6a4299227782b52ec3a22e0ef2.jpg', lore: 'Mogege... parece que este tren no iba a casa.', special: true }
+  ];
+  var SECRET_3AM = { name: 'SIN SERVICIO // FINAL DE RUTA', color: '#ff0033', pal: 'blood', palName: '03:00 a.m.', freq: [98, 104, 146], img: 'https://i.pinimg.com/1200x/84/d2/cb/84d2cb6a4299227782b52ec3a22e0ef2.jpg', lore: '03:00 a.m. — Este camión no se detiene hasta que amanezca.' };
+
+  var sign = document.getElementById('lg-bus-sign');
+  var txt = document.getElementById('lg-bus-text');
+  var badge = document.getElementById('lg-bus-badge');
+  var folioEl = document.getElementById('lg-bus-folio');
+  var lookBtn = document.getElementById('lg-bus-look');
+  var floatsEl = document.getElementById('lg-bus-floats');
+  var cntEl = document.getElementById('lg-bus-count');
+  var themeLbl = document.getElementById('lg-bus-theme-lbl');
+  var paxList = document.getElementById('lg-bus-pax-list');
+  var loreEl = document.getElementById('lg-bus-lore');
+  var chatLog = document.getElementById('lg-bus-chat-log');
+  var chatForm = document.getElementById('lg-bus-chat-form');
+  var chatIn = document.getElementById('lg-bus-chat-in');
+  var chatSend = document.getElementById('lg-bus-chat-send');
+  var toastEl = document.getElementById('lg-bus-toast');
+  var bellBtn = document.getElementById('lg-bus-bell');
+  var nextBtn = document.getElementById('lg-bus-next');
+  var stereoBtn = document.getElementById('lg-bus-stereo');
+  var offBtn = document.getElementById('lg-bus-off');
+  var rBtns = sign ? sign.querySelectorAll('.lg-bus-rbtn') : [];
+  if (!sign || !txt) return;
+
+  // Crear modal pantalla completa en document.body
+  var modal = document.getElementById('lgBusWindowModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'lgBusWindowModal';
+    modal.innerHTML =
+      '<div class="lg-bw-frame">' +
+        '<div class="lg-bw-bar"><span id="lgBwTitle">VENTANA // RUTA</span><button type="button" class="lg-bw-close" id="lgBwClose">✕ cerrar</button></div>' +
+        '<div class="lg-bw-glass"><img id="lgBwImg" src="" alt="Paisaje por la ventana"/><div class="lg-bus-float-layer" id="lgBwFloats"></div></div>' +
+        '<div class="lg-bw-foot"><span id="lgBwLore"></span><span id="lgBwFolio" style="opacity:.7"></span></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+  }
+  var bwTitle = document.getElementById('lgBwTitle');
+  var bwImg = document.getElementById('lgBwImg');
+  var bwLore = document.getElementById('lgBwLore');
+  var bwFolio = document.getElementById('lgBwFolio');
+  var bwFloats = document.getElementById('lgBwFloats');
+  var bwClose = document.getElementById('lgBwClose');
+
+  function closeWindowModal() { modal.classList.remove('is-open'); }
+  bwClose.addEventListener('click', closeWindowModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeWindowModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeWindowModal(); });
+
+  var sid = '';
+  try { sid = sessionStorage.getItem('lg_bus_sid') || ''; } catch (e) {}
+  if (!sid) { sid = 'p' + Math.random().toString(36).slice(2, 9); try { sessionStorage.setItem('lg_bus_sid', sid); } catch (e) {} }
+
+  var folio = '';
+  try { folio = sessionStorage.getItem('lg_bus_folio') || ''; } catch (e) {}
+  if (!folio) { folio = String(Math.floor(1000 + Math.random() * 9000)); try { sessionStorage.setItem('lg_bus_folio', folio); } catch (e) {} }
+  folioEl.textContent = 'BOLETO #' + folio;
+
+  var offBus = false;
+  try { offBus = sessionStorage.getItem('lg_bus_off') === '1'; } catch (e) {}
+
+  var idx = -1;
+  try { idx = parseInt(sessionStorage.getItem('lg_bus_route'), 10); } catch (e) {}
+  if (isNaN(idx) || idx < 0 || idx >= ROUTES.length) {
+    idx = (Math.random() < 0.30) ? 7 : Math.floor(Math.random() * 7);
+    try { sessionStorage.setItem('lg_bus_route', String(idx)); } catch (e) {}
+  }
+
+  function currentRoute() {
+    return (new Date().getHours() === 3) ? SECRET_3AM : ROUTES[idx];
+  }
+
+  lookBtn.addEventListener('click', function() {
+    if (offBus) return;
+    var r = currentRoute();
+    bwTitle.textContent = 'VENTANA // ' + r.name.toUpperCase();
+    bwImg.src = r.img;
+    bwLore.textContent = '// ' + r.lore;
+    bwFolio.textContent = 'BOLETO #' + folio;
+    modal.classList.add('is-open');
   });
+
+  function playBell() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = 1320;
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.46);
+    } catch (e) {}
+  }
+
+  var stereoOn = false, stereoCtx = null, stereoTimer = null;
+  function stopStereo() {
+    stereoOn = false;
+    stereoBtn.textContent = '♫ estéreo: OFF';
+    if (stereoTimer) { clearInterval(stereoTimer); stereoTimer = null; }
+    if (stereoCtx) { try { stereoCtx.close(); } catch (e) {} stereoCtx = null; }
+  }
+  function playStereoNote() {
+    if (!stereoOn || !stereoCtx || offBus) return;
+    var r = currentRoute();
+    var f = r.freq[Math.floor(Math.random() * r.freq.length)];
+    try {
+      var o = stereoCtx.createOscillator(), g = stereoCtx.createGain();
+      o.type = r.special ? 'sawtooth' : 'sine';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.001, stereoCtx.currentTime);
+      g.gain.linearRampToValueAtTime(0.025, stereoCtx.currentTime + 0.4);
+      g.gain.exponentialRampToValueAtTime(0.0008, stereoCtx.currentTime + 2.2);
+      o.connect(g); g.connect(stereoCtx.destination);
+      o.start(); o.stop(stereoCtx.currentTime + 2.3);
+    } catch (e) {}
+  }
+  stereoBtn.addEventListener('click', function() {
+    if (offBus) return;
+    if (stereoOn) { stopStereo(); return; }
+    try {
+      stereoCtx = new (window.AudioContext || window.webkitAudioContext)();
+      stereoOn = true;
+      stereoBtn.textContent = '♫ estéreo: ON';
+      playStereoNote();
+      stereoTimer = setInterval(playStereoNote, 2400);
+    } catch (e) {}
+  });
+
+  function spawnFloat(em) {
+    var host = modal.classList.contains('is-open') ? bwFloats : floatsEl;
+    var sp = document.createElement('span');
+    sp.className = 'lg-bus-float-emoji';
+    sp.textContent = em;
+    sp.style.left = (12 + Math.floor(Math.random() * 72)) + '%';
+    host.appendChild(sp);
+    setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1650);
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toastEl.textContent = ''; }, 5000);
+  }
+
+  function localChatKey(rIdx) { return 'lg_bus_winchat_r' + rIdx; }
+  function getLocalChat(rIdx) {
+    try { return JSON.parse(localStorage.getItem(localChatKey(rIdx)) || '[]') || []; } catch (e) { return []; }
+  }
+  function saveLocalChat(rIdx, list) {
+    try { localStorage.setItem(localChatKey(rIdx), JSON.stringify(list.slice(-8))); } catch (e) {}
+  }
+  function renderChat(msgs) {
+    chatLog.textContent = '';
+    if (!msgs || !msgs.length) {
+      var emp = document.createElement('div');
+      emp.style.color = '#777';
+      emp.textContent = 'el vidrio está limpio... escribe algo.';
+      chatLog.appendChild(emp);
+      return;
+    }
+    msgs.slice(-8).forEach(function(m) {
+      var d = document.createElement('div');
+      d.className = 'lg-bus-chat-msg';
+      var b = document.createElement('b');
+      b.textContent = '#' + (m.f || '????') + ': ';
+      d.appendChild(b);
+      d.appendChild(document.createTextNode(m.msg || ''));
+      chatLog.appendChild(d);
+    });
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function renderPax(list) {
+    paxList.textContent = '';
+    if (offBus) return;
+    var seen = {};
+    list.forEach(function(p) {
+      if (seen[p.sid]) return;
+      seen[p.sid] = 1;
+      var chip = document.createElement('span');
+      var isMe = p.sid === sid;
+      chip.className = 'lg-bus-pax' + (isMe ? ' is-me' : '');
+      chip.textContent = '#' + p.f + (isMe ? ' (tú)' : '');
+      if (!isMe) {
+        chip.title = 'Click para saludar a #' + p.f;
+        chip.addEventListener('click', function() {
+          spawnFloat('👋');
+          showToast('👋 Saludaste al boleto #' + p.f);
+          fetch(DB + '/online/_bus_bell/' + idx + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sid: sid, f: folio, to: p.f, ts: Date.now() })
+          }).catch(function(){});
+        });
+      }
+      paxList.appendChild(chip);
+    });
+  }
+
+  var lastBellTs = 0, lastReactTs = 0;
+
+  function renderRoute() {
+    if (offBus) {
+      stopStereo();
+      closeWindowModal();
+      sign.classList.remove('is-3am');
+      document.documentElement.style.setProperty('--lg-route-color', '#ffffff');
+      txt.textContent = 'A PIE // SIN RUTA';
+      badge.textContent = 'SOLO';
+      cntEl.textContent = 'desconectado de rutas';
+      themeLbl.textContent = 'tema libre';
+      paxList.textContent = '';
+      loreEl.textContent = '// Decidiste caminar solo por el blog.';
+      renderChat([]);
+      lookBtn.disabled = true; bellBtn.disabled = true; nextBtn.disabled = true; stereoBtn.disabled = true;
+      chatIn.disabled = true; chatSend.disabled = true;
+      for (var i = 0; i < rBtns.length; i++) rBtns[i].disabled = true;
+      offBtn.textContent = '🚌 Subir al bus';
+      return;
+    }
+    lookBtn.disabled = false; bellBtn.disabled = false; nextBtn.disabled = false; stereoBtn.disabled = false;
+    chatIn.disabled = false; chatSend.disabled = false;
+    for (var j = 0; j < rBtns.length; j++) rBtns[j].disabled = false;
+    offBtn.textContent = '🚶 No tomar bus';
+
+    var is3am = (new Date().getHours() === 3);
+    sign.classList.toggle('is-3am', is3am);
+    var r = is3am ? SECRET_3AM : ROUTES[idx];
+    document.documentElement.style.setProperty('--lg-route-color', r.color);
+    txt.textContent = r.name;
+    badge.textContent = is3am ? 'RUTA ???' : (r.special ? 'RUTA ESPECIAL' : ('RUTA ' + (idx + 1) + '/7'));
+    themeLbl.textContent = 'tema: ' + r.palName;
+    loreEl.textContent = '// ' + r.lore;
+    renderChat(getLocalChat(idx));
+    renderPax([{ sid: sid, f: folio }]);
+    if (typeof window.lgSetTheme === 'function') window.lgSetTheme('pixel');
+    if (typeof window.lgSetPalette === 'function') window.lgSetPalette(r.pal);
+  }
+
+  function syncFirebase() {
+    if (offBus) return;
+    var now = Date.now();
+    fetch(DB + '/online/_bus_routes/' + encodeURIComponent(sid) + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ r: idx, ts: now, f: folio })
+    }).then(function(res) {
+      if (!res.ok) throw new Error('fb-' + res.status);
+      return fetch(DB + '/online/_bus_routes.json');
+    }).then(function(r){ if (!r.ok) throw new Error('fb-' + r.status); return r.json(); })
+      .then(function(data) {
+        if (!data || offBus) return;
+        var pax = [{ sid: sid, f: folio }];
+        Object.keys(data).forEach(function(k) {
+          var v = data[k];
+          if (v && v.r === idx && (now - v.ts) < 75000 && k !== sid) {
+            pax.push({ sid: k, f: v.f || '????' });
+          }
+        });
+        cntEl.textContent = pax.length === 1 ? '1 pasajero aquí' : (pax.length + ' pasajeros aquí');
+        renderPax(pax);
+      }).catch(function(err){
+        if (err && String(err.message).indexOf('fb-40') === 0) {
+          showToast('⚠ Firebase bloqueó el acceso (revisar Reglas)');
+        }
+      });
+
+    fetch(DB + '/online/_bus_window/' + idx + '.json')
+      .then(function(r){ return r.json(); })
+      .then(function(data) {
+        if (offBus) return;
+        var remote = [];
+        if (data && typeof data === 'object') {
+          Object.keys(data).forEach(function(k) {
+            if (data[k] && data[k].msg) remote.push(data[k]);
+          });
+          remote.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+        }
+        var merged = remote.length ? remote : getLocalChat(idx);
+        if (remote.length) saveLocalChat(idx, remote);
+        renderChat(merged);
+      }).catch(function(){});
+
+    fetch(DB + '/online/_bus_bell/' + idx + '.json')
+      .then(function(r){ return r.json(); })
+      .then(function(d) {
+        if (offBus) return;
+        if (d && d.ts && d.ts > lastBellTs && (now - d.ts) < 15000 && d.sid !== sid) {
+          lastBellTs = d.ts;
+          playBell();
+          if (d.to === folio) showToast('👋 Boleto #' + (d.f || '????') + ' te saludó!');
+          else showToast('🔔 Boleto #' + (d.f || '????') + ' tocó el timbre en tu ruta');
+        } else if (d && d.ts > lastBellTs) {
+          lastBellTs = d.ts;
+        }
+      }).catch(function(){});
+
+    fetch(DB + '/online/_bus_react/' + idx + '.json')
+      .then(function(r){ return r.json(); })
+      .then(function(d) {
+        if (offBus) return;
+        if (d && d.ts && d.ts > lastReactTs && (now - d.ts) < 12000 && d.sid !== sid && d.em) {
+          lastReactTs = d.ts;
+          spawnFloat(d.em);
+        } else if (d && d.ts > lastReactTs) {
+          lastReactTs = d.ts;
+        }
+      }).catch(function(){});
+  }
+
+  function nextRoute() {
+    if (offBus) return;
+    idx = (idx + 1) % ROUTES.length;
+    try { sessionStorage.setItem('lg_bus_route', String(idx)); } catch (e) {}
+    lastBellTs = Date.now();
+    lastReactTs = Date.now();
+    playBell();
+    renderRoute();
+    showToast('Transbordando a ' + ROUTES[idx].name + '...');
+    syncFirebase();
+  }
+
+  txt.addEventListener('click', nextRoute);
+  nextBtn.addEventListener('click', nextRoute);
+
+  for (var k = 0; k < rBtns.length; k++) {
+    rBtns[k].addEventListener('click', function() {
+      if (offBus) return;
+      var em = this.getAttribute('data-em');
+      spawnFloat(em);
+      lastReactTs = Date.now();
+      fetch(DB + '/online/_bus_react/' + idx + '.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sid: sid, f: folio, em: em, ts: lastReactTs })
+      }).catch(function(){});
+    });
+  }
+
+  chatForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (offBus) return;
+    var msg = (chatIn.value || '').trim().slice(0, 60);
+    if (!msg) return;
+    var entry = { f: folio, msg: msg, ts: Date.now() };
+    var cur = getLocalChat(idx);
+    cur.push(entry);
+    saveLocalChat(idx, cur);
+    renderChat(cur);
+    chatIn.value = '';
+    showToast('✎ Escrito en la ventana de ' + ROUTES[idx].name);
+    fetch(DB + '/online/_bus_window/' + idx + '.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    }).then(function(r){ if (!r.ok) showToast('⚠ Firebase bloqueó el chat (revisar Reglas)'); else syncFirebase(); }).catch(function(){});
+  });
+
+  offBtn.addEventListener('click', function() {
+    offBus = !offBus;
+    try { sessionStorage.setItem('lg_bus_off', offBus ? '1' : '0'); } catch (e) {}
+    if (offBus) {
+      fetch(DB + '/online/_bus_routes/' + sid + '.json', { method: 'DELETE' }).catch(function(){});
+      if (typeof window.lgSetPalette === 'function') window.lgSetPalette('bw');
+      renderRoute();
+      showToast('🚶 Bajaste del bus. Ahora navegas solo.');
+    } else {
+      idx = (Math.random() < 0.30) ? 7 : Math.floor(Math.random() * 7);
+      try { sessionStorage.setItem('lg_bus_route', String(idx)); } catch (e) {}
+      playBell();
+      renderRoute();
+      showToast('🚌 Subiste a ' + ROUTES[idx].name + '...');
+      syncFirebase();
+    }
+  });
+
+  bellBtn.addEventListener('click', function() {
+    if (offBus) return;
+    playBell();
+    lastBellTs = Date.now();
+    showToast('🔔 ¡Timbre tocado! Avisando a tu ruta...');
+    fetch(DB + '/online/_bus_bell/' + idx + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sid: sid, f: folio, ts: lastBellTs })
+    }).catch(function(){});
+  });
+
+  renderRoute();
+  syncFirebase();
+  setInterval(syncFirebase, 10000);
+  window.addEventListener('pagehide', function(){ if (!offBus) { try { fetch(DB + '/online/_bus_routes/' + encodeURIComponent(sid) + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {} } });
 })();
 </script>]]></b:widget-setting>
 </b:widget-settings>
@@ -16057,6 +16512,126 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML127' locked='false' title='dark_clock.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- dark_clock.sys: reloj pixel que se deforma a las 3:00 a.m. -->
+<style>
+#lgDarkClock{display:block;margin:0 auto;image-rendering:pixelated;}
+#lgDarkClockWrap.is-3am{animation:lgClockGlitch .25s steps(2) infinite;}
+@keyframes lgClockGlitch{0%{transform:translate(0,0) skewX(0)}50%{transform:translate(-2px,1px) skewX(6deg);filter:invert(1)}100%{transform:translate(2px,-1px) skewX(-4deg)}}
+</style>
+<div class="lgx" id="lgDarkClockWrap" style="text-align:center">
+  <canvas id="lgDarkClock" width="96" height="96"></canvas>
+  <div class="lgx-muted" id="lgDarkClockTxt">--:--</div>
+</div>
+<script>
+(function(){
+  var cv = document.getElementById('lgDarkClock'), txt = document.getElementById('lgDarkClockTxt'), wrap = document.getElementById('lgDarkClockWrap');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  function col(){ return getComputedStyle(document.documentElement).getPropertyValue('--lg-bright').trim() || '#ffffff'; }
+  function hand(a, len, w){
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(48, 48);
+    ctx.lineTo(48 + Math.cos(a) * len, 48 + Math.sin(a) * len); ctx.stroke();
+  }
+  function draw(){
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+    var cursed = h === 3;
+    wrap.classList.toggle('is-3am', cursed);
+    var c = col();
+    ctx.clearRect(0, 0, 96, 96);
+    ctx.strokeStyle = c; ctx.fillStyle = c;
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(48, 48, 44, 0, Math.PI * 2); ctx.stroke();
+    for (var i = 0; i < 12; i++) {
+      var a = i / 12 * Math.PI * 2;
+      ctx.fillRect(Math.round(48 + Math.cos(a) * 38) - 1, Math.round(48 + Math.sin(a) * 38) - 1, 3, 3);
+    }
+    var sign = cursed ? -1 : 1;
+    hand(sign * ((h % 12) + m / 60) / 12 * Math.PI * 2 - Math.PI / 2, 22, 3);
+    hand(sign * (m + s / 60) / 60 * Math.PI * 2 - Math.PI / 2, 32, 2);
+    hand(sign * s / 60 * Math.PI * 2 - Math.PI / 2, 36, 1);
+    txt.textContent = cursed ? '03:?? // no deberías estar despierto' : (String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'));
+  }
+  draw();
+  setInterval(draw, 1000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML100' locked='false' title='luna_fase.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
+  <div class="roo-ws-header">
+    <span>MOON.SYS</span>
+    <span class="roo-ws-status-dot">&#9679;</span>
+  </div>
+  <div class="roo-ws-screen">
+    <ws-widget type="moon" iid="34373" embed="iframe"></ws-widget>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML110' locked='false' title='weather.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="roo-wx-wrap" id="rooWeatherWidget">
+  <div class="roo-wx-top">
+    <span class="roo-wx-city" id="rooWxCity">Detectando...</span>
+    <span class="roo-wx-acts">
+      <button type="button" class="roo-wx-btn" id="rooWxSearchBtn" title="Cambiar ciudad" aria-label="Cambiar ciudad">&#9998;</button>
+      <button type="button" class="roo-wx-btn" id="rooWxLocateBtn" title="Detectar mi ubicación" aria-label="Detectar mi ubicación">&#9678;</button>
+    </span>
+  </div>
+  <div class="roo-wx-main">
+    <div class="roo-wx-icon" id="rooWxIcon">&#9729;</div>
+    <div class="roo-wx-info">
+      <div class="roo-wx-temp" id="rooWxTemp" title="Clic para cambiar °C / °F">--°</div>
+      <div class="roo-wx-cond" id="rooWxCond">cargando clima...</div>
+    </div>
+  </div>
+  <div class="roo-wx-stats">
+    <div class="roo-wx-stat">sens.<strong id="rooWxFeels">--°</strong></div>
+    <div class="roo-wx-stat">hum.<strong id="rooWxHum">--%</strong></div>
+    <div class="roo-wx-stat">viento<strong id="rooWxWind">--</strong></div>
+  </div>
+  <form class="roo-wx-search" id="rooWxForm">
+    <input type="text" id="rooWxInput" placeholder="ciudad (ej. Monterrey)" />
+    <button type="submit">OK</button>
+  </form>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML4' locked='false' title='tiempo_void.sys' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: SYSTEM.ACTIVE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -16169,54 +16744,45 @@ function showrecentpostswiththumbs(json) {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML33' locked='false' title='fun_counter.dat' type='HTML'>
+  <b:widget id='HTML33' locked='false' title='vistas_blog.sys' type='HTML' version='1'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- WIDGET: VISITOR COUNT + FUN VALUE (REEMPLAZA QUE CHISMOSOS) -->
-<div class="lg-pbox lg-visitor-widget" id="lgVisitorCountWidget">
-  <div class="lg-pbox-head"><span>visitor count</span></div>
-  <div class="lg-visitor-counter">
-    <div class="lg-visitor-digits" id="lgWidgetVisitorDigits">006801</div>
-    <div class="lg-visitor-sub">FUN: <span id="lgWidgetFunVal">--</span> // ONLINE</div>
-  </div>
+      <b:widget-setting name='content'><![CDATA[<!-- WIDGET: VISITAS DEL USUARIO HOY -->
+<style>
+#lgBlogViewsBox{font-family:var(--lg-font,monospace);text-align:center;color:var(--lg-text,#fff);}
+.lg-bv-digits{font-size:22px;font-weight:bold;letter-spacing:3px;padding:6px 8px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.45);color:var(--lg-bright,#fff);text-shadow:0 0 8px rgba(var(--lg-bright-rgb,255,255,255),.45);margin-bottom:5px;}
+.lg-bv-sub{font-size:9.5px;color:var(--lg-muted,#cacaca);}
+</style>
+<div id="lgBlogViewsBox">
+  <div class="lg-bv-digits" id="lgBvUserToday">001</div>
+  <div class="lg-bv-sub" id="lgBvUserLabel">// tus visitas hoy</div>
 </div>
 <script>
 (function(){
-  function initVisitorWidget(){
-    var dEl = document.getElementById("lgWidgetVisitorDigits");
-    var fEl = document.getElementById("lgWidgetFunVal");
-    var n = 6801;
-    try {
-      var s = parseInt(localStorage.getItem("lostGirlPortalVisits"), 10);
-      n = (!isNaN(s) && s >= 6800) ? s + 1 : 6801;
-      localStorage.setItem("lostGirlPortalVisits", String(n));
-    } catch (e) {}
-    var str = String(n);
-    while (str.length < 6) str = "0" + str;
-    if (dEl) dEl.textContent = str;
-
-    var fun = null;
-    try { fun = parseInt(sessionStorage.getItem("lostGirlFunValue"), 10); } catch (e) {}
-    if (!fun || isNaN(fun)) {
-      fun = window.lostGirlFun || (Math.floor(Math.random() * 100) + 1);
-      try { sessionStorage.setItem("lostGirlFunValue", String(fun)); } catch (e) {}
-    }
-    window.lostGirlFun = fun;
-    if (fEl) fEl.textContent = String(fun);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisitorWidget);
-  else initVisitorWidget();
+  var numEl = document.getElementById('lgBvUserToday');
+  var lblEl = document.getElementById('lgBvUserLabel');
+  if (!numEl) return;
+  var d = new Date();
+  var dayKey = 'lg_user_day_visits_' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  var n = 1;
+  try {
+    var prev = parseInt(localStorage.getItem(dayKey) || '0', 10);
+    n = (!isNaN(prev) && prev > 0) ? prev + 1 : 1;
+    localStorage.setItem(dayKey, String(n));
+  } catch (e) {}
+  var s = String(n);
+  while (s.length < 3) s = '0' + s;
+  numEl.textContent = s;
+  if (lblEl) lblEl.textContent = n === 1 ? '// 1ª visita tuya hoy' : '// tus visitas hoy';
 })();
 </script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
   </b:if>
   <div class='widget-content'>
     <data:content/>
   </div>
-
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -16954,6 +17520,74 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     </style>
   </b:includable>
+  </b:widget>
+  <b:widget id='HTML131' locked='false' title='lost_and_found.log' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- lost_and_found.log: los objetos llegan a tu Google Form (mismo del oráculo) con la etiqueta [objeto perdido] -->
+<div class="lgx" id="lgLost">
+  <div class="lgx-muted" style="margin-bottom:4px">// ¿perdiste algo en el void?</div>
+  <input type="text" id="lgLostIn" maxlength="120" placeholder="describe el objeto..." autocomplete="off"/>
+  <button type="button" class="lgx-btn" id="lgLostBtn">reportar objeto</button>
+  <div class="lgx-muted" id="lgLostMsg" style="margin-top:4px"></div>
+  <div id="lgLostList" style="margin-top:6px"></div>
+</div>
+<script>
+(function(){
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfw2uJg2_eAcb88yUm6GNXIkwbG9lERoetE1-ifidUBl3pMxg/formResponse';
+  var ENTRY_USER = 'entry.703758507', ENTRY_Q = 'entry.1304922100';
+  var KEY = 'lg_lost_found_v1';
+  var SEED = ['Un paraguas (sigue mojado)', 'Llave de un cuarto que ya no existe', 'Pin roto'];
+  var inp = document.getElementById('lgLostIn'), btn = document.getElementById('lgLostBtn'), msg = document.getElementById('lgLostMsg'), list = document.getElementById('lgLostList');
+  if (!inp) return;
+  function mine(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function render(){
+    list.textContent = '';
+    mine().concat(SEED).slice(0, 6).forEach(function(x){
+      var r = document.createElement('div');
+      r.className = 'lgx-row';
+      r.style.cursor = 'default';
+      r.textContent = '? ' + x;
+      list.appendChild(r);
+    });
+  }
+  btn.addEventListener('click', function(){
+    var v = (inp.value || '').trim();
+    if (!v) { msg.textContent = '* describe el objeto primero.'; return; }
+    var fd = new FormData();
+    fd.append(ENTRY_USER, 'lost_and_found');
+    fd.append(ENTRY_Q, '[objeto perdido] ' + v);
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd }).catch(function(){});
+    var arr = mine(); arr.unshift(v);
+    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 5))); } catch (e) {}
+    inp.value = '';
+    msg.textContent = '* reporte enviado. si alguien lo encuentra, te avisaremos.';
+    render();
+  });
+  render();
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
   </b:widget>
   <b:widget id='HTML40' locked='false' title='updates.log' type='HTML'>
     <b:widget-settings>
@@ -19078,66 +19712,6 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML107' locked='false' title='terminal.exe' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<!-- terminal.exe: mini consola interactiva -->
-<div class="lgw" id="lgTerm">
-  <div class="lgw-inset" style="background:#000;padding:0">
-    <div id="lgTermOut" role="log" aria-live="polite" style="height:130px;overflow-y:auto;padding:6px;font:11px/1.35 var(--lg-font);color:#cfcfcf;word-break:break-word"></div>
-    <div style="display:flex;align-items:center;gap:4px;border-top:1px dashed rgba(var(--lg-accent-rgb),.5);padding:3px 6px">
-      <span aria-hidden="true" style="color:var(--lg-bright)">&gt;</span>
-      <label for="lgTermIn" style="position:absolute;left:-9999px">Comando</label>
-      <input id="lgTermIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="escribe help" style="flex:1;min-width:0;background:transparent;border:0;box-shadow:none;color:#fff;font:11px var(--lg-font);outline:0;padding:2px 0"/>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var out=document.getElementById('lgTermOut'), inp=document.getElementById('lgTermIn'); if(!out||!inp) return;
-  function line(t,cls){ var d=document.createElement('div'); d.textContent=t; if(cls) d.style.color=cls; out.appendChild(d); out.scrollTop=out.scrollHeight; return d; }
-  function link(t,href){ var d=document.createElement('div'); var a=document.createElement('a'); a.textContent=t; a.href=href; a.style.color='var(--lg-bright)'; d.appendChild(a); out.appendChild(d); out.scrollTop=out.scrollHeight; }
-  line('lostgirl os v1.0 — escribe "help"','#888');
-  var CMD={
-    help:function(){ line('help about whoami labels random date theme secret clear'); },
-    about:function(){ line('un blog de teorías, cosas raras y archivos que nadie debería encontrar.'); },
-    whoami:function(){ line('visitante@lostgirl'); },
-    date:function(){ line(new Date().toLocaleString('es-MX')); },
-    theme:function(){ if(window.lgToggleTheme){ line('estética: '+window.lgToggleTheme()); } },
-    clear:function(){ out.textContent=''; },
-    secret:function(){ line('* tu alma se llena de determinación.','var(--lg-bright)'); },
-    sudo:function(){ line('permiso denegado. buen intento.'); },
-    labels:function(){ var t=document.querySelectorAll('.lg-ftab[href]'); if(!t.length){ line('sin secciones.'); return; } [].forEach.call(t,function(a){ link('› '+a.textContent.trim(),a.href); }); },
-    random:function(){
-      line('buscando archivo...','#888');
-      fetch('/feeds/posts/summary?alt=json&max-results=150').then(function(r){return r.json();}).then(function(d){
-        var e=(d.feed&&d.feed.entry)||[]; if(!e.length){ line('no hay archivos.'); return; }
-        var p=e[Math.floor(Math.random()*e.length)], u='#'; (p.link||[]).forEach(function(l){ if(l.rel==='alternate') u=l.href; });
-        link('› '+p.title.$t,u);
-      }).catch(function(){ line('error al conectar.'); });
-    }
-  };
-  inp.addEventListener('keydown',function(e){
-    if(e.key!=='Enter') return;
-    var v=inp.value.trim().toLowerCase(); inp.value=''; if(!v) return;
-    line('> '+v,'#888');
-    var c=v.split(/\s+/)[0];
-    if(Object.prototype.hasOwnProperty.call(CMD,c)) CMD[c](); else line('comando no encontrado: '+c.slice(0,20));
-  });
-})();
-</script>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='HTML32' locked='false' title='save_point.sav' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: SAVE FILE (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -19232,6 +19806,75 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML128' locked='false' title='save_slots.sav' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- save_slots.sav: 3 ranuras que guardan la entrada que el visitante está leyendo -->
+<div class="lgx" id="lgSaves">
+  <div class="lgx-muted" style="margin-bottom:5px">// guarda tu progreso en una entrada</div>
+  <div id="lgSaveList"></div>
+  <div class="lgx-muted" id="lgSaveMsg"></div>
+</div>
+<script>
+(function(){
+  var KEY = 'lg_save_slots_v1';
+  var list = document.getElementById('lgSaveList'), msg = document.getElementById('lgSaveMsg');
+  if (!list) return;
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[null,null,null]'); } catch (e) { return [null,null,null]; } }
+  function isPost(){ return /\/\d{4}\/\d{2}\/.+\.html/.test(location.pathname); }
+  function render(){
+    var s = load();
+    list.textContent = '';
+    for (var i = 0; i < 3; i++) (function(i){
+      var r = document.createElement('div');
+      r.className = 'lgx-row';
+      var slot = s[i];
+      r.innerHTML = '<b>' + (i + 1) + '</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span class="lgx-muted"></span>';
+      r.children[1].textContent = slot ? slot.t : '--- vacío ---';
+      r.children[2].textContent = slot ? slot.d : '';
+      r.addEventListener('click', function(){
+        if (isPost()) {
+          var arr = load();
+          var now = new Date();
+          arr[i] = { t: (document.title || 'entrada').split('|')[0].trim(), u: location.href, d: String(now.getDate()).padStart(2,'0') + '/' + String(now.getMonth()+1).padStart(2,'0') };
+          try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+          msg.textContent = '* el progreso se ha guardado en la ranura ' + (i + 1) + '.';
+          render();
+        } else if (slot) {
+          location.href = slot.u;
+        } else {
+          msg.textContent = '* abre una entrada para guardar aquí.';
+        }
+      });
+      list.appendChild(r);
+    })(i);
+    if (!msg.textContent) msg.textContent = isPost() ? '* click en una ranura para guardar.' : '* click en una ranura para cargar.';
+  }
+  render();
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='Image11' locked='false' title='' type='Image'>
     <b:widget-settings>
       <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEhgNCxcC9uorI6uQxo5lx9HkUTeuJJFgfT3kVLnE9wYILzy7FNrAKxEFjuaAsf_npC1sr9IvnZVERqB86BtIBX_xjDlJU1_KBAf12z4g55u_vOA66nVJww5OvkYLQKmYWixb1tPB1DEKHFS1neSYaLhflEo_KGckdLkX8gPaRq6DiRCu6TL2KVuuf_kV4w=s200</b:widget-setting>
@@ -19272,6 +19915,222 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     </style>
   </b:includable>
+  </b:widget>
+  <b:widget id='HTML123' locked='false' title='tienda.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- TIENDA DEL VOID (corazones, relojes de arena y monedas) -->
+<div id="lgShop">
+  <div class="roo-shop-bal" id="lgShopBal">
+    <span>♥ <b id="lgShH">0</b></span>
+    <span>⏳ <b id="lgShG">0</b></span>
+    <span>🪙 <b id="lgShC">0</b></span>
+  </div>
+  <div class="roo-shop-list" id="lgShopList"></div>
+  <div class="roo-shop-admin">
+    <input type="password" id="lgShopPass" placeholder="clave admin..." autocomplete="off" />
+    <button type="button" class="roo-shop-btn" id="lgShopPassBtn">todo</button>
+  </div>
+  <div class="roo-shop-msg" id="lgShopMsg" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var ADMIN_PASS = 'lostgirl_admin2026';
+  var UNLOCK_KEY = 'lg_shop_unlocks_v1';
+  var ITEMS = [
+    { id: 'blood', name: 'Tema: Sangre CRT', h: 500, g: 2, c: 0 },
+    { id: 'green', name: 'Tema: Fósforo', h: 1500, g: 7, c: 0 },
+    { id: 'classic', name: 'Tema: Clásico', h: 2000, g: 12, c: 25 },
+    { id: 'unlock_flashlight', name: 'Quitar Linterna', h: 100, g: 0, c: 0 },
+    { id: 'unlock_crt', name: 'Quitar Filtro CRT', h: 150, g: 0, c: 0 },
+    { id: 'unlock_motion', name: 'Quitar Animaciones', h: 150, g: 0, c: 0 },
+    { id: 'unlock_glitch', name: 'Quitar Texto Glitch', h: 150, g: 0, c: 0 },
+    { id: 'unlock_snow', name: 'Quitar Nieve', h: 150, g: 0, c: 0 },
+    { id: 'room_key', name: 'Llave del Cuarto', h: 0, g: 50, c: 50 }
+  ];
+
+  var listEl = document.getElementById('lgShopList');
+  var msgEl = document.getElementById('lgShopMsg');
+  var hEl = document.getElementById('lgShH');
+  var gEl = document.getElementById('lgShG');
+  var cEl = document.getElementById('lgShC');
+  var passIn = document.getElementById('lgShopPass');
+  var passBtn = document.getElementById('lgShopPassBtn');
+  if (!listEl) return;
+
+  function getBal() {
+    var h = 0, g = 0, c = 0;
+    try {
+      h = parseInt(localStorage.getItem('lg_mm_hearts_v1'), 10) || 0;
+      g = parseInt(localStorage.getItem('lg_mm_hg_v1'), 10) || 0;
+      c = parseInt(localStorage.getItem('lg_coins_v1'), 10) || 0;
+    } catch (e) {}
+    return { h: h, g: g, c: c };
+  }
+
+  function setBal(b) {
+    try {
+      localStorage.setItem('lg_mm_hearts_v1', String(Math.max(0, b.h)));
+      localStorage.setItem('lg_mm_hg_v1', String(Math.max(0, b.g)));
+      localStorage.setItem('lg_coins_v1', String(Math.max(0, b.c)));
+    } catch (e) {}
+    if (typeof window.lgAddCoins === 'function') window.lgAddCoins(0);
+  }
+
+  function getUnlocks() {
+    try { return JSON.parse(localStorage.getItem(UNLOCK_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveUnlocks(u) {
+    try { localStorage.setItem(UNLOCK_KEY, JSON.stringify(u)); } catch (e) {}
+  }
+
+  function costStr(it) {
+    var p = [];
+    if (it.h) p.push(it.h + '♥');
+    if (it.g) p.push(it.g + '⏳');
+    if (it.c) p.push(it.c + '🪙');
+    return p.join(' ');
+  }
+
+  function render() {
+    var b = getBal();
+    var u = getUnlocks();
+    if (hEl) hEl.textContent = String(b.h);
+    if (gEl) gEl.textContent = String(b.g);
+    if (cEl) cEl.textContent = String(b.c);
+    listEl.textContent = '';
+
+    ITEMS.forEach(function (it) {
+      var owned = !!u[it.id];
+      var row = document.createElement('div');
+      row.className = 'roo-shop-item' + (owned ? ' is-owned' : '');
+
+      var nm = document.createElement('div');
+      nm.className = 'roo-shop-name';
+      nm.textContent = (owned ? '✓ ' : '') + it.name;
+
+      var bot = document.createElement('div');
+      bot.className = 'roo-shop-row';
+
+      var cs = document.createElement('span');
+      cs.className = 'roo-shop-cost';
+      cs.textContent = owned ? 'desbloqueado' : costStr(it);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'roo-shop-btn';
+      btn.textContent = owned ? 'listo' : 'comprar';
+      btn.disabled = owned;
+      btn.addEventListener('click', function () {
+        var curB = getBal();
+        if (curB.h < it.h || curB.g < it.g || curB.c < it.c) {
+          if (msgEl) msgEl.textContent = 'Saldo insuficiente (' + costStr(it) + ')';
+          return;
+        }
+        curB.h -= it.h;
+        curB.g -= it.g;
+        curB.c -= it.c;
+        setBal(curB);
+        var curU = getUnlocks();
+        curU[it.id] = true;
+        saveUnlocks(curU);
+        if (msgEl) msgEl.textContent = '✓ Compraste: ' + it.name;
+        render();
+      });
+
+      bot.appendChild(cs);
+      bot.appendChild(btn);
+      row.appendChild(nm);
+      row.appendChild(bot);
+      listEl.appendChild(row);
+    });
+  }
+
+  if (passBtn && passIn) {
+    passBtn.addEventListener('click', function () {
+      if ((passIn.value || '').trim() === ADMIN_PASS) {
+        var u = getUnlocks();
+        ITEMS.forEach(function (it) { u[it.id] = true; });
+        saveUnlocks(u);
+        passIn.value = '';
+        if (msgEl) msgEl.textContent = '★ Tienda desbloqueada por admin';
+        render();
+      } else {
+        if (msgEl) msgEl.textContent = 'Clave incorrecta';
+      }
+    });
+  }
+
+  render();
+  window.addEventListener('lg:statschange', render);
+  setInterval(render, 8000);
+})();
+</script>
+<style>
+#lg-shop-invite-popup{position:fixed;bottom:52px;right:20px;width:270px;background:#0a0a0a;border:2px solid #fff;box-shadow:4px 4px 0 #000,0 0 18px rgba(0,0,0,.85);z-index:99990;display:none;font-family:monospace;color:#fff;}
+#lg-shop-invite-bar{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;border-bottom:1px solid #fff;padding:4px 8px;cursor:move;user-select:none;font-size:11px;font-weight:bold;}
+#lg-shop-invite-close{background:#000;color:#fff;border:1px solid #fff;cursor:pointer;font-size:10px;line-height:1;padding:1px 5px;}
+#lg-shop-invite-body{padding:10px;font-size:11px;line-height:1.45;text-align:center;}
+#lg-shop-invite-go{margin-top:8px;background:#fff;color:#000;border:1px solid #fff;padding:5px 10px;font-family:monospace;font-size:11px;font-weight:bold;cursor:pointer;width:100%;}
+#lg-shop-invite-go:hover{background:#ff4d6d;color:#fff;border-color:#ff4d6d;}
+</style>
+<div id='lg-shop-invite-popup'>
+  <div id='lg-shop-invite-bar'>
+    <span>tienda_promo.exe</span>
+    <button type='button' id='lg-shop-invite-close'>x</button>
+  </div>
+  <div id='lg-shop-invite-body'>
+    <div>&#9829; &#161;Pasa por <b>tienda.exe</b>!</div>
+    <div style='opacity:.85;margin-top:4px;'>Canjea tus corazones, relojes y monedas por temas, filtros y secretos.</div>
+    <button type='button' id='lg-shop-invite-go'>Ir a la tienda &rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('lg-shop-invite-popup');
+  var bar=document.getElementById('lg-shop-invite-bar');
+  var cls=document.getElementById('lg-shop-invite-close');
+  var go=document.getElementById('lg-shop-invite-go');
+  if(!pop||!bar)return;
+  if(!sessionStorage.getItem('lg_shop_invite_seen')){
+    setTimeout(function(){pop.style.display='block';},5500);
+  }
+  cls.addEventListener('click',function(){
+    pop.style.display='none';
+    sessionStorage.setItem('lg_shop_invite_seen','1');
+  });
+  go.addEventListener('click',function(){
+    pop.style.display='none';
+    sessionStorage.setItem('lg_shop_invite_seen','1');
+    var target=document.getElementById('HTML123');
+    if(target){target.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  var dx=0,dy=0,drag=false;
+  function startDrag(cx,cy){
+    drag=true;
+    var r=pop.getBoundingClientRect();
+    pop.style.right='auto';pop.style.bottom='auto';
+    pop.style.left=r.left+'px';pop.style.top=r.top+'px';
+    dx=cx-r.left;dy=cy-r.top;
+  }
+  function moveDrag(cx,cy){
+    if(!drag)return;
+    pop.style.left=(cx-dx)+'px';
+    pop.style.top=(cy-dy)+'px';
+  }
+  bar.addEventListener('mousedown',function(e){if(e.target===cls)return;startDrag(e.clientX,e.clientY);});
+  document.addEventListener('mousemove',function(e){moveDrag(e.clientX,e.clientY);});
+  document.addEventListener('mouseup',function(){drag=false;});
+  bar.addEventListener('touchstart',function(e){if(e.target===cls)return;var t=e.touches[0];startDrag(t.clientX,t.clientY);},{passive:true});
+  document.addEventListener('touchmove',function(e){if(!drag)return;var t=e.touches[0];moveDrag(t.clientX,t.clientY);},{passive:true});
+  document.addEventListener('touchend',function(){drag=false;});
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
+  <div class='widget-content'><data:content/></div>
+  <b:include name='quickedit'/>
+</b:includable>
   </b:widget>
 </b:section-contents><b:section-contents id='sidebar-right-1'>
   <b:widget id='HTML62' locked='false' title='imagen13' type='HTML'>
@@ -19567,7 +20426,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mensaje = partes.slice(1).join(",").trim();
 
         if (mensaje) {
-          const hashId = "roo_like_" + btoa(unescape(encodeURIComponent(fecha + mensaje))).substring(0, 16);
+          const hashId = "roo_like_" + btoa(unescape(encodeURIComponent(fecha + mensaje))).replace(/[^a-zA-Z0-9]/g, "").substring(0, 16);
           const currentLikes = localStorage.getItem(hashId) || 0;
           const userHasLiked = localStorage.getItem(hashId + "_active") ? "has-liked" : "";
 
@@ -19593,25 +20452,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
       feed.innerHTML = html;
 
+      const FB_LIKES = "https://personas-activas-default-rtdb.firebaseio.com/online/_feed_likes";
+      fetch(FB_LIKES + ".json")
+        .then(r => r.ok ? r.json() : null)
+        .then(globalLikes => {
+          if (!globalLikes || typeof globalLikes !== "object") return;
+          feed.querySelectorAll(".like-btn").forEach(btn => {
+            const id = btn.getAttribute("data-id");
+            const cEl = btn.querySelector(".count");
+            const val = parseInt(globalLikes[id], 10);
+            if (!isNaN(val) && val >= 0 && cEl) {
+              cEl.innerText = val;
+              try { localStorage.setItem(id, val); } catch (e) {}
+            }
+          });
+        })
+        .catch(() => {});
+
       feed.querySelectorAll(".like-btn").forEach(btn => {
         btn.addEventListener("click", function() {
           const id = btn.getAttribute("data-id");
           const countEl = btn.querySelector(".count");
-          let likes = parseInt(countEl.innerText) || 0;
+          const removing = btn.classList.contains("has-liked");
+          let likes = parseInt(countEl.innerText, 10) || 0;
 
-          if (btn.classList.contains("has-liked")) {
+          if (removing) {
             likes = Math.max(0, likes - 1);
             btn.classList.remove("has-liked");
-            localStorage.removeItem(id + "_active");
+            try { localStorage.removeItem(id + "_active"); } catch (e) {}
           } else {
             likes++;
             btn.classList.add("has-liked", "liked-pulse");
-            localStorage.setItem(id + "_active", "true");
+            try { localStorage.setItem(id + "_active", "true"); } catch (e) {}
             setTimeout(() => btn.classList.remove("liked-pulse"), 300);
           }
 
           countEl.innerText = likes;
-          localStorage.setItem(id, likes);
+          try { localStorage.setItem(id, likes); } catch (e) {}
+
+          const itemUrl = FB_LIKES + "/" + encodeURIComponent(id) + ".json";
+          fetch(itemUrl)
+            .then(r => r.ok ? r.json() : null)
+            .then(cur => {
+              const base = (typeof cur === "number" && !isNaN(cur)) ? cur : 0;
+              const next = Math.max(0, base + (removing ? -1 : 1));
+              countEl.innerText = next;
+              try { localStorage.setItem(id, next); } catch (e) {}
+              return fetch(itemUrl, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(next)
+              });
+            })
+            .catch(() => {});
         });
       });
     })
@@ -19874,6 +20767,63 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML126' locked='false' title='sleep_log.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- sleep_log.sys: estado de Roo según su horario (hora de CDMX) -->
+<div class="lgx" id="lgSleep" style="text-align:center">
+  <div style="font-size:22px" id="lgSleepIcon">☾</div>
+  <div style="font-weight:bold;font-size:12px" id="lgSleepState">...</div>
+  <div class="lgx-muted" id="lgSleepNote"></div>
+</div>
+<script>
+(function(){
+  var icon = document.getElementById('lgSleepIcon'), st = document.getElementById('lgSleepState'), note = document.getElementById('lgSleepNote');
+  if (!st) return;
+  function mxNow(){
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', hour: 'numeric', minute: 'numeric', hour12: false, weekday: 'short' }).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      return { m: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10), wd: o.weekday };
+    } catch (e) { var d = new Date(); return { m: d.getHours() * 60 + d.getMinutes(), wd: '' }; }
+  }
+  function update(){
+    var t = mxNow(), m = t.m, weekend = t.wd === 'Sat' || t.wd === 'Sun';
+    var s;
+    if (m >= 23 * 60 || m < 5 * 60 + 30) s = ['☾', 'dormida', 'zzz... no molestar'];
+    else if (weekend) s = ['☀', 'despierta', 'fin de semana libre'];
+    else if (m < 7 * 60) s = ['☕', 'despertando', 'iniciando sistema...'];
+    else if (m < 9 * 60 || (m >= 15 * 60 && m < 17 * 60)) s = ['⇄', 'en tránsito', 'señal intermitente'];
+    else if (m < 15 * 60) s = ['⌨', 'trabajando', 'respuestas lentas'];
+    else s = ['☀', 'despierta', 'freedom'];
+    icon.textContent = s[0]; st.textContent = s[1]; note.textContent = '// ' + s[2];
+  }
+  update();
+  setInterval(update, 60000);
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML83' locked='false' title='pin' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET DE IMAGEN COLGANTE (ADAPTADO A 190PX Y FULLSCREEN) -->
@@ -20009,6 +20959,73 @@ document.addEventListener('DOMContentLoaded', () => {
     <data:content/>
   </div>
 
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML125' locked='false' title='dial_up.exe' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- dial_up.exe: un mensaje oculto distinto cada día -->
+<div class="lgx" id="lgDial">
+  <div class="lgx-box" id="lgDialOut">> módem en espera...</div>
+  <button type="button" class="lgx-btn" id="lgDialBtn">conectar ☎</button>
+</div>
+<script>
+(function(){
+  var MSGS = [
+    'HEY EVERY ! IT'S ME, SPAMTON G. SPAMTON!',
+    'DEALS SO GOOD I'LL [$!$$] MYSELF!',
+    'DON'T FORGET TO [Like and Subscribe] FOR MORE [Hyperlink Blocked]',
+    'WHAT ARE THESE STRINGS!? WHY AM I NOT [BIG] ENOUGH!?',
+    'KRIS!!! YOU HAVE [Friends]!?',
+    'OR... so... I... thought.',
+    'can anyone hear me? Help…'
+  ];
+  var out = document.getElementById('lgDialOut'), btn = document.getElementById('lgDialBtn');
+  if (!out || !btn) return;
+  var steps = ['> marcando 555-0100...', '> *kshhhh-beeeep-krrrrr*', '> negociando protocolo...', '> conectado a 56 kbps'];
+  btn.addEventListener('click', function(){
+    btn.disabled = true;
+    var i = 0;
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 1200; g.gain.value = 0.03;
+      o.connect(g); g.connect(ctx.destination); o.start();
+      [1800, 900, 2100, 1300, 2400].forEach(function(f, k){ o.frequency.setValueAtTime(f, ctx.currentTime + 0.35 * (k + 1)); });
+      o.stop(ctx.currentTime + 2.1);
+    } catch (e) {}
+    var timer = setInterval(function(){
+      if (i < steps.length) { out.textContent = steps.slice(0, i + 1).join('\n'); i++; return; }
+      clearInterval(timer);
+      var d = new Date();
+      var idx = (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % MSGS.length;
+      out.textContent = steps.join('\n') + '\n\n>> ' + MSGS[idx];
+      btn.disabled = false;
+      btn.textContent = 'volver a marcar ☎';
+    }, 600);
+  });
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -20740,576 +21757,8 @@ document.addEventListener('DOMContentLoaded', () => {
     normalCatRafId = requestAnimationFrame(render);
   }
 
-  let hctcKeyDown = null;
-  let hctcKeyUp = null;
-  let hctcResize = null;
-
-  function startFriendTimeline() {
-    if (!funMode || !songs[currentSong] || songs[currentSong].youtube !== "PCM-7LyNxtk") return;
+  function stopFriendShow() {
     stopNormalCatTalk();
-    ensureCatTalkImgs();
-    window.lgFunModeActive = true;
-    document.documentElement.classList.add("lg-fun-mode-active");
-    ["lgMiraEstoPopup", "lgPadletInvitePopup"].forEach(function(pid) {
-      var pEl = document.getElementById(pid);
-      if (pEl && pEl.parentNode) pEl.parentNode.removeChild(pEl);
-    });
-    if (document.getElementById("lgHctcOverlay")) return;
-
-    const overlay = document.createElement("div");
-    overlay.id = "lgHctcOverlay";
-    overlay.innerHTML =
-      '<canvas id="lgHctcCanvas"></canvas>' +
-      '<div class="lg-hctc-bar">' +
-        '<button type="button" class="lg-hctc-exit" id="lgHctcExitBtn">[ SALIR: MODO DIVERSI\u00d3N ]</button>' +
-      '</div>' +
-      '<div class="lg-hctc-help">Mueve el cursor para esquivar y recoger monedas &middot; Esc salir &middot; Clic para reiniciar</div>';
-    document.body.appendChild(overlay);
-
-    overlay.querySelector("#lgHctcExitBtn").addEventListener("click", function() {
-      funMode = false;
-      stopFriendShow(true);
-    });
-
-    const cv = overlay.querySelector("#lgHctcCanvas");
-    const g = cv.getContext("2d");
-    const PINK = "#ff3fa4", YEL = "#ffd800";
-    let W = window.innerWidth, H = window.innerHeight;
-    let B = { l: 40, r: W - 40, t: 160, b: H - 64 };
-
-    function syncSize() {
-      W = cv.width = window.innerWidth;
-      H = cv.height = window.innerHeight;
-      B = {
-        l: 16,
-        r: Math.max(320, W - 16),
-        t: 16,
-        b: Math.max(240, H - 50)
-      };
-    }
-    syncSize();
-    hctcResize = syncSize;
-    window.addEventListener("resize", hctcResize);
-
-    const coinImg = new Image();
-    coinImg.src = "data:image/webp;base64,UklGRqoCAABXRUJQVlA4TJ0CAAAvnwAGEDdAFmAyoZH3h5FAYgSBIPlTDDXHCpMJQyym+D4ZfAKCIv9HC9Bbkc53S0GgXG1r3sDKKnskpQDHTgGKnAJk4QKSSFrPn9V/DeLD9sy9BUT034HbNo7E613JAfuIpk/XH7rgctkr+KEDVMz1st+iky97zTvaqYmuJ+khz9Vfu1qKOCzYhASWTeeXTSsbrA8Kjpvr424K6gUbKvfPhuqjgB89C+qxRan3TztsfhiiCAnVEL1VFVFRzFu7AWwR2Le1g+a6zOQ5Qzxbz2qimVKvFvTdBwGrz/j31p6XwdoLoPkxRYpGEupiXDQ4UVzIodXxduwW32hdaIKd1in2ggyPE0W/iLt30X/AEGlWzKTUW1Fe8YsekVwCJpEbu2rMkydvssQPaYKJ2m3w/FSWu+ay8pg0z8aKR683Y9xkuUTkn2KCgq66ich/1dWg0RtVR2kTVUpDblJHRGPqknnSk8RrGuxgFU9WG0+YfFQ8WZ+bqh/EOMQh0iKMccYtwCyDy4gmzXwUExXJi7mp+oH/x9KOdML873iRbKDgWcze+sBg9hQUm048PfuEep5Nuan6JMKTiEYwWqIR9YRBMfEESwvqeX7JDev9IqIPITxdd3NS0KmEDfmk2a++Cgn1vNHCF/lekGKXnDEmiRcPAyXEZKIynbmaDCMm4x3o9Z7jJskhJCiocQ6JcxM9gVGdczu8aq+Um2hrz4PBK4fAMNErMrNLwjLzDF7ErMUdLisrv9GLmRNIzOxFnYnIQ/1KRBGPk44I8hts9/g4VAnovqPmdSZ9tJ1lIJUVNwDbODpOQovQfUfNdWUuqp55Q4Uz+NGzZBu4XnBpugX+r9yOm2sp7VwBamXTiqILGhTsNp87wQLVqdergJMFe307zVcA";
-
-    const catImg = new Image();
-    catImg.src = "data:image/webp;base64,UklGRiADAABXRUJQVlA4TBMDAAAvlcA3EEdAkG3T+ztdbRoEgSAJ7E8z1QATZNvUX2ogh7mAoMj/0QJwP/R2g1lAoOXadluxISDbyWfuzQh4rpFvgjvtO/AE0mbSBtDnTT2Kkq57QUT/J6B8smoDyIJxy6HtcARguwFL2sD1AOIYu9vVGNUXcbE2hLSiA1yqMcpWhIbtQo1Rbn2B1AEuxCiZaYVp4DJtCLlZX+FVAxdpACE3q2tMfeAaACE3s8qaqp3tCoySmZlWhJtVDWzntSFkY4ftmMxMGuA0gJCNdQlDlXY4iVE+URa4mVX1nc/PaIyS7XGsPbCqPrCta4wh2xdsy6xK8D1sqxq78gd9QYHYM0l/AaxiV277dRHaM+m/YTvEZEg2Vc6wH/7sAEfaREh2HftKHf7//1FjPiSfge1YA/kje6Hh8x0OSzZb+4oCoYkfn/e//v+erZTGrPZtjvPsDw2Uxmzs2bxWMWXP//yf2dCkXyR85sff/pvQQ1u5qEFoxn590fdCD/1SzNmv2glJsvWLyuBTVjshye3UvqhByKesarRTq9ZxxAY7q68pgx2sdn5dF4eumAvLZJev/QS/nFiH/HL9hNDlBGUV4Rer/Qx0MQHbMl2sdoBVkl9MfV1IdnFpnezyVR22JMwEpLItCb8JWxK1AyzRDUzDdqTdpgMkUdXzMGmN/BZV/VCDkN1Uh7iVVvhdqvpcu5VJc0DI7jvXAHkSDHbjOtOA8DvZEVkSQHgisjwiFU9EqdgbOn/HTq8o4W9OGqSi15wC8kS+TGT7Io+tJAKRRyPs9cdffywTfwukRPBEIhOUSXgiKJPwJMqgLBqQRgHCs2iAMglPogzKogHyJAoQyqIB8kRQEmUIzbn5XRqA/JGbJN2lDEh7VerRw+9ShpCsWlWPDoRu0xg1Bvv3KTsI8Tj8NmVnPnSfdgz5bUqZKaUAoRuVB2VswK3mdzyJkkrLpCQTmaBUPJFIowHKogDhmSiLBuFZFNArSqSiRMjFs2jZ2CtJvFHhFSVef8gDkL+iWB7hiej1J1LRa057w0IunkikoixKMuTRQH4WAA==";
-
-    const eyesImg = new Image();
-    eyesImg.src = "data:image/webp;base64,UklGRjYCAABXRUJQVlA4TCoCAAAvDcENEC8gEEjyZ1pqGzVtGzDp4s+3l0AgCWB/m90EBEX+jxYA/oHaYMiObbttKyoUwOvwb0ENcIgGHMgCHNB/L8Q95x4CDi/ORPTfgSSpcdNERe4AspO8YfgXMx6XGq0sEOfuso9gQbRZLHovcJJaOutlnvj6HFcnlBsNdoqG9cgtnTNJ3Efxg90xLKpssbrUO6eUaHp0qxR3JRYPqy4fbZxZa4q0mRk3WJystGlbkfxmAat+cyL76wozc85xO9cqNRvs5MqcieEDFcFEJlxB07aFm7AyVZckq7S/ZFjAzPQq88nNHAfrmh6rQ3wATzX72OCsyGQlZpc6LFTbedXlWtYhcG+u0EYKJaztEmBJcapVzeCxbq/nDuBIArNkZWi3RpnVxISjvanDyjmz7YVxfRYJjI6xKuOeYFb0WDfDIyc44QRuVjJzLi2lFCtFdWOCe7NWzHtt5YMpArNLzBR86LaLtsNt3CjuP61Crb846rn8SQ1Vzty6QEhSkrzufFkzGCAKWeZv1On7aglNjbX9LRvh9tzC+KUM/LZQpQAqk2R8hPrg3/ThBW6j0WWmbSh8QwL5fw41QIYf656uHP707WnogWwZJJI7gzRTmFaNKzMzAzl+6+1+sbmShsjNhTQkHT0wK6zyA1ZvPmXeEKRFw845umduw9ztnjejhsIvFrVMvmXRF1DPxBoiaVdDQg5m9SkSrWVfQ+GsHoPVNbHFUtuGHvHR/7diAA==";
-
-    const mouthImg = new Image();
-    mouthImg.src = "data:image/webp;base64,UklGRhoBAABXRUJQVlA4TA4BAAAvWcAKEB8w//M//wKCIv9HC8CHILmR5EiSCJQAFKmUnVcSYP7nIEuePuud3aDvwcyqxSoQ0f8JSMc3yOnMjfFvYDnQT9q7OfkA4xxgNmJbZA3t6JgZIehjmYwjzYElsNM/nSc5pMZMI28Qr4AH6GX2LoNltsGzB14h5bKm6YcHFDVz9gIsKQFIvbw8HbBOutQLTq8DX6o4W0Qm2WmjjL9ErqVeYpdQmvFZu6nQz2oiRZsFXtpalU+bsHpoa23WzEtQWm3SL8UODbWZDbLzdqSYXCD5bx3Frl30rxzplyIzi0GRp0q1CyxHUGlmrCm4g8jnX8Q2UKkqn0COpASgAqzp2DSflNPB3Ukn7kD6bwE=";
-
-    const soulImg = new Image();
-    soulImg.src = "data:image/webp;base64,UklGRlYAAABXRUJQVlA4TEoAAAAvJ8ADEBcQ8x/zHyTcRJLkSCSvxhgIx0f7qovm3QsIEf2fAJ4H0ISQ5hixLEfi5G5/JTrpo/IP/EdFohxW+gM2kw0i3wwEOOivAA==";
-
-    const teethImg = new Image();
-    teethImg.src = "data:image/webp;base64,UklGRsIAAABXRUJQVlA4TLUAAAAvP8APEBcw//M///MfcAi4te02bEiHvagNnB4KbCDsAzn08DnAmgxW7Sqi/xPQWLbGso1VH6t+jyuhAKFcpyJqKqXowyuyBLxMS6bcWUl/cbMsQinLlOdVpOlOLW1Ky5h+NC3TLC1+5fklfjS10iosfvX5JW4nt52l5UnI5HqiaXEgO1/IiR+E7lzEmRB32Uio3w1hh/M8EEBcHHD6YOnC8g4NLmwv0Br0tmpjWg7o7fhv/xkBAA==";
-
-    const evilBoxImg = new Image();
-    evilBoxImg.src = "data:image/webp;base64,UklGRloBAABXRUJQVlA4TE0BAAAvYcAOECcgEEjaH3oNAUGR/6MJCIr8H01IQPj/yiddgB8MqwChtt2wjc3ATwykIySa+JOqLccagYj+T8A4LxB+57hkP8f9Ql1+uOBNuvxQWWz1u3T54bTYashHRKbLDwe2FvkifVO3zDdpN2r5LK2mkZnpfMIprRTZIq2aJ+4WaH7/M694k/LBAuIRzRyYF4DmUwFqC4hegOZbB2avlA/ild9ptotnKf9P+xGvnHbygT5y7lTijXwQru9GdUGkPXFg3r0VYLSbNd45cACYoNlgVmiQAvyDWYtnXjHpkXLS9CZ+IlJ6pFQcNDtpprVwTkSmRDvPhnLR0alon9FLSkSX2W/sF2g/YhOv5mEAfz/eSjPTpeLxZu2EgsmjAUQaBQO14ldqnNy4tBOFxX7jwrU9MuFDi6tRMb7VuFoHN/ajuEEjvbYFFbZzlDeoSQEA";
-
-    
-    const introText = "Abajo a la izq. est\u00e1 tu HP y tus monedas.\nRecoge monedas para curarte.\n\u00a1Mueve el cursor y esquiva!\nCr\u00e9ditos a : https://paledoptera.itch.io";
-    let introTypedCount = 0;
-    let introPhraseCount = 0;
-
-    let K = {}, AC = null;
-    function beep(f, d = 0.08, t = "square", v = 0.04) {
-      try {
-        AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-        const o = AC.createOscillator(), a = AC.createGain();
-        o.type = t; o.frequency.value = f; a.gain.value = v;
-        o.connect(a); a.connect(AC.destination);
-        o.start(); a.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d);
-        o.stop(AC.currentTime + d);
-      } catch (e) {}
-    }
-
-    let S;
-    function reset() {
-      introTypedCount = 0;
-      introPhraseCount = 0;
-      S = { p: { x: W / 2, y: H / 2, hp: 90, inv: 0 }, t: 0, left: 75, score: 0, hz: [], co: [], ev: [], fx: [], next: 1, idx: 0, state: "play", mouth: 0, eyeHurt: 0, coinT: 1.5, creditsOpened: false };
-    }
-
-    function openCreditsTab() {
-      if (S && !S.creditsOpened) {
-        S.creditsOpened = true;
-        try { window.open("https://paledoptera.itch.io/no-cats", "_blank", "noopener"); } catch (e) {}
-      }
-    }
-    reset();
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const later = (s, f) => S.ev.push({ at: S.t + s, f });
-
-    function jaws() {
-      for (let i = 0; i < 6; i++) later(i * 0.8, () => {
-        const gy = rnd(B.t + 65, B.b - 65), x = rnd(B.l + 10, B.r - 100), gap = 72;
-        S.hz.push({ k: "r", x, y: B.t, w: 90, h: gy - gap / 2 - B.t, warn: 0.85, life: 0.45 });
-        S.hz.push({ k: "r", x, y: gy + gap / 2, w: 90, h: B.b - gy - gap / 2, warn: 0.85, life: 0.45 });
-        S.mouth = 0.8;
-      });
-    }
-    function teeth() {
-      for (let i = 0; i < 4; i++) later(i * 1.35, () => {
-        const x = rnd(B.l + 20, B.r - 150), th = Math.min(130, (B.b - B.t) * 0.36);
-        S.hz.push({ k: "r", x, y: B.t, w: 130, h: th, warn: 1, life: 0.5 });
-        S.hz.push({ k: "r", x, y: B.b - th, w: 130, h: th, warn: 1, life: 0.5 });
-        S.mouth = 1;
-      });
-    }
-    function tails() {
-      for (let n = 0; n < 3; n++) {
-        const y = rnd(B.t + 50, B.b - 50), ph = rnd(0, 6);
-        for (let i = 0; i < 10; i++) later(n * 1.5 + i * 0.08, () => S.hz.push({ k: "c", x: B.r + 10, y, by: y, vx: -220, r: 9, ph: ph - i * 0.35, amp: 42, tail: 1 }));
-      }
-    }
-    function rats() {
-      for (let i = 0; i < 7; i++) later(i * 0.65, () => {
-        const l = Math.random() < 0.5;
-        S.hz.push({ k: "c", x: l ? B.l : B.r, y: rnd(B.t + 25, B.b - 15), vx: l ? 185 : -185, r: 11, rat: 1 });
-      });
-    }
-    const PAT = [jaws, tails, teeth, rats, () => { jaws(); rats(); }, () => { tails(); teeth(); }];
-
-    hctcKeyDown = function(e) {
-      if (!document.getElementById("lgHctcOverlay")) return;
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
-      K[e.key.toLowerCase()] = 1;
-      if (e.key === "Enter" && S.state !== "play") reset();
-      if (e.key === "Escape") { funMode = false; stopFriendShow(true); }
-    };
-    hctcKeyUp = function(e) {
-      K[e.key.toLowerCase()] = 0;
-    };
-    window.addEventListener("keydown", hctcKeyDown);
-    window.addEventListener("keyup", hctcKeyUp);
-
-    function moveSoulToPointer(e) {
-      const rect = cv.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * W;
-      const y = ((e.clientY - rect.top) / rect.height) * H;
-      S.p.x = Math.max(12, Math.min(W - 12, x));
-      S.p.y = Math.max(12, Math.min(H - 12, y));
-    }
-    cv.onpointermove = e => { moveSoulToPointer(e); };
-    cv.onpointerdown = e => {
-      if (S.state !== "play") reset();
-      moveSoulToPointer(e);
-    };
-
-    function hurt(d) {
-      const p = S.p;
-      if (p.inv > 0 || S.state !== "play") return;
-      p.hp = Math.max(1, p.hp - d);
-      p.inv = 1.2;
-      S.eyeHurt = 0.85;
-      beep(120, 0.25, "sawtooth", 0.08);
-      S.fx.push({ x: p.x, y: p.y, t: 0.4, c: "#f33" });
-      if (p.hp <= 1) {
-        p.hp = 1;
-        S.state = "dead";
-        openCreditsTab();
-      }
-    }
-
-    function update(dt) {
-      if (S.state !== "play") return;
-      const p = S.p;
-      S.t += dt; S.left -= dt; S.mouth = Math.max(0, S.mouth - dt); S.eyeHurt = Math.max(0, S.eyeHurt - dt);
-      p.inv = Math.max(0, p.inv - dt);
-      if (S.left <= 0) { S.state = "win"; openCreditsTab(); return; }
-      let sp = 240;
-      let dx = (K.arrowright || K.d ? 1 : 0) - (K.arrowleft || K.a ? 1 : 0);
-      let dy = (K.arrowdown || K.s ? 1 : 0) - (K.arrowup || K.w ? 1 : 0);
-      if (dx && dy) { dx *= 0.707; dy *= 0.707; }
-      if (dx || dy) {
-        p.x = Math.max(12, Math.min(W - 12, p.x + dx * sp * dt));
-        p.y = Math.max(12, Math.min(H - 12, p.y + dy * sp * dt));
-      }
-      if (S.t >= S.next && getSongSec() >= 11) {
-        const f = S.idx < 3 ? PAT[S.idx] : PAT[Math.floor(rnd(0, PAT.length))];
-        S.idx++; f(); S.next = S.t + Math.max(4.0, 6.5 - S.idx * 0.15);
-      }
-      S.ev = S.ev.filter(e => { if (S.t >= e.at) { e.f(); return false; } return true; });
-      if (getSongSec() >= 11) {
-        S.coinT -= dt;
-        if (S.coinT <= 0) {
-          S.coinT = rnd(2.2, 4.0);
-          const l = Math.random() < 0.5;
-          S.co.push({ x: l ? B.l : B.r, y: rnd(B.t + 30, B.b - 30), vx: l ? 95 : -95, ph: rnd(0, 8) });
-        }
-      }
-      for (const c of S.co) {
-        c.x += c.vx * dt;
-        if (Math.hypot(c.x - p.x, c.y - p.y) < 30) {
-          c.dead = 1; S.score++; p.hp = Math.min(90, p.hp + 3); beep(1000, 0.1, "triangle");
-        }
-        if (c.x < B.l - 30 || c.x > B.r + 30) c.dead = 1;
-      }
-      S.co = S.co.filter(c => !c.dead);
-      for (const h of S.hz) {
-        if (h.k === "r") {
-          if (h.warn > 0) { h.warn -= dt; if (h.warn <= 0) beep(90, 0.15, "sawtooth", 0.06); }
-          else {
-            h.life -= dt;
-            if (p.x + 6 > h.x && p.x - 6 < h.x + h.w && p.y + 6 > h.y && p.y - 6 < h.y + h.h) hurt(14);
-          }
-        } else {
-          h.x += h.vx * dt;
-          if (h.tail) { h.ph += dt * 5; h.y = h.by + Math.sin(h.ph) * h.amp; }
-          if (Math.hypot(h.x - p.x, h.y - p.y) < h.r + 6) hurt(h.rat ? 10 : 8);
-        }
-      }
-      S.hz = S.hz.filter(h => !h.dead && !(h.k === "r" && h.life <= 0) && !(h.k === "c" && (h.x < B.l - 40 || h.x > B.r + 40)));
-      const songSecNow = getSongSec();
-      if (songSecNow >= 41 && catImg.complete && catImg.naturalWidth > 0) {
-        const catW = Math.round((catImg.naturalWidth / catImg.naturalHeight) * H);
-        const rawEnter = Math.min(1, (songSecNow - 41) / 1.1);
-        const enterEase = 1 - Math.pow(1 - rawEnter, 3);
-        const enterOffsetX = (1 - enterEase) * (catW + 40);
-        const friendLeft = W + enterOffsetX - catW * 0.85;
-        if (p.x + 8 > friendLeft && p.y > H * 0.08 && p.y < H * 0.96) {
-          hurt(12);
-        }
-      }
-      for (const f of S.fx) f.t -= dt;
-      S.fx = S.fx.filter(f => f.t > 0);
-    }
-
-    function drawSoul(x, y, shattered) {
-      if (soulImg.complete && soulImg.naturalWidth > 0) {
-        const sw = soulImg.naturalWidth / 2, sh = soulImg.naturalHeight;
-        const frame = shattered ? 1 : 0;
-        const dw = 38, dh = Math.round(dw * (sh / sw));
-        g.imageSmoothingEnabled = false;
-        g.drawImage(soulImg, frame * sw, 0, sw, sh, x - dw / 2, y - dh / 2, dw, dh);
-      } else {
-        g.fillStyle = shattered ? "#fff" : PINK;
-        g.fillRect(x - 8, y - 8, 16, 16);
-      }
-    }
-
-    function getSongSec() {
-      try {
-        if (player && player.getCurrentTime) {
-          const ct = player.getCurrentTime();
-          if (typeof ct === "number" && ct > 0) return ct;
-        }
-      } catch (e) {}
-      return S.t;
-    }
-
-    function boss() {
-      const songSec = getSongSec();
-      if (songSec < 41) return;
-      if (catImg.complete && catImg.naturalWidth > 0) {
-        const catH = H;
-        const catW = Math.round((catImg.naturalWidth / catImg.naturalHeight) * catH);
-        const baseCatX = W - catW;
-        const t = S.t;
-        const rawEnter = Math.min(1, (songSec - 41) / 1.1);
-        const enterEase = 1 - Math.pow(1 - rawEnter, 3);
-        const enterOffsetX = (1 - enterEase) * (catW + 40);
-        const zoom = 1 + 0.035 * Math.sin(t * 1.4) + 0.02 * Math.sin(t * 2.9);
-        const jellyX = zoom * (1 + 0.032 * Math.sin(t * 3.8));
-        const jellyY = zoom * (1 - 0.028 * Math.sin(t * 3.8 + 0.7));
-        const bobY = Math.sin(t * 2.1) * 14;
-        const pivX = W + enterOffsetX;
-        const pivY = H * 0.5 + bobY;
-
-        g.save();
-        g.translate(pivX, pivY);
-        g.scale(jellyX, jellyY);
-        g.translate(-W, -H * 0.5);
-
-        const catX = baseCatX;
-        const catY = 0;
-        g.imageSmoothingEnabled = false;
-        g.drawImage(catImg, catX, catY, catW, catH);
-        if (eyesImg.complete && eyesImg.naturalWidth > 0) {
-          const ew = eyesImg.naturalWidth / 3, eh = eyesImg.naturalHeight;
-          const eyeFrame = S.eyeHurt > 0 ? 1 : 0;
-          const drawEW = catW * (ew / catImg.naturalWidth) * 1.12;
-          const drawEH = catH * (eh / catImg.naturalHeight) * 1.12;
-          const drawEX = catX + catW * 0.075;
-          const drawEY = catY + catH * 0.335;
-          g.drawImage(eyesImg, eyeFrame * ew, 0, ew, eh, drawEX, drawEY, drawEW, drawEH);
-        }
-        if (mouthImg.complete && mouthImg.naturalWidth > 0) {
-          const mw = mouthImg.naturalWidth, mh = mouthImg.naturalHeight;
-          const drawMW = catW * (mw / catImg.naturalWidth);
-          const drawMH = catH * (mh / catImg.naturalHeight);
-          const drawMX = catX + catW * 0.09;
-          const drawMY = catY + catH * 0.50;
-          g.drawImage(mouthImg, 0, 0, mw, mh, drawMX, drawMY, drawMW, drawMH);
-        }
-        g.restore();
-      }
-    }
-
-    function clock() {
-      const cx = Math.max(240, W / 2), cy = 42, r = 26, f = S.left / 75;
-      g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
-      g.strokeStyle = f < 0.25 ? "#f33" : PINK;
-      g.beginPath(); g.arc(cx, cy, r - 6, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); g.stroke();
-      g.fillStyle = "#fff"; g.font = '13px "Courier New"'; g.textAlign = "center";
-      g.fillText(Math.ceil(S.left) + "s", cx, cy + 5);
-    }
-
-    function draw() {
-      const songSec = getSongSec();
-      if (songSec < 8) {
-        g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-      } else {
-        g.clearRect(0, 0, W, H);
-      }
-      clock();
-
-      if (songSec < 8) {
-        const boxW = Math.min(780, Math.round(W * 0.94));
-        const boxH = Math.round(boxW * (60 / 98));
-        const boxX = Math.round((W - boxW) / 2 - boxW * 0.06);
-        const boxY = Math.round(H * 0.5 - boxH / 2);
-        if (evilBoxImg.complete && evilBoxImg.naturalWidth > 0) {
-          g.imageSmoothingEnabled = false;
-          g.drawImage(evilBoxImg, boxX, boxY, boxW, boxH);
-        } else {
-          g.fillStyle = "#000"; g.fillRect(boxX, boxY, boxW, boxH);
-          g.strokeStyle = "#fff"; g.lineWidth = 3; g.strokeRect(boxX, boxY, boxW, boxH);
-        }
-        const targetChars = Math.min(introText.length, Math.floor(Math.max(0, songSec - 0.3) * 26));
-        const shown = introText.slice(0, targetChars);
-        const lines = shown.split("\n");
-        if (targetChars > 0 && lines.length > introPhraseCount) {
-          introPhraseCount = lines.length;
-          if (typeof window.lgPlayVoiceTick === "function") window.lgPlayVoiceTick();
-        }
-        introTypedCount = targetChars;
-        const fontSize = Math.max(17, Math.min(22, Math.round(boxW * 0.030)));
-        g.font = 'bold ' + fontSize + 'px "Courier New"';
-        const centerX = boxX + Math.round(boxW * 0.52);
-        const maxTextW = Math.round(boxW * 0.54);
-        const lineH = Math.round(fontSize * 1.32);
-        const wrapped = [];
-        for (let li = 0; li < lines.length; li++) {
-          const words = lines[li].split(" ");
-          let curLine = "";
-          for (let wi = 0; wi < words.length; wi++) {
-            const testLine = curLine ? curLine + " " + words[wi] : words[wi];
-            if (g.measureText(testLine).width > maxTextW && curLine) {
-              wrapped.push(curLine);
-              curLine = words[wi];
-            } else {
-              curLine = testLine;
-            }
-          }
-          wrapped.push(curLine);
-        }
-        const startY = boxY + Math.round(boxH * 0.50) - Math.round((wrapped.length - 1) * lineH * 0.5);
-        for (let wi = 0; wi < wrapped.length; wi++) {
-          const ln = wrapped[wi];
-          const ly = startY + wi * lineH;
-          if (ln.indexOf("Cr\u00e9ditos") !== -1 || ln.indexOf("paledoptera") !== -1) {
-            const urlIdx = ln.indexOf("https://");
-            if (urlIdx > 0) {
-              const p1 = ln.slice(0, urlIdx);
-              const p2 = ln.slice(urlIdx);
-              const w1 = g.measureText(p1).width;
-              const w2 = g.measureText(p2).width;
-              const sx = centerX - (w1 + w2) / 2;
-              g.textAlign = "left";
-              g.fillStyle = PINK;
-              g.fillText(p1, sx, ly);
-              g.fillStyle = YEL;
-              g.fillText(p2, sx + w1, ly);
-            } else {
-              g.textAlign = "center";
-              g.fillStyle = ln.indexOf("https://") !== -1 || ln.indexOf("paledoptera") !== -1 ? YEL : PINK;
-              g.fillText(ln, centerX, ly);
-            }
-          } else {
-            g.textAlign = "center";
-            g.fillStyle = "#fff";
-            g.fillText(ln, centerX, ly);
-          }
-        }
-      }
-
-      if (songSec >= 8 && songSec <= 12.1) {
-        const fIdx = Math.min(catTalkImgs.length - 1, Math.max(0, Math.floor((songSec - 8) * 13)));
-        const fImg = catTalkImgs[fIdx];
-        if (fImg && fImg.complete && fImg.naturalWidth > 0) {
-          const alpha = songSec >= 11 ? Math.max(0, 1 - (songSec - 11) / 1.0) : 1;
-          if (alpha > 0) {
-            const cw = Math.min(W * 0.86, H * 0.82 * (480 / 270));
-            const ch = cw * (270 / 480);
-            g.save();
-            g.globalAlpha = alpha;
-            g.imageSmoothingEnabled = false;
-            g.drawImage(fImg, (W - cw) / 2, (H - ch) / 2, cw, ch);
-            g.restore();
-          }
-        }
-      }
-
-      for (const h of S.hz) {
-        if (h.k === "r") {
-          if (h.warn > 0) {
-            g.strokeStyle = PINK; g.lineWidth = 2; g.setLineDash([6, 6]); g.strokeRect(h.x, h.y, h.w, h.h); g.setLineDash([]);
-          } else {
-            g.fillStyle = "#fff"; g.fillRect(h.x, h.y, h.w, h.h);
-            const top = h.y === B.t;
-            if (teethImg.complete && teethImg.naturalWidth > 0) {
-              const tw = 32, th = 32;
-              g.save();
-              g.beginPath();
-              g.rect(h.x, top ? h.y + h.h - 4 : h.y - th + 4, h.w, th + 8);
-              g.clip();
-              g.imageSmoothingEnabled = false;
-              for (let i = 0; i < h.w; i += tw) {
-                if (top) {
-                  g.drawImage(teethImg, h.x + i, h.y + h.h - 4, tw, th);
-                } else {
-                  g.save();
-                  g.translate(h.x + i, h.y + 4);
-                  g.scale(1, -1);
-                  g.drawImage(teethImg, 0, 0, tw, th);
-                  g.restore();
-                }
-              }
-              g.restore();
-            } else {
-              g.fillStyle = PINK;
-              for (let i = 0; i < h.w; i += 16) {
-                g.beginPath(); g.moveTo(h.x + i, top ? h.y + h.h : h.y); g.lineTo(h.x + i + 16, top ? h.y + h.h : h.y); g.lineTo(h.x + i + 8, top ? h.y + h.h + 14 : h.y - 14); g.fill();
-              }
-            }
-          }
-        } else {
-          g.fillStyle = h.rat ? "#bbb" : PINK; g.beginPath(); g.arc(h.x, h.y, h.r, 0, 7); g.fill();
-          if (h.rat) { g.fillStyle = "#000"; g.fillRect(h.x + (h.vx > 0 ? 3 : -6), h.y - 4, 3, 3); }
-        }
-      }
-      for (const c of S.co) {
-        if (coinImg.complete && coinImg.naturalWidth > 0) {
-          const fw = coinImg.naturalWidth / 8, fh = coinImg.naturalHeight;
-          const frame = Math.floor((S.t * 10 + (c.ph || 0)) % 8);
-          g.imageSmoothingEnabled = false;
-          g.drawImage(coinImg, frame * fw, 0, fw, fh, c.x - 22, c.y - 22, 44, 44);
-        } else {
-          g.fillStyle = YEL; g.beginPath(); g.arc(c.x, c.y, 16, 0, 7); g.fill();
-        }
-      }
-      for (const f of S.fx) { g.strokeStyle = f.c; g.lineWidth = 2; g.beginPath(); g.arc(f.x, f.y, (0.4 - f.t) * 80, 0, 7); g.stroke(); }
-      boss();
-      const p = S.p;
-      if (S.state !== "dead" && (p.inv <= 0 || Math.floor(S.t * 20) % 2)) drawSoul(p.x, p.y, p.hp <= 1);
-
-      const barW = Math.min(420, Math.max(220, Math.round(W * 0.34)));
-      const barH = 22;
-      const hudX = 22, hudY = H - 22;
-      g.fillStyle = "#220"; g.fillRect(hudX, hudY - barH, barW, barH);
-      const hpGrad = g.createLinearGradient(hudX, 0, hudX + barW, 0);
-      hpGrad.addColorStop(0, YEL);
-      hpGrad.addColorStop(1, PINK);
-      g.fillStyle = hpGrad; g.fillRect(hudX, hudY - barH, barW * Math.max(0, p.hp) / 90, barH);
-      g.strokeStyle = "#fff"; g.lineWidth = 2;
-      for (let pass = 0; pass < 2; pass++) {
-        g.beginPath();
-        const j = (k) => Math.sin(S.t * 5 + k * 2.1 + pass * 1.7) * 1.8;
-        g.moveTo(hudX + j(1), hudY - barH + j(2));
-        g.lineTo(hudX + barW * 0.5 + j(3), hudY - barH + j(4));
-        g.lineTo(hudX + barW + j(5), hudY - barH + j(6));
-        g.lineTo(hudX + barW + j(7), hudY - barH * 0.5 + j(8));
-        g.lineTo(hudX + barW + j(9), hudY + j(10));
-        g.lineTo(hudX + barW * 0.5 + j(11), hudY + j(12));
-        g.lineTo(hudX + j(13), hudY + j(14));
-        g.lineTo(hudX + j(15), hudY - barH * 0.5 + j(16));
-        g.closePath();
-        g.stroke();
-      }
-      g.fillStyle = "#fff"; g.font = 'bold 16px "Courier New"'; g.textAlign = "left";
-      g.fillText("HP " + Math.max(1, Math.ceil(p.hp)) + "/90   \u2605 MONEDAS: " + S.score, hudX + barW + 16, hudY - 5);
-
-      if (S.state !== "play") {
-        g.fillStyle = "rgba(0,0,0,.68)"; g.fillRect(0, 0, W, H);
-        if (S.state === "dead") drawSoul(p.x, p.y, true);
-        g.textAlign = "center"; g.fillStyle = S.state === "win" ? YEL : "#f33";
-        g.font = 'bold 34px "Courier New"';
-        g.fillText(S.state === "win" ? "\u00a1SOBREVIVISTE!" : "GAME OVER", W / 2, H / 2 - 6);
-        g.fillStyle = "#fff"; g.font = '16px "Courier New"';
-        g.fillText("Monedas recogidas: " + S.score + " \u00b7 Enter o clic para reiniciar", W / 2, H / 2 + 30);
-      }
-    }
-
-    let last = performance.now();
-    function loop(n) {
-      if (!document.getElementById("lgHctcOverlay")) return;
-      const dt = Math.min(0.05, (n - last) / 1000);
-      last = n;
-      update(dt);
-      draw();
-      hctcRafId = requestAnimationFrame(loop);
-    }
-    hctcRafId = requestAnimationFrame(loop);
-  }
-
-  function stopFriendShow(removeExitBtn) {
-    stopNormalCatTalk();
-    if (hctcRafId) { cancelAnimationFrame(hctcRafId); hctcRafId = null; }
-    if (hctcKeyDown) { window.removeEventListener("keydown", hctcKeyDown); hctcKeyDown = null; }
-    if (hctcKeyUp) { window.removeEventListener("keyup", hctcKeyUp); hctcKeyUp = null; }
-    if (hctcResize) { window.removeEventListener("resize", hctcResize); hctcResize = null; }
-    const ov = document.getElementById("lgHctcOverlay");
-    if (ov) ov.remove();
-    if (removeExitBtn) {
-      window.lgFunModeActive = false;
-      document.documentElement.classList.remove("lg-fun-mode-active");
-    }
-  }
-
-  function askMusicMode(songIdx, onDone) {
-    const old = document.getElementById("lgFriendAskOverlay");
-    if (old) old.remove();
-
-    const ov = document.createElement("div");
-    ov.id = "lgFriendAskOverlay";
-    ov.setAttribute("role", "dialog");
-    ov.setAttribute("aria-label", "Que buscas");
-    ov.innerHTML =
-      '<div id="lgFriendAskBox">' +
-        '<div class="lg-fr-ask-sprite" style="background-image:url(\'' + LG_FR.laughing_cat + '\')"></div>' +
-        '<p class="lg-fr-ask-title">\u00bfQu\u00e9 buscas?</p>' +
-        '<p class="lg-fr-ask-sub">' + (songs[songIdx] ? songs[songIdx].title : 'Reproductor') + '</p>' +
-        '<div class="lg-fr-ask-btns">' +
-          '<button type="button" class="lg-fr-ask-btn" id="lgFrOnlyMusicBtn">Solo escuchar m\u00fasica</button>' +
-          '<button type="button" class="lg-fr-ask-btn lg-fr-fun-btn" id="lgFrFunModeBtn">Divertirme</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(ov);
-
-    ov.querySelector("#lgFrOnlyMusicBtn").addEventListener("click", function() {
-      ov.remove();
-      funMode = false;
-      modeChosenForTrack = songIdx;
-      stopFriendShow(true);
-      onDone(false);
-    });
-    ov.querySelector("#lgFrFunModeBtn").addEventListener("click", function() {
-      ov.remove();
-      funMode = true;
-      modeChosenForTrack = songIdx;
-      firedCues = {};
-      onDone(true);
-    });
-    ov.addEventListener("click", function(ev) {
-      if (ev.target === ov) ov.remove();
-    });
   }
 
   function onPlayerReady() {
@@ -21354,13 +21803,9 @@ document.addEventListener('DOMContentLoaded', () => {
       widgetBox.classList.add("roo-music-playing");
     }
     updateUI();
-    if (funMode && songs[index] && songs[index].youtube === "PCM-7LyNxtk") {
-      startFriendTimeline();
-    } else {
-      stopFriendShow(true);
-      if (!funMode && songs[index] && songs[index].youtube === "PCM-7LyNxtk") {
-        startNormalCatTalk();
-      }
+    stopFriendShow();
+    if (songs[index] && songs[index].youtube === "PCM-7LyNxtk") {
+      startNormalCatTalk();
     }
   }
 
@@ -21374,25 +21819,12 @@ document.addEventListener('DOMContentLoaded', () => {
       widgetBox.classList.remove("roo-music-playing");
       stopFriendShow(true);
     } else {
-      const startPlayback = function(isFun) {
-        if (window.lgAudioManager) window.lgAudioManager.claimExternal('yt-mp3');
-        if (isFun && player.seekTo && player.getCurrentTime && player.getCurrentTime() < 1) {
-          firedCues = {};
-        }
-        player.playVideo();
-        playBtn.innerHTML = SVG_PAUSE;
-        widgetBox.classList.add("roo-music-playing");
-        if (isFun && songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
-          startFriendTimeline();
-        } else if (!isFun && songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
-          startNormalCatTalk();
-        }
-      };
-      if (!hasAskedMusicMode && songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
-        hasAskedMusicMode = true;
-        askMusicMode(currentSong, startPlayback);
-      } else {
-        startPlayback(funMode);
+      if (window.lgAudioManager) window.lgAudioManager.claimExternal('yt-mp3');
+      player.playVideo();
+      playBtn.innerHTML = SVG_PAUSE;
+      widgetBox.classList.add("roo-music-playing");
+      if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
+        startNormalCatTalk();
       }
     }
   });
@@ -21416,15 +21848,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   select.addEventListener("change", function() {
-    const chosenIdx = Number(this.value);
-    if (!hasAskedMusicMode && songs[chosenIdx] && songs[chosenIdx].youtube === "PCM-7LyNxtk") {
-      hasAskedMusicMode = true;
-      askMusicMode(chosenIdx, function() {
-        loadSong(chosenIdx);
-      });
-    } else {
-      loadSong(chosenIdx);
-    }
+    loadSong(Number(this.value));
   });
 
   shuffleBtn.addEventListener("click", function() {
@@ -21452,8 +21876,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.lgAudioManager) window.lgAudioManager.claimExternal('yt-mp3');
       playBtn.innerHTML = SVG_PAUSE;
       widgetBox.classList.add("roo-music-playing");
-      if (funMode) startFriendTimeline();
-      else if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") startNormalCatTalk();
+      if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") startNormalCatTalk();
     }
     if (event.data === YT.PlayerState.PAUSED) {
       playBtn.innerHTML = SVG_PLAY;
@@ -21465,8 +21888,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isRepeat) {
         firedCues = {};
         player.playVideo();
-        if (funMode && songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
-          startFriendTimeline();
+        if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
+          startNormalCatTalk();
         }
       } else {
         nextBtn.click();
@@ -22204,9 +22627,9 @@ document.addEventListener('DOMContentLoaded', () => {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-<b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML'>
-<b:widget-settings>
-<b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LISTENBRAINZ: bunny_wasd) -->
+  <b:widget id='HTML114' locked='false' title='top_tracks.sys' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- TOP 5 TRACKS DE LA SEMANA (LAST.FM VIA GOOGLE APPS SCRIPT) -->
 <style>
 #rooTopTracks{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);text-align:left;font-size:10px;}
 .roo-tt-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;margin-bottom:6px;border-bottom:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.35);font-size:9px;color:var(--lg-muted,#cacaca);}
@@ -22224,21 +22647,21 @@ document.addEventListener('DOMContentLoaded', () => {
 </style>
 <div id="rooTopTracks">
   <div class="roo-tt-head">
-    <span id="rooTopTracksPeriod">// top 5 semanal</span>
-    <b>@bunny_wasd</b>
+    <span id="rooTopTracksPeriod">// últimos 7 días</span>
+    <b>@bunny-wasd</b>
   </div>
   <div class="roo-tt-list" id="rooTopTracksList">
-    <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">cargando top 5 de listenbrainz...</div>
+    <div style="color:var(--lg-muted,#cacaca);font-size:9.5px">cargando top 5 de last.fm...</div>
   </div>
   <div class="roo-tt-foot">
-    <a href="https://listenbrainz.org/user/bunny_wasd/" target="_blank" rel="noopener noreferrer">ver en listenbrainz ↗</a>
+    <a href="https://www.last.fm/user/bunny-wasd/library/tracks?date_preset=LAST_7_DAYS" target="_blank" rel="noopener noreferrer">ver en last.fm ↗</a>
   </div>
 </div>
 <script>
 (function(){
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbySJwcjbe1gvWXn5aw_1JY7cwBFZhhQ74B1anFrwp19sou36nuqaDpQH-XSGblY2Edp/exec';
   var LB_USER = 'bunny_wasd';
-  var LFM_USER = 'bunny-wasd';
-  var CACHE_KEY = 'lg_top_tracks_lb_v1';
+  var CACHE_KEY = 'lg_top_tracks_gas_v1';
   var listEl = document.getElementById('rooTopTracksList');
   var periodEl = document.getElementById('rooTopTracksPeriod');
   if (!listEl) return;
@@ -22249,7 +22672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tracks || !tracks.length) {
       var empty = document.createElement('div');
       empty.style.cssText = 'color:var(--lg-muted,#cacaca);font-size:9.5px';
-      empty.textContent = 'sincronizando escuchas...';
+      empty.textContent = 'sin reproducciones esta semana';
       listEl.appendChild(empty);
       return;
     }
@@ -22257,7 +22680,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var tr = tracks[i];
       var a = document.createElement('a');
       a.className = 'roo-tt-row';
-      a.href = tr.url || ('https://listenbrainz.org/user/' + encodeURIComponent(LB_USER) + '/');
+      a.href = tr.url || 'https://www.last.fm/user/bunny-wasd/library/tracks?date_preset=LAST_7_DAYS';
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       var rk = document.createElement('span');
@@ -22285,97 +22708,73 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function trackUrl(name, artist, mbid) {
-    if (mbid) return 'https://musicbrainz.org/recording/' + encodeURIComponent(mbid);
-    return 'https://www.last.fm/search?q=' + encodeURIComponent((artist ? artist + ' ' : '') + (name || ''));
-  }
-
-  function fetchStats(range, label) {
-    var u = 'https://api.listenbrainz.org/1/stats/user/' + encodeURIComponent(LB_USER) + '/recordings?range=' + range + '&count=5';
-    return fetch(u).then(function(r) {
-      if (r.status === 204 || !r.ok) throw new Error('no-stats');
-      return r.json();
-    }).then(function(d) {
-      var recs = d && d.payload && d.payload.recordings;
-      if (!recs || !recs.length) throw new Error('empty');
-      return {
-        label: label,
-        tracks: recs.slice(0, 5).map(function(x) {
-          return {
-            name: x.track_name || 'Track',
-            artist: x.artist_name || '',
-            plays: x.listen_count || '',
-            url: trackUrl(x.track_name, x.artist_name, x.recording_mbid)
-          };
-        })
-      };
-    });
-  }
-
-  function fetchFromRecentListens() {
-    var u = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(LB_USER) + '/listens?count=100';
-    return fetch(u).then(function(r) {
-      if (!r.ok) throw new Error('http');
-      return r.json();
-    }).then(function(d) {
-      var listens = d && d.payload && d.payload.listens;
-      if (!listens || !listens.length) throw new Error('empty');
-      var map = {};
-      listens.forEach(function(item) {
-        var m = item && item.track_metadata;
-        if (!m || !m.track_name) return;
-        var key = (m.artist_name || '').toLowerCase() + '||' + m.track_name.toLowerCase();
-        if (!map[key]) {
-          map[key] = {
-            name: m.track_name,
-            artist: m.artist_name || '',
-            plays: 0,
-            url: trackUrl(m.track_name, m.artist_name, m.mbid_mapping && m.mbid_mapping.recording_mbid)
-          };
-        }
-        map[key].plays += 1;
-      });
-      var arr = Object.keys(map).map(function(k){ return map[k]; });
-      arr.sort(function(a, b){ return b.plays - a.plays; });
-      if (!arr.length) throw new Error('empty');
-      return { label: '// top 5 reciente', tracks: arr.slice(0, 5) };
-    });
-  }
-
   try {
     var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
     if (c && c.tracks && c.tracks.length && (Date.now() - c.ts) < 900000) {
-      renderTracks(c.tracks, c.label || '// top 5 semanal');
+      renderTracks(c.tracks, c.label || '// últimos 7 días');
     }
   } catch (e) {}
 
-  fetchStats('week', '// últimos 7 días')
-    .catch(function(){ return fetchStats('all_time', '// más escuchadas'); })
-    .catch(function(){ return fetchFromRecentListens(); })
-    .then(function(res) {
-      renderTracks(res.tracks, res.label);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), tracks: res.tracks, label: res.label })); } catch (e) {}
+  fetch(GAS_URL)
+    .then(function(r) {
+      if (!r.ok) throw new Error('gas-http');
+      return r.json();
+    })
+    .then(function(d) {
+      if (!d || !d.tracks || !d.tracks.length) throw new Error('gas-empty');
+      renderTracks(d.tracks, '// últimos 7 días');
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), tracks: d.tracks, label: '// últimos 7 días' })); } catch (e) {}
     })
     .catch(function() {
-      fetch('https://lastfm-last-played.biancarosa.com.br/' + encodeURIComponent(LFM_USER) + '/latest-song')
-        .then(function(r){ return r.json(); })
-        .then(function(d) {
-          if (d && d.track && d.track.name) {
-            renderTracks([{
-              name: d.track.name,
-              artist: (d.track.artist && d.track.artist['#text']) || '',
-              url: d.track.url || ''
-            }], '// última escuchada');
-          } else {
-            renderTracks([], '// sincronizando');
-          }
+      function lbStats(range, label) {
+        return fetch('https://api.listenbrainz.org/1/stats/user/' + encodeURIComponent(LB_USER) + '/recordings?range=' + range + '&count=5')
+          .then(function(r) { if (r.status === 204 || !r.ok) throw new Error('lb'); return r.json(); })
+          .then(function(d) {
+            var recs = d && d.payload && d.payload.recordings;
+            if (!recs || !recs.length) throw new Error('lb-empty');
+            return {
+              label: label,
+              tracks: recs.slice(0, 5).map(function(x) {
+                return { name: x.track_name, artist: x.artist_name || '', plays: x.listen_count || '', url: 'https://listenbrainz.org/user/' + encodeURIComponent(LB_USER) + '/' };
+              })
+            };
+          });
+      }
+      function lbRecentTop5() {
+        return fetch('https://api.listenbrainz.org/1/user/' + encodeURIComponent(LB_USER) + '/listens?count=100')
+          .then(function(r) { if (!r.ok) throw new Error('lb-listens'); return r.json(); })
+          .then(function(d) {
+            var listens = d && d.payload && d.payload.listens;
+            if (!listens || !listens.length) throw new Error('lb-listens-empty');
+            var map = {};
+            listens.forEach(function(item) {
+              var m = item && item.track_metadata;
+              if (!m || !m.track_name) return;
+              var k = (m.artist_name || '').toLowerCase() + '||' + m.track_name.toLowerCase();
+              if (!map[k]) {
+                map[k] = { name: m.track_name, artist: m.artist_name || '', plays: 0, url: 'https://listenbrainz.org/user/' + encodeURIComponent(LB_USER) + '/' };
+              }
+              map[k].plays += 1;
+            });
+            var arr = Object.keys(map).map(function(k){ return map[k]; });
+            arr.sort(function(a, b){ return b.plays - a.plays; });
+            if (!arr.length) throw new Error('lb-none');
+            return { label: '// top 5 reciente', tracks: arr.slice(0, 5) };
+          });
+      }
+      lbStats('week', '// últimos 7 días')
+        .catch(function(){ return lbStats('all_time', '// más escuchadas'); })
+        .catch(function(){ return lbRecentTop5(); })
+        .then(function(res) {
+          renderTracks(res.tracks, res.label);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), tracks: res.tracks, label: res.label })); } catch (e) {}
         })
-        .catch(function(){ renderTracks([], '// señal perdida'); });
+        .catch(function() { renderTracks([], '// señal perdida'); });
     });
 })();
 </script>]]></b:widget-setting>
-</b:widget-settings>
-<b:includable id='main'>
+    </b:widget-settings>
+    <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
   </b:if>
@@ -22384,7 +22783,53 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   <b:include name='quickedit'/>
 </b:includable>
-</b:widget>
+  </b:widget>
+  <b:widget id='HTML130' locked='false' title='reading_now.txt' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- reading_now.txt: edita READING para cambiar el libro/fanfic y el progreso -->
+<div class="lgx" id="lgReading">
+  <div style="font-weight:bold;font-size:11px" id="lgReadTitle"></div>
+  <div class="lgx-muted" id="lgReadAuthor"></div>
+  <div class="lgx-bar"><i id="lgReadBar" style="width:0"></i></div>
+  <div class="lgx-muted" style="display:flex;justify-content:space-between"><span id="lgReadPct"></span><span id="lgReadPages"></span></div>
+</div>
+<script>
+(function(){
+  var READING = { title: 'Título del libro', author: 'Autor', page: 120, total: 300, link: '' };
+  var t = document.getElementById('lgReadTitle');
+  if (!t) return;
+  var pct = Math.max(0, Math.min(100, Math.round(READING.page / READING.total * 100)));
+  if (READING.link) { var a = document.createElement('a'); a.href = READING.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = READING.title; a.style.color = 'inherit'; t.appendChild(a); }
+  else t.textContent = READING.title;
+  document.getElementById('lgReadAuthor').textContent = READING.author;
+  document.getElementById('lgReadBar').style.width = pct + '%';
+  document.getElementById('lgReadPct').textContent = pct + '% leído';
+  document.getElementById('lgReadPages').textContent = 'p. ' + READING.page + ' / ' + READING.total;
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
   <b:widget id='HTML20' locked='false' title='recomendado.dat' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: RECOMENDACIÓN (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -24049,55 +24494,117 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML100' locked='false' title='luna_fase.sys' type='HTML' version='1'>
+  <b:widget id='HTML107' locked='false' title='terminal.exe' type='HTML'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-ws-widget">
-  <div class="roo-ws-header">
-    <span>MOON.SYS</span>
-    <span class="roo-ws-status-dot">&#9679;</span>
+      <b:widget-setting name='content'><![CDATA[<!-- terminal.exe: mini consola interactiva -->
+<div class="lgw" id="lgTerm">
+  <div class="lgw-inset" style="background:#000;padding:0">
+    <div id="lgTermOut" role="log" aria-live="polite" style="height:130px;overflow-y:auto;padding:6px;font:11px/1.35 var(--lg-font);color:#cfcfcf;word-break:break-word"></div>
+    <div style="display:flex;align-items:center;gap:4px;border-top:1px dashed rgba(var(--lg-accent-rgb),.5);padding:3px 6px">
+      <span aria-hidden="true" style="color:var(--lg-bright)">&gt;</span>
+      <label for="lgTermIn" style="position:absolute;left:-9999px">Comando</label>
+      <input id="lgTermIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="escribe help" style="flex:1;min-width:0;background:transparent;border:0;box-shadow:none;color:#fff;font:11px var(--lg-font);outline:0;padding:2px 0"/>
+    </div>
   </div>
-  <div class="roo-ws-screen">
-    <ws-widget type="moon" iid="34373" embed="iframe"></ws-widget>
-  </div>
-</div>]]></b:widget-setting>
+</div>
+<script>
+(function(){
+  var out=document.getElementById('lgTermOut'), inp=document.getElementById('lgTermIn'); if(!out||!inp) return;
+  function line(t,cls){ var d=document.createElement('div'); d.textContent=t; if(cls) d.style.color=cls; out.appendChild(d); out.scrollTop=out.scrollHeight; return d; }
+  function link(t,href){ var d=document.createElement('div'); var a=document.createElement('a'); a.textContent=t; a.href=href; a.style.color='var(--lg-bright)'; d.appendChild(a); out.appendChild(d); out.scrollTop=out.scrollHeight; }
+  line('lostgirl os v1.0 — escribe "help"','#888');
+  var CMD={
+    help:function(){ line('help about whoami labels random date theme secret clear'); },
+    about:function(){ line('un blog de teorías, cosas raras y archivos que nadie debería encontrar.'); },
+    whoami:function(){ line('visitante@lostgirl'); },
+    date:function(){ line(new Date().toLocaleString('es-MX')); },
+    theme:function(){ if(window.lgToggleTheme){ line('estética: '+window.lgToggleTheme()); } },
+    clear:function(){ out.textContent=''; },
+    secret:function(){ line('* tu alma se llena de determinación.','var(--lg-bright)'); },
+    sudo:function(){ line('permiso denegado. buen intento.'); },
+    labels:function(){ var t=document.querySelectorAll('.lg-ftab[href]'); if(!t.length){ line('sin secciones.'); return; } [].forEach.call(t,function(a){ link('› '+a.textContent.trim(),a.href); }); },
+    random:function(){
+      line('buscando archivo...','#888');
+      fetch('/feeds/posts/summary?alt=json&max-results=150').then(function(r){return r.json();}).then(function(d){
+        var e=(d.feed&&d.feed.entry)||[]; if(!e.length){ line('no hay archivos.'); return; }
+        var p=e[Math.floor(Math.random()*e.length)], u='#'; (p.link||[]).forEach(function(l){ if(l.rel==='alternate') u=l.href; });
+        link('› '+p.title.$t,u);
+      }).catch(function(){ line('error al conectar.'); });
+    }
+  };
+  inp.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var v=inp.value.trim().toLowerCase(); inp.value=''; if(!v) return;
+    line('> '+v,'#888');
+    var c=v.split(/\s+/)[0];
+    if(Object.prototype.hasOwnProperty.call(CMD,c)) CMD[c](); else line('comando no encontrado: '+c.slice(0,20));
+  });
+})();
+</script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML110' locked='false' title='weather.sys' type='HTML' version='1'>
+  <b:widget id='HTML129' locked='false' title='recycle_bin.exe' type='HTML' version='1'>
     <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="roo-wx-wrap" id="rooWeatherWidget">
-  <div class="roo-wx-top">
-    <span class="roo-wx-city" id="rooWxCity">Detectando...</span>
-    <span class="roo-wx-acts">
-      <button type="button" class="roo-wx-btn" id="rooWxSearchBtn" title="Cambiar ciudad" aria-label="Cambiar ciudad">&#9998;</button>
-      <button type="button" class="roo-wx-btn" id="rooWxLocateBtn" title="Detectar mi ubicación" aria-label="Detectar mi ubicación">&#9678;</button>
-    </span>
-  </div>
-  <div class="roo-wx-main">
-    <div class="roo-wx-icon" id="rooWxIcon">&#9729;</div>
-    <div class="roo-wx-info">
-      <div class="roo-wx-temp" id="rooWxTemp" title="Clic para cambiar °C / °F">--°</div>
-      <div class="roo-wx-cond" id="rooWxCond">cargando clima...</div>
-    </div>
-  </div>
-  <div class="roo-wx-stats">
-    <div class="roo-wx-stat">sens.<strong id="rooWxFeels">--°</strong></div>
-    <div class="roo-wx-stat">hum.<strong id="rooWxHum">--%</strong></div>
-    <div class="roo-wx-stat">viento<strong id="rooWxWind">--</strong></div>
-  </div>
-  <form class="roo-wx-search" id="rooWxForm">
-    <input type="text" id="rooWxInput" placeholder="ciudad (ej. Monterrey)" />
-    <button type="submit">OK</button>
-  </form>
-</div>]]></b:widget-setting>
+      <b:widget-setting name='content'><![CDATA[<style>
+.lgx{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lgx-row{display:flex;align-items:center;gap:6px;padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);cursor:pointer;}
+.lgx-row:hover{border-color:var(--lg-bright,#fff);}
+.lgx-muted{color:var(--lg-muted,#cacaca);font-size:9px;}
+.lgx-btn{width:100%;margin-top:4px;padding:4px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:10px;cursor:pointer;}
+.lgx-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lgx-box{padding:6px;background:var(--lg-panel,#050505);border:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.4);min-height:20px;white-space:pre-wrap;word-break:break-word;}
+.lgx input,.lgx textarea{width:100%;box-sizing:border-box;background:var(--lg-bg,#000);color:var(--lg-text,#fff);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.5);font-family:inherit;font-size:10px;padding:3px;margin-bottom:4px;}
+.lgx-bar{height:8px;border:1px solid var(--lg-bright,#fff);background:var(--lg-bg,#000);margin:4px 0;}
+.lgx-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+</style>
+<!-- recycle_bin.exe: edita la lista RB_FILES para cambiar los archivos -->
+<div class="lgx" id="lgRecycle">
+  <div class="lgx-muted" style="margin-bottom:5px">// 5 elementos en la papelera</div>
+  <div id="lgRbList"></div>
+  <div class="lgx-box" id="lgRbView" style="display:none"></div>
+</div>
+<script>
+(function(){
+  var RB_FILES = [
+    { n: 'Marina.txt', c: 'No ha regresado desde ese día fue como Luz, ni siquiera se despidió.' },
+    { n: 'Teoria_rechazada.doc', c: 'Asriel es el caballero' },
+    { n: 'Foto_sin_titulo.png', c: null },
+    { n: 'Alucinaciones.txt', c: 'Últimamente son pasos detrás de mi' },
+    { n: 'NO_ABRIR.exe', c: null }
+  ];
+  var list = document.getElementById('lgRbList'), view = document.getElementById('lgRbView');
+  if (!list) return;
+  RB_FILES.forEach(function(f){
+    var r = document.createElement('div');
+    r.className = 'lgx-row';
+    r.textContent = '\u{1F5D1} ' + f.n;
+    r.addEventListener('click', function(){
+      view.style.display = 'block';
+      view.textContent = f.c ? ('> ' + f.n + '\n\n' + f.c) : ('> ' + f.n + '\n\n[ERROR 0x0004] archivo corrupto. no se puede restaurar.');
+    });
+    list.appendChild(r);
+  });
+})();
+</script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'><h2 class='title'><data:title/></h2></b:if>
-  <div class='widget-content'><data:content/></div>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
@@ -24325,53 +24832,6 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   </b:includable>
   </b:widget>
 </b:section-contents><b:section-contents id='footer-2-2'>
-  <b:widget id='Label1' locked='false' title='etiquetas.dir' type='Label'>
-    <b:widget-settings>
-      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
-      <b:widget-setting name='display'>LIST</b:widget-setting>
-      <b:widget-setting name='selectedLabelsList'/>
-      <b:widget-setting name='showType'>ALL</b:widget-setting>
-      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2><data:title/></h2>
-  </b:if>
-  <div expr:class='&quot;widget-content &quot; + data:display + &quot;-label-widget-content&quot;'>
-    <b:if cond='data:display == &quot;list&quot;'>
-      <ul>
-        <b:loop values='data:labels' var='label'>
-          <li>
-            <b:if cond='data:blog.url == data:label.url'>
-              <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
-            <b:else/>
-              <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
-            </b:if>
-            <b:if cond='data:showFreqNumbers'>
-              <span dir='ltr'>(<data:label.count/>)</span>
-            </b:if>
-          </li>
-        </b:loop>
-      </ul>
-    <b:else/>
-      <b:loop values='data:labels' var='label'>
-        <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
-          <b:if cond='data:blog.url == data:label.url'>
-            <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
-          <b:else/>
-            <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
-          </b:if>
-          <b:if cond='data:showFreqNumbers'>
-            <span class='label-count' dir='ltr'>(<data:label.count/>)</span>
-          </b:if>
-        </span>
-      </b:loop>
-    </b:if>
-    <b:include name='quickedit'/>
-  </div>
-</b:includable>
-  </b:widget>
-</b:section-contents><b:section-contents id='footer-2-3'>
   <b:widget id='BlogArchive2' locked='false' title='archivo_blog.dir' type='BlogArchive'>
     <b:widget-settings>
       <b:widget-setting name='showStyle'>HIERARCHY</b:widget-setting>
@@ -24450,6 +24910,78 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
       </b:if>
     </span>
   </a>
+</b:includable>
+  </b:widget>
+  <b:widget id='Stats1' locked='false' title='Vistas de página en total' type='Stats'>
+    <b:widget-settings>
+      <b:widget-setting name='showGraphicalCounter'>false</b:widget-setting>
+      <b:widget-setting name='showAnimatedCounter'>false</b:widget-setting>
+      <b:widget-setting name='showSparkline'>true</b:widget-setting>
+      <b:widget-setting name='sparklineStyle'>WHITE_TRANSPARENT</b:widget-setting>
+      <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+  <div class='widget-content'>
+    <!-- Content is going to be visible when data will be fetched from server. -->
+    <div expr:id='data:widget.instanceId + &quot;_content&quot;' style='display: none;'>
+      <!-- Counter and image will be injected later via AJAX call. -->
+      <b:if cond='data:showSparkline'>
+        <script src='https://www.gstatic.com/charts/loader.js' type='text/javascript'/>
+        <span expr:id='data:widget.instanceId + &quot;_sparklinespan&quot;' style='display:inline-block; width:75px; height:30px'/>
+      </b:if>
+      <span expr:class='&quot;counter-wrapper &quot; + (data:showGraphicalCounter ? &quot;graph-counter-wrapper&quot; : &quot;text-counter-wrapper&quot;)' expr:id='data:widget.instanceId + &quot;_totalCount&quot;'>
+      </span>
+      <b:include name='quickedit'/>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section-contents><b:section-contents id='footer-2-3'>
+  <b:widget id='Label1' locked='false' title='etiquetas.dir' type='Label'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2><data:title/></h2>
+  </b:if>
+  <div expr:class='&quot;widget-content &quot; + data:display + &quot;-label-widget-content&quot;'>
+    <b:if cond='data:display == &quot;list&quot;'>
+      <ul>
+        <b:loop values='data:labels' var='label'>
+          <li>
+            <b:if cond='data:blog.url == data:label.url'>
+              <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+            <b:else/>
+              <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+            </b:if>
+            <b:if cond='data:showFreqNumbers'>
+              <span dir='ltr'>(<data:label.count/>)</span>
+            </b:if>
+          </li>
+        </b:loop>
+      </ul>
+    <b:else/>
+      <b:loop values='data:labels' var='label'>
+        <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
+          <b:if cond='data:blog.url == data:label.url'>
+            <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+          <b:else/>
+            <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+          </b:if>
+          <b:if cond='data:showFreqNumbers'>
+            <span class='label-count' dir='ltr'>(<data:label.count/>)</span>
+          </b:if>
+        </span>
+      </b:loop>
+    </b:if>
+    <b:include name='quickedit'/>
+  </div>
 </b:includable>
   </b:widget>
 </b:section-contents></html>
