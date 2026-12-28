@@ -21953,45 +21953,59 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 (function() {
   const songs = [
-    { title: "Here comes the cats", youtube: "PCM-7LyNxtk", cover: "https://i.pinimg.com/736x/45/07/09/450709c9848476c58ff7bac98e440fd0.jpg" },
-    { title: "Aint in LA", youtube: "gBL7bDBbhT8", cover: "https://i.pinimg.com/736x/81/e9/81/81e981d831b491966a84de602565de7e.jpg" },
-    { title: "Expectations", youtube: "4J9iIg8NMDs", cover: "https://i.pinimg.com/736x/f6/e3/2f/f6e32fc50fd8ccaf1f37957ed0dd1103.jpg" },
-    { title: "Wait by the river", youtube: "QPYk6jEopvw", cover: "https://i.pinimg.com/736x/82/19/54/821954582e00ff606cd14c4d04b00a38.jpg" },
-    { title: "Weekender girl", youtube: "vpYkz5WU1Vg", cover: "https://imgur.com/xJ30VR2.jpeg" },
-    { title: "Matoryoshka", youtube: "HOz-9FzIDf0", cover: "https://imgur.com/dYdcD6S.jpeg" },
-    { title: "Pretty little pyscho", youtube: "2U-bOpClMmo", cover: "https://imgur.com/E3JZOGm.jpeg" },
-    { title: "Saucin", youtube: "qF01mUF9XBo", cover: "https://imgur.com/dx13Waz.jpeg" },
-    { title: "Psycho teddy German ver.", youtube: "BHmnIsos3V0", cover: "https://i.imgur.com/m5rGLoi.jpeg" },
-    { title: "ALL IN YOUR HEAD (vs. Friend)", youtube: "QzfP6B1W054", cover: "https://imgur.com/EsDxunG.jpeg" },
-    { title: "Alone", youtube: "tQXdQnM6jtI", cover: "https://i.imgur.com/XiHynaP.jpeg" },
-    { title: "Animal", youtube: "dMu1ZqaaCNI", cover: "https://imgur.com/62jLBTI.jpeg" },
-    { title: "Black swan orchestra ver.", youtube: "mTDAtuYj2A4", cover: "https://i.imgur.com/nqYRDSJ.jpeg" },
-    { title: "Cannibal", youtube: "CwpK8KdM3rg", cover: "https://i.imgur.com/A7KdNCy.jpeg" },
-    { title: "Chica gamer", youtube: "V_Sii6IQZ_k", cover: "https://i.imgur.com/TwGlwPb.jpeg" },
-    { title: "Crazyz", youtube: "H7FrssDbXiU", cover: "https://i.imgur.com/AsT0oZb.jpeg" },
-    { title: "Cutie Mew Mew Magic!", youtube: "W17i54FKZCY", cover: "https://i.imgur.com/dqmvHjz.jpeg" },
-    { title: "Disney princess", youtube: "5o6veEf1f4Q", cover: "https://imgur.com/tQE6tfn.jpeg" },
-    { title: "Feel special", youtube: "vZ4JGgfoI_k", cover: "https://i.imgur.com/BeDxGry.jpeg" },
-    { title: "Flower Man", youtube: "IsaVLrmJ6Nk", cover: "https://imgur.com/V8Zf1eh.jpeg" },
-    { title: "From the start (Good kid)", youtube: "3Pgv7VdNBgE", cover: "https://i.imgur.com/fEJ4D4t.jpeg" },
-    { title: "Grudges", youtube: "Wn1u_ia9ZHQ", cover: "https://imgur.com/EOwhvkA" },
-    { title: "Happy place", youtube: "tupn10x9b6o", cover: "https://i.imgur.com/SPiE7Yq.jpeg" },
-    { title: "Harley Quinn", youtube: "Id5RQwQHgBA", cover: "https://i.imgur.com/BOBjgM9.jpeg" },
-    { title: "Heart burn", youtube: "W_jEqYhbTcY", cover: "https://i.imgur.com/8TfJiHK.jpeg" },
-    { title: "I got a boy", youtube: "wZUb17hCUMs", cover: "https://i.imgur.com/VvbEied.jpeg" },
-    { title: "Isn't She Lovely", youtube: "V7Erdc1N350", cover: "https://i.imgur.com/ouRqI1q.jpeg" },
-    { title: "Lemonade 2010 ver.", youtube: "WS43sKm2dhs", cover: "https://i.imgur.com/emjBkoa.jpeg" },
-    { title: "Linda", youtube: "taHo7t_jk3A", cover: "https://i.imgur.com/ntpTxHf.jpeg" },
-    { title: "Merry sinsmas", youtube: "OL7kLsuewMI", cover: "https://i.imgur.com/R7frk73.jpeg" },
+    { title: "Acute", youtube: "g-41SEI7c-M", cover: "https://i.pinimg.com/1200x/d6/1d/fe/d61dfe18c56e20f593761a051ba5eea4.jpg" },
+    { title: "Adolescence", youtube: "Rso4pCRCjEs", cover: "https://i.pinimg.com/736x/0d/13/53/0d1353fb0bcba1d6f290a4920fd1f146.jpg" },
+    { title: "Aint in LA", youtube: "gBL7bDBbhT8", cover: "https://i.pinimg.com/736x/dd/cf/4a/ddcf4ad6525fb64ae78e202f9129ee16.jpg" },
+    { title: "ALL IN YOUR HEAD (vs. Friend)", youtube: "QzfP6B1W054", cover: "https://i.pinimg.com/736x/7b/46/65/7b466500d54ef7ae54aaf26338cd7bf0.jpg" },
+    { title: "Alone", youtube: "tQXdQnM6jtI", cover: "https://i.pinimg.com/736x/3a/c9/8b/3ac98bf0d6bf365fc07bf23d5d19664c.jpg" },
+    { title: "Animal", youtube: "dMu1ZqaaCNI", cover: "https://i.pinimg.com/736x/b9/4a/a1/b94aa1045fa75ea5908c23c3d0edbe66.jpg" },
+    { title: "Cannibal", youtube: "CwpK8KdM3rg", cover: "https://i.pinimg.com/736x/02/50/17/025017ddbfd3924a04fdb19113025a49.jpg" },
+    { title: "Cat food", youtube: "U4LcyjRFDds", cover: "https://i.pinimg.com/1200x/bc/c5/f1/bcc5f1fb749b120a3dd21d5fae6504c0.jpg" },
+    { title: "Chica gamer", youtube: "V_Sii6IQZ_k", cover: "https://i.pinimg.com/736x/34/88/85/348885f39b25cadc66658a4ba27ed838.jpg" },
+    { title: "Crazyz", youtube: "H7FrssDbXiU", cover: "https://i.pinimg.com/736x/c4/c3/8a/c4c38a23ce942eb0354e06886f985d84.jpg" },
+    { title: "Cutie Mew Mew Magic!", youtube: "W17i54FKZCY", cover: "https://i.pinimg.com/originals/7f/05/49/7f0549c7ca13f987f62836802b67827e.gif" },
+    { title: "Disney princess", youtube: "5o6veEf1f4Q", cover: "https://i.pinimg.com/736x/00/5c/3e/005c3e1065c5b6553742f3f745b3aa2d.jpg" },
+    { title: "Expectations", youtube: "EH0v-frkhBA", cover: "https://i.pinimg.com/736x/a0/f3/94/a0f394d70c90a9240ccaa8b125ecad8f.jpg" },
+    { title: "Feel special", youtube: "vZ4JGgfoI_k", cover: "https://i.pinimg.com/1200x/9f/37/4e/9f374e75d6c1a233501291fbcdad56d5.jpg" },
+    { title: "Feel the sound", youtube: "Azjksg1u5PI", cover: "https://i.pinimg.com/1200x/6b/9b/30/6b9b30797495b89d1440cb73a66ea428.jpg" },
+    { title: "Flower Man", youtube: "IsaVLrmJ6Nk", cover: "https://i.pinimg.com/originals/39/1f/42/391f422710c38e332ef1226a471044c7.gif" },
+    { title: "From the start (Good kid)", youtube: "3Pgv7VdNBgE", cover: "https://i.pinimg.com/736x/29/d0/d2/29d0d2e21f97769fec865b851ce9bcde.jpg" },
+    { title: "Ghost Rule", youtube: "dT7LzFKq5i0", cover: "https://i.pinimg.com/1200x/92/ff/09/92ff09e7846c52661f7c5bd906a6824d.jpg" },
+    { title: "Grudges", youtube: "Wn1u_ia9ZHQ", cover: "https://i.pinimg.com/736x/e2/cf/22/e2cf22498a9d25f9d5d853edcd2c642f.jpg" },
+    { title: "Happy place", youtube: "tupn10x9b6o", cover: "https://i.pinimg.com/736x/5f/82/b3/5f82b3dde9e8b08aa74831bfeaa90e06.jpg" },
+    { title: "Harley Quinn", youtube: "Id5RQwQHgBA", cover: "https://i.pinimg.com/736x/78/a0/26/78a026b7aa22804c19d0d07c8388d25b.jpg" },
+    { title: "Heart burn", youtube: "W_jEqYhbTcY", cover: "https://i.pinimg.com/736x/89/15/9f/89159f5e6c461bfa9b787f1e045b8749.jpg" },
+    { title: "Here comes the cats", youtube: "ZAZOcJR-khU", cover: "https://i.pinimg.com/736x/16/81/2e/16812eb2f2765847bff7eff0b14db86b.jpg" },
+    { title: "I got a boy", youtube: "wZUb17hCUMs", cover: "https://i.pinimg.com/1200x/d5/e6/ba/d5e6ba9ffd173ee96402acc58c9c4aa3.jpg" },
+    { title: "I got you", youtube: "yl2-9g1L3bM", cover: "https://i.pinimg.com/736x/e5/1a/5e/e51a5e3e90c5215ecc0ed07b9c81ee06.jpg" },
+    { title: "Im a mess", youtube: "ck9QQcjbjzI", cover: "https://i.pinimg.com/1200x/d4/59/60/d45960c767846c90dd4fa1cde42b094a.jpg" },
+    { title: "Isn", youtube: "V7Erdc1N350", cover: "https://i.pinimg.com/736x/c3/c0/06/c3c0063031a1817d4dc7d58a76443832.jpg" },
+    { title: "Lemonade 2010 ver.", youtube: "WS43sKm2dhs", cover: "https://i.pinimg.com/736x/a5/46/89/a5468902366847240c10fedcca7ef7f1.jpg" },
+    { title: "Linda", youtube: "taHo7t_jk3A", cover: "https://i.pinimg.com/736x/7f/b6/cc/7fb6cc256af0e67488c0d28ff1f5201e.jpg" },
+    { title: "LUVORATORRRRRY!", youtube: "p-o_bMkzOW0", cover: "https://i.pinimg.com/736x/ff/88/06/ff88067b5d77f9588b243c42a8005ae4.jpg" },
+    { title: "Matoryoshka", youtube: "HOz-9FzIDf0", cover: "https://i.pinimg.com/736x/a4/63/65/a46365143387206aec071520e510c528.jpg" },
+    { title: "Merry sinsmas", youtube: "OL7kLsuewMI", cover: "https://i.pinimg.com/736x/b2/05/cf/b205cfb66fed15b344a163e47e929019.jpg" },
+    { title: "Mind brand", youtube: "8X15JrHKaNs", cover: "https://i.pinimg.com/736x/4a/f7/31/4af731006513a1e94f48a1a92737b1a0.jpg" },
     { title: "Monitoring", youtube: "cCFwY1i6sdE", cover: "https://i.imgur.com/Cl2bSQh.jpeg" },
-    { title: "Play love", youtube: "XXfntpmrQ08", cover: "https://i.imgur.com/E3DvBPe.jpeg" },
-    { title: "Raise up your bat", youtube: "yRGEo9UDHIo", cover: "https://i.imgur.com/6kon3u3.jpeg" },
-    { title: "Step on Up", youtube: "RXi8T13oFlY", cover: "https://i.imgur.com/FiJXX0o.jpeg" },
-    { title: "The lost one's weeping", youtube: "Dwous9iTyWw", cover: "https://i.imgur.com/yg6zZnn.jpeg" },
-    { title: "The red means i love you", youtube: "-52aqt9PZ6g", cover: "https://i.imgur.com/Af8ypmL.jpeg" },
-    { title: "Tu sancho", youtube: "s04rcJLhugI", cover: "https://i.imgur.com/aLo9ohA.jpeg" },
-    { title: "Uncanny valley", youtube: "x7mcV0BXRt8", cover: "https://imgur.com/Z1chjoF.jpeg" },
-    { title: "Vivo por ti", youtube: "u3JbMHswQqI", cover: "https://i.imgur.com/errSgDj.jpeg" }
+    { title: "Nostalogic", youtube: "HzGXGjt-JAY", cover: "https://i.pinimg.com/736x/67/c8/de/67c8de18c258eed189414cda72024435.jpg" },
+    { title: "Pinky up", youtube: "ZuulQhF7ZcE", cover: "https://i.pinimg.com/736x/4c/06/0e/4c060e25f1e14702576d0fd9e4776b6a.jpg" },
+    { title: "Play love", youtube: "XXfntpmrQ08", cover: "https://i.pinimg.com/originals/23/dc/10/23dc10ae0d4d270d9b6d849740be6919.gif" },
+    { title: "Pretty little pyscho", youtube: "2U-bOpClMmo", cover: "https://i.pinimg.com/736x/d1/03/49/d10349f53411c0c23ef0c3010ad3603d.jpg" },
+    { title: "Psycho teddy German ver.", youtube: "BHmnIsos3V0", cover: "https://i.pinimg.com/736x/04/e5/a9/04e5a9be25ba6e5c2cd1ea41196d8be8.jpg" },
+    { title: "Raise up your bat", youtube: "yRGEo9UDHIo", cover: "https://i.pinimg.com/736x/3d/6a/a6/3d6aa61d439cd84195fb0df14f8393b1.jpg" },
+    { title: "Saucin", youtube: "qF01mUF9XBo", cover: "https://i.pinimg.com/736x/b1/7b/8a/b17b8aa8483be1a7b857683df6cad161.jpg" },
+    { title: "Say my name", youtube: "FqJ7_33Hdtc", cover: "https://i.pinimg.com/1200x/03/70/df/0370df11c0f3c6e8accd0c72b24ecda8.jpg" },
+    { title: "Step on Up", youtube: "RXi8T13oFlY", cover: "https://i.pinimg.com/originals/27/1c/4c/271c4c07088706e34031ece94cf437a9.gif" },
+    { title: "The great forever", youtube: "vS1zfG-OMHo", cover: "https://i.pinimg.com/736x/0e/f8/67/0ef867d8d97ad7c71f6bcb3cf7a14411.jpg" },
+    { title: "The lost one", youtube: "5NVQwDVe62w", cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj2qqcS15Njp6iecuF4XYVNDYpx65-BoKWbEoVkS_6Iw&s=10" },
+    { title: "The red means i love you", youtube: "-52aqt9PZ6g", cover: "https://i.pinimg.com/736x/a2/12/12/a212121f36f440b1d1a43842205e1a39.jpg" },
+    { title: "This little girl", youtube: "c0mX-5q3mrY", cover: "https://i.pinimg.com/736x/a6/94/42/a69442c6fc69e0ef60d9a581435c2e98.jpg" },
+    { title: "Too much to ask", youtube: "GDdTupA75T4", cover: "https://i.pinimg.com/736x/51/b9/36/51b936f8b551d5b59b9b993920b85bed.jpg" },
+    { title: "Tu sancho", youtube: "s04rcJLhugI", cover: "https://i.pinimg.com/736x/28/36/24/283624f358bb5bb5e4c1e3ac9632fdfa.jpg" },
+    { title: "Uncanny valley", youtube: "x7mcV0BXRt8", cover: "https://i.pinimg.com/1200x/2d/62/72/2d62724b2ddaef98c3a400d2086d9f7c.jpg" },
+    { title: "Vivo por ti", youtube: "u3JbMHswQqI", cover: "https://i.pinimg.com/736x/b9/4c/38/b94c38a1cd121cb49283e83ba1dd4d5c.jpg" },
+    { title: "Wait by the river", youtube: "QPYk6jEopvw", cover: "https://i.pinimg.com/736x/4b/7f/3a/4b7f3aaf07d441f74003ddd8a91df367.jpg" },
+    { title: "Weekender girl", youtube: "vpYkz5WU1Vg", cover: "https://i.pinimg.com/originals/10/63/7d/10637d101f9b111c3fea2acc2693b54d.gif" }
   ];
 
   let currentSong = parseInt(localStorage.getItem("roo_deck_current")) || 0;
@@ -22083,7 +22097,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function startNormalCatTalk() {
-    if (funMode || !songs[currentSong] || songs[currentSong].youtube !== "PCM-7LyNxtk") return;
+    if (funMode || !songs[currentSong] || songs[currentSong].youtube !== "ZAZOcJR-khU") return;
     ensureCatTalkImgs();
     if (document.getElementById("lgNormalCatTalkOverlay")) return;
     const ov = document.createElement("canvas");
@@ -22093,7 +22107,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const ctx = ov.getContext("2d");
 
     function render() {
-      if (!document.getElementById("lgNormalCatTalkOverlay") || funMode || !songs[currentSong] || songs[currentSong].youtube !== "PCM-7LyNxtk") {
+      if (!document.getElementById("lgNormalCatTalkOverlay") || funMode || !songs[currentSong] || songs[currentSong].youtube !== "ZAZOcJR-khU") {
         stopNormalCatTalk();
         return;
       }
@@ -22188,7 +22202,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     updateUI();
     stopFriendShow();
-    if (songs[index] && songs[index].youtube === "PCM-7LyNxtk") {
+    if (songs[index] && songs[index].youtube === "ZAZOcJR-khU") {
       startNormalCatTalk();
     }
   }
@@ -22207,7 +22221,7 @@ document.addEventListener("DOMContentLoaded", function() {
       player.playVideo();
       playBtn.innerHTML = SVG_PAUSE;
       widgetBox.classList.add("roo-music-playing");
-      if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
+      if (songs[currentSong] && songs[currentSong].youtube === "ZAZOcJR-khU") {
         startNormalCatTalk();
       }
     }
@@ -22260,7 +22274,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (window.lgAudioManager) window.lgAudioManager.claimExternal('yt-mp3');
       playBtn.innerHTML = SVG_PAUSE;
       widgetBox.classList.add("roo-music-playing");
-      if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") startNormalCatTalk();
+      if (songs[currentSong] && songs[currentSong].youtube === "ZAZOcJR-khU") startNormalCatTalk();
     }
     if (event.data === YT.PlayerState.PAUSED) {
       playBtn.innerHTML = SVG_PLAY;
@@ -22272,7 +22286,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (isRepeat) {
         firedCues = {};
         player.playVideo();
-        if (songs[currentSong] && songs[currentSong].youtube === "PCM-7LyNxtk") {
+        if (songs[currentSong] && songs[currentSong].youtube === "ZAZOcJR-khU") {
           startNormalCatTalk();
         }
       } else {
