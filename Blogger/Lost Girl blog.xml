@@ -6389,6 +6389,11 @@ html.lg-fun-mode-active #lgMiraEstoPopup,
     html[data-theme] #lgDeskAskBox,
     html[data-theme] #rooImageModal .roo-modal-content,
     html[data-theme] #rooFullscreenModal .roo-fs-content {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
       background: var(--lg-bg, #000000) !important;
       border: 1px solid rgba(var(--lg-accent-rgb, 255, 255, 255), 0.78) !important;
       box-shadow: 3px 3px 0 rgba(var(--lg-accent-rgb, 255, 255, 255), 0.24) !important;
@@ -6558,7 +6563,9 @@ html.lg-fun-mode-active #lgMiraEstoPopup,
       max-height: 76vh !important;
       width: auto !important;
       height: auto !important;
-      margin: 0 auto !important;
+      margin: 6px auto !important;
+      padding: 0 6px !important;
+      box-sizing: border-box !important;
     }
     .lg-drag-handle {
       cursor: grab !important;
@@ -12443,6 +12450,54 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         var obs = new MutationObserver(function () { wireAllPopups(); });
         obs.observe(document.body, { childList: true, subtree: true });
       }
+
+      // Pop-ups drageables de imágenes
+      var IMG_POPUPS = [
+        'https://i.pinimg.com/736x/84/71/50/8471500a2c96c40f8b5255501ee6f358.jpg',
+        'https://i.pinimg.com/736x/28/de/fd/28defd414497079ed576f2fe7b273282.jpg',
+        'https://i.pinimg.com/736x/7e/cf/e0/7ecfe0a92e9e49697376cf5c72d48bfd.jpg',
+        'https://i.pinimg.com/736x/a2/88/ab/a288abd000b1e539608dc8676b0e72f7.jpg'
+      ];
+      var imgPopIdx = Math.floor(Math.random() * IMG_POPUPS.length);
+      var imgPopTopZ = 999910;
+      function spawnDraggableImgPopup() {
+        if (document.body.id === 'layout' || document.hidden) return;
+        var sp = document.getElementById('custom-splash-screen');
+        if (sp && window.getComputedStyle(sp).display !== 'none' && parseFloat(window.getComputedStyle(sp).opacity || '1') > 0.05) return;
+        var existing = document.querySelectorAll('.lg-img-float-pop');
+        if (existing.length >= 2) return;
+
+        var url = IMG_POPUPS[imgPopIdx % IMG_POPUPS.length];
+        imgPopIdx++;
+        var pop = document.createElement('div');
+        pop.className = 'lg-float-popup lg-img-float-pop';
+        pop.style.cssText = 'position:fixed;width:190px;background:var(--lg-surface-alt,#0a0a0a);border:2px solid var(--lg-bright,#fff);box-shadow:0 0 18px rgba(var(--lg-bright-rgb,255,255,255),0.45),0 8px 24px rgba(0,0,0,0.85);z-index:' + (++imgPopTopZ) + ';overflow:hidden;font-family:var(--lg-font,monospace);';
+        pop.innerHTML =
+          '<div class="lg-pop-bar" style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:var(--lg-bright,#fff);color:#000;font-size:10px;font-weight:bold;cursor:move;user-select:none;">' +
+            '<span>img_popup.exe</span>' +
+            '<button type="button" class="lg-img-pop-close" style="background:transparent;border:none;color:#000;font-weight:bold;cursor:pointer;font-size:12px;line-height:1;padding:0 2px;">X</button>' +
+          '</div>' +
+          '<div style="background:#000;padding:4px;line-height:0;">' +
+            '<img src="' + url + '" alt="popup" loading="lazy" style="width:100%;height:auto;max-height:220px;object-fit:cover;display:block;pointer-events:none;"/>' +
+          '</div>';
+        document.body.appendChild(pop);
+
+        var vw = window.innerWidth || 1024;
+        var vh = window.innerHeight || 720;
+        var left = Math.max(12, Math.min(vw - 205, Math.round(24 + Math.random() * Math.max(20, vw - 240))));
+        var top = Math.max(48, Math.min(vh - 260, Math.round(60 + Math.random() * Math.max(20, vh - 330))));
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+        pop.addEventListener('mousedown', function () { pop.style.zIndex = String(++imgPopTopZ); });
+        pop.querySelector('.lg-img-pop-close').addEventListener('click', function () {
+          if (pop.parentNode) pop.parentNode.removeChild(pop);
+        });
+        if (typeof window.lgMakeDraggable === 'function') {
+          window.lgMakeDraggable(pop, pop.querySelector('.lg-pop-bar'));
+        }
+      }
+      setTimeout(spawnDraggableImgPopup, 14000);
+      setInterval(spawnDraggableImgPopup, 55000);
       // Añadir tooltips (title) a las pestañas tipo carpeta sin texto visible
       var ftabs = document.querySelectorAll('#lgFolderNav a.lg-ftab');
       for (var k = 0; k < ftabs.length; k++) {
@@ -12869,7 +12924,6 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         '<div class="lg-vp-stats-row">' +
           '<span title="Corazones">♥ ' + st.hearts + '</span>' +
           '<span title="Relojes">⏳ ' + st.hg + '</span>' +
-          '<span title="Monedas">🪙 ' + st.coins + '</span>' +
         '</div>' +
         '<div class="lg-vp-visits-today">Visitas hoy: <strong>' + st.visitsToday + '</strong></div>';
     }
@@ -12883,7 +12937,7 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
         var st = getUserStats();
         var msgEl = document.getElementById('lgUnifiedSaveMsg');
         if (msgEl) {
-          msgEl.innerHTML = '* Guardado. ♥ ' + st.hearts + ' · ⏳ ' + st.hg + ' · 🪙 ' + st.coins;
+          msgEl.innerHTML = '* Guardado. ♥ ' + st.hearts + ' · ⏳ ' + st.hg;
         }
         refreshVisitorCardStats();
       });
@@ -15989,6 +16043,25 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
     emitRouteChange();
   }
 
+  var seenRoutePax = {};
+  function playRouteJoinSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var c = new AC(), nowT = c.currentTime;
+      [440, 554.37, 659.25].forEach(function(freq, n) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, nowT + n * 0.08);
+        g.gain.setValueAtTime(0.05, nowT + n * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, nowT + n * 0.08 + 0.16);
+        o.connect(g); g.connect(c.destination);
+        o.start(nowT + n * 0.08);
+        o.stop(nowT + n * 0.08 + 0.17);
+      });
+    } catch (e) {}
+  }
+
   function syncFirebase() {
     if (offBus) return;
     var now = Date.now();
@@ -16003,12 +16076,21 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
       .then(function(data) {
         if (!data || offBus) return;
         var pax = [{ sid: sid, f: folio }];
+        var curSet = {};
+        var joinedNew = false;
         Object.keys(data).forEach(function(k) {
           var v = data[k];
           if (v && v.r === idx && (now - v.ts) < 75000 && k !== sid) {
             pax.push({ sid: k, f: v.f || '????' });
+            curSet[k] = true;
+            if (seenRoutePax[idx] && !seenRoutePax[idx][k]) joinedNew = true;
           }
         });
+        if (seenRoutePax[idx] && joinedNew) {
+          playRouteJoinSound();
+          showToast('🚌 Alguien se unió a tu ruta');
+        }
+        seenRoutePax[idx] = curSet;
         cntEl.textContent = pax.length === 1 ? '1 pasajero aquí' : (pax.length + ' pasajeros aquí');
         renderPax(pax);
       }).catch(function(err){
@@ -16151,6 +16233,55 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
 <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+<b:widget id='HTML132' locked='false' title='' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- WIDGET DE IMAGEN SIN MARCO: made by a girl (adaptativo al tema/ruta) -->
+<div style="text-align:center;margin:6px auto;">
+  <a href="https://grrrl.valentinely.cc" target="_blank" rel="noopener noreferrer" title="grrrl.valentinely.cc" style="display:inline-block;line-height:0;border:0;background:transparent;">
+    <img id="lgGrrrlBadge" src="https://grrrl.valentinely.cc/images/madebya-gray.png" alt="Made by a girl" loading="lazy" style="max-width:100%;height:auto;display:block;border:0;image-rendering:pixelated;"/>
+  </a>
+</div>
+<script>
+(function(){
+  var img = document.getElementById('lgGrrrlBadge');
+  if (!img) return;
+  var MAP = {
+    bw:       'https://grrrl.valentinely.cc/images/madebya-gray.png',
+    blood:    'https://grrrl.valentinely.cc/images/byagirl-red3.png',
+    green:    'https://grrrl.valentinely.cc/images/madebya-green.png',
+    blue:     'https://grrrl.valentinely.cc/images/madebya-blue.png',
+    orange:   'https://grrrl.valentinely.cc/images/byagirl-red1.png',
+    purple:   'https://grrrl.valentinely.cc/images/madebya-purple.png',
+    darkblue: 'https://grrrl.valentinely.cc/images/madebya-bloo.png',
+    yellow:   'https://grrrl.valentinely.cc/images/madebya-ylw.png',
+    pink:     'https://grrrl.valentinely.cc/images/madebya-pink.png'
+  };
+  function syncBadge() {
+    var de = document.documentElement;
+    var pal = (de.getAttribute('data-theme') === 'classic') ? 'bw' : (de.getAttribute('data-palette') || 'bw');
+    var next = MAP[pal] || MAP.bw;
+    if (img.src !== next) img.src = next;
+  }
+  syncBadge();
+  window.addEventListener('lg:palettechange', syncBadge);
+  window.addEventListener('lg:themechange', syncBadge);
+  window.addEventListener('lg:busroutechange', syncBadge);
+  if (window.MutationObserver) {
+    new MutationObserver(syncBadge).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+  }
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
   <b:widget id='Image11' locked='false' title='' type='Image'>
     <b:widget-settings>
       <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEhgNCxcC9uorI6uQxo5lx9HkUTeuJJFgfT3kVLnE9wYILzy7FNrAKxEFjuaAsf_npC1sr9IvnZVERqB86BtIBX_xjDlJU1_KBAf12z4g55u_vOA66nVJww5OvkYLQKmYWixb1tPB1DEKHFS1neSYaLhflEo_KGckdLkX8gPaRq6DiRCu6TL2KVuuf_kV4w=s200</b:widget-setting>
@@ -16355,6 +16486,198 @@ html[data-motion="off"] .lg-ftab,html[data-motion="off"] .lg-ftab img{transition
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+<b:widget id='HTML133' locked='false' title='hero_stats.sav' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- hero_stats.sav: Ficha RPG en vivo desde Notion + puente compartido para los 6 widgets -->
+<style>
+.lg-nt{font-family:var(--lg-font,monospace);color:var(--lg-text,#fff);font-size:10px;text-align:left;}
+.lg-nt-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(var(--lg-accent-rgb,255,255,255),.35);padding-bottom:4px;margin-bottom:6px;}
+.lg-nt-hd b{color:var(--lg-bright,#fff);font-size:11px;}
+.lg-nt-tag{font-size:8.5px;padding:1px 5px;border:1px solid var(--lg-bright,#fff);color:var(--lg-bright,#fff);}
+.lg-nt-stat{display:flex;justify-content:space-between;font-size:9.5px;margin:3px 0;}
+.lg-nt-bar{height:7px;background:var(--lg-bg,#000);border:1px solid var(--lg-bright,#fff);margin:2px 0 5px;}
+.lg-nt-bar>i{display:block;height:100%;background:var(--lg-bright,#fff);}
+.lg-nt-sk{display:flex;justify-content:space-between;padding:2px 4px;margin-top:3px;background:var(--lg-panel,#050505);border-left:2px solid var(--lg-bright,#fff);font-size:9px;}
+.lg-nt-muted{color:var(--lg-muted,#cacaca);font-size:8.5px;}
+.lg-nt-btn{width:100%;margin-top:5px;padding:3px 5px;background:var(--lg-bg,#000);color:var(--lg-bright,#fff);border:1px solid var(--lg-bright,#fff);font-family:inherit;font-size:9px;cursor:pointer;}
+.lg-nt-btn:hover{background:var(--lg-bright,#fff);color:var(--lg-bg,#000);}
+.lg-nt-row{padding:4px 5px;margin-bottom:4px;background:var(--lg-panel,#050505);border:1px solid rgba(var(--lg-accent-rgb,255,255,255),.28);font-size:9.5px;}
+.lg-nt-row.is-done{opacity:.6;text-decoration:line-through;}
+</style>
+<div class="lg-nt" id="lgNotionHero">
+  <div class="lg-nt-hd"><b id="lgNhName">Wasd</b><span class="lg-nt-tag" id="lgNhStatus">● VIVO</span></div>
+  <div class="lg-nt-stat"><span>LVL <b id="lgNhLvl">1</b></span><span>🪙 <b id="lgNhCoins">0</b></span></div>
+  <div class="lg-nt-stat"><span>HP</span><span id="lgNhHp">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</span></div>
+  <div class="lg-nt-stat"><span>XP</span><span id="lgNhXpTxt">0 / 100</span></div>
+  <div class="lg-nt-bar"><i id="lgNhXpBar" style="width:35%"></i></div>
+  <div class="lg-nt-muted" style="margin-top:4px">// skills</div>
+  <div id="lgNhSkills"></div>
+</div>
+<script>
+(function(){
+  // Pega aquí tu URL /exec de Google Apps Script conectado a Notion:
+  window.LG_NOTION_API = window.LG_NOTION_API || 'https://script.google.com/macros/s/AKfycbynnqolyZqkKAlZ-QXfZ2eToHM7VZYsrbPNfiYSpMnH3RVLbDFWHQP2IYzzNQuIk10yoQ/exec';
+  var CACHE_KEY = 'lg_notion_bundle_v1';
+  var DEMO_DATA = {
+    hero: { name: 'Wasd', status: 'vivo', level: 'LV 12', hp: '❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️', xpPct: 65, xpText: '65 / 100', coins: '240' },
+    skills: [
+      { name: 'Escuela', level: 60 },
+      { name: 'Trabajo', level: 40 },
+      { name: 'Logros', level: 20 }
+    ],
+    quests: [
+      { name: 'Actualizar Lost Girl OS', done: true },
+      { name: 'Conectar Notion al blog', done: false }
+    ],
+    wishlist: [
+      { name: 'Noche de videojuegos sin culpa', price: 150, done: false },
+      { name: 'Descanso (+10 HP)', price: 100, done: false }
+    ],
+    victories: { today: 3, total: 28 },
+    reading: null,
+    aus: [
+      { name: 'GameVirus', desc: 'Un virus que intenta "corregir" el juego original corrompiéndolo desde adentro.' },
+      { name: 'Virusbound', desc: 'Al instalar un mod sospechoso, el universo del juego comienza a mutar.' },
+      { name: 'SP!DUSTTALE', desc: 'El juego fue abandonado por aburrimiento hasta que un nuevo jugador lo inicia y Sans decide actuar.' },
+      { name: 'Lord of the Hammer', desc: 'Estética inspirada en tableros de Tenna y novelas visuales de aventura.' },
+      { name: 'Undertale Red', desc: 'Un clásico tributo jugable hecho por fans con batalla propia.' },
+      { name: 'Undertale: True Genocide', desc: 'Continúa justo al final de la ruta genocida antes del último encuentro con Flowey.' }
+    ]
+  };
+
+  window.lgFetchNotion = function() {
+    if (window._lgNotionPromise) return window._lgNotionPromise;
+    if (!window.LG_NOTION_API) {
+      window._lgNotionPromise = Promise.resolve(DEMO_DATA);
+      return window._lgNotionPromise;
+    }
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (c && c.data && (Date.now() - c.ts) < 600000) {
+        window._lgNotionPromise = Promise.resolve(c.data);
+        return window._lgNotionPromise;
+      }
+    } catch (e) {}
+    window._lgNotionPromise = fetch(window.LG_NOTION_API)
+      .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){
+        var merged = Object.assign({}, DEMO_DATA, d || {});
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: merged })); } catch (e) {}
+        return merged;
+      })
+      .catch(function(){ return DEMO_DATA; });
+    return window._lgNotionPromise;
+  };
+
+  window.lgFetchNotion().then(function(data) {
+    var h = data.hero || DEMO_DATA.hero;
+    var el = function(id){ return document.getElementById(id); };
+    if (el('lgNhName')) el('lgNhName').textContent = h.name || 'Wasd';
+    if (el('lgNhStatus')) el('lgNhStatus').textContent = (String(h.status || 'vivo').toLowerCase() === 'muerto') ? '☠ MUERTO' : '● VIVO';
+    if (el('lgNhLvl')) el('lgNhLvl').textContent = String(h.level || '1');
+    if (el('lgNhCoins')) el('lgNhCoins').textContent = String(h.coins || '0');
+    if (el('lgNhHp')) el('lgNhHp').textContent = String(h.hp || '❤️❤️❤️');
+    if (el('lgNhXpTxt')) el('lgNhXpTxt').textContent = String(h.xpText || '0 / 100');
+    if (el('lgNhXpBar')) el('lgNhXpBar').style.width = Math.max(0, Math.min(100, Number(h.xpPct) || 0)) + '%';
+    var skEl = el('lgNhSkills');
+    if (skEl) {
+      skEl.textContent = '';
+      (data.skills || []).slice(0, 6).forEach(function(s) {
+        var r = document.createElement('div');
+        r.className = 'lg-nt-sk';
+        var n = document.createElement('span'); n.textContent = s.name;
+        var l = document.createElement('b'); l.textContent = 'LV ' + (s.level != null ? s.level : 0);
+        r.appendChild(n); r.appendChild(l);
+        skEl.appendChild(r);
+      });
+    }
+  });
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
+<b:widget id='HTML135' locked='false' title='quests_log.exe' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- quests_log.exe: Misiones públicas activas desde Notion -->
+<div class="lg-nt" id="lgNotionQuests">
+  <div class="lg-nt-muted" style="margin-bottom:4px">// misiones públicas activas</div>
+  <div id="lgQList"></div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('lgQList');
+  if (!el) return;
+  function boot() {
+    if (typeof window.lgFetchNotion !== 'function') return setTimeout(boot, 120);
+    window.lgFetchNotion().then(function(data) {
+      el.textContent = '';
+      var qs = (data && data.quests) || [];
+      if (!qs.length) { el.innerHTML = '<div class="lg-nt-muted">sin misiones públicas por ahora.</div>'; return; }
+      qs.slice(0, 5).forEach(function(q) {
+        var r = document.createElement('div');
+        r.className = 'lg-nt-row' + (q.done ? ' is-done' : '');
+        r.textContent = (q.done ? '[✓] ' : '[▶] ') + q.name;
+        el.appendChild(r);
+      });
+    });
+  }
+  boot();
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
+<b:widget id='HTML137' locked='false' title='racha_victorias.sys' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- racha_victorias.sys: Conteo de victorias diarias desde Notion -->
+<div class="lg-nt" id="lgNotionVic" style="text-align:center">
+  <div style="font-size:20px;font-weight:bold;color:var(--lg-bright,#fff)" id="lgVicToday">⚡ 0</div>
+  <div class="lg-nt-muted">// victorias registradas hoy</div>
+  <div class="lg-nt-muted" id="lgVicTotal" style="margin-top:3px">total acumulado: --</div>
+</div>
+<script>
+(function(){
+  var tEl = document.getElementById('lgVicToday'), totEl = document.getElementById('lgVicTotal');
+  if (!tEl) return;
+  function boot() {
+    if (typeof window.lgFetchNotion !== 'function') return setTimeout(boot, 120);
+    window.lgFetchNotion().then(function(data) {
+      var v = (data && data.victories) || { today: 0, total: 0 };
+      tEl.textContent = '⚡ ' + (v.today || 0);
+      if (totEl) totEl.textContent = 'total acumulado: ' + (v.total || 0);
+    });
+  }
+  boot();
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
   <b:widget id='HTML27' locked='false' title='imagen2' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET 2: IMAGEN ALEATORIA ADAPTATIVA -->
@@ -16978,6 +17301,25 @@ function showrecentpostswiththumbs(json) {
     try { sessionStorage.setItem('lg_on_sid', sid); } catch (e) {}
   }
 
+  var seenBlogSids = null;
+  function playBlogJoinSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var c = new AC(), nowT = c.currentTime;
+      [587.33, 880].forEach(function(freq, n) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, nowT + n * 0.09);
+        g.gain.setValueAtTime(0.05, nowT + n * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, nowT + n * 0.09 + 0.18);
+        o.connect(g); g.connect(c.destination);
+        o.start(nowT + n * 0.09);
+        o.stop(nowT + n * 0.09 + 0.19);
+      });
+    } catch (e) {}
+  }
+
   function beat() {
     fetch(DB + '/online/' + encodeURIComponent(sid) + '.json', {
       method: 'PUT',
@@ -16989,10 +17331,18 @@ function showrecentpostswiththumbs(json) {
       if (!data || typeof data !== 'object') return;
       var now = Date.now();
       var active = 0;
+      var curSids = {};
+      var hasNew = false;
       Object.keys(data).forEach(function(k){
         var item = data[k];
-        if (item && typeof item.ts === 'number' && (now - item.ts) < 65000) active++;
+        if (item && typeof item.ts === 'number' && (now - item.ts) < 65000) {
+          active++;
+          curSids[k] = true;
+          if (seenBlogSids && k !== sid && !seenBlogSids[k]) hasNew = true;
+        }
       });
+      if (seenBlogSids && hasNew) playBlogJoinSound();
+      seenBlogSids = curSids;
       countEl.textContent = String(Math.max(1, active));
     }).catch(function(){});
   }
@@ -17859,9 +18209,9 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 (function(){
   var MSGS = [
-    'HEY EVERY ! IT'S ME, SPAMTON G. SPAMTON!',
-    'DEALS SO GOOD I'LL [$!$$] MYSELF!',
-    'DON'T FORGET TO [Like and Subscribe] FOR MORE [Hyperlink Blocked]',
+    'HEY EVERY ! IT\'S ME, SPAMTON G. SPAMTON!',
+    'DEALS SO GOOD I\'LL [$!$$] MYSELF!',
+    'DON\'T FORGET TO [Like and Subscribe] FOR MORE [Hyperlink Blocked]',
     'WHAT ARE THESE STRINGS!? WHY AM I NOT [BIG] ENOUGH!?',
     'KRIS!!! YOU HAVE [Friends]!?',
     'OR... so... I... thought.',
@@ -18008,6 +18358,93 @@ document.addEventListener("DOMContentLoaded", function() {
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
+<b:widget id='HTML134' locked='false' title='au_archive.dat' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- au_archive.dat: AU aleatorio de tu Undertale/Deltarune AU Archive en Notion -->
+<div class="lg-nt" id="lgNotionAu">
+  <div class="lg-nt-muted" style="margin-bottom:4px">// archivo de AUs · Undertale / Deltarune</div>
+  <div class="lg-nt-row">
+    <div style="font-weight:bold;color:var(--lg-bright,#fff);margin-bottom:3px" id="lgAuTitle">...</div>
+    <div id="lgAuDesc" style="line-height:1.35"></div>
+  </div>
+  <button type="button" class="lg-nt-btn" id="lgAuNext">↻ otro AU al azar</button>
+</div>
+<script>
+(function(){
+  var tEl = document.getElementById('lgAuTitle'), dEl = document.getElementById('lgAuDesc'), btn = document.getElementById('lgAuNext');
+  if (!tEl || !btn) return;
+  var list = [], cur = 0;
+  function show(i) {
+    if (!list.length) return;
+    cur = i % list.length;
+    tEl.textContent = '★ ' + (list[cur].name || 'AU');
+    dEl.textContent = list[cur].desc || 'Sin descripción.';
+  }
+  function boot() {
+    if (typeof window.lgFetchNotion !== 'function') return setTimeout(boot, 120);
+    window.lgFetchNotion().then(function(data) {
+      list = (data && data.aus && data.aus.length) ? data.aus : [];
+      var dayIdx = new Date().getDate() % Math.max(1, list.length);
+      show(dayIdx);
+    });
+  }
+  btn.addEventListener('click', function(){ show(cur + 1); });
+  boot();
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
+<b:widget id='HTML136' locked='false' title='wishlist.exe' type='HTML'>
+<b:widget-settings>
+<b:widget-setting name='content'><![CDATA[<!-- wishlist.exe: Lista de deseos RPG desde Notion -->
+<div class="lg-nt" id="lgNotionWish">
+  <div class="lg-nt-muted" style="margin-bottom:4px">// recompensas por desbloquear</div>
+  <div id="lgWList"></div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('lgWList');
+  if (!el) return;
+  function boot() {
+    if (typeof window.lgFetchNotion !== 'function') return setTimeout(boot, 120);
+    window.lgFetchNotion().then(function(data) {
+      el.textContent = '';
+      var ws = (data && data.wishlist) || [];
+      if (!ws.length) { el.innerHTML = '<div class="lg-nt-muted">wishlist vacía en Notion.</div>'; return; }
+      ws.slice(0, 6).forEach(function(w) {
+        var r = document.createElement('div');
+        r.className = 'lg-nt-row' + (w.done ? ' is-done' : '');
+        r.style.display = 'flex'; r.style.justifyContent = 'space-between'; r.style.gap = '6px';
+        var n = document.createElement('span'); n.textContent = (w.done ? '✓ ' : '◇ ') + w.name;
+        var p = document.createElement('b'); p.textContent = w.price ? (w.price + '🪙') : '';
+        r.appendChild(n); r.appendChild(p);
+        el.appendChild(r);
+      });
+    });
+  }
+  boot();
+})();
+</script>]]></b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+</b:widget>
   <b:widget id='HTML40' locked='false' title='updates.log' type='HTML'>
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<!-- WIDGET MEJORADO: UPDATES.SYS (ESTÁNDAR CONTENEDOR LOST GIRL) -->
@@ -21262,6 +21699,18 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 (function(){
   var READING = { title: 'Título del libro', author: 'Autor', page: 120, total: 300, link: '' };
+  function applyReading(R) {
+    var t2 = document.getElementById('lgReadTitle'); if (!t2 || !R || !R.title) return;
+    t2.textContent = '';
+    var pct2 = Math.max(0, Math.min(100, Math.round((R.page || 0) / Math.max(1, R.total || 100) * 100)));
+    if (R.link) { var a2 = document.createElement('a'); a2.href = R.link; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = R.title; a2.style.color = 'inherit'; t2.appendChild(a2); }
+    else t2.textContent = R.title;
+    document.getElementById('lgReadAuthor').textContent = R.author || '';
+    document.getElementById('lgReadBar').style.width = pct2 + '%';
+    document.getElementById('lgReadPct').textContent = pct2 + '% leído';
+    document.getElementById('lgReadPages').textContent = 'p. ' + (R.page || 0) + ' / ' + (R.total || 100);
+  }
+  (function waitN(){ if (typeof window.lgFetchNotion !== 'function') return setTimeout(waitN, 150); window.lgFetchNotion().then(function(d){ if (d && d.reading) applyReading(d.reading); }); })();
   var t = document.getElementById('lgReadTitle');
   if (!t) return;
   var pct = Math.max(0, Math.min(100, Math.round(READING.page / READING.total * 100)));
@@ -22461,9 +22910,7 @@ document.addEventListener("DOMContentLoaded", function() {
   </div>
   <!-- Barra de menús -->
   <div class="paint-menu-bar">
-    <span>File</span>
-    <span>Edit</span>
-    <span>View</span>
+    <span id="rooPaintRouteBadge" class="paint-route-badge" title="Ruta activa en Firebase">GLOBAL</span>
     <span id="rooPaintClear" class="clear-menu-btn">Clear</span>
   </div>
   <!-- Lienzo -->
@@ -22509,97 +22956,203 @@ document.addEventListener("DOMContentLoaded", function() {
     </div>
   </div>
 </div>
-<style type="text/css">.roo-paint-widget{width:190px !important;background:var(--lg-surface-alt) !important;border:2px solid var(--lg-accent) !important;border-radius:var(--lg-radius-lg) !important;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);padding:8px 6px !important;box-sizing:border-box !important;font-family:var(--lg-font);margin:20px auto;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-paint-widget:hover{border-color:var(--lg-bright) !important;box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-paint-widget:hover .paint-window-bar{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.paint-window-bar{background:var(--lg-surface) !important;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:6px 8px !important;display:flex !important;justify-content:center !important;align-items:center !important;position:relative;border-radius:6px 6px 0 0;transition:all 0.3s ease}.paint-title{font-size:9.5px !important;font-weight:bold !important;color:#888888 !important;letter-spacing:1px;transition:color 0.3s ease}.roo-paint-widget:hover .paint-title{color:var(--lg-bright) !important}.paint-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:8px;animation:paintBlink 1.5s infinite alternate}@keyframes paintBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.paint-menu-bar{display:flex !important;gap:10px !important;padding:4px 6px !important;font-size:9px !important;color:#888888 !important;background:var(--lg-panel);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3)}.paint-menu-bar span:not(#rooPaintClear):hover{color:#ffffff}.clear-menu-btn{color:var(--lg-accent) !important;cursor:pointer !important;font-weight:bold;margin-left:auto}.clear-menu-btn:hover{color:var(--lg-bright) !important;text-decoration:underline !important}.paint-body{background:#000000 !important;padding:6px 4px !important;display:flex !important;justify-content:center !important;position:relative;overflow:hidden}.paint-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}#momiPaintCanvasLeft{background:#ffffff !important;border:1px solid rgba(var(--lg-accent-rgb),0.6) !important;border-radius:var(--lg-radius-sm);cursor:crosshair;display:block;position:relative;z-index:2}#momiPaintCanvasLeft.eraser-mode{cursor:cell}.paint-footer-palette{display:flex !important;align-items:center !important;gap:5px !important;padding:6px 4px 2px 4px !important;background:var(--lg-panel) !important;border-radius:0 0 6px 6px;border-top:1px dashed rgba(var(--lg-accent-rgb),0.3)}.selected-indicator-box{width:20px !important;height:20px !important;background:var(--lg-surface-alt) !important;border:1px solid rgba(var(--lg-accent-rgb),0.6) !important;border-radius:var(--lg-radius-sm);display:flex !important;justify-content:center !important;align-items:center !important;box-sizing:border-box !important}#momiCurrentColorPreview{width:10px !important;height:10px !important;border-radius:2px}.colors-grid-container{display:grid !important;grid-template-columns:repeat(14,1fr) !important;gap:2px !important;flex-grow:1 !important}.color-pixel{width:9px !important;height:9px !important;border-radius:2px;box-sizing:border-box !important;cursor:pointer !important;transition:transform 0.1s ease,border-color 0.2s ease}.color-pixel:hover{transform:scale(1.25);z-index:10;outline:1px solid var(--lg-bright)}</style>
+<style type="text/css">.roo-paint-widget{width:190px !important;background:var(--lg-surface-alt) !important;border:2px solid var(--lg-accent) !important;border-radius:var(--lg-radius-lg) !important;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);padding:8px 6px !important;box-sizing:border-box !important;font-family:var(--lg-font);margin:20px auto;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-paint-widget:hover{border-color:var(--lg-bright) !important;box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-paint-widget:hover .paint-window-bar{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.paint-window-bar{background:var(--lg-surface) !important;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:6px 8px !important;display:flex !important;justify-content:center !important;align-items:center !important;position:relative;border-radius:6px 6px 0 0;transition:all 0.3s ease}.paint-title{font-size:9.5px !important;font-weight:bold !important;color:#888888 !important;letter-spacing:1px;transition:color 0.3s ease}.roo-paint-widget:hover .paint-title{color:var(--lg-bright) !important}.paint-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:8px;animation:paintBlink 1.5s infinite alternate}@keyframes paintBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.paint-menu-bar{display:flex !important;align-items:center !important;gap:8px !important;padding:4px 6px !important;font-size:9px !important;color:#888888 !important;background:var(--lg-panel);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3)}.paint-route-badge{color:var(--lg-bright) !important;font-size:8px !important;letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px}.clear-menu-btn{color:var(--lg-accent) !important;cursor:pointer !important;font-weight:bold;margin-left:auto}.clear-menu-btn:hover{color:var(--lg-bright) !important;text-decoration:underline !important}.paint-body{background:#000000 !important;padding:6px 4px !important;display:flex !important;justify-content:center !important;position:relative;overflow:hidden}.paint-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:5}#momiPaintCanvasLeft{background:#ffffff !important;border:1px solid rgba(var(--lg-accent-rgb),0.6) !important;border-radius:var(--lg-radius-sm);cursor:crosshair;display:block;position:relative;z-index:2}#momiPaintCanvasLeft.eraser-mode{cursor:cell}.paint-footer-palette{display:flex !important;align-items:center !important;gap:5px !important;padding:6px 4px 2px 4px !important;background:var(--lg-panel) !important;border-radius:0 0 6px 6px;border-top:1px dashed rgba(var(--lg-accent-rgb),0.3)}.selected-indicator-box{width:20px !important;height:20px !important;background:var(--lg-surface-alt) !important;border:1px solid rgba(var(--lg-accent-rgb),0.6) !important;border-radius:var(--lg-radius-sm);display:flex !important;justify-content:center !important;align-items:center !important;box-sizing:border-box !important}#momiCurrentColorPreview{width:10px !important;height:10px !important;border-radius:2px}.colors-grid-container{display:grid !important;grid-template-columns:repeat(14,1fr) !important;gap:2px !important;flex-grow:1 !important}.color-pixel{width:9px !important;height:9px !important;border-radius:2px;box-sizing:border-box !important;cursor:pointer !important;transition:transform 0.1s ease,border-color 0.2s ease}.color-pixel:hover{transform:scale(1.25);z-index:10;outline:1px solid var(--lg-bright)}</style>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const canvas = document.getElementById('momiPaintCanvasLeft');
-  const ctx = canvas.getContext('2d');
-  const preview = document.getElementById('momiCurrentColorPreview');
-  const clearBtn = document.getElementById('rooPaintClear');
-  const colorPixels = document.querySelectorAll('.color-pixel');
+(function(){
+  function initPaint() {
+    const canvas = document.getElementById('momiPaintCanvasLeft');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const preview = document.getElementById('momiCurrentColorPreview');
+    const clearBtn = document.getElementById('rooPaintClear');
+    const routeBadge = document.getElementById('rooPaintRouteBadge');
+    const colorPixels = document.querySelectorAll('.color-pixel');
+    const DB = 'https://personas-activas-default-rtdb.firebaseio.com';
 
-  let painting = false;
-  let currentColor = '#000000';
-  let brushSize = 3;
+    let painting = false;
+    let currentColor = '#000000';
+    let brushSize = 3;
+    let activeStroke = null;
+    let lastRenderedSig = '';
+    let isLoading = false;
 
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
-  function getCoordinates(e) {
-    const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    function getScope() {
+      return (typeof window.lgBusScope === 'function')
+        ? window.lgBusScope()
+        : { key: 'global', label: 'GLOBAL', onBus: false };
+    }
 
-    return {
-      x: (clientX - rect.left) * (canvas.width / rect.width),
-      y: (clientY - rect.top) * (canvas.height / rect.height)
-    };
-  }
+    function getUrl(sc) {
+      return DB + '/online/_paint' + (sc.onBus ? ('_' + sc.key) : '') + '.json';
+    }
 
-  function startPosition(e) {
-    painting = true;
-    const coords = getCoordinates(e);
-    ctx.beginPath();
-    ctx.moveTo(coords.x, coords.y);
-    draw(e);
-  }
-
-  function endPosition() {
-    painting = false;
-    ctx.beginPath();
-  }
-
-  function draw(e) {
-    if (!painting) return;
-    const coords = getCoordinates(e);
-
-    ctx.lineWidth = brushSize;
-    ctx.strokeStyle = currentColor;
-
-    ctx.lineTo(coords.x, coords.y);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(coords.x, coords.y);
-  }
-
-  canvas.addEventListener('mousedown', startPosition);
-  canvas.addEventListener('mouseup', endPosition);
-  canvas.addEventListener('mousemove', draw);
-  canvas.addEventListener('mouseleave', endPosition);
-
-  canvas.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    startPosition(e);
-  }, { passive: false });
-
-  canvas.addEventListener('touchend', endPosition);
-
-  canvas.addEventListener('touchmove', (e) => {
-    e.preventDefault();
-    draw(e);
-  }, { passive: false });
-
-  colorPixels.forEach(pixel => {
-    pixel.addEventListener('click', () => {
-      const color = pixel.getAttribute('data-color');
-      currentColor = color;
-      preview.style.background = color;
-
-      if (color === '#ffffff') {
-        brushSize = 12;
-        canvas.classList.add('eraser-mode');
-      } else {
-        brushSize = 3;
-        canvas.classList.remove('eraser-mode');
+    function updateBadge(sc) {
+      if (routeBadge) {
+        routeBadge.textContent = sc.onBus ? ('🚌 ' + sc.label) : '🌐 GLOBAL';
+        routeBadge.title = 'Lienzo colaborativo: ' + sc.label;
       }
-    });
-  });
+    }
 
-  clearBtn.addEventListener('click', () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  });
-});
+    function drawStrokeObj(st) {
+      if (!st || !Array.isArray(st.pts) || st.pts.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Number(st.w) || 3;
+      ctx.strokeStyle = st.c || '#000000';
+      ctx.beginPath();
+      ctx.moveTo(st.pts[0][0], st.pts[0][1]);
+      if (st.pts.length === 1) {
+        ctx.lineTo(st.pts[0][0] + 0.01, st.pts[0][1] + 0.01);
+      } else {
+        for (let i = 1; i < st.pts.length; i++) {
+          ctx.lineTo(st.pts[i][0], st.pts[i][1]);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderRemote(data, scKey) {
+      const strokesObj = (data && data.strokes && typeof data.strokes === 'object') ? data.strokes : {};
+      const keys = Object.keys(strokesObj);
+      const sig = scKey + ':' + keys.length + ':' + (keys[keys.length - 1] || '');
+      if (sig === lastRenderedSig) return;
+      lastRenderedSig = sig;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      keys.forEach(function(k) {
+        drawStrokeObj(strokesObj[k]);
+      });
+    }
+
+    function loadCanvas(force) {
+      if (painting || isLoading) return;
+      const sc = getScope();
+      updateBadge(sc);
+      if (force) lastRenderedSig = '';
+      isLoading = true;
+      fetch(getUrl(sc))
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!painting) renderRemote(data, sc.key);
+        })
+        .catch(function() {})
+        .finally(function() { isLoading = false; });
+    }
+
+    function pushStroke(st) {
+      if (!st || !st.pts.length) return;
+      const sc = getScope();
+      fetch(DB + '/online/_paint' + (sc.onBus ? ('_' + sc.key) : '') + '/strokes.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(st)
+      }).catch(function() {});
+    }
+
+    function getCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.round((clientX - rect.left) * (canvas.width / rect.width) * 10) / 10,
+        y: Math.round((clientY - rect.top) * (canvas.height / rect.height) * 10) / 10
+      };
+    }
+
+    function startPosition(e) {
+      painting = true;
+      const coords = getCoordinates(e);
+      activeStroke = { c: currentColor, w: brushSize, pts: [[coords.x, coords.y]], t: Date.now() };
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+      draw(e);
+    }
+
+    function endPosition() {
+      if (!painting) return;
+      painting = false;
+      ctx.beginPath();
+      if (activeStroke && activeStroke.pts.length > 0) {
+        pushStroke(activeStroke);
+      }
+      activeStroke = null;
+    }
+
+    function draw(e) {
+      if (!painting) return;
+      const coords = getCoordinates(e);
+      if (activeStroke) {
+        const prev = activeStroke.pts[activeStroke.pts.length - 1];
+        if (!prev || prev[0] !== coords.x || prev[1] !== coords.y) {
+          activeStroke.pts.push([coords.x, coords.y]);
+        }
+      }
+      ctx.lineWidth = brushSize;
+      ctx.strokeStyle = currentColor;
+      ctx.lineTo(coords.x, coords.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+    }
+
+    canvas.addEventListener('mousedown', startPosition);
+    canvas.addEventListener('mouseup', endPosition);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseleave', endPosition);
+
+    canvas.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      startPosition(e);
+    }, { passive: false });
+    canvas.addEventListener('touchend', endPosition);
+    canvas.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      draw(e);
+    }, { passive: false });
+
+    colorPixels.forEach(function(pixel) {
+      pixel.addEventListener('click', function() {
+        const color = pixel.getAttribute('data-color');
+        currentColor = color;
+        if (preview) preview.style.background = color;
+        if (color === '#ffffff') {
+          brushSize = 12;
+          canvas.classList.add('eraser-mode');
+        } else {
+          brushSize = 3;
+          canvas.classList.remove('eraser-mode');
+        }
+      });
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function() {
+        const sc = getScope();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        lastRenderedSig = '';
+        fetch(getUrl(sc), { method: 'DELETE' }).catch(function() {});
+      });
+    }
+
+    window.addEventListener('lg:busroutechange', function() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      loadCanvas(true);
+    });
+
+    loadCanvas(true);
+    setInterval(function() { loadCanvas(false); }, 4500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPaint);
+  } else {
+    initPaint();
+  }
+})();
 </script>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
@@ -23006,7 +23559,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <button id="logCountThoughtCalendarNextBtn" aria-label="Siguiente">▶</button>
   </div>
 
-<style type="text/css">.roo-outer-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font)}.roo-slider-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;color:#d5d5d5;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-slider-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-slider-widget:hover .multi-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.multi-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiBlink 1.5s infinite alternate}@keyframes multiBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-slider-body{min-height:190px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-slider-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-slide-panel{display:none;position:relative;z-index:2}.roo-slide-panel.active{display:block}.roo-achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0}.achiev{aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;font-size:13px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);cursor:help;position:relative;transition:transform 0.2s ease,border-color 0.2s ease,background 0.2s ease}.achiev.locked{filter:grayscale(1) opacity(0.3);border-color:rgba(var(--lg-accent-rgb),0.2);background:#070707}.achiev:hover{transform:scale(1.1);z-index:50;border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.08);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6)}.achiev.locked:hover{filter:grayscale(0.3) opacity(0.8)}.achiev::after{content:attr(data-tooltip);position:absolute;bottom:125%;left:50%;transform:translateX(-50%) scale(0.95);background:var(--lg-panel);color:#ffffff;border:1px solid var(--lg-bright);padding:4px 6px;border-radius:var(--lg-radius-sm);font-size:8.5px;font-weight:bold;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.5);z-index:9999}.achiev:hover::after{opacity:1;transform:translateX(-50%) scale(1)}.roo-countdown-widget-inner{text-align:center}.roo-countdown-sub-title{font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:8px;letter-spacing:1px}.roo-countdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.roo-countdown-grid div{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-md);padding:4px 2px;box-sizing:border-box}.roo-countdown-grid span{display:block;font-size:12px;font-weight:bold;color:#ffffff;line-height:1.2}.roo-countdown-grid small{color:var(--lg-accent);font-size:7.5px;font-weight:bold;letter-spacing:0.5px;display:block;margin-top:2px}.roo-slider-widget:hover .roo-countdown-grid small{color:var(--lg-bright)}.roo-countdown-footer{margin-top:8px;font-size:8px;font-weight:bold;letter-spacing:1.5px;color:#666666}.roo-thought-widget-inner{text-align:center}.roo-thought-screen{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),.4);border-radius:var(--lg-radius-md);padding:10px;color:#d5d5d5;font-size:9.5px;line-height:1.35;text-align:center;font-style:italic;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5));transition:filter 0.3s ease}.roo-slider-widget:hover .roo-thought-screen{filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb),0.8))}.roo-thought-footer{margin-top:8px;text-align:center;font-size:8px;color:#666;letter-spacing:1px}.roo-rabbit-archive{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.roo-data-row{display:flex;justify-content:space-between;gap:4px;padding:4px 3px;border-bottom:1px dashed rgba(var(--lg-accent-rgb),.3);font-size:8.5px;color:#d5d5d5}.roo-data-row:last-child{border-bottom:none}.roo-data-row:hover{background:rgba(var(--lg-bright-rgb),.12);border-radius:var(--lg-radius-sm)}.roo-data-row span:first-child{color:#888}.roo-data-row span:last-child{color:#ffffff;font-weight:bold}.roo-skills-inner-widget{width:100%;box-sizing:border-box;text-align:left}.roo-skill-item{margin-bottom:6px}.roo-skill-item:last-child{margin-bottom:0}.roo-skill-name{color:#ffffff;font-size:9px;font-weight:bold;margin-bottom:2px;letter-spacing:0.5px}.roo-skill-bar{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);height:12px;overflow:hidden;border-radius:var(--lg-radius-sm);box-sizing:border-box}.roo-slider-widget:hover .roo-skill-bar{border-color:rgba(var(--lg-bright-rgb),0.6)}.roo-skill-fill{height:100%;width:0;background:linear-gradient( 90deg,var(--lg-accent),#ab2a31,var(--lg-bright) );color:#ffffff;font-size:7.5px;font-weight:bold;text-align:right;padding-right:4px;line-height:10px;box-sizing:border-box;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}.roo-audio-archive-inner{width:100%;box-sizing:border-box;text-align:left}.roo-track{padding:4px 6px;font-size:9.5px;color:#a5a5a5;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),color 0.2s,background-color 0.2s}.roo-track:last-child{border-bottom:none}.roo-slider-widget:hover .roo-track{border-bottom-color:rgba(var(--lg-bright-rgb),0.3)}.roo-track:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);border-radius:var(--lg-radius-sm);cursor:pointer;transform:translateX(4px);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}.log-count-thought-calendar-nav-buttons{margin-top:10px;display:flex;justify-content:center;gap:10px}.log-count-thought-calendar-nav-buttons button{width:50px;height:28px;background:var(--lg-surface-alt);color:#ffffff;border:1px solid var(--lg-accent);cursor:pointer;border-radius:var(--lg-radius-md);font-size:11px;font-family:var(--lg-font);font-weight:bold;box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.3);transition:all 0.2s ease}.log-count-thought-calendar-nav-buttons button:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}</style>
+<style type="text/css">.roo-outer-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font)}.roo-slider-widget{width:190px;background:var(--lg-surface-alt);border:2px solid var(--lg-accent);border-radius:var(--lg-radius-lg);text-align:center;color:#d5d5d5;box-shadow:0 0 12px rgba(var(--lg-accent-rgb),0.4);box-sizing:border-box;user-select:none;overflow:hidden;transition:border-color 0.3s ease,box-shadow 0.3s ease}.roo-slider-widget:hover{border-color:var(--lg-bright);box-shadow:0 0 16px rgba(var(--lg-bright-rgb),0.7),inset 0 0 10px rgba(var(--lg-bright-rgb),0.3)}.roo-slider-widget:hover .multi-sys-header{border-bottom-color:rgba(var(--lg-bright-rgb),0.6);color:var(--lg-bright)}.multi-sys-header{background:var(--lg-surface);border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.4);padding:8px 10px;font-size:10px;letter-spacing:1.5px;color:#888888;display:flex;justify-content:center;align-items:center;position:relative;box-sizing:border-box;font-weight:bold;transition:all 0.3s ease}.multi-sys-status-dot{color:var(--lg-bright);font-size:8px;position:absolute;right:10px;animation:multiBlink 1.5s infinite alternate}@keyframes multiBlink{0%{opacity:0.3}100%{opacity:1;text-shadow:0 0 6px var(--lg-bright)}}.roo-slider-body{min-height:190px;background:#000000;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.roo-slider-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:10}.roo-slide-panel{display:none;position:relative;z-index:2}.roo-slide-panel.active{display:block}.roo-achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0}.achiev{aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;font-size:13px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-md);cursor:help;position:relative;transition:transform 0.2s ease,border-color 0.2s ease,background 0.2s ease}.achiev.locked{filter:grayscale(1) opacity(0.3);border-color:rgba(var(--lg-accent-rgb),0.2);background:#070707}.achiev:hover{transform:scale(1.1);z-index:50;border-color:var(--lg-bright);background:rgba(var(--lg-bright-rgb),0.08);box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.6)}.achiev.locked:hover{filter:grayscale(0.3) opacity(0.8)}.roo-achiev-floating-tip{position:fixed;z-index:999999;background:var(--lg-panel,#050505);color:#ffffff;border:1px solid var(--lg-bright,#ffffff);padding:4px 7px;border-radius:var(--lg-radius-sm,3px);font-family:var(--lg-font,monospace);font-size:9px;font-weight:bold;white-space:nowrap;pointer-events:none;box-shadow:0 0 10px rgba(var(--lg-bright-rgb,255,255,255),0.55);opacity:0;transform:translate(-50%,-100%);transition:opacity 0.12s ease}.roo-countdown-widget-inner{text-align:center}.roo-countdown-sub-title{font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:8px;letter-spacing:1px}.roo-countdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.roo-countdown-grid div{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.6);border-radius:var(--lg-radius-md);padding:4px 2px;box-sizing:border-box}.roo-countdown-grid span{display:block;font-size:12px;font-weight:bold;color:#ffffff;line-height:1.2}.roo-countdown-grid small{color:var(--lg-accent);font-size:7.5px;font-weight:bold;letter-spacing:0.5px;display:block;margin-top:2px}.roo-slider-widget:hover .roo-countdown-grid small{color:var(--lg-bright)}.roo-countdown-footer{margin-top:8px;font-size:8px;font-weight:bold;letter-spacing:1.5px;color:#666666}.roo-thought-widget-inner{text-align:center}.roo-thought-screen{background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),.4);border-radius:var(--lg-radius-md);padding:10px;color:#d5d5d5;font-size:9.5px;line-height:1.35;text-align:center;font-style:italic;filter:drop-shadow(0 0 4px rgba(var(--lg-accent-rgb),0.5));transition:filter 0.3s ease}.roo-slider-widget:hover .roo-thought-screen{filter:drop-shadow(0 0 8px rgba(var(--lg-bright-rgb),0.8))}.roo-thought-footer{margin-top:8px;text-align:center;font-size:8px;color:#666;letter-spacing:1px}.roo-rabbit-archive{width:100%;background:transparent;border:none;box-shadow:none;padding:0;margin:0;box-sizing:border-box}.roo-data-row{display:flex;justify-content:space-between;gap:4px;padding:4px 3px;border-bottom:1px dashed rgba(var(--lg-accent-rgb),.3);font-size:8.5px;color:#d5d5d5}.roo-data-row:last-child{border-bottom:none}.roo-data-row:hover{background:rgba(var(--lg-bright-rgb),.12);border-radius:var(--lg-radius-sm)}.roo-data-row span:first-child{color:#888}.roo-data-row span:last-child{color:#ffffff;font-weight:bold}.roo-skills-inner-widget{width:100%;box-sizing:border-box;text-align:left}.roo-skill-item{margin-bottom:6px}.roo-skill-item:last-child{margin-bottom:0}.roo-skill-name{color:#ffffff;font-size:9px;font-weight:bold;margin-bottom:2px;letter-spacing:0.5px}.roo-skill-bar{background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.6);height:12px;overflow:hidden;border-radius:var(--lg-radius-sm);box-sizing:border-box}.roo-slider-widget:hover .roo-skill-bar{border-color:rgba(var(--lg-bright-rgb),0.6)}.roo-skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lg-accent),var(--lg-bright));background-color:var(--lg-accent);color:#ffffff;font-size:7.5px;font-weight:bold;text-align:right;padding-right:4px;line-height:10px;box-sizing:border-box;box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}.roo-audio-archive-inner{width:100%;box-sizing:border-box;text-align:center}.roo-track{padding:4px 6px;font-size:9.5px;color:#a5a5a5;text-align:center;border-bottom:1px dashed rgba(var(--lg-accent-rgb),0.3);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),color 0.2s,background-color 0.2s}.roo-track:last-child{border-bottom:none}.roo-slider-widget:hover .roo-track{border-bottom-color:rgba(var(--lg-bright-rgb),0.3)}.roo-track:hover{color:#ffffff;background-color:rgba(var(--lg-bright-rgb),0.15);border-radius:var(--lg-radius-sm);cursor:pointer;transform:translateX(4px);text-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.8)}.log-count-thought-calendar-nav-buttons{margin-top:10px;display:flex;justify-content:center;gap:10px}.log-count-thought-calendar-nav-buttons button{width:50px;height:28px;background:var(--lg-surface-alt);color:#ffffff;border:1px solid var(--lg-accent);cursor:pointer;border-radius:var(--lg-radius-md);font-size:11px;font-family:var(--lg-font);font-weight:bold;box-shadow:0 0 8px rgba(var(--lg-accent-rgb),0.3);transition:all 0.2s ease}.log-count-thought-calendar-nav-buttons button:hover{background:var(--lg-accent);border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright);color:#ffffff}</style>
 <script>
 (function() {
   document.addEventListener("DOMContentLoaded", function() {
@@ -23074,6 +23627,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Renderizar estado inicial aleatorio
     updateSlider();
+
+    // --- TOOLTIP FLOTANTE PARA LOGROS (EVITA CLIPPING POR OVERFLOW:HIDDEN) ---
+    let achievTip = document.getElementById("rooAchievFloatingTip");
+    if (!achievTip) {
+      achievTip = document.createElement("div");
+      achievTip.id = "rooAchievFloatingTip";
+      achievTip.className = "roo-achiev-floating-tip";
+      document.body.appendChild(achievTip);
+    }
+    document.querySelectorAll("#slide-achiev .achiev[data-tooltip]").forEach(function(item) {
+      item.addEventListener("mouseenter", function() {
+        const text = item.getAttribute("data-tooltip");
+        if (!text) return;
+        const rect = item.getBoundingClientRect();
+        achievTip.textContent = text;
+        achievTip.style.opacity = "1";
+        const halfW = (achievTip.offsetWidth || 90) / 2;
+        const cx = Math.min(Math.max(rect.left + rect.width / 2, halfW + 8), window.innerWidth - halfW - 8);
+        achievTip.style.left = cx + "px";
+        achievTip.style.top = (rect.top - 6) + "px";
+      });
+      item.addEventListener("mouseleave", function() {
+        achievTip.style.opacity = "0";
+      });
+    });
 
     // --- LÓGICA DEL CONTADOR REGRESIVO ---
     const targetDate = new Date("March 26, 2027 00:00:00").getTime();
@@ -23408,25 +23986,27 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="poll-sys-content">
       <h3>¿Con qué vibra me asocias?</h3>
-      <div class="poll-sys-vote-note">Registro anónimo · Votos múltiples permitidos</div>
-      <form method="post" action="https://poll.pollcode.com/69596536">
+      <div class="poll-sys-vote-note">Votos en vivo · Firebase</div>
+      <form id="pollPureVibeForm">
         <div class="poll-sys-options-grid">
-          <label><input type="radio" name="answer" value="1" /> Esquizofrénica</label>
-          <label><input type="radio" name="answer" value="2" /> Kawaii</label>
-          <label><input type="radio" name="answer" value="3" /> Alpha</label>
-          <label><input type="radio" name="answer" value="4" /> Omeguita</label>
-          <label><input type="radio" name="answer" value="5" /> Loba solitaria</label>
-          <label><input type="radio" name="answer" value="6" /> Estéril</label>
-          <label><input type="radio" name="answer" value="7" /> Quokka</label>
-          <label><input type="radio" name="answer" value="8" /> Conejo</label>
-          <label><input type="radio" name="answer" value="9" /> Yandere</label>
-          <label><input type="radio" name="answer" value="10" /> Tsundere</label>
+          <label><input type="radio" name="vibe_radio" value="Esquizofrénica" /> Esquizofrénica</label>
+          <label><input type="radio" name="vibe_radio" value="Kawaii" /> Kawaii</label>
+          <label><input type="radio" name="vibe_radio" value="Alpha" /> Alpha</label>
+          <label><input type="radio" name="vibe_radio" value="Omeguita" /> Omeguita</label>
+          <label><input type="radio" name="vibe_radio" value="Loba solitaria" /> Loba solitaria</label>
+          <label><input type="radio" name="vibe_radio" value="Estéril" /> Estéril</label>
+          <label><input type="radio" name="vibe_radio" value="Quokka" /> Quokka</label>
+          <label><input type="radio" name="vibe_radio" value="Conejo" /> Conejo</label>
+          <label><input type="radio" name="vibe_radio" value="Yandere" /> Yandere</label>
+          <label><input type="radio" name="vibe_radio" value="Tsundere" /> Tsundere</label>
         </div>
+        <div id="pollPureVibeStatus" class="poll-sys-status"></div>
         <div class="poll-sys-buttons-container">
-          <input type="submit" value="Enviar Voto" class="poll-sys-action-btn poll-sys-send" />
+          <button type="submit" class="poll-sys-action-btn poll-sys-send">Enviar Voto</button>
           <button type="button" id="pollPureVibeResults" class="poll-sys-action-btn poll-sys-results">Ver resultados</button>
         </div>
       </form>
+      <div id="pollPureVibeResultsBox" class="poll-sys-results-box" style="display:none;"></div>
     </div>
   </div>
 </div>
@@ -23439,60 +24019,63 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="poll-sys-content">
       <h3>¿Qué freedom motif me representa?</h3>
-      <div class="poll-sys-vote-note">Votos reales procesados por Google Database</div>
+      <div class="poll-sys-vote-note">Votos en vivo · Firebase</div>
       <form id="pollPureFreedomForm">
         <div class="poll-sys-options-vertical">
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/ymmtio.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="The World Revolving" /> The World Revolving</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/bz0pg6.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Big Shot" /> Big Shot</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/0kdb7r.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Air Waves" /> Air Waves</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yk6yr0.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Hammer Of Justice" /> Hammer Of Justice</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/yr2lbc.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Inappropriate Recycling" /> Inappropriate Recycling</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/anudgv.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Friend Inside Me" /> Friend Inside Me</label>
-          </button></div>
+          </div>
           <div class="poll-sys-option-row">
             <button type="button" class="poll-sys-audio-btn" data-src="https://files.catbox.moe/wv5of4.mp3" title="Reproducir pista">
               <svg class="poll-sys-play-icon" viewbox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></path></svg>
-          +
+            </button>
             <label><input type="radio" name="freedom_motif_radio" value="Cutie Mew Mew Magic" /> Cutie Mew Mew Magic</label>
-          </button></div>
+          </div>
         </div>
+        <div id="pollPureFreedomStatus" class="poll-sys-status"></div>
         <div class="poll-sys-buttons-container">
           <button type="submit" class="poll-sys-action-btn poll-sys-send">Enviar Voto</button>
+          <button type="button" id="pollPureFreedomResults" class="poll-sys-action-btn poll-sys-results">Ver resultados</button>
         </div>
       </form>
+      <div id="pollPureFreedomResultsBox" class="poll-sys-results-box" style="display:none;"></div>
     </div>
   </div>
 </div>
-<style type="text/css">.poll-pure-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font);background:transparent;border:none;box-shadow:none;padding:0;user-select:none}.poll-pure-header{padding:4px 0 6px 0;display:flex;justify-content:center;align-items:center}.poll-pure-title{color:var(--lg-accent);letter-spacing:1.5px;font-weight:bold;font-size:11px;text-shadow:0 0 5px rgba(var(--lg-accent-rgb),0.4);transition:color 0.3s ease,text-shadow 0.3s ease}.poll-pure-container:hover .poll-pure-title{color:var(--lg-bright);text-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8)}.poll-pure-body{background:transparent;padding:4px 0;min-height:55px;display:flex;flex-direction:column;justify-content:center}.poll-pure-panel{display:none}.poll-pure-panel.active{display:block}.poll-pure-instruction{font-size:9px;color:#aaaaaa;margin-bottom:6px;font-weight:bold;letter-spacing:0.5px}.poll-pure-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:9px 12px;background:#000000;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);color:#ffffff;font-family:var(--lg-font);font-size:9.5px;font-weight:bold;letter-spacing:1px;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.9),0 0 10px rgba(var(--lg-accent-rgb),0.3);position:relative;overflow:hidden;transition:background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.1s}.poll-pure-btn::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.poll-pure-btn span,.poll-pure-btn{position:relative;z-index:2}.poll-pure-btn:hover{background-color:rgba(var(--lg-bright-rgb),0.1);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 4px 20px rgba(0,0,0,0.9),0 0 16px rgba(var(--lg-bright-rgb),0.7)}.poll-pure-btn:active{transform:scale(0.97)}.poll-sys-popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999999;font-family:var(--lg-font);user-select:none;backdrop-filter:blur(3px)}.poll-sys-window{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:420px;background:var(--lg-surface-alt);border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);box-shadow:0 0 25px rgba(var(--lg-bright-rgb),0.8),0 0 50px rgba(0,0,0,0.5);box-sizing:border-box;overflow:hidden;animation:pollSysPopIn 0.35s cubic-bezier(0.175,0.885,0.32,1.1)}@keyframes pollSysPopIn{from{opacity:0;transform:translate(-50%,-45%) scale(0.95)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}.poll-sys-bar{background:var(--lg-bright);color:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px;letter-spacing:2px;text-shadow:0 0 3px rgba(0,0,0,0.5)}.poll-sys-close-btn{background:transparent;border:none;color:#ffffff;font-size:18px;cursor:pointer;padding:0;line-height:1;opacity:0.9;transition:all 0.2s ease}.poll-sys-close-btn:hover{opacity:1;transform:scale(1.1)}.poll-sys-content{padding:24px 20px;color:#ffffff;text-align:left}.poll-sys-content h3{text-align:center;color:var(--lg-bright);margin:0 0 8px 0;font-size:16px;font-weight:bold;text-shadow:0 0 5px rgba(var(--lg-bright-rgb),0.6)}.poll-sys-vote-note{text-align:center;color:#aaaaaa;margin-bottom:20px;font-size:11px;letter-spacing:0.5px}.poll-sys-options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;margin-bottom:20px}.poll-sys-content label{display:flex;align-items:center;padding:6px 8px;border-radius:var(--lg-radius-md);cursor:pointer;font-size:12px;color:#e0e0e0;transition:all 0.2s ease;border:1px solid transparent}.poll-sys-content label:hover{background:rgba(var(--lg-bright-rgb),0.08);color:#ffffff;border-color:rgba(var(--lg-bright-rgb),0.3)}.poll-sys-options-vertical{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;max-height:260px;overflow-y:auto;padding-right:4px}.poll-sys-option-row{display:flex;align-items:center;gap:12px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);padding:6px 10px;border-radius:var(--lg-radius-md);transition:border-color 0.2s ease,background 0.2s ease}.poll-sys-option-row:hover{border-color:rgba(var(--lg-bright-rgb),0.6);background:rgba(var(--lg-bright-rgb),0.05)}.poll-sys-option-row label{display:flex;align-items:center;cursor:pointer;font-size:12px;color:#d5d5d5;width:100%;padding:0}.poll-sys-option-row label:hover{background:transparent;border-color:transparent}.poll-sys-content input[type="radio"]{appearance:none;width:14px;height:14px;border:1px solid var(--lg-accent);border-radius:50%;margin-right:10px;cursor:pointer;position:relative;transition:all 0.2s ease;background:var(--lg-panel);flex-shrink:0}.poll-sys-content input[type="radio"]:checked{background:var(--lg-bright);border-color:var(--lg-bright);box-shadow:0 0 6px var(--lg-bright)}.poll-sys-content input[type="radio"]:checked::after{content:'';position:absolute;width:6px;height:6px;background:#ffffff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}.poll-sys-audio-btn{background:var(--lg-panel);color:var(--lg-bright);border:1px solid var(--lg-accent);border-radius:50%;width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s ease;padding:0}.poll-sys-audio-btn:hover{border-color:var(--lg-bright);box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transform:scale(1.05)}.poll-sys-play-icon{width:11px;height:11px}.poll-sys-audio-btn.poll-playing{background:var(--lg-bright);color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright)}.poll-sys-buttons-container{display:flex;gap:12px;border-top:1px dashed rgba(var(--lg-bright-rgb),0.3);padding-top:16px}.poll-sys-action-btn{flex:1;padding:10px;border-radius:var(--lg-radius-md);cursor:pointer;font-family:var(--lg-font);font-size:11.5px;font-weight:bold;text-align:center;box-sizing:border-box;transition:all 0.2s ease}.poll-sys-send{background:var(--lg-bright);color:#ffffff;border:none;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.4)}.poll-sys-send:hover{box-shadow:0 0 14px rgba(var(--lg-bright-rgb),0.8);transform:translateY(-1px)}.poll-sys-results{background:var(--lg-panel);color:#cccccc;border:1px solid var(--lg-accent)}.poll-sys-results:hover{border-color:var(--lg-bright);color:#ffffff;background:rgba(var(--lg-bright-rgb),0.05)}.poll-sys-options-vertical::-webkit-scrollbar{width:4px}.poll-sys-options-vertical::-webkit-scrollbar-track{background:var(--lg-panel)}.poll-sys-options-vertical::-webkit-scrollbar-thumb{background:var(--lg-accent);border-radius:var(--lg-radius-sm)}.poll-pure-nav{margin-top:10px;display:flex;justify-content:center;gap:10px}.poll-pure-nav button{display:inline-flex;align-items:center;justify-content:center;width:45px;height:28px;background:#000000;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);color:#ffffff;font-family:var(--lg-font);font-size:10px;font-weight:bold;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.9),0 0 10px rgba(var(--lg-accent-rgb),0.3);position:relative;overflow:hidden;transition:background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.1s}.poll-pure-nav button::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.poll-pure-nav button span,.poll-pure-nav button{position:relative;z-index:2}.poll-pure-nav button:hover{background-color:rgba(var(--lg-bright-rgb),0.1);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 4px 20px rgba(0,0,0,0.9),0 0 16px rgba(var(--lg-bright-rgb),0.7)}.poll-pure-nav button:active{transform:scale(0.97)}</style>
+<style type="text/css">.poll-pure-container{width:190px;margin:20px auto;box-sizing:border-box;text-align:center;font-family:var(--lg-font);background:transparent;border:none;box-shadow:none;padding:0;user-select:none}.poll-pure-header{padding:4px 0 6px 0;display:flex;justify-content:center;align-items:center}.poll-pure-title{color:var(--lg-accent);letter-spacing:1.5px;font-weight:bold;font-size:11px;text-shadow:0 0 5px rgba(var(--lg-accent-rgb),0.4);transition:color 0.3s ease,text-shadow 0.3s ease}.poll-pure-container:hover .poll-pure-title{color:var(--lg-bright);text-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.8)}.poll-pure-body{background:transparent;padding:4px 0;min-height:55px;display:flex;flex-direction:column;justify-content:center}.poll-pure-panel{display:none}.poll-pure-panel.active{display:block}.poll-pure-instruction{font-size:9px;color:#aaaaaa;margin-bottom:6px;font-weight:bold;letter-spacing:0.5px}.poll-pure-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:9px 12px;background:#000000;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);color:#ffffff;font-family:var(--lg-font);font-size:9.5px;font-weight:bold;letter-spacing:1px;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.9),0 0 10px rgba(var(--lg-accent-rgb),0.3);position:relative;overflow:hidden;transition:background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.1s}.poll-pure-btn::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.poll-pure-btn span,.poll-pure-btn{position:relative;z-index:2}.poll-pure-btn:hover{background-color:rgba(var(--lg-bright-rgb),0.1);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 4px 20px rgba(0,0,0,0.9),0 0 16px rgba(var(--lg-bright-rgb),0.7)}.poll-pure-btn:active{transform:scale(0.97)}.poll-sys-popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999999;font-family:var(--lg-font);user-select:none;backdrop-filter:blur(3px)}.poll-sys-window{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:420px;background:var(--lg-surface-alt);border:2px solid var(--lg-bright);border-radius:var(--lg-radius-lg);box-shadow:0 0 25px rgba(var(--lg-bright-rgb),0.8),0 0 50px rgba(0,0,0,0.5);box-sizing:border-box;overflow:hidden;animation:pollSysPopIn 0.35s cubic-bezier(0.175,0.885,0.32,1.1)}@keyframes pollSysPopIn{from{opacity:0;transform:translate(-50%,-45%) scale(0.95)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}.poll-sys-bar{background:var(--lg-bright);color:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px;letter-spacing:2px;text-shadow:0 0 3px rgba(0,0,0,0.5)}.poll-sys-close-btn{background:transparent;border:none;color:#ffffff;font-size:18px;cursor:pointer;padding:0;line-height:1;opacity:0.9;transition:all 0.2s ease}.poll-sys-close-btn:hover{opacity:1;transform:scale(1.1)}.poll-sys-content{padding:24px 20px;color:#ffffff;text-align:left}.poll-sys-content h3{text-align:center;color:var(--lg-bright);margin:0 0 8px 0;font-size:16px;font-weight:bold;text-shadow:0 0 5px rgba(var(--lg-bright-rgb),0.6)}.poll-sys-vote-note{text-align:center;color:#aaaaaa;margin-bottom:20px;font-size:11px;letter-spacing:0.5px}.poll-sys-options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;margin-bottom:20px}.poll-sys-content label{display:flex;align-items:center;padding:6px 8px;border-radius:var(--lg-radius-md);cursor:pointer;font-size:12px;color:#e0e0e0;transition:all 0.2s ease;border:1px solid transparent}.poll-sys-content label:hover{background:rgba(var(--lg-bright-rgb),0.08);color:#ffffff;border-color:rgba(var(--lg-bright-rgb),0.3)}.poll-sys-options-vertical{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;max-height:260px;overflow-y:auto;padding-right:4px}.poll-sys-option-row{display:flex;align-items:center;gap:12px;background:var(--lg-panel);border:1px dashed rgba(var(--lg-accent-rgb),0.5);padding:6px 10px;border-radius:var(--lg-radius-md);transition:border-color 0.2s ease,background 0.2s ease}.poll-sys-option-row:hover{border-color:rgba(var(--lg-bright-rgb),0.6);background:rgba(var(--lg-bright-rgb),0.05)}.poll-sys-option-row label{display:flex;align-items:center;cursor:pointer;font-size:12px;color:#d5d5d5;width:100%;padding:0}.poll-sys-option-row label:hover{background:transparent;border-color:transparent}.poll-sys-content input[type="radio"]{appearance:none;width:14px;height:14px;border:1px solid var(--lg-accent);border-radius:50%;margin-right:10px;cursor:pointer;position:relative;transition:all 0.2s ease;background:var(--lg-panel);flex-shrink:0}.poll-sys-content input[type="radio"]:checked{background:var(--lg-bright);border-color:var(--lg-bright);box-shadow:0 0 6px var(--lg-bright)}.poll-sys-content input[type="radio"]:checked::after{content:'';position:absolute;width:6px;height:6px;background:#ffffff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}.poll-sys-audio-btn{background:var(--lg-panel);color:var(--lg-bright);border:1px solid var(--lg-accent);border-radius:50%;width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s ease;padding:0}.poll-sys-audio-btn:hover{border-color:var(--lg-bright);box-shadow:0 0 6px rgba(var(--lg-bright-rgb),0.5);transform:scale(1.05)}.poll-sys-play-icon{width:11px;height:11px}.poll-sys-audio-btn.poll-playing{background:var(--lg-bright);color:#ffffff;border-color:var(--lg-bright);box-shadow:0 0 10px var(--lg-bright)}.poll-sys-buttons-container{display:flex;gap:12px;border-top:1px dashed rgba(var(--lg-bright-rgb),0.3);padding-top:16px}.poll-sys-action-btn{flex:1;padding:10px;border-radius:var(--lg-radius-md);cursor:pointer;font-family:var(--lg-font);font-size:11.5px;font-weight:bold;text-align:center;box-sizing:border-box;transition:all 0.2s ease}.poll-sys-send{background:var(--lg-bright);color:#ffffff;border:none;box-shadow:0 0 8px rgba(var(--lg-bright-rgb),0.4)}.poll-sys-send:hover{box-shadow:0 0 14px rgba(var(--lg-bright-rgb),0.8);transform:translateY(-1px)}.poll-sys-results{background:var(--lg-panel);color:#cccccc;border:1px solid var(--lg-accent)}.poll-sys-results:hover{border-color:var(--lg-bright);color:#ffffff;background:rgba(var(--lg-bright-rgb),0.05)}.poll-sys-options-vertical::-webkit-scrollbar{width:4px}.poll-sys-options-vertical::-webkit-scrollbar-track{background:var(--lg-panel)}.poll-sys-options-vertical::-webkit-scrollbar-thumb{background:var(--lg-accent);border-radius:var(--lg-radius-sm)}.poll-sys-status{min-height:14px;margin-bottom:8px;font-size:10.5px;color:var(--lg-bright);text-align:center}.poll-sys-results-box{display:flex;flex-direction:column;gap:8px}.poll-sys-res-list{display:flex;flex-direction:column;gap:7px;max-height:240px;overflow-y:auto;padding-right:4px}.poll-sys-res-row{font-size:11px;color:#e0e0e0}.poll-sys-res-head{display:flex;justify-content:space-between;margin-bottom:3px;gap:8px}.poll-sys-res-bar{height:8px;background:var(--lg-panel);border:1px solid rgba(var(--lg-accent-rgb),0.5);border-radius:var(--lg-radius-sm);overflow:hidden}.poll-sys-res-fill{height:100%;background:linear-gradient(90deg,var(--lg-accent),var(--lg-bright));transition:width 0.35s ease}.poll-sys-res-total{text-align:center;font-size:10px;color:#aaaaaa;margin-top:4px}.poll-pure-nav{margin-top:10px;display:flex;justify-content:center;gap:10px}.poll-pure-nav button{display:inline-flex;align-items:center;justify-content:center;width:45px;height:28px;background:#000000;border:1px solid var(--lg-accent);border-radius:var(--lg-radius-md);color:#ffffff;font-family:var(--lg-font);font-size:10px;font-weight:bold;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.9),0 0 10px rgba(var(--lg-accent-rgb),0.3);position:relative;overflow:hidden;transition:background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.1s}.poll-pure-nav button::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient( to bottom,rgba(255,255,255,0.02),rgba(255,255,255,0.02) 1px,transparent 2px,transparent 4px );pointer-events:none;z-index:1}.poll-pure-nav button span,.poll-pure-nav button{position:relative;z-index:2}.poll-pure-nav button:hover{background-color:rgba(var(--lg-bright-rgb),0.1);border-color:var(--lg-bright);color:#ffffff;box-shadow:0 4px 20px rgba(0,0,0,0.9),0 0 16px rgba(var(--lg-bright-rgb),0.7)}.poll-pure-nav button:active{transform:scale(0.97)}</style>
 <script>
 (function() {
   document.addEventListener("DOMContentLoaded", function() {
@@ -23538,14 +24121,117 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // --- FIREBASE HELPER PARA ENCUESTAS ---
+    const POLL_DB = "https://personas-activas-default-rtdb.firebaseio.com/online";
+    const VIBE_OPTIONS = ["Esquizofrénica", "Kawaii", "Alpha", "Omeguita", "Loba solitaria", "Estéril", "Quokka", "Conejo", "Yandere", "Tsundere"];
+    const FREEDOM_OPTIONS = ["The World Revolving", "Big Shot", "Air Waves", "Hammer Of Justice", "Inappropriate Recycling", "Friend Inside Me", "Cutie Mew Mew Magic"];
+
+    function pollKey(opt) {
+      return opt.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    }
+
+    function submitFirebaseVote(path, choice, statusEl, formEl, resBox, optionsList) {
+      if (statusEl) statusEl.textContent = "Enviando voto...";
+      const url = POLL_DB + "/" + path + ".json";
+      const k = pollKey(choice);
+      fetch(url)
+        .then(r => r.ok ? r.json() : {})
+        .then(data => {
+          const counts = (data && typeof data === "object") ? data : {};
+          const nextVal = (parseInt(counts[k], 10) || 0) + 1;
+          return fetch(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ [k]: nextVal })
+          }).then(() => {
+            counts[k] = nextVal;
+            return counts;
+          });
+        })
+        .then(counts => {
+          if (statusEl) statusEl.textContent = "¡Voto registrado!";
+          if (formEl) formEl.reset();
+          showFirebaseResults(path, optionsList, formEl, resBox, counts);
+        })
+        .catch(() => {
+          if (statusEl) statusEl.textContent = "Error de red al guardar voto.";
+        });
+    }
+
+    function renderResultsBox(optionsList, counts, formEl, resBox) {
+      if (!resBox) return;
+      let total = 0;
+      optionsList.forEach(opt => {
+        total += (parseInt(counts[pollKey(opt)], 10) || 0);
+      });
+      resBox.innerHTML = "";
+      const list = document.createElement("div");
+      list.className = "poll-sys-res-list";
+      optionsList.forEach(opt => {
+        const v = parseInt(counts[pollKey(opt)], 10) || 0;
+        const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "poll-sys-res-row";
+        row.innerHTML =
+          '<div class="poll-sys-res-head"><span>' + opt + '</span><span>' + v + ' (' + pct + '%)</span></div>' +
+          '<div class="poll-sys-res-bar"><div class="poll-sys-res-fill" style="width:' + pct + '%"></div></div>';
+        list.appendChild(row);
+      });
+      const totEl = document.createElement("div");
+      totEl.className = "poll-sys-res-total";
+      totEl.textContent = "Total de votos: " + total;
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "poll-sys-action-btn poll-sys-results";
+      backBtn.textContent = "Volver a votar";
+      backBtn.addEventListener("click", () => {
+        resBox.style.display = "none";
+        if (formEl) formEl.style.display = "block";
+      });
+      resBox.appendChild(list);
+      resBox.appendChild(totEl);
+      resBox.appendChild(backBtn);
+      if (formEl) formEl.style.display = "none";
+      resBox.style.display = "flex";
+    }
+
+    function showFirebaseResults(path, optionsList, formEl, resBox, preloadedCounts) {
+      if (preloadedCounts) {
+        renderResultsBox(optionsList, preloadedCounts, formEl, resBox);
+        return;
+      }
+      if (resBox) {
+        resBox.innerHTML = '<div class="poll-sys-res-total">Cargando resultados...</div>';
+        if (formEl) formEl.style.display = "none";
+        resBox.style.display = "flex";
+      }
+      fetch(POLL_DB + "/" + path + ".json")
+        .then(r => r.ok ? r.json() : {})
+        .then(data => {
+          const counts = (data && typeof data === "object") ? data : {};
+          renderResultsBox(optionsList, counts, formEl, resBox);
+        })
+        .catch(() => {
+          if (resBox) resBox.innerHTML = '<div class="poll-sys-res-total">No se pudieron cargar los resultados.</div>';
+        });
+    }
+
     // --- LÓGICA POPUP 1 (VIBE) ---
     const vibePopup = document.getElementById("pollPure-vibe-popup");
     const vibeOpenBtn = document.getElementById("pollPureOpenVibe");
     const vibeCloseBtn = document.getElementById("pollPureCloseVibe");
+    const vibeForm = document.getElementById("pollPureVibeForm");
+    const vibeStatus = document.getElementById("pollPureVibeStatus");
     const vibeResultsBtn = document.getElementById("pollPureVibeResults");
+    const vibeResultsBox = document.getElementById("pollPureVibeResultsBox");
 
     if (vibeOpenBtn && vibePopup) {
-      vibeOpenBtn.addEventListener("click", () => { vibePopup.style.display = "block"; });
+      vibeOpenBtn.addEventListener("click", () => {
+        if (vibeResultsBox) vibeResultsBox.style.display = "none";
+        if (vibeForm) vibeForm.style.display = "block";
+        if (vibeStatus) vibeStatus.textContent = "";
+        vibePopup.style.display = "block";
+      });
     }
     function cerrarVibePopup() {
       if (vibePopup) vibePopup.style.display = "none";
@@ -23554,9 +24240,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (vibePopup) {
       vibePopup.addEventListener("click", (e) => { if (e.target === vibePopup) cerrarVibePopup(); });
     }
+    if (vibeForm) {
+      vibeForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const selected = vibePopup.querySelector('input[name="vibe_radio"]:checked');
+        if (!selected) {
+          if (vibeStatus) vibeStatus.textContent = "Selecciona una opción antes de enviar.";
+          return;
+        }
+        submitFirebaseVote("_poll_vibe", selected.value, vibeStatus, vibeForm, vibeResultsBox, VIBE_OPTIONS);
+      });
+    }
     if (vibeResultsBtn) {
       vibeResultsBtn.addEventListener("click", () => {
-        window.open('https://poll.pollcode.com/69596536_result?v', '_blank');
+        showFirebaseResults("_poll_vibe", VIBE_OPTIONS, vibeForm, vibeResultsBox);
       });
     }
 
@@ -23565,6 +24262,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const freedomOpenBtn = document.getElementById("pollPureOpenFreedom");
     const freedomCloseBtn = document.getElementById("pollPureCloseFreedom");
     const freedomForm = document.getElementById("pollPureFreedomForm");
+    const freedomStatus = document.getElementById("pollPureFreedomStatus");
+    const freedomResultsBtn = document.getElementById("pollPureFreedomResults");
+    const freedomResultsBox = document.getElementById("pollPureFreedomResultsBox");
 
     let currentAudio = null;
     let currentAudioBtn = null;
@@ -23572,7 +24272,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const svgStop = '<svg class="poll-sys-play-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
     if (freedomOpenBtn && freedomPopup) {
-      freedomOpenBtn.addEventListener("click", () => { freedomPopup.style.display = "block"; });
+      freedomOpenBtn.addEventListener("click", () => {
+        if (freedomResultsBox) freedomResultsBox.style.display = "none";
+        if (freedomForm) freedomForm.style.display = "block";
+        if (freedomStatus) freedomStatus.textContent = "";
+        freedomPopup.style.display = "block";
+      });
     }
     function cerrarFreedomPopup() {
       if (freedomPopup) {
@@ -23590,29 +24295,15 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const selected = freedomPopup.querySelector('input[name="freedom_motif_radio"]:checked');
         if (!selected) {
-          alert("Selecciona una opción del sistema antes de enviar.");
+          if (freedomStatus) freedomStatus.textContent = "Selecciona una opción antes de enviar.";
           return;
         }
-
-        const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe87bbN7IPvvA9Ly0IdzYEe2wHGaTR9MrMkm1XPyuIpHmer2w/formResponse";
-        const formData = new FormData();
-        formData.append("entry.1038083172", selected.value);
-
-        fetch(formUrl, {
-          method: "POST",
-          body: formData,
-          mode: "no-cors"
-        })
-        .then(() => {
-          alert("¡Voto enviado y registrado en el servidor!");
-          freedomPopup.style.display = "none";
-          if (currentAudio) { currentAudio.pause(); resetAudioState(); }
-          freedomForm.reset();
-        })
-        .catch((err) => {
-          console.error("Error al procesar voto: ", err);
-          alert("Transmisión interrumpida. Reintentando...");
-        });
+        submitFirebaseVote("_poll_freedom", selected.value, freedomStatus, freedomForm, freedomResultsBox, FREEDOM_OPTIONS);
+      });
+    }
+    if (freedomResultsBtn) {
+      freedomResultsBtn.addEventListener("click", () => {
+        showFirebaseResults("_poll_freedom", FREEDOM_OPTIONS, freedomForm, freedomResultsBox);
       });
     }
 
@@ -23974,8 +24665,25 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://raven-writes.neocities.org/Blinks/35.gif",
         "https://raining-starss.neocities.org/pailmail%20(21).gif",
         "https://external-media.spacehey.net/media/sn7S2bWlqdQj2DIaopG9BTwIiF8icOT3LwwEi1immPS4=/https://i.ibb.co/714Hqvr/IMG-1193.webp",
-        "https://64.media.tumblr.com/fb365439b2e1139ac9d1278388167f6a/a0a1f21c7fc00dcf-aa/s250x400/9514c9136f0194c18608a19b147b4ac1aab218a2.gifv"
-      ],
+        "https://64.media.tumblr.com/fb365439b2e1139ac9d1278388167f6a/a0a1f21c7fc00dcf-aa/s250x400/9514c9136f0194c18608a19b147b4ac1aab218a2.gifv",
+    "https://laboratory.neocities.org/blinkies/red/8.gif",
+    "https://laboratory.neocities.org/blinkies/red/14.gif",
+    "https://laboratory.neocities.org/blinkies/red/36.gif",
+    "https://laboratory.neocities.org/blinkies/red/42.gif",
+    "https://laboratory.neocities.org/blinkies/red/43.gif",
+    "https://external-media.spacehey.net/media/sLJhpKhqs1QpT26WJoSBP7GWpbz090bmsjiTWAP50X_o=/https://graphic.neocities.org/stillyou.gif",
+    "https://external-media.spacehey.net/media/s3vRLhn8l2uY4G_Yo3Rq-zu2XUCIXh1vN-0BYGyP67HE=/https://64.media.tumblr.com/62a6ebad15f6ba534747faa81a22a02f/f0424b13e269e0d1-d8/s250x400/085e9c0f0bd966bcaa474476fbfeeba54a7f8084.gifv",
+    "https://external-media.spacehey.net/media/sNW_8_IejDshHBVS6VjX9BvEI6C50oX_1JH7zNyYLhpI=/https://64.media.tumblr.com/ca196237ecf07555cfaa4f1fef5e2e44/e20e58dac04a7beb-45/s250x400/9e095cfc6b893b44ba33de487b11954dad4eefad.gifv",
+    "https://external-media.spacehey.net/media/s1oR6NbUgZ0mZq3bSkI5QhZrgTAKhyO9PhNHlW3UfgNU=/https://64.media.tumblr.com/b8150d319aba6224bb7761ae97fde60d/6f669d174082e4a8-0d/s250x400/05e9b0ef272c3ecc3d35203de8b4e77d6667a217.gifv",
+    "https://64.media.tumblr.com/31442f617fa49be7c27e6523e1e2d5c8/7a55b66f15a54ad3-2a/s500x750/100a98eeaf6df10d081ed2b3f0ad844e6c16ba19.gifv",
+    "https://64.media.tumblr.com/2fd023307ccdb7a6c831664653f3459c/7a55b66f15a54ad3-f7/s500x750/4e7e15d18fb599dab7e79c84ceab4519f2695946.gifv",
+    "https://64.media.tumblr.com/e85e1dafe3ddd446080ae7593c3f085c/c3cdf38075ff26ce-41/s400x600/814d9f51ff2b16781ded969db4103ce41a36d1cc.gifv",
+    "https://64.media.tumblr.com/dca16862273eb65933997fae9a6b3dc3/d036e29354923fc6-d5/s250x400/5fb7a900fdd6e73d89f0c1e3a32d209b3cdbeb5c.gifv",
+    "https://64.media.tumblr.com/c2d01ad72880317a648cb544053b9900/a0a1f21c7fc00dcf-e8/s250x400/fd45c3570ca9b2b7802513da5ac6b3b5888630fa.gifv",
+    "https://file.garden/ZWlUCY4S7Xz2vypS/Blinkies/doomedbythenarrative_1_blinkie.gif",
+    "https://file.garden/ZWlUCY4S7Xz2vypS/Blinkies/tea_drinker.gif",
+    "https://file.garden/ZWlUCY4S7Xz2vypS/Blinkies/bigger%20blinkies/xxtak3-it-b4ck-t0-squ4r3-0nexx.gif"
+  ],
       "roo-buttons": [
         "https://adriansblinkiecollection.neocities.org/buttons/f15.gif",
         "https://lallys.carrd.co/assets/images/gallery09/bbaaa780.gif?v=292bc4ff",
@@ -23984,8 +24692,12 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://adriansblinkiecollection.neocities.org/buttons/a106.jpg",
         "https://twitch.cymru/images/buttons/ilovemusic.gif",
         "https://adriansblinkiecollection.neocities.org/buttons/e23.gif",
-        "https://raining-starss.neocities.org/3785739%20(3).gif"
-      ],
+        "https://raining-starss.neocities.org/3785739%20(3).gif",
+    "https://64.media.tumblr.com/affe58ebffa86806542f8aff4dbf6e48/7a55b66f15a54ad3-4c/s100x200/542984ff1ec711288961e5a4580fbd7a87c5fb71.gifv",
+    "https://64.media.tumblr.com/d5be57d4cbdeb83a18000f98f85a0159/7a55b66f15a54ad3-26/s100x200/e07ebb5cc3dae011c1bf97a482375020541b3140.gifv",
+    "https://64.media.tumblr.com/d90adb5f91c4d89ef72e1291cd3a6957/7a55b66f15a54ad3-9d/s75x75_c1/7c11413948319b9dce062208c5573e1047d401c3.gifv",
+    "https://64.media.tumblr.com/ce0bccd73bc34e65195488866135e727/7a55b66f15a54ad3-80/s75x75_c1/85e7f79cb6701f134ab3762c8e2245bac6148504.gifv"
+  ],
       "roo-stamps": [
         "https://twitchcoded.neocities.org/home%20images/stamps/virus.jpg",
         "https://adriansblinkiecollection.neocities.org/stamps/b12.gif",
@@ -24024,16 +24736,60 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
         "https://external-media.spacehey.net/media/sHU-fJ32VvtzveWyCaNvLWU4HIrb9-5CyANE6shDuyK0=/https://i.ibb.co/jyscNvM/IMG-8451.png",
         "https://external-media.spacehey.net/media/s9WAOvUCE8oCfdiI1H0yPwdzX5DQTY1S0eLfrQ_UTNhA=/https://i.ibb.co/yWN0kMy/IMG-8932.png",
         "https://external-media.spacehey.net/media/sOBMGlWIW4mjsRY3Wly5clgvpxn-Dvw9EHHLFqdiE6Wg=/https://i.ibb.co/X2J6ywF/IMG-8930.gif",
-        "https://external-media.spacehey.net/media/svtRLC269dGj_38OEC7CoOi16ZA0U2X8MdW_jrHf2Ths=/https://i.ibb.co/q12St3M/IMG-7312.gif"
-      ],
+        "https://external-media.spacehey.net/media/svtRLC269dGj_38OEC7CoOi16ZA0U2X8MdW_jrHf2Ths=/https://i.ibb.co/q12St3M/IMG-7312.gif",
+        "https://64.media.tumblr.com/d9a0177c4bfc4c176cc359af021ff80e/c269689ff15e8bee-ae/s100x200/e6b494b5be8d44ff8690fa84f81a0e45f5af85bb.gifv",
+        "https://64.media.tumblr.com/70ad5a39cb3886fdef09ffda5f1c96e6/e6c3d6e24bb9e481-d4/s100x200/b48c546726bf47c0fcec455ad60648da394c84ec.pnj",
+        "https://external-media.spacehey.net/media/slazHp8bCyo3whKWdj2QJIy4brWABVu8kdP4MFUkr95g=/https://wilardo.crd.co/assets/images/gallery08/b720a305_original.png?v=3d6b7240",
+        "https://stampcollectco.neocities.org/d9jo7vy-51069f93-8b35-45b5-88cd-26e0311d952d.gif",
+        "https://external-media.spacehey.net/media/shMbUOYoNzEt2fRpXoBSVdStXkineLXEpZiqFthhKcyU=/https://adriansblinkiecollection.neocities.org/stamps/b24.gif",
+        "https://y2k.neocities.org/stamps/tumblr_inline_pe6lifzHgx1v11djx_1280.gif",
+        "https://64.media.tumblr.com/f3f67adc9ed91b0aea6dc9b120a89d51/01d04d8cd0360afa-4f/s100x200/dd3319155b5d9d0ee3e1636aef012dcf01053489.gifv",
+    "https://64.media.tumblr.com/98cf60bdb9529b92d4ffb30a27add4b8/c3cdf38075ff26ce-49/s100x200/08a070cd076a23460418fde88aceddf31a93f5d1.gifv",
+    "https://64.media.tumblr.com/23fab1588461ccfa95c75706fd4e14c3/7a55b66f15a54ad3-5c/s250x400/4ba6b5eb5220ca2b1f1c0e2887d15351eaadde9f.gifv",
+    "https://64.media.tumblr.com/608404aa85cdb7158bd20b5b5e7e3849/7a55b66f15a54ad3-0b/s250x400/651854d45756632bb8b2fffe7dbf86cccf0ad630.gifv",
+    "https://64.media.tumblr.com/2a076b60b80e06c0cc614e4643bf1acc/7a55b66f15a54ad3-0e/s250x400/e112c88a34c6d9c779c79cc0348ed69a376284f0.gifv",
+    "https://64.media.tumblr.com/7c2101ced6098fcc03b38ca50ea34a30/7a55b66f15a54ad3-4f/s250x400/97b425a3caf87ea8dd471bad701b4d8d3ea856e8.gifv",
+    "https://64.media.tumblr.com/a2c50ba15397a7297b21fad6ebbab086/7a55b66f15a54ad3-bc/s250x400/1b0b5896b8e089fc9307c6e873e33988bef89b6e.gifv",
+    "https://64.media.tumblr.com/64a4f60cec12cc6f5418894c2f976a1d/7a55b66f15a54ad3-86/s250x400/79d2e6bd96e820b233e03399a8286d93322283d5.gifv",
+    "https://64.media.tumblr.com/d01145d33b948b84bbc34455d655004b/7a55b66f15a54ad3-d7/s250x400/f61b4860f0681917c1f8e42aaf78987c93bcb432.gifv",
+    "https://64.media.tumblr.com/3c884f45041defcb6dff402378fde3b0/7a55b66f15a54ad3-a0/s250x400/ac662fa4bd54d6fe94580587131ab420de7d4ac0.gifv",
+    "https://64.media.tumblr.com/34aff54823b71ff307f18f90316c2725/7a55b66f15a54ad3-01/s250x400/b108f885a61651f553346ef5100155181caa0863.gifv",
+    "https://64.media.tumblr.com/8cf3be298050db119000cf6bbc0c219b/d036e29354923fc6-72/s250x400/418286cb8614256ed26cce5c788c06fbc4554fb1.gifv",
+    "https://64.media.tumblr.com/9edcc2312650b2ab2da84ad27f30e1c3/d036e29354923fc6-8e/s250x400/fcb4b6869117c5ee44ba86a403593579ea47a11d.gifv",
+    "https://64.media.tumblr.com/2d8380dc2d495f8688df0f82d392e4e9/d036e29354923fc6-13/s250x400/3599d17088487c51953d8d4df03b7e35ebd11627.gifv",
+    "https://64.media.tumblr.com/32fcd7d93a7a86a0c83be46b222ec030/d036e29354923fc6-64/s250x400/cbc7298e2acaf23c78b2345a433e9aa0f3adea96.gifv",
+    "https://64.media.tumblr.com/ae0e27433984a7bd99526d0085b31430/a0a1f21c7fc00dcf-5d/s100x200/dd9f730193ddf7337bd7c331a65457b9ff7ab803.gifv",
+    "https://64.media.tumblr.com/fa030cea56d512ffe5e85fdcaf2dde47/a0a1f21c7fc00dcf-e9/s100x200/d779cc4177d7050b844d86fc7bc684d7336d4996.gifv",
+    "https://64.media.tumblr.com/6b643d3cdd0dcaeabb9c1281c9f5e4d5/a0a1f21c7fc00dcf-06/s100x200/6e3275993255ef321ca92411be2a530db0605361.gifv",
+    "https://64.media.tumblr.com/e95f697d7236246511e192c1ebc4207e/a0a1f21c7fc00dcf-8c/s100x200/3848bcb27939e09cdd641e59c195c51cc8c6d766.gifv",
+    "https://64.media.tumblr.com/a8b3f6bea03b69e36893b457fa5e3a4f/a0a1f21c7fc00dcf-cd/s100x200/443c9a81a730e9c1da5e63e05bee8f5c974eb333.png",
+    "https://64.media.tumblr.com/e827d3822c6ce99aeea11ad32eca2c86/a0a1f21c7fc00dcf-aa/s100x200/4fb84cb5592970a33280a31c5dbaec0296fcc67f.gifv",
+    "https://64.media.tumblr.com/bc88d29c71d9c24e38970fc9cfcf48ac/3aa219cb69f2991f-a6/s400x600/dc0ceac057a1b9809edae30f341d8ef63384a6ed.gifv",
+    "https://64.media.tumblr.com/8d1c4269d541654d739f2c6b62be0419/3aa219cb69f2991f-3e/s400x600/4cf6e5cb545325070c78e6ee67a922362fb6c049.gifv"
+  ],
      "roo-userboxes": [
         "https://64.media.tumblr.com/cc97b15618fc68bc31844d9d21191e68/tumblr_ooim5nXJEZ1w3tfm5o1_250.jpg",
         "https://twitchcoded.neocities.org/home%20images/userboxes/curse.jpg",
         "https://64.media.tumblr.com/53534cc9375bb53dbbb5b836ff782500/tumblr_inline_pb2i7w1XU01sy2y4m_540.png",
         "https://64.media.tumblr.com/fec0e37c9cf77acb5b03d7363bfc9ddf/tumblr_ocunciPx9a1tganp7o1_250.png",
         "https://64.media.tumblr.com/a8d9ce1bacf5c4e5304124b70d2112c0/tumblr_inline_oe822q3dFl1sd859g_540.png",
-        "https://64.media.tumblr.com/541aae0d87629d4eaa997b27e909526b/tumblr_inline_odawwv5Kep1rp8j7t_540.png"
-      ]
+        "https://64.media.tumblr.com/541aae0d87629d4eaa997b27e909526b/tumblr_inline_odawwv5Kep1rp8j7t_540.png",
+    "https://64.media.tumblr.com/da4bd5abd8595d3cd764312f105a9ab7/7a55b66f15a54ad3-9d/s1280x1920/c50647ff8baa1ec45065871985df3b1b15f13b9f.gifv",
+    "https://64.media.tumblr.com/f84be3abdd1f9f782866fc491bc029e8/7a55b66f15a54ad3-8c/s1280x1920/5726f29141adc49d124daefdc5450e9352f95371.gifv",
+    "https://64.media.tumblr.com/6191a1859bd00d47ede6d57258a2597f/79737a0164776905-b6/s500x750/44b5061b9b71d1e921e4a88923f50f4bce1b3838.pnj",
+    "https://64.media.tumblr.com/99cc2c7227b01889759d33be8303d634/79737a0164776905-02/s500x750/ec3e082a7bd40754309983a19e2851ea47cbccd2.pnj",
+    "https://64.media.tumblr.com/f417dfe7df3d8b0abb1273f6204d2fda/bee763824918028e-1e/s1280x1920/7ede1d559b8b38980ffb6db2150a5edf4111750b.pnj",
+    "https://64.media.tumblr.com/b93d8708862c0b9b6a265519c31d71e8/bee763824918028e-2c/s1280x1920/31201e8cd53bf767822c12842086de853e01e01b.pnj",
+    "https://64.media.tumblr.com/9c9672bbd303afdcaed7a8246b595cbc/bee763824918028e-5f/s1280x1920/bb7a3563f526ce829f7838d62b7787a1b79e5bed.pnj",
+    "https://64.media.tumblr.com/54b75164ee672af5284b72a258001fbe/acc23d3e2cd7f607-5e/s500x750/37eac75e00a54fe561402304bebc348b346bf242.pnj",
+    "https://64.media.tumblr.com/be543f6b422e1091c042d42935b89a4e/acc23d3e2cd7f607-17/s500x750/e0b83fe89421131ad8ab3c65bea8bc253d91ec9d.pnj",
+    "https://64.media.tumblr.com/e24dd122befe888073ff797f2295f5dd/acc23d3e2cd7f607-b4/s500x750/71a61fea28e96ddb0cccceb8bd4ea13d8ace890d.pnj",
+    "https://64.media.tumblr.com/603edd4ee3c10d8d4dfa11dbfb7ba4b4/acc23d3e2cd7f607-65/s500x750/81f20b2a378d9d45e3f40d840577c7bc2c7541af.pnj",
+    "https://64.media.tumblr.com/b15055de559d1b67fda91ded8cd0d6ea/acc23d3e2cd7f607-ac/s500x750/e3d1dcb138ab1b1cf781f641bd69ddc00097ce68.pnj",
+    "https://64.media.tumblr.com/e5ca5936cc22302eb5cb1c6dc40f1511/acc23d3e2cd7f607-32/s500x750/8072038496e8aa97ea64726dbba60b329b7b03c5.pnj",
+    "https://64.media.tumblr.com/7a120f48dd1b43d765286cdc8e7c6d92/acc23d3e2cd7f607-a3/s500x750/7f265035f9a4d31d96d2eb96717f73b2865189a6.pnj",
+    "https://64.media.tumblr.com/dcaf395297ec360c5c8c2d2b076f1c4c/59e36b380e17c9de-d5/s1280x1920/a019bb7f88356027be20edd0f7fc1b2a106d35c7.pnj"
+  ]
     };
 
   var SPEED = 28; /* píxeles por segundo */
@@ -24155,45 +24911,99 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
   </div>
   <div class="roo-link-screen">
     <div class="roo-links-directory">
-      <!-- Blogs activos -->
+      <!-- Blogs activos (orden alfabético) -->
       <a href="https://aquarium-site.blogspot.com/p/proyectos.html" target="_blank" rel="noopener" class="roo-blog-link">
         <span>aquarium-site</span>
       </a>
-      <a href="https://dearnovemberangel.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>dearnovemberangel</span>
-      </a>
-      <a href="https://sugarkissedletters.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>sugarkissedletters</span>
-      </a>
-      <a href="https://justfortalkand.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>justfortalkand</span>
-      </a>
-      <a href="https://writtenbythegirlnextdoor.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>girl next door</span>
-      </a>
-      <a href="https://kiranalogy.blogspot.com/2026/10/something-new-on-kiranalogy.html" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>kiranalogy</span>
-      </a>
-      <a href="https://cliff-shop.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>cliff-shop</span>
-      </a>
-      <a href="https://skaibloomspace.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>skaibloomspace</span>
-      </a>
-      <a href="https://tutozzpatt.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>tutozzpatt</span>
-      </a>
-      <a href="https://venusb0y.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>venusb0y</span>
+      <a href="https://azraelakillgore.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>azraelakillgore</span>
       </a>
       <a href="https://susurrosdeunbichoraro.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>bichoraro</span>
       </a>
-      <a href="https://michael-murder.neocities.org/home/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>michael murder</span>
+      <a href="https://bugkisser.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>bugkisser</span>
+      </a>
+      <a href="https://bytemoth.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>bytemoth</span>
+      </a>
+      <a href="https://byvsen.se" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>byvsen.se</span>
+      </a>
+      <a href="https://calloused.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>calloused</span>
+      </a>
+      <a href="https://calzonie.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>calzonie</span>
       </a>
       <a href="https://chiaravslaadultez.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>chiaravslaadultez</span>
+      </a>
+      <a href="https://cliff-shop.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>cliff-shop</span>
+      </a>
+      <a href="https://corsetlacedheart.love/wardrobe" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>corsetlacedheart</span>
+      </a>
+      <a href="https://cosmic-dreaming.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>cosmic-dreaming</span>
+      </a>
+      <a href="https://crybaby.moe/home" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>crybaby.moe</span>
+      </a>
+      <a href="https://desmocromo.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>desmocromo</span>
+      </a>
+      <a href="https://flarom.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>flarom</span>
+      </a>
+      <a href="https://gh0sty-s-h4ven.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>gh0sty-s-h4ven</span>
+      </a>
+      <a href="https://ghostii.online" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>ghostii</span>
+      </a>
+      <a href="https://ginder.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>ginder</span>
+      </a>
+      <a href="https://writtenbythegirlnextdoor.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>girl next door</span>
+      </a>
+      <a href="https://gneiss.place" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>gneiss.place</span>
+      </a>
+      <a href="https://justfortalkand.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>justfortalkand</span>
+      </a>
+      <a href="https://kiranalogy.blogspot.com/2026/10/something-new-on-kiranalogy.html" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>kiranalogy</span>
+      </a>
+      <a href="https://kkyoukaconnected.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>kkyoukaconnected</span>
+      </a>
+      <a href="https://lazer-bunny.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>lazer-bunny</span>
+      </a>
+      <a href="https://lemonie.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>lemonie</span>
+      </a>
+      <a href="https://michael-murder.neocities.org/home/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>michael murder</span>
+      </a>
+      <a href="https://ne0nbandit.art/cable" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>ne0nbandit</span>
+      </a>
+      <a href="https://nyaa.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>nyaa</span>
+      </a>
+      <a href="https://nyscyra.net" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>nyscyra</span>
+      </a>
+      <a href="https://odemiourgos.neocities.org/menu" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>odemiourgos</span>
+      </a>
+      <a href="https://oliverspace.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>oliverspace</span>
       </a>
       <a href="https://onlyvamps.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>onlyvamps</span>
@@ -24201,104 +25011,47 @@ html[data-motion="off"] .roo-belt-group.dup{display:none}
       <a href="https://pensarenvozaltaconali.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
         <span>pensarenvozalta</span>
       </a>
-      <a href="https://cosmic-dreaming.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>cosmic-dreaming</span>
-      </a>
-      <a href="https://kkyoukaconnected.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>kkyoukaconnected</span>
-      </a>
-      <a href="https://ne0nbandit.art/cable" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>ne0nbandit</span>
-      </a>
-      <a href="https://thegreenroom.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>the green room</span>
-      </a>
-      <a href="https://desmocromo.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>desmocromo</span>
-      </a>
-      <a href="https://gh0sty-s-h4ven.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>gh0sty-s-h4ven</span>
-      </a>
       <a href="https://puntodequeja.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
         <span>puntodequeja</span>
-      </a>
-      <a href="https://theroomofsophia.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>theroomofsophia</span>
-      </a>
-      <a href="https://azraelakillgore.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>azraelakillgore</span>
-      </a>
-      <a href="https://ghostii.online" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>ghostii</span>
-      </a>
-      <a href="https://waqi.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>waqi</span>
-      </a>
-      <a href="https://nyaa.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>nyaa</span>
-      </a>
-      <a href="https://sosoisalittlehuitzi.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>sosoisalittlehuitzi</span>
       </a>
       <a href="https://ribo.zone" target="_blank" rel="noopener" class="roo-blog-link">
         <span>ribo.zone</span>
       </a>
-      <a href="https://corsetlacedheart.love/wardrobe" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>corsetlacedheart</span>
+      <a href="https://sickvicsick.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>sickvicsick</span>
       </a>
-      <a href="https://crybaby.moe/home" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>crybaby.moe</span>
+      <a href="https://skaibloomspace.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>skaibloomspace</span>
       </a>
-      <a href="https://gneiss.place" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>gneiss.place</span>
-      </a>
-      <a href="https://odemiourgos.neocities.org/menu" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>odemiourgos</span>
-      </a>
-      <a href="https://stringsattached.neocities.org/lore/lore" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>stringsattached</span>
-      </a>
-      <a href="https://calloused.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>calloused</span>
-      </a>
-      <a href="https://nyscyra.net" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>nyscyra</span>
-      </a>
-      <a href="https://bytemoth.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>bytemoth</span>
-      </a>
-      <a href="https://zomikuspage.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>zomikuspage</span>
-      </a>
-      <a href="https://lemonie.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>lemonie</span>
-      </a>
-      <a href="https://byvsen.se" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>byvsen.se</span>
-      </a>
-      <a href="https://bugkisser.neocities.org/home" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>bugkisser</span>
-      </a>
-      <a href="https://lazer-bunny.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>lazer-bunny</span>
+      <a href="https://sosoisalittlehuitzi.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>sosoisalittlehuitzi</span>
       </a>
       <a href="https://strawbebby228.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
         <span>strawbebby228</span>
       </a>
-      <a href="https://ginder.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>ginder</span>
+      <a href="https://stringsattached.neocities.org/lore/lore" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>stringsattached</span>
       </a>
-      <a href="https://flarom.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>flarom</span>
+      <a href="https://sugarkissedletters.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>sugarkissedletters</span>
       </a>
-      <a href="https://calzonie.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>calzonie</span>
+      <a href="https://thegreenroom.neocities.org/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>the green room</span>
       </a>
-      <a href="https://oliverspace.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>oliverspace</span>
+      <a href="https://theroomofsophia.blogspot.com" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>theroomofsophia</span>
       </a>
-      <a href="https://sickvicsick.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
-        <span>sickvicsick</span>
+      <a href="https://tutozzpatt.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>tutozzpatt</span>
+      </a>
+      <a href="https://venusb0y.blogspot.com/" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>venusb0y</span>
+      </a>
+      <a href="https://waqi.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>waqi</span>
+      </a>
+      <a href="https://zomikuspage.neocities.org" target="_blank" rel="noopener" class="roo-blog-link">
+        <span>zomikuspage</span>
       </a>
     </div>
     <div class="roo-blogroll-footer">
